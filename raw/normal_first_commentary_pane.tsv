@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	37.8	first commentary pane	cold	0	111.6	111.6	1605.9	112.4	10	10	10		2950.0	825.7	16	40	5385	1603		112.4	168.8	36.1	51.3	0.0	214.0	46.3	93.5	1
+normal	1	37.8	first commentary pane	warm	1	78.0	78.0	1247.7	34.9	8	8	8		2160.0	839.2	0	8	4572	1339		34.9	536.5	3.1	4.0	0.0	156.0	13.3	88.9	0
+normal	1	37.8	first commentary pane	warm	2	84.4	84.4	965.8	38.9	8	8	8		2200.0	853.6	0	20	3678	1061		38.9	124.7	19.3	3.3	0.0	160.4	21.6	95.6	0
+normal	2	36.7	first commentary pane	cold	0	98.6	98.6	653.3	27.0	7	7	7		2000.0	848.8	0	0	2801	783		27.0	491.3	3.0	5.6	0.0	143.8	14.3	99.7	0
+normal	2	36.7	first commentary pane	warm	1	73.1	73.1	1287.4	46.1	8	8	8		2170.0	834.6	0	0	4637	1354		46.1	120.5	14.5	11.9	0.0	160.4	17.6	93.4	0
+normal	2	36.7	first commentary pane	warm	2	85.6	85.6	2793.3	93.2	7	7	7		2130.0	847.3	0	12	9355	2815		93.2	544.3	7.2	6.2	0.0	251.4	17.6	88.8	0
+normal	3	36.7	first commentary pane	cold	0	87.3	87.3	1561.8	38.8	8	8	8		2310.0	837.2	0	32	5556	1647		38.8	150.5	21.2	17.4	0.0	191.2	26.2	87.6	0
+normal	3	36.7	first commentary pane	warm	1	71.8	71.8	3094.0	94.1	8	8	8		2320.0	842.9	0	12	10273	3113		94.1	596.3	6.2	4.1	0.0	249.6	18.0	85.4	0
+normal	3	36.7	first commentary pane	warm	2	92.0	92.0	669.9	31.2	7	7	7		1970.0	855.0	0	0	2737	752		31.2	138.1	15.3	15.9	0.0	156.4	19.2	96.8	0
+normal	4	36.8	first commentary pane	cold	0	92.4	92.4	667.5	33.6	8	8	8		2230.0	848.8	0	0	2720	759		33.6	539.1	10.2	8.1	0.0	155.8	24.5	93.8	0
+normal	4	36.8	first commentary pane	warm	1	81.6	81.6	956.0	87.5	8	8	8		2190.0	843.4	0	0	3573	1015		87.5	609.7	9.4	3.2	0.0	156.8	27.2	87.1	0
+normal	4	36.8	first commentary pane	warm	2	71.9	71.9	1867.8	43.2	7	7	7		2040.0	854.7	0	36	6484	1923		43.2	70.7	18.9	20.7	0.0	206.7	34.6	99.5	0
+normal	5	36.7	first commentary pane	cold	0	92.4	92.4	2180.0	55.8	7	7	7		2160.0	848.6	0	16	7502	2244		55.8	87.7	29.4	23.9	0.0	240.3	37.5	91.3	0
+normal	5	36.7	first commentary pane	warm	1	71.4	71.4	3706.1	38.7	8	8	8		2390.0	840.6	0	12	12291	3743		38.7	66.4	16.1	14.6	0.0	290.9	17.5	91.7	0
+normal	5	36.7	first commentary pane	warm	2	79.8	79.8	5592.1	98.7	7	7	7		2510.0	858.7	0	32	17947	5495		98.7	575.4	9.5	4.2	0.0	509.9	37.9	96.6	0

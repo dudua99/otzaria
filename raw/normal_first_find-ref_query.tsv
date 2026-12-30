@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.9	first find-ref query	cold	0	140.2	605.8		49.9	26	26	26		9660.0	797.3	0	1736	47759	15863		49.9	506.4	36.1	1.8	0.0	1085.5	10.0	101.8	0
+normal	1	36.9	first find-ref query	warm	1	94.5	555.7	10307.7	37.1	25	25	25		9410.0	803.1	24	0	32181	10189		37.1	850.6	2.8	8.9	0.0	747.3	15.0	115.7	0
+normal	1	36.9	first find-ref query	warm	2	159.6	640.5		66.8	25	25	25		9860.0	807.5	1216	0	47367	14933		66.8	383.1	67.7	0.0	0.0	1052.3	9.1	119.7	0
+normal	2	36.8	first find-ref query	cold	0	161.9	672.9		76.1	25	25	25		10040.0	793.2	0	1736	47761	15818		76.1	584.4	41.3	28.3	0.0	1168.7	24.9	113.4	0
+normal	2	36.8	first find-ref query	warm	1	171.4	656.5		60.4	25	25	25		11020.0	809.5	0	0	47374	14890		60.4	513.6	22.3	27.4	0.0	1187.4	23.6	134.9	0
+normal	2	36.8	first find-ref query	warm	2	177.1	568.6	12765.7	89.6	24	24	24		10020.0	813.3	0	0	39419	12373		89.6	399.4	72.5	13.6	0.0	988.0	14.7	115.9	0
+normal	3	36.9	first find-ref query	cold	0	145.7	598.2	10665.9	45.0	26	26	26		9180.0	793.2	0	1740	33544	11413		45.0	503.5	25.8	16.3	0.0	765.3	17.1	96.3	0
+normal	3	36.9	first find-ref query	warm	1	142.6	677.3	15299.7	41.6	27	27	27		9930.0	811.3	0	0	47832	15098		41.6	561.3	24.6	5.7	0.0	998.2	8.8	103.1	0
+normal	3	36.9	first find-ref query	warm	2	159.8	652.5	9481.6	86.0	25	25	25		9480.0	814.6	0	0	29222	9231		86.0	397.6	72.3	10.2	0.0	724.7	17.3	117.3	0
+normal	4	36.7	first find-ref query	cold	0	148.0	646.9	8613.8	98.0	25	25	25		9110.0	806.0	0	1740	26849	9283		98.0	588.8	39.6	33.3	0.0	690.5	22.4	120.5	0
+normal	4	36.7	first find-ref query	warm	1	149.0	635.5	11303.6	29.3	26	26	26		10000.0	812.8	0	0	35195	11116		29.3	867.3	10.3	17.2	0.0	827.8	8.6	124.0	0
+normal	4	36.7	first find-ref query	warm	2	152.7	612.7	10341.7	68.3	25	25	25		9280.0	815.4	0	0	31902	10050		68.3	377.7	69.0	0.0	0.0	789.4	11.9	122.4	0
+normal	5	36.9	first find-ref query	cold	0	172.0	700.7	11052.0	75.9	25	25	25		9720.0	799.0	0	1748	34523	11665		75.9	587.1	41.0	31.3	0.0	834.7	24.7	115.1	0
+normal	5	36.9	first find-ref query	warm	1	142.6	579.6	8481.4	32.6	26	26	26		8990.0	805.6	0	0	26378	8354		32.6	472.8	15.9	11.0	0.0	609.7	20.1	102.8	0
+normal	5	36.9	first find-ref query	warm	2	170.4	584.7	11525.8	84.3	24	24	24		9360.0	810.6	0	0	35715	11199		84.3	392.1	71.1	9.6	0.0	867.3	11.0	121.4	0

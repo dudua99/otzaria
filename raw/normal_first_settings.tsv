@@ -1,0 +1,16 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.7	first settings	cold	0	139.4	202.7		40.5	8	8	8		3430.0	870.7	0	60	47198	14689		40.5	610.1	13.9	15.7	0.0	926.4	32.2	87.5	0
+normal	1	36.7	first settings	warm	1	88.2	150.9	5608.1	27.0	8	8	8		2450.0	873.3	0	20	18327	5660		27.0	116.1	2.9	3.3	0.0	401.5	3.5	77.7	0
+normal	1	36.7	first settings	warm	2	81.6	147.5	1283.9	32.8	8	8	8		2260.0	891.6	0	24	4734	1404		32.8	180.7	3.2	3.1	0.0	145.4	4.3	98.6	0
+normal	2	37.0	first settings	cold	0	138.8	206.3	1903.4	27.4	7	7	7		2210.0	838.9	0	48	6781	2059		27.4	542.7	3.1	3.2	0.0	211.5	23.8	95.6	0
+normal	2	37.0	first settings	warm	1	81.9	144.4	983.8	32.6	8	8	8		2050.0	867.9	0	12	3841	1126		32.6	522.1	5.1	7.8	0.0	119.6	7.9	74.4	0
+normal	2	37.0	first settings	warm	2	88.4	150.5	1923.6	34.6	8	8	8		2270.0	877.0	0	4	6805	2061		34.6	540.2	9.5	12.6	0.0	184.1	4.2	90.9	0
+normal	3	36.8	first settings	cold	0	147.9	214.0	1628.0	34.0	8	8	8		2590.0	856.6	0	76	5690	1718		34.0	644.0	7.5	6.7	0.0	206.5	25.0	90.7	0
+normal	3	36.8	first settings	warm	1	81.3	142.4	985.3	28.9	8	8	8		2220.0	860.7	0	24	3792	1109		28.9	112.1	3.0	6.6	0.0	124.8	3.9	93.3	0
+normal	3	36.8	first settings	warm	2	103.8	171.5	1899.4	26.3	7	7	7		2070.0	867.3	0	8	6744	2028		26.3	131.2	2.9	4.1	0.0	189.9	7.6	86.0	0
+normal	4	40.3	first settings	cold	0	145.2	232.2		34.4	7	7	7		3490.0	865.1	0	72	47231	14692		34.4	591.4	11.0	18.9	0.0	1022.8	28.5	94.3	0
+normal	4	40.3	first settings	warm	1	83.5	143.7	1281.6	90.5	8	8	8		2210.0	846.6	0	20	4808	1428		90.5	438.1	10.6	17.6	0.0	139.1	3.5	86.6	0
+normal	4	40.3	first settings	warm	2	72.7	134.2	1898.1	24.7	8	8	8		2250.0	861.2	0	4	6732	2034		24.7	98.7	3.0	5.3	0.0	169.9	3.1	93.2	0
+normal	5	36.8	first settings	cold	0	139.8	207.0	1003.7	36.8	8	8	8		2450.0	858.7	0	60	3791	1131		36.8	714.5	22.2	5.9	0.0	186.6	22.8	99.7	0
+normal	5	36.8	first settings	warm	1	106.9	195.6	3747.7	31.9	7	7	7		2260.0	860.0	0	48	13028	3846		31.9	609.5	3.5	0.0	0.0	307.1	4.0	114.4	0
+normal	5	36.8	first settings	warm	2	117.8	202.3	997.3	35.6	7	7	7		2110.0	879.1	0	24	4059	1139		35.6	666.9	2.9	3.5	0.0	135.7	3.6	118.8	0

@@ -3,6 +3,9 @@
 // first use in the process; the warm samples use other queries / books, so no
 // result cache answers them.
 // Run: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/first_test.dart --only '<name>' ...
+import 'dart:developer' as dev;
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/find_ref/view/find_ref_panel.dart';
@@ -60,7 +63,33 @@ const _refs = [
   'פסחים נ',
 ];
 final _rep = <String, int>{};
-int _next(String name) => _rep[name] = (_rep[name] ?? -1) + 1;
+// FIRST_BOOK_OFFSET shifts the book lists, so the cold sample can open
+// another book than בראשית (to tell "first open" from "this book").
+final int _offset =
+    int.tryParse(Platform.environment['FIRST_BOOK_OFFSET'] ?? '') ?? 0;
+int _next(String name) => _rep[name] = (_rep[name] ?? (_offset - 1)) + 1;
+
+// VM timeline window of the last act -> content, for the CPU sampler
+// (tool/perf_probe/vm_profile_windows.py reads the TLWIN lines).
+int? _t0;
+int? _t1;
+void _mark0() {
+  _t0 = dev.Timeline.now;
+  _t1 = null;
+}
+
+bool _mark1(bool done) {
+  if (done && _t1 == null && _t0 != null) _t1 = dev.Timeline.now;
+  return done;
+}
+
+Future<void> _printWindow(String name) async {
+  if (_t0 != null && _t1 != null) {
+    // ignore: avoid_print
+    print('TLWIN $name $_t0 $_t1');
+  }
+  _t0 = _t1 = null;
+}
 
 Finder _libraryField() => find.descendant(
   of: find.byType(OtzariaSearchField),
@@ -160,10 +189,15 @@ final actions = <ProbeAction>[
       );
       await c.settle();
     },
-    act: (c) => c.tap(bookRow(_book).hitTestable().first),
-    expect: (c) => _loaded(c) && c.tabs.state.currentTab?.title == _book
+    act: (c) {
+      _mark0();
+      return c.tap(bookRow(_book).hitTestable().first);
+    },
+    expect: (c) =>
+        _mark1(_loaded(c) && c.tabs.state.currentTab?.title == _book)
         ? find.byType(ReadingTabStrip)
         : _never,
+    reset: (c) => _printWindow('first book open $_book'),
   ),
   ProbeAction(
     'first commentary pane',
