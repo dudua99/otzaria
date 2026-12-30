@@ -6,3 +6,4 @@ done so far:
 - only joinable branch: perf/new-2912c @ ac06b6068 (perf29-new READY+QA); perf30-first2/shape/readerlinks30/topbar30: no code; after8419 stays out (PR 8419 open)
 - cherry-picked onto upstream/dev bcaafd11b cleanly
 next: tests test/library + importers of library_panel vs dev, merge-tree vs open PRs + refactor/split-join-2912, BODY/TABLE
+done: prbody/perf30-join-fix 6b0112c (READY perf/join-3012 @ f39c6a127)
