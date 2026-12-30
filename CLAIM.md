@@ -18,3 +18,9 @@ update 2026-12-30T15:13:12Z
 - running: real shots BEFORE (dev 283ae3762) with harness integration_test/shots_seg8506_test.dart (local; based on prbody/heads8496-shots harness; opens ברכות page shape, gear key reader-page-shape-settings, scope tile, drag ResizableDragHandle to ~260)
 next: AFTER shots, push qa-shots/seg8506-real, BODY/VERDICT
 heartbeat: 2026-12-30T15:24:44Z (loop; running related suites branch+base: flutter test -j 1 on dirs in CLAIM)
+
+update 2026-12-30T15:32:13Z
+- shots done: qa-shots/seg8506-real a6bc46135, report prbody/seg8506-shots 0a3b0c3ac
+- local branch rebuilt: 3abfec60b (test, now incl. white_selected_test) + bc8132f83 (fix), same lib as e43c5ea7c
+- suites still running (branch/dev), both have the same 2 root-permission failures so far
+next: finish suites, rerun test/settings on branch (files swapped briefly during run), push fix/segmented-label-word-break-8493b, prbody/seg8506-fix
