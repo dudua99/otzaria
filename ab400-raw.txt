@@ -1,0 +1,42 @@
+search zebracorn complete=true matches=4 us=3598218
+search consectetur page 1 line 3  complete=true matches=0 us=3519605
+search zebracorn complete=true matches=4 us=2657065
+search consectetur page 1 line 3  complete=true matches=0 us=29353
+search zebracorn complete=true matches=4 us=2808135
+search consectetur page 1 line 3  complete=true matches=0 us=36735
+search zebracorn complete=true matches=4 us=3578686
+search consectetur page 1 line 3  complete=true matches=0 us=3493097
+search zebracorn complete=true matches=4 us=3458411
+search consectetur page 1 line 3  complete=true matches=0 us=3402216
+search zebracorn complete=true matches=4 us=2806320
+search consectetur page 1 line 3  complete=true matches=0 us=37735
+search zebracorn complete=true matches=4 us=2728083
+search consectetur page 1 line 3  complete=true matches=0 us=26189
+search zebracorn complete=true matches=4 us=3470783
+search consectetur page 1 line 3  complete=true matches=0 us=3528549
+search zebracorn complete=true matches=4 us=3204196
+search consectetur page 1 line 3  complete=true matches=0 us=3368803
+search zebracorn complete=true matches=4 us=2508226
+search consectetur page 1 line 3  complete=true matches=0 us=23635
+RESULT pages=400 word=zebracorn matches=4 first-search ms median: full=3471.1 compact=2728.8 | second-search: full=3493.4 compact=29.7 raw={false: [3598601, 3578993, 3459108, 3471053, 3204537], true: [2657441, 2808485, 2806800, 2728778, 2508517]} {false: [3520191, 3493415, 3402563, 3528893, 3369073], true: [29709, 37047, 38109, 26513, 23886]}
+search common complete=true matches=16000 us=3664261
+search consectetur page 1 line 3  complete=true matches=0 us=3553975
+search common complete=true matches=16000 us=6536800
+search consectetur page 1 line 3  complete=true matches=0 us=27958
+search common complete=true matches=16000 us=6305133
+search consectetur page 1 line 3  complete=true matches=0 us=38574
+search common complete=true matches=16000 us=3547765
+search consectetur page 1 line 3  complete=true matches=0 us=3360965
+search common complete=true matches=16000 us=3770732
+search consectetur page 1 line 3  complete=true matches=0 us=3545839
+search common complete=true matches=16000 us=6011796
+search consectetur page 1 line 3  complete=true matches=0 us=31535
+search common complete=true matches=16000 us=6265691
+search consectetur page 1 line 3  complete=true matches=0 us=31131
+search common complete=true matches=16000 us=3591737
+search consectetur page 1 line 3  complete=true matches=0 us=3245711
+search common complete=true matches=16000 us=3427739
+search consectetur page 1 line 3  complete=true matches=0 us=3153434
+search common complete=true matches=16000 us=6226080
+search consectetur page 1 line 3  complete=true matches=0 us=28120
+RESULT pages=400 word=common matches=16000 first-search ms median: full=3592.1 compact=6266.1 | second-search: full=3361.3 compact=31.5 raw={false: [3664570, 3548067, 3771022, 3592102, 3428019], true: [6537058, 6305411, 6012173, 6266125, 6226361]} {false: [3554306, 3361254, 3546172, 3246000, 3153696], true: [28256, 38859, 31915, 31458, 28815]}

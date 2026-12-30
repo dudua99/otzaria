@@ -1,0 +1,16 @@
+משימה	מצב היום (dev bcaafd11b, pdfrx Otzaria b6f53307 = 3.8.1, pdfrx_engine 0.10.9)	היכן השינוי שייך	רווח שנמדד / ראיה
+M01	פתוח: אין baseline של release/profile על מכשירים. כאן נמדד רק A/B של חיפוש במנוע flutter_tester (JIT, debug)	אוצריא (מדידה)	ללא. מדידה על מכשירים אמיתיים לא אפשרית בסביבה הזאת
+M02	useCompactText לא מופעל באוצריא (CenteredTextSearchSession לא מעביר אותו, ברירת המחדל false). maxResults מועבר. נמדד A/B	אוצריא (החלטה), pdfrx (חילוץ כפול)	מעורב, ולכן לא אומץ: מילה נדירה 3471→2729ms ‏(‎-21%), מילה בכל עמוד 3592→6266ms ‏(‎+74%), חיפוש חוזר כ־3400→30ms. אותן תוצאות בדיוק
+Q02	פתוח: QA על מכשירים, מדפסת, שינה/חזרה ולחץ זיכרון	אוצריא (QA ידני)	לא ניתן כאן
+S02	הושלם ב־dev: האזנה קבועה ל־PdfDocumentMissingFontsEvent, טעינת גופן, פתיחה מחדש ושמירת העמוד המוצג (pdf_font_fallback.dart, ‏1c673aa0e5 ‏0e9f05a3f6 ‏8149bb5910)	אוצריא	הושלם. אין עבודה
+T01	הושלם ב־pdfrx 3.8.1: invalidateSearchHighlights לא מכריח relayout עבור PdfViewerController רגיל (אוצריא לא יורשת ממנו). didUpdateWidget מסמן dirty רק בשינוי layoutStrategy/boundaryMargin/paging. BookViewLayout.resolve נקרא רק ב־relayout	pdfrx	הושלם (מקור). לא נמדד מחדש
+T02	הושלם ב־pdfrx: הלולאה מוסרת שליטה כל 128 התאמות ובודקת session (pdf_text_searcher.dart)	pdfrx	הושלם (מקור)
+T03	הושלם ב־dev: computeCooperativeTask, העובד מתפנה בין שלבי ההרכבה (00807088e3)	אוצריא	הושלם
+T04	חלקי ב־pdfrx_engine: Pdfrx.pinHttpRangeRepresentation (If-Match ל־ETag חזק), כבוי כברירת מחדל. אוצריא פותחת קבצים מקומיים בלבד (openUri רק מעביר הלאה)	pdfrx	לא רלוונטי לאוצריא
+T05	Web בלבד	pdfrx	לא רלוונטי: אין בניית Web באוצריא
+T06	הושלם ב־dev: maxPendingPages=4 ו־PdfIndexingWorkerTimeout כשהתור תקוע (indexing_repository.dart, extractPageTextsWithRetry)	אוצריא	הושלם
+T07	Web בלבד	pdfrx	לא רלוונטי: אין בניית Web
+T08	Web בלבד	pdfrx	לא רלוונטי: אין בניית Web
+T09	הושלם ב־pdfrx: PdfTextSemanticsCache עם invalidatePage/clear	pdfrx	הושלם (מקור)
+T10	הושלם ב־pdfrx: ‏_goToPosition לא קורא ל־releasePartialImages. אוצריא לא משתמשת ב־goToPosition	pdfrx	הושלם (מקור)
+P3	עדיין ליניארי: ‏_findLinkAtPosition עובר על כל הקישורים בעמוד	pdfrx	לא נמדד. לפי התוכנית: רק אחרי פרופיילינג של PDF אמיתי עתיר קישורים
