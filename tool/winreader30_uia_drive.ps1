@@ -68,6 +68,20 @@ public static class W {
 '@
 [W]::Watch()
 
+$u3ok = $false
+try {
+  $pk = "$io\interop"
+  New-Item -ItemType Directory -Force $pk | Out-Null
+  Invoke-WebRequest -UseBasicParsing -Uri 'https://www.nuget.org/api/v2/package/Interop.UIAutomationClient/10.19041.0' -OutFile "$pk\i.zip"
+  Expand-Archive -Force "$pk\i.zip" "$pk\x"
+  $dll = (Get-ChildItem -Recurse "$pk\x" -Filter Interop.UIAutomationClient.dll | Where-Object { $_.FullName -match 'net4' } | Select-Object -First 1).FullName
+  if (-not $dll) { $dll = (Get-ChildItem -Recurse "$pk\x" -Filter Interop.UIAutomationClient.dll | Select-Object -First 1).FullName }
+  Add-Type -Path $dll
+  Add-Type -ReferencedAssemblies $dll -TypeDefinition (Get-Content -Raw -Encoding UTF8 "$PSScriptRoot\winreader30_u3.cs")
+  $u3ok = $true
+  "u3 loaded from $dll" | Out-File -Append "$io\driver.log" -Encoding utf8
+} catch { "u3 load failed: $_" | Out-File -Append "$io\driver.log" -Encoding utf8 }
+
 $A = [System.Windows.Automation.AutomationElement]
 $props = @(
   $A::NameProperty, $A::ControlTypeProperty, $A::AutomationIdProperty, $A::ClassNameProperty,
@@ -135,6 +149,7 @@ function Dump($win, $path) {
 }
 
 function Focused() {
+  if ($u3ok) { return [U3]::Focused() }
   try {
     $f = $A::FocusedElement
     $c = $f.Current
@@ -160,7 +175,17 @@ for ($i = 0; $i -lt 180 -and -not $win; $i++) { Start-Sleep 1; try { $win = Find
 if (-not $win) { "no window" | Out-File -Append "$io\driver.log"; exit 1 }
 $hwnd = [IntPtr]$win.Current.NativeWindowHandle
 "window after ${i}s hwnd=$hwnd" | Out-File -Append "$io\driver.log"
-Start-Sleep 25
+$prev = 0
+Start-Sleep 2
+$diag = New-Object System.Collections.Generic.List[string]
+foreach ($t in 0, 5, 15, 30) {
+  if ($t -gt 0) { Start-Sleep -Seconds ($t - $prev) }
+  $prev = $t
+  $c2 = -1; try { $c2 = $win.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition).Count } catch {}
+  $c3 = -1; if ($u3ok) { try { $c3 = [U3]::Count($hwnd) } catch { $c3 = "ERR $_" } }
+  $diag.Add("t+${t}s uia2-raw-descendants=$c2 uia3-descendants=$c3")
+}
+[IO.File]::WriteAllLines("$io\diag.txt", $diag, [Text.Encoding]::UTF8)
 $global:log = New-Object System.Collections.Generic.List[string]
 $global:n = 0
 function L($s) { $global:log.Add($s) }
@@ -168,7 +193,8 @@ function Fg() { [void][W]::SetForegroundWindow($hwnd); Start-Sleep -Milliseconds
 function Snap($name) {
   $global:n++
   $sw = [Diagnostics.Stopwatch]::StartNew()
-  Dump $win ("$io\uia-{0:00}-$name.tsv" -f $global:n)
+  $path = ("$io\uia-{0:00}-$name.tsv" -f $global:n)
+  if ($u3ok) { try { [IO.File]::WriteAllText($path, [U3]::Dump($hwnd, 8000), [Text.Encoding]::UTF8) } catch { "ERR $_" | Out-File $path } } else { Dump $win $path }
   L "== snap $($global:n) $name ($($sw.ElapsedMilliseconds) ms) focus: $(Focused)"
 }
 function Keys($name, $count) {
@@ -202,11 +228,13 @@ function Step($name, [scriptblock]$body) {
 Fg
 Step 'home' { Snap 'home'; Keys 'tab' 25; ShiftTab 3 }
 Step 'library' { Combo 'ctrl+l' @($CTRL) 0x4C; Snap 'library'; Keys 'down' 6; Keys 'right' 1; Keys 'tab' 8; Snap 'library-after' }
+Step 'open-from-library' { Combo 'ctrl+l' @($CTRL) 0x4C; Start-Sleep 2; if ($u3ok) { L ([U3]::InvokeByName($hwnd, 'מדידה בינונית')) }; Start-Sleep 6; Snap 'reader-from-library' }
 Step 'findref' { Combo 'ctrl+o' @($CTRL) 0x4F; L "caret $(Focused) $([W]::Caret($hwnd))"; TypeU 'מדידה בינונית'; Start-Sleep 3; Snap 'findref'; Keys 'enter' 1; Start-Sleep 6; Snap 'reader' }
 Step 'reader-keys' { Keys 'tab' 20; Keys 'down' 5; Keys 'pagedown' 1; Snap 'reader-after-keys' }
 Step 'ctxmenu-keyboard' { Combo 'shift+f10' @($SHIFT) 0x79; Snap 'ctx-shiftf10'; Keys 'escape' 1; Fg; [W]::Key(0x5D, $false); Start-Sleep 1; Snap 'ctx-appskey'; Keys 'escape' 1 }
+Step 'ctxmenu-uia' { if ($u3ok) { L "focused before: $(Focused)"; L ("ShowContextMenu: " + [U3]::ShowContextMenuOnFocused()); Start-Sleep 2; Snap 'ctx-uia'; Keys 'escape' 1 } }
 Step 'ctxmenu-mouse' { $r = $win.Current.BoundingRectangle; [W]::RightClick([int]($r.X + $r.Width * 0.45), [int]($r.Y + $r.Height * 0.5)); Start-Sleep 2; Snap 'ctx-mouse'; Keys 'down' 3; Keys 'escape' 1 }
-Step 'commentary' { if (Invoke-ByName 'מפרשים') { Start-Sleep 3; Snap 'commentary' } }
+Step 'commentary' { if ($u3ok) { L ([U3]::InvokeByName($hwnd, 'מפרשים')); Start-Sleep 3; Snap 'commentary' } elseif (Invoke-ByName 'מפרשים') { Start-Sleep 3; Snap 'commentary' } }
 Step 'inbook' { Combo 'ctrl+f' @($CTRL) 0x46; TypeU 'ירוקה'; Keys 'enter' 1; Start-Sleep 4; Snap 'inbook'; Keys 'tab' 10; Keys 'down' 3; Keys 'escape' 1 }
 Step 'bookmark-dialog' { Combo 'ctrl+b' @($CTRL) 0x42; Start-Sleep 2; Snap 'dialog-bookmark'; Keys 'tab' 5; Keys 'escape' 1 }
 Step 'history' { Combo 'ctrl+h' @($CTRL) 0x48; Snap 'history'; Keys 'escape' 1 }
