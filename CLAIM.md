@@ -10,3 +10,8 @@ done so far:
 - lib/theme/system_motion.dart (SystemMotion + SystemMotionScope), AppMotion.reducedByPlatform, app.dart builder, main.dart init, UiSnack duration
 - runner: channel otzaria/system_motion (read / changed on WM_SETTINGCHANGE)
 next: Windows compile/runtime check on windows-2025 (tmp/ branch workflow), related tests vs dev, prbody
+heartbeat: 2026-12-30T18:33:44Z
+- final branch pushed: fix/windows-reduced-motion-3012 @ 7eb9f0c70 (WM_SETTINGCHANGE block moved to top of MessageHandler to avoid conflict with open #8536; wip/fix-winmotion30 has the older placement)
+- Windows probe: run 52812738574 on tmp/winmotion30-1798655148 (delete branch at the end)
+- related suites running: 111 files branch / 110 dev
+next: read probe logs (PROBE lines), counts, prbody/winmotion30-fix
