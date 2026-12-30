@@ -63,6 +63,7 @@ import 'package:otzaria/widgets/misc/link_context_menu_entry.dart';
 import 'package:otzaria/widgets/misc/link_preview_overlay.dart';
 import 'package:otzaria/widgets/smart_text/smart_text_widget.dart';
 import 'package:path/path.dart' as path;
+import 'package:sqlite3/sqlite3.dart' as sqlite3;
 
 import '../test_helpers/memory_cache_provider.dart';
 import '../support/golden_fonts.dart';
@@ -1624,6 +1625,63 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  /// The target book of [_link] (id 19) in the seeded library, from [provider].
+  Future<void> seedTarget(
+    WidgetTester tester,
+    String provider, {
+    String title = 'ספר יעד',
+  }) => reportIo(tester, () async {
+    final db = sqlite3.sqlite3.open(
+      Settings.getValue<String>(SettingsRepository.keyDbEffectivePath)!,
+    );
+    try {
+      db.execute('INSERT INTO source (id, name) VALUES (2, ?)', [provider]);
+      db.execute(
+        'INSERT INTO book (id, categoryId, sourceId, title, orderIndex, totalLines) '
+        'VALUES (19, 2, 2, ?, 2, 20)',
+        [title],
+      );
+    } finally {
+      db.dispose();
+    }
+  });
+
+  Map linkTargetBook(TabbedReportDialog dialog) =>
+      (dialog.draft!.target['linkContext'] as Map)['targetBook'] as Map;
+
+  reportTest('the report names the text provider of the target book (#8507)', (
+    tester,
+    harness,
+  ) async {
+    await seedTarget(tester, 'sefaria');
+    final dialog = await harness.open(_capture());
+    expect(linkTargetBook(dialog)['sourceFolder'], 'sefaria');
+    expect(linkTargetBook(dialog)['id'], 19);
+  });
+
+  reportTest('a target id that names another book gives no provider', (
+    tester,
+    harness,
+  ) async {
+    await seedTarget(tester, 'sefaria', title: 'ספר אחר');
+    final dialog = await harness.open(_capture());
+    expect(linkTargetBook(dialog), isNot(contains('sourceFolder')));
+  });
+
+  reportTest('a personal target book gives no provider', (
+    tester,
+    harness,
+  ) async {
+    await seedTarget(tester, 'sefaria');
+    final dialog = await harness.open(
+      LinkTargetReportContext(
+        sourceBook: TextBook(id: 7, title: _sourceTitle, categoryId: 2),
+        link: _link(targetSource: BookSource.user),
+      ),
+    );
+    expect(linkTargetBook(dialog), isNot(contains('sourceFolder')));
+  });
 
   reportTest('report lookup does not use TOC of a namesake source', (
     tester,
