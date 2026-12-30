@@ -17,3 +17,4 @@ progress 2026-12-30T11:47:05Z:
 next: measure dev vs branch 3x alternating normal + weak, compare_action_probe.py; BODY/VERDICT/TABLE
 heartbeat: 2026-12-30T12:35:13Z measurements normal x3 done (wip joinb-data/r), weak runs ending; suites paused (SIGSTOP pgid 32248)
 heartbeat: 2026-12-30T12:50:24Z (loop)
+heartbeat: 2026-12-30T13:05:26Z (loop)
