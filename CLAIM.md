@@ -10,3 +10,9 @@ findings: engine 3.50.1 text_input_manager.cc MoveImeWindow calls SetCaretPos on
 plan: app-side: lib/core/windowing/windows_system_caret.dart (persistent frame cb, focused EditableText caret rect in physical px, send on change, park on blur) + runner channel otzaria/system_caret (SetCaretPos only if GetFocus is FLUTTERVIEW of that window, not while IME composing).
 branch: feat/windows-system-caret-3012 from upstream/dev 87075345d
 heartbeat: 2026-12-30T23:16:01Z
+wip: wip/fix-wincaret30 713f6014d (branch feat/windows-system-caret-3012 pushed, 2 commits: test 3dbbf9f05, fix 713f6014d)
+done so far:
+- Dart service + runner system_caret.cpp; test/core/windowing/windows_system_caret_test.dart 9/9 pass
+- Windows probe: tmp/caret30-run1 @ a8081d42b, run 52861509281 (matrix before/after) -> results tmp/caret30-out-{after,before}-52861509281 (caret.tsv)
+next: read caret.tsv of both, related tests branch vs dev, merge-tree open PRs, BODY/VERDICT, delete tmp/caret30-* branches
+heartbeat: 2026-12-30T23:24:45Z
