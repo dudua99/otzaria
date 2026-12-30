@@ -2901,7 +2901,13 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       notesProtection: state.protection,
       displayProfile: state.commentaryDisplayProfile,
       maxFontSize: widget.fontSize,
-      linksLoading: state.linksLoading || isLoading,
+      // הקורא אינו נבנה מחדש כשרק הדגל משתנה (shouldRebuildReader).
+      linksLoading:
+          switch (bloc.state) {
+            TextBookLoaded(:final linksLoading) => linksLoading,
+            _ => state.linksLoading,
+          } ||
+          isLoading,
       showAllLabel: section == null
           ? 'הצג את כל המפרשים על פסקה זו'
           : 'הצג את כל המפרשים על קטע זה',

@@ -21,8 +21,17 @@ bool shouldRebuildReader(TextBookState previous, TextBookState current) {
   // Preserve the legacy safeguard for callers that replace content without
   // updating contentVersion.
   if (!listEquals(previous.content, current.content)) return true;
+  // props משווים את הקישורים לפי מספרם בלבד, ו-linksByLine אינו בהם כלל.
+  if (!identical(previous.links, current.links) ||
+      !identical(previous.linksByLine, current.linksByLine)) {
+    return true;
+  }
   return previous.copyWith(
         visibleIndices: current.visibleIndices,
+        // דגלי טעינת הקישורים: תפריט ההקשר קורא אותם מהמצב העדכני בפתיחתו,
+        // וכיסוי הפתיחה מאזין לשדה בעצמו. הקישורים מגיעים ב-linksByLine.
+        linksLoading: current.linksLoading,
+        awaitingInitialLinks: current.awaitingInitialLinks,
         // נגזר מהגלילה לחלונית הקישורים, שנבנית בעצמה; הקורא נגזר מ-linksByLine.
         visibleLinks: identical(previous.linksByLine, current.linksByLine)
             ? current.visibleLinks
