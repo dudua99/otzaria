@@ -26,3 +26,4 @@ done so far:
 - app fix branch fix/index-size-8533 (book order files of old index not removed): test c37fd9f5f, fix 0fd39578d (not pushed yet)
 running: build of engine master f567a929 (has 007abe70 'Closing an index waits for the merges its closed writers left') to see if master fixes the orphans
 next: test master; base test counts; write prbody
+heartbeat: 2026-12-30T13:54:30Z (loop)
