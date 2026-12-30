@@ -101,3 +101,11 @@ Measure with semantics ON: reader (long book, side panes open), search results, 
 
 ## min30
 Owner: "no work that runs for nothing". What does the app do while it is MINIMISED or fully hidden, for 10 minutes: frames produced, timers, polling, animations, WebViews/plugins, index checks, memory. Measure on Linux/profile or with a fake clock + frame counter; list every source with file:line and why it is needed. Remove or pause only what no user can notice (sound, reading aloud, downloads, reminders, plugins that ask for background work must go on). Build on fix/layout-swap-5994 knowledge but branch from upstream/dev. One perf branch, one commit per change, TABLE.tsv.
+
+## idxmem8521
+#8521 (10.6 s, 0.9.98.3, 16 GB machine at 93%, process private 4.4 GB while indexing; thread text in notes/in/8521.md). UI thread idle in GetMessageW: the machine was paging. Question: how much memory does indexing take on TODAY's dev (the engine and the index pipeline changed since 0.9.98.3), and is there an APP-SIDE limit we fail to use?
+1. Which engine and which version ran in 0.9.98.3 and which in dev. Do not touch any engine repository (no PR, no patch there). If the cause is in the engine: only write the text for an issue, do not open it.
+2. Measure on library v44/v45, full indexing: peak RSS / private of the process, split into Dart heap, native engine, PDF text extraction, SQLite; number of merge threads and writer heap size as passed by the app. 2 cores / 8 GB and 4 cores / 16 GB if possible.
+3. Does the app already lower the load when the free memory is low (indexing resource sampler)? Does it work for memory and not only CPU? Test it with a fake sampler.
+4. Fix only with a measured peak reduction and total indexing time not worse than +5%. No new setting. TABLE.tsv.
+5. Already good on dev -> ALREADY FIXED with numbers and the commit.

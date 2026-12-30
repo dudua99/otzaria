@@ -40,7 +40,7 @@ DONE(30.12 nothing to remove; page shape -> perf30-shape) perf30-weak perf (30.1
 DONE(30.12 NOT READY: one lost row -> ref8486c) ref8486b qa (30.12 independent QA per QA.md of prbody/ref8486b-fix: branch fix/find-ref-responsa-siman-8486 @ 6050520a9, chk.py bad=0 on both sets + a new set of your own. Result prbody/ref8486b-qa. No PR.)
 DONE(30.12 READY 097463bdf -> ref8486c qa) ref8486c bug (30.12 #8486 third round. Read notes/new29d.md section ref8486c fully. Result prbody/ref8486c-fix. No PR, no comments.)
 WAIT-INFO(30.12 NEEDS REPORT, no stall found) dl8508 bug (30.12 #8508. Read notes/new29d.md section dl8508 fully. Branch fix/library-download-stall-8508. Result prbody/dl8508-fix. No PR, no comments.)
-DONE(30.12 PR 8509) pdfext8505 qa (30.12 independent QA per QA.md of prbody/pdfext8505-fix: branch feat/open-pdf-system-reader-8505 @ ba7fa086c; also: missing file, Hebrew/space path, safer mode with a password, library-panel menu. Result prbody/pdfext8505-qa. No PR.)
+CLOSED(30.12 PR 8509 rejected by Y-PLONI, issue closed; never again) pdfext8505 qa (30.12 independent QA per QA.md of prbody/pdfext8505-fix: branch feat/open-pdf-system-reader-8505 @ ba7fa086c; also: missing file, Hebrew/space path, safer mode with a password, library-panel menu. Result prbody/pdfext8505-qa. No PR.)
 DONE(30.12 PR opened) split29join qa (30.12 independent QA of prbody/split29join-fix: branch refactor/split-join-2912 @ 18507b5e1: nothing lost, every public name still importable, part files, full suite vs dev, app starts. Result prbody/split29join-qa. No PR.)
 DONE(30.12 no leak: glibc arenas, Linux only) pdfmem30 bug (30.12 owner: speed/memory. Read notes/new29d.md section pdfmem30 fully. Result prbody/pdfmem30-fix. No PR, no comments.)
 DONE(30.12 READY+QA be97821a7, waits for dlverify30shots) dlverify30 bug (30.12 Read notes/new29d.md section dlverify30 fully. Branch fix/download-verify-progress-3012. Result prbody/dlverify30-fix. No PR, no comments.)
@@ -52,6 +52,7 @@ DONE(30.12 no change) perf30-first2 perf (30.12 owner: speed. Continue perf30-fi
 WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the reporter answered. Read notes/new29d.md section text8422 fully. Branch fix/text-display-button-8422. Result prbody/text8422-fix. No PR, no comments.)
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
 swap5994 qa (30.12 TOP hang. Read notes/pal30.md section swap5994-qa fully, then QA.md. Result prbody/swap5994-qa. No PR, no comments.)
+idxmem8521 bug (30.12 hang #8521, allowed until 31.12. Read notes/pal30.md rules + section idxmem8521 fully. Branch fix/indexing-memory-8521. Result prbody/idxmem8521-fix. No PR, no comments.)
 sem5994 bug (30.12 hang, second stall of #5994. Read notes/pal30.md rules + section sem5994 fully. Result prbody/sem5994-fix. No PR, no comments.)
 min30 perf (30.12 owner: speed. Read notes/round29.md perf29 rules + notes/pal30.md section min30 fully. Branch perf/minimised-3012. Result prbody/min30-fix. No PR.)
 WAIT-MAINT(forum request for more reading colours; new settings are not ours to add) 8520 suggestion
@@ -76,7 +77,7 @@ DONE(30.12 READY 18507b5e1 -> split29join qa) split29join refactor (29.12 owner:
 DONE(30.12 READY -> qa) heads8496 scout (29.12 #8496. Read notes/new29d.md section heads8496 fully. Result prbody/heads8496-fix. No PR, no comments.)
 WAIT(PR #8436 draft, forum) 8491 bug
 WAIT-MAINT(29.12 folder cards view removed on purpose in #8306, team decides) 8492 feature
-WAIT-LIB(29.12 grace after meals as a separate book) 8495 feature
+CLOSED(30.12 Y-PLONI: not a book, only as a plugin) 8495 feature
 WAIT-MAINT(29.12 probably #7925 / PR #7978, a user already answered there) 8497 bug
 DONE(30.12 PR #8500) print8476 qa (29.12 independent QA per QA.md of prbody/print8476-fix: branch fix/print-remember-choices-8476 @ b94f56d54. Check: corrupt/partial JSON, removed font, PDF source, page shape, protected books, mobile, a book without commentaries, 2 per sheet remembered, and that the first open without stored choices equals dev. Result prbody/print8476-qa. No PR.)
 DONE(30.12 READY -> qa) notes8488 bug (29.12 #8488. Read notes/new29d.md section notes8488 fully, then FIX.md. Result prbody/notes8488-fix. No PR, no comments.)
@@ -93,7 +94,7 @@ DONE(PARTIAL, no code: numbers and next step in prbody/perf29-reg2-fix -> perf29
 WAIT-USER(not reproduced, needs font name and what is missing from the reporter) pmg8468 scout (29.12 #8468. Read notes/new29d.md section pmg8468 fully. Result prbody/pmg8468-fix. No PR, no comments.)
 WAIT-MAINT(suggestion: order of the workspaces by last use + dragging; no decision of the team yet, #8407 of Rivka-Or is open on the same screen) 8467
 WAIT-LIB(v44: Rashba responsa parts 1-3 have orderIndex 999. Library repo 21fb6365 gave 1/2/3; df475737 stopped packaging parts 2-3, corrupted text; part 1 keeps 1. Check in the official v45, then one closing line) 8474
-WAIT-MAINT(library content: a parallel edition with the prayers before and after Tehillim) 8473
+CLOSED(30.12 Y-PLONI: no, see 8495) 8473
 WAIT-MAINT(asked Nathaniel-260 on 29.12: connect the side pane to line_ref for Shulchan Aruch, or close) 8327-lineref
 WAIT-USER(not reproduced with a real plugin WebView2 either, needs the plugin of the reporter) 8442c fix (29.12 #8442, Ctrl+Tab after a plugin tab. Read prbody/8442b-fix:VERDICT.md fully; branch fix/ctrl-tab-focus-after-plugin-8442 @ cb517b95c, probe code wip/fix-8442b-probe. Only missing: proof with a REAL plugin WebView2 on windows-2025 (its last section, "next step"), dev against branch, 5 runs each, time limit on the job. If dev does not get stuck there either, write exactly what differs from the reporter and stop: no speculative fix. Result prbody/8442c-fix. No PR, no comments.)
 DONE(#8288 proven fixed in dev; the other five probably the same cause, wait for a report from a newer build) hang-build bug (29.12 owner, TOP: hang reports, also those assigned to palmoni5, until 31.12. Read notes/hang29.md fully (rules + section hang-build), the threads in notes/in/, then FIX.md. #8441 #8435 #8286 #8287 #8288 #8302: too many rows built in one frame. Result prbody/hang-build-fix. No PR, no comments.)
