@@ -86,10 +86,11 @@ void main() {
     return (debugSemUpdateChildrenCalls - c0, sw.elapsedMicroseconds);
   }
 
-  for (final screen in [SmallScreen.home, SmallScreen.reader, SmallScreen.search, SmallScreen.settings]) {
-    for (final n in [100]) {
+  for (final screen in [SmallScreen.reader]) {
+    for (final n in [50, 100, 200, 400]) {
       testWidgets('$screen n=$n', (tester) async {
         debugSemLines = n;
+        debugSemContinuous = true;
         debugSemResults = n;
         const size = Size(1280, 800);
         await pumpApp(tester, screen, size);
