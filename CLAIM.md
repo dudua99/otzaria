@@ -11,3 +11,4 @@ next: confirm cause (absolute-offset centering animation after jumpTo on the est
 heartbeat: 2026-12-30T18:07:40Z
 - local branch qa2 (not pushed to PR branch yet): 5153ec752 tests + 8ed1af548 fix (jump after far jump; non-laid-out kept branch -> jump path). Branch suite 76/76. Content in wip/qa-re8535 @ 82185114e.
 - keyboard: after scroll away, focus on selected (kept, offscreen) row; arrows do nothing on branch. dev comparison running.
+done: prbody/re8535-qa b9301a1a3 (NOT READY; branch fix/alt-toc-lazy-semantics-5994b now @ 8ed1af548; failing keyboard test on wip/qa-re8535 @ 9abc68e06) 2026-12-30T18:20:42Z
