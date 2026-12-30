@@ -394,6 +394,54 @@ void main() {
     },
   );
 
+  /// הפוקוס על השורה המסומנת, ואז חץ למטה ×2 וחץ למעלה ×3. ב-dev (כל העץ
+  /// פריט אחד) הפוקוס זז שורה-שורה וכל שורה נגללת לחלון.
+  FocusNode selectedRow() =>
+      FocusManager.instance.rootScope.descendants.firstWhere(
+        (n) =>
+            n.debugLabel == 'navTreeRow' &&
+            n.context
+                    ?.findAncestorWidgetOfExactType<NavTreeTile>()
+                    ?.isSelected ==
+                true,
+      );
+
+  Future<void> expectArrowsLikeDev(WidgetTester tester) async {
+    final steps = <String>[];
+    void record() {
+      final ctx = FocusManager.instance.primaryFocus?.context;
+      final tile = ctx == null
+          ? null
+          : (ctx.widget is NavTreeTile
+                ? ctx.widget as NavTreeTile
+                : ctx.findAncestorWidgetOfExactType<NavTreeTile>());
+      steps.add(
+        '${tile?.title}:${titlesOnScreen(tester).contains(tile?.title)}',
+      );
+    }
+
+    for (final key in [
+      LogicalKeyboardKey.arrowDown,
+      LogicalKeyboardKey.arrowDown,
+      LogicalKeyboardKey.arrowUp,
+      LogicalKeyboardKey.arrowUp,
+      LogicalKeyboardKey.arrowUp,
+    ]) {
+      await tester.sendKeyEvent(key);
+      await tester.pumpAndSettle();
+      record();
+    }
+    final t = _targetRoot + 1;
+    final c = _targetChild + 1;
+    expect(steps, [
+      'סעיף $t/${c + 1}:true',
+      'סעיף $t/${c + 2}:true',
+      'סעיף $t/${c + 1}:true',
+      'סעיף $t/$c:true',
+      'סעיף $t/${c - 1}:true',
+    ]);
+  }
+
   testWidgets(
     'מקלדת אחרי גלילה הרחק מהסעיף המסומן: כניסה לרשימה ואז חצים — אותו '
     'רצף כמו ב-dev',
@@ -405,53 +453,24 @@ void main() {
       await scrollToTop(tester);
       // כניסה לרשימה (focusPaneContent / Tab) בוחרת את השורה המסומנת, שסדר
       // המעבר שלה -1.
-      final selectedRow = FocusManager.instance.rootScope.descendants
-          .firstWhere(
-            (n) =>
-                n.debugLabel == 'navTreeRow' &&
-                n.context
-                        ?.findAncestorWidgetOfExactType<NavTreeTile>()
-                        ?.isSelected ==
-                    true,
-          );
-      selectedRow.requestFocus();
+      selectedRow().requestFocus();
       await tester.pumpAndSettle();
-      final steps = <String>[];
-      void record() {
-        final ctx = FocusManager.instance.primaryFocus?.context;
-        final tile = ctx == null
-            ? null
-            : (ctx.widget is NavTreeTile
-                  ? ctx.widget as NavTreeTile
-                  : ctx.findAncestorWidgetOfExactType<NavTreeTile>());
-        steps.add(
-          '${tile?.title}:${titlesOnScreen(tester).contains(tile?.title)}',
-        );
-      }
+      await expectArrowsLikeDev(tester);
+    },
+  );
 
-      record();
-      for (final key in [
-        LogicalKeyboardKey.arrowDown,
-        LogicalKeyboardKey.arrowDown,
-        LogicalKeyboardKey.arrowUp,
-        LogicalKeyboardKey.arrowUp,
-        LogicalKeyboardKey.arrowUp,
-      ]) {
-        await tester.sendKeyEvent(key);
-        await tester.pumpAndSettle();
-        record();
-      }
-      // ignore: avoid_print
-      print('KEYSEQ $steps');
-      final t = _targetRoot + 1;
-      final c = _targetChild + 1;
-      expect(steps.skip(1), [
-        'סעיף $t/${c + 1}:true',
-        'סעיף $t/${c + 2}:true',
-        'סעיף $t/${c + 1}:true',
-        'סעיף $t/$c:true',
-        'סעיף $t/${c - 1}:true',
-      ]);
+  testWidgets(
+    'מקלדת: הפוקוס על הסעיף המסומן, גלילה ממנו לראש הרשימה, ואז חצים — '
+    'אותו רצף כמו ב-dev',
+    (tester) async {
+      await tester.runAsync(setUpDb);
+      final bloc = await pumpSidebar(tester);
+      await expandAll(tester);
+      await readAt(tester, bloc, 2);
+      selectedRow().requestFocus();
+      await tester.pumpAndSettle();
+      await scrollToTop(tester);
+      await expectArrowsLikeDev(tester);
     },
   );
 }

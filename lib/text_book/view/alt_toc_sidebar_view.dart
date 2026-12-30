@@ -10,6 +10,7 @@ import 'package:otzaria/widgets/feedback/otzaria_empty_state.dart';
 import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:otzaria/data/data_providers/database_library_provider.dart';
@@ -760,15 +761,21 @@ class _AltTocSidebarViewState extends State<AltTocSidebarView>
   }
 
   /// הפוקוס נכנס לשורה בענף שנשמר בנוי מחוץ לחלון (כניסה לרשימה אחרי
-  /// גלילה ממנה). לשורה כזו אין מיקום, והחצים לא ימצאו את שכנותיה: קודם
-  /// מביאים את הענף לחלון לפי מיקומו ברשימה, ואז את השורה עצמה, כמו ב-Tab.
-  void _revealFocusedRow(int? row) {
+  /// גלילה ממנה, או מקש אחרי שגללו מהשורה שבפוקוס). לשורה כזו אין מיקום,
+  /// והחצים לא ימצאו את שכנותיה: קודם מביאים את הענף לחלון לפי מיקומו
+  /// ברשימה, ואז את השורה עצמה, כמו ב-Tab. [then] רץ אחרי שהשורה נפרסה.
+  void _revealFocusedRow(int? row, [VoidCallback? then]) {
     if (row == null || !_treeScrollController.isAttached) return;
     _treeScrollController.jumpTo(index: row);
     SchedulerBinding.instance.addPostFrameCallback((_) {
       final focused = FocusManager.instance.primaryFocus?.context;
       if (!mounted || focused == null || !focused.mounted) return;
       Scrollable.ensureVisible(focused, alignment: 0.5);
+      if (then == null) return;
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (mounted) then();
+      });
+      SchedulerBinding.instance.ensureVisualUpdate();
     });
     SchedulerBinding.instance.ensureVisualUpdate();
   }
@@ -1293,7 +1300,8 @@ class _AltTocSidebarViewState extends State<AltTocSidebarView>
         rows.add(
           () => _KeptRoot(
             activeChanged: _activeChanged,
-            onFocusOutOfView: () => _revealFocusedRow(_rootRows[root.id]),
+            onFocusOutOfView: ([then]) =>
+                _revealFocusedRow(_rootRows[root.id], then),
             holdsActive: () {
               final active = _activeEntryIds[structureId];
               return active != null && _rootOf(structureId, active) == root.id;
@@ -1445,7 +1453,7 @@ class _KeptRoot extends StatefulWidget {
 
   final Listenable activeChanged;
   final bool Function() holdsActive;
-  final VoidCallback onFocusOutOfView;
+  final void Function([VoidCallback? then]) onFocusOutOfView;
   final Widget child;
 
   @override
@@ -1495,6 +1503,19 @@ class _KeptRootState extends State<_KeptRoot>
           widget.onFocusOutOfView();
         }
       },
+      // גללו מהשורה שבפוקוס: מקש מעבר ממתין עד שהשורה חוזרת לחלון.
+      onKeyEvent: (node, event) {
+        if (event is KeyUpEvent || _isInView(context.findRenderObject())) {
+          return KeyEventResult.ignored;
+        }
+        final move = _focusMove(event);
+        if (move == null) return KeyEventResult.ignored;
+        widget.onFocusOutOfView(() {
+          final focused = FocusManager.instance.primaryFocus;
+          if (focused != null) move(focused);
+        });
+        return KeyEventResult.handled;
+      },
       child: widget.child,
     );
   }
@@ -1508,4 +1529,20 @@ bool _isInView(RenderObject? box) {
     if (data is SliverMultiBoxAdaptorParentData) return !data.keptAlive;
   }
   return true;
+}
+
+/// המעבר שמקש מבצע ב-dev (DirectionalFocusIntent / NextFocusIntent).
+void Function(FocusNode)? _focusMove(KeyEvent event) {
+  final direction = switch (event.logicalKey) {
+    LogicalKeyboardKey.arrowDown => TraversalDirection.down,
+    LogicalKeyboardKey.arrowUp => TraversalDirection.up,
+    LogicalKeyboardKey.arrowLeft => TraversalDirection.left,
+    LogicalKeyboardKey.arrowRight => TraversalDirection.right,
+    _ => null,
+  };
+  if (direction != null) return (node) => node.focusInDirection(direction);
+  if (event.logicalKey != LogicalKeyboardKey.tab) return null;
+  return HardwareKeyboard.instance.isShiftPressed
+      ? (node) => node.previousFocus()
+      : (node) => node.nextFocus();
 }
