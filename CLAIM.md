@@ -10,3 +10,4 @@ done so far (dev bcaafd11b, pdfrx Otzaria b6f53307 = 3.8.1, pdfrx_engine 0.10.9)
 - T09 fixed (PdfTextSemanticsCache). T10 fixed (_goToPosition no release). T04 opt-in Pdfrx.pinHttpRangeRepresentation (otzaria opens local files only). T05/T07/T08 web-only (no web build). S02 done in dev (permanent missing-font listener + reload).
 - M02: useCompactText not adopted; measuring A/B (test/_perf/compact_search_ab_test.dart, not committed).
 next: A/B numbers -> decide; TABLE.tsv; prbody/pdf5538-fix
+done: prbody/pdf5538-fix 751eff7
