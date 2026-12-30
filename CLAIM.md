@@ -9,3 +9,4 @@ done so far:
 - merge-tree: dev clean; PR 8046/8156 one-line padding conflict pre-existing (not from this round)
 next: dev Tab test alone (running), write prbody/re8535c-fix
 heartbeat: 2026-12-30T19:32:28Z
+done: prbody/re8535c-fix 66afe7f6e (branch fix/alt-toc-lazy-semantics-5994b @ e6edf05d8) 2026-12-30T19:36:39Z
