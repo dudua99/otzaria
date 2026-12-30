@@ -19,3 +19,4 @@ heartbeat: 2026-12-30T12:35:13Z measurements normal x3 done (wip joinb-data/r), 
 heartbeat: 2026-12-30T12:50:24Z (loop)
 heartbeat: 2026-12-30T13:05:26Z (loop)
 heartbeat: 2026-12-30T13:20:29Z (loop)
+done: prbody/perf30-joinB-fix da7688b (branch perf/reader-rebuilds-3012b @ 50085c31e) 2026-12-30T13:25:23Z
