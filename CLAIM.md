@@ -3,3 +3,8 @@ worker: 99-U1
 started: 2026-12-30T18:33:00Z
 instructions: QA.md + notes/pal30.md section new30e + prbody/wincontrast30-fix
 next: read fix result, build QA plan
+heartbeat: 2026-12-30T18:43:38Z
+wip: wip/qa-wincontrast30 3c773b81b (probe integration_test/wincontrast_qa_probe_test.dart + workflow)
+done so far:
+- Windows run 52815745210 on tmp/wincontrast30-qa-run1 (before=1276864e5 / after=66483a166, full App + library v44, profile); results are pushed by the job to tmp/winc30-out-<label>-52815745210
+next: local tests branch vs base, merge-tree, read run results, assemble qa-shots/wincontrast30-real
