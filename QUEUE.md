@@ -51,6 +51,7 @@ MOVED(30.12 -> perf30-first2) perf30-first perf (30.12 owner: speed. Read notes/
 DONE(30.12 no change) perf30-first2 perf (30.12 owner: speed. Continue perf30-first, which was cut by a time limit: read notes/round29.md perf29 rules + notes/new29d.md section perf30-first, and NOTES.md on wip/fix-perf30-first @ c74dbeba6. Branch perf/first-3012. Result prbody/perf30-first2-fix. No PR.)
 WAIT-MAINT(30.12 by design #7139, question asked) text8422 bug (30.12 #8422, the reporter answered. Read notes/new29d.md section text8422 fully. Branch fix/text-display-button-8422. Result prbody/text8422-fix. No PR, no comments.)
 DONE(30.12 PR opened) dlverify30shots scout (30.12 Read notes/new29d.md section dlverify30shots fully. Result prbody/dlverify30shots-fix. No PR.)
+hang8514 scout (30.12 hang, allowed until 31.12. Read notes/new29d.md section hang8514 fully. Result prbody/hang8514-fix. No PR, no comments.)
 hoshen8512 bug (30.12 #8512. Read notes/new29d.md section hoshen8512 fully. Branch fix/find-ref-hoshen-mishpat-8512. Result prbody/hoshen8512-fix. No PR, no comments.)
 readerlinks30 perf (30.12 owner: speed. Read notes/new29d.md section readerlinks30 fully. Result prbody/readerlinks30-fix. No PR.)
 perf30-join perf (30.12 ONLY after prbody/readerlinks30-fix exists, else skip this line. Read notes/new29d.md section perf30-join. Branch perf/join-3012. Result prbody/perf30-join-fix. No PR.)

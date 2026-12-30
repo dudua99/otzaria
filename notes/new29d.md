@@ -244,3 +244,8 @@ the library for these books (data) and what rank does it get (exact alias = 4?) 
 Palmoni5 on #8078: aliases are added in the site and come with the next library: so if the alias is missing in the data -> LIBRARY, no code. If the alias IS there and an exact
 short form with a gershayim typed by the user loses to a prefix of a longer word -> ranking bug: failing test + smallest fix, with cmpstrict on the big query sets
 (wip/fix-ref8486c-data, wip/qa-ref8486c-data): list every query whose first 5 rows change. Open PRs on the same file: 8511 8459 8437 8432 8431.
+
+## hang8514: #8514 hang of 33 s, version 0.9.99+99900, plugin tab open, semantics on, library update running (allowed until 31.12)
+Read notes/hang29.md rules and notes/in/8514.md. Dart build-id f436e35de38069fdc956b7648b907371, commit 4c3b02908cee: find the CI run and its symbols; decode app.so offsets.
+Not found: rebuild that commit with the same Flutter for Windows only if a CI symbols artifact exists; do not guess names. Then: what runs on the UI isolate while a library
+update is running and a plugin tab is open (63 ms CPU of 250 = mostly waiting, 21,121 page faults)? One sample only: a fix needs a reproduction. Otherwise say what is missing.
