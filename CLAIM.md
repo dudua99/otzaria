@@ -32,3 +32,6 @@ heartbeat: 2026-12-30T11:52:57Z
 heartbeat: 2026-12-30T12:05:42Z
 - job 3: test on dev FAILS (lifecycle never hidden), on fix the hidden + framesEnabled=false checks PASS but the frame count is driven by the test binding itself -> test now checks lifecycle + framesEnabled only; final local branch @ 574229d45; job 4 tmp/min30-1798632334 reruns
 next: read job 4, push fix/perf branch perf/minimised-3012 (final history) + prbody/min30-fix
+done: prbody/min30-fix 1e4fba0 (READY, branch perf/minimised-3012 @ 574229d45) 2026-12-30T12:18:40Z
+- job 4: integration test dev FAIL (never hidden), fix PASS x2
+- left for the coordinator: delete tmp/min30-1798625822 tmp/min30-1798628804 tmp/min30-1798631306 tmp/min30-1798632334 (403 here)
