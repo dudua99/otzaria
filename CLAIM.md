@@ -14,3 +14,8 @@ done: analyze/format clean, ui_lint 0 new (baseline unchanged), merge-tree vs 38
 running: Windows run 52862414971 (workflow tmp-winsem30 on tmp/winsem30-run1, before/after matrix, results to tmp/winsem30-out-{before,after}-52862414971); local suites /tmp/w/run_bc.sh
 next: read MSAA results (settings switch rows role, reader 'הצג מפרשים' node size, nav toggle name, top-edge empty nodes), write prbody/winsem30-fix (BODY.md with 3 sections + VERDICT per branch), push fix branches
 heartbeat: 2026-12-30T23:58:45Z waiting on Windows run 52862414971 (MSAA step) + local suites
+--- 2026-12-31T00:25:38Z
+done: run 52862414971 real-app Dart dumps confirm a (isButton gone, toggled kept), b (handle 953x615 -> 20x80), c nav name (button 40x40 'Show navigation'); main-window resize corners come from window_manager DragToResizeArea -> library branch dudua99/window_manager fix/resize-edges-no-semantics @ cbd96b8 (test + fix). MSAA empty in run1 (ensureSemantics before engine bridge).
+a: extra commit fe14a61b4 (plugin_group_dialog_test pinned isButton).
+running: run2 52870177620 (tmp/winsem30-run2) MSAA without ensureSemantics
+next: read run2 msaa-*.tsv, finish suites (/tmp/w/run_bc.sh), write prbody/winsem30-fix
