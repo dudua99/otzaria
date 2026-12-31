@@ -13,3 +13,4 @@ done so far:
 - test commit + fix commit on local branch perf/dialog-8480b (in wip/fix-dialog8480b merge commits): RouteStatusScope leaf in content_covered.dart; dialog cycle with 12 tabs: rebuilds 1192 -> 520, first frame (debug test) 16.6 -> 12.9 ms median.
 next: running related suites branch vs base (test/tabs navigation text_book pdf_book widgets shortcuts tzurat_hadaf search), then analyze/ui_lint/merge-tree, prbody.
 heartbeat: 2026-12-30T23:41:12Z suites running (flutter test -j 2 test/tabs navigation text_book pdf_book widgets shortcuts tzurat_hadaf search, branch + ../base)
+heartbeat: 2026-12-31T00:05:21Z suites still running
