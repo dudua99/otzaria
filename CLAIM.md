@@ -14,3 +14,8 @@ heartbeat: 2026-12-31T08:12:27Z
 - running: real index build of library v41 (/root/lib41/seforim.db -> /root/idx41) + term counts for 4 six-word fuzzy queries: test/tmp_h/real_terms_test.dart (flutter test, log /root/build.log)
 next: read counts + longest main stall; fix (engine dedupe -> NEEDS LIBRARY MERGE, or app-side) + test
 heartbeat: 2026-12-31T08:27:29Z (loop)
+heartbeat: 2026-12-31T08:32:16Z
+wip: wip/fix-hang8566 d228d5d25 (app branch fix/fuzzy-results-hang-8566: commit 1 = test/search/seforim/fuzzy_highlight_many_terms_test.dart; real path ops.primeReaderHighlightPattern, 6 words x ~16k terms; pinger isolate measures UI stall: dev 6.6-8.0 s FAIL, with patched engine PASS)
+- ENGINE fix pushed: dudua99/SeforimSearchEngine fix/plain-terms-linear-8566 @ 2113379b (on Otzaria master 75acf807): test commit 7a36783a (demo/test/index_highlight_many_terms_test.dart, 37.8 s on master -> fails) + fix (_plainTerms as a set, same order). goldens on v0.3.5 + fix: 61/61 (59/59 before).
+- note: a Timer in the same isolate does NOT see the stall unless you wait after the await (queued tick)
+next: real index sample (1036 books, /root/idx41, running) counts; app tests related vs dev; BODY/VERDICT NOT READY + NEEDS LIBRARY MERGE: 2113379b
