@@ -31,3 +31,4 @@ progress (00-D 2026-12-31T19:04:50Z):
 - weak: same element drop, times dominated by cgroup throttling
 - related tests running (fix + dev)
 next: test counts, red-check of the two count tests, analyze/format/ui_lint, prbody
+heartbeat: 2026-12-31T19:04:58Z (loop 00-D)
