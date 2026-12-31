@@ -19,3 +19,4 @@ app branch: perf/start-3112 @ bf589c57d (pushed as wip/fix-start33-app): 41bf52a
 done so far: realistic baseline runs/dev2 (session with categoryId; titles-only session caused a full catalog read before the book -> runs/dev invalid for users). related tests branch +269~1, base +268~1.
 running: /root/probe/ab.sh A/B warm 5x2 (bundle-ev vs bundle-fix, xdg-utils installed).
 next: A/B numbers, merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT, prbody/start33-fix.
+heartbeat: 2026-12-31T18:00:28Z (loop)
