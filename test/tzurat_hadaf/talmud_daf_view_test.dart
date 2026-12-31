@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -1103,6 +1104,67 @@ void main() {
     }
   });
 
+  // #8608: בתצוגת ספר העמוד הראשון לבדו, ומידותיו שונות מהכפולה שאחריו. בדפדוף
+  // ממנו הכפולה החדשה צוירה בזום של העמוד הקודם עד סוף ההנפשה, ואז קפצה.
+  for (final (forward, fitPage) in [
+    (true, true),
+    (true, false),
+    (false, true),
+  ]) {
+    testWidgets('turning from a first page of another size does not jump '
+        '(forward: $forward, fit page: $fitPage)', (tester) async {
+      source = _FirstPageAspectSource({
+        'ברכות': ['ב-א', 'ב-ב', 'ג-א', 'ג-ב'],
+      });
+      final commands = DafReaderCommands();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1200, 800);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(
+        app(initialStem: forward ? 'ב-א' : 'ב-ב', commands: commands),
+      );
+      await settle(tester);
+      commands.setLayout(DafBookLayout.cover);
+      await settle(tester);
+      fitPage ? commands.fitHeight() : commands.fitWidth();
+      await settle(tester);
+      List<String> shown() => [
+        for (final view in tester.widgetList<DafPageView>(
+          find.byType(DafPageView),
+        ))
+          view.page.page.page,
+      ];
+      Matrix4 transform() =>
+          Matrix4.copy(pager(tester).transformationController.value);
+      final target = forward ? ['ב-ב', 'ג-א'] : ['ב-א'];
+      expect(shown(), forward ? ['ב-א'] : ['ב-ב', 'ג-א']);
+
+      forward ? commands.nextPage() : commands.previousPage();
+      final frames = <(List<String>, Matrix4)>[];
+      for (var i = 0; i < 60; i++) {
+        await tester.pump(const Duration(milliseconds: 16));
+        frames.add((shown(), transform()));
+      }
+      expect(shown(), target);
+      final settled = transform();
+      for (final (pages, matrix) in frames) {
+        if (!listEquals(pages, target)) continue;
+        expect(
+          matrix.getMaxScaleOnAxis(),
+          closeTo(settled.getMaxScaleOnAxis(), 1e-6),
+          reason:
+              'the new spread is shown at its own zoom from its first frame',
+        );
+        final t = matrix.getTranslation(), s = settled.getTranslation();
+        expect(t.x, closeTo(s.x, 1e-6), reason: 'no horizontal jump');
+        expect(t.y, closeTo(s.y, 1e-6), reason: 'no vertical jump');
+      }
+      await tester.pumpWidget(const SizedBox());
+      await settle(tester);
+      commands.dispose();
+    });
+  }
+
   testWidgets('a narrow window keeps the saved manual zoom', (tester) async {
     await Settings.setValue<String>('key-daf-layout-narrow-zoom', 'cover');
     await Settings.setValue<String>('key-daf-zoom-narrow-zoom', '1.500');
@@ -1713,6 +1775,18 @@ class _SidedSource extends FakeDafSource implements DafPresentedPages {
   @override
   FixedPagePresentation presentation(String tract) =>
       FixedPagePresentation(firstSide: side);
+}
+
+/// העמוד הראשון נמוך מהאחרים, כמו שער של ספר.
+class _FirstPageAspectSource extends FakeDafSource {
+  _FirstPageAspectSource(super.byTract);
+  @override
+  Future<DafPage> load(DafPageRef ref) async {
+    loads.add(ref);
+    return DafPage.fromJson(
+      pageJson(ref.tract, ref.page)..['h'] = ref.ord == 0 ? 1100 : 1500,
+    );
+  }
 }
 
 class _MissingFontSource extends FakeDafSource {
