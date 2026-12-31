@@ -21,3 +21,8 @@ wip: wip/fix-hang8566 d228d5d25 (app branch fix/fuzzy-results-hang-8566: commit 
 next: real index sample (1036 books, /root/idx41, running) counts; app tests related vs dev; BODY/VERDICT NOT READY + NEEDS LIBRARY MERGE: 2113379b
 heartbeat: 2026-12-31T08:42:32Z (loop)
 heartbeat: 2026-12-31T08:57:35Z (loop)
+heartbeat: 2026-12-31T08:58:39Z
+- real library v41 vocabulary (python over line_content, scripts vocab.py/marked.py/near2.py/lists.py; to be saved in prbody): 1,627,246 plain words; words within Levenshtein 2 of a query word: 0.8k-5.3k plain; with vocalized forms (index keepMarks) 1.6k-34k raw terms per word (e.g. 'ואם תאמר למה לא כתב כן' = 21756,10703,30049,32019,16805,23468)
+- generateIndexFuzzyHighlightPattern on lists of that shape (dev engine, JIT, this box): 2.1 s and 1.7 s (cost n*u, u = unique plain) -> a real UI stall but NOT proven to be all of the 11.4 s
+- running: buildOrUpdateIndex of a trimmed DB (/root/lib41/sample.db, books id%8==0, 1036 books) -> /root/idx41, then real groupTerms counts + prime stall (test/tmp_h/real_terms_test.dart, log /root/build.log), ETA 09:45Z
+next: real counts; time lists with patched engine; BODY/VERDICT
