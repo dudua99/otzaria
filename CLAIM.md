@@ -40,3 +40,4 @@ done so far: dev normal 3 runs x (1 cold + 2 warm), 300 + 1000 pages, all 7 acti
 running: dev weak 3 runs (open, scroll, zoom, close) -> /root/ap/dev-weak.tsv
 next: weak results, then prbody/speed32a-fix NOT READY-style report (nothing >=20% in app code) with TABLE.tsv
 heartbeat: 2026-12-31T18:02:00Z (loop)
+done: prbody/speed32a-fix b47f71684 (SCOUT: no app change; library finding in VERDICT); wip/fix-speed32a 988a1c804
