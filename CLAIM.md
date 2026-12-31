@@ -26,3 +26,4 @@ heartbeat: 2026-12-31T08:58:39Z
 - generateIndexFuzzyHighlightPattern on lists of that shape (dev engine, JIT, this box): 2.1 s and 1.7 s (cost n*u, u = unique plain) -> a real UI stall but NOT proven to be all of the 11.4 s
 - running: buildOrUpdateIndex of a trimmed DB (/root/lib41/sample.db, books id%8==0, 1036 books) -> /root/idx41, then real groupTerms counts + prime stall (test/tmp_h/real_terms_test.dart, log /root/build.log), ETA 09:45Z
 next: real counts; time lists with patched engine; BODY/VERDICT
+heartbeat: 2026-12-31T09:12:38Z (loop)
