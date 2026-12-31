@@ -7,3 +7,6 @@ next: read fix, own scenarios, tests vs dev, shots
 heartbeat: 2026-12-31T08:20:52Z
 done so far: found regression: primed (engine) highlight pattern missed when partialWordMatch adds the regular-letter alternative (test 2nd commit). Fix pushed on the branch.
 next: related tests branch vs dev, merge-tree, shots
+heartbeat: 2026-12-31T08:24:08Z
+running: related tests (153 files importing text_manipulation/literal_search_pattern) branch /tmp/br8552.log, dev /tmp/dev8552.log; Windows shots runs 52930736226 (tmp/hl8552q-dev) + 52930743312 (tmp/hl8552q-fix) -> tmp/hl8552q-out-*
+next: collect counts + shots -> qa-shots/8552-real, prbody/hl8552-qa
