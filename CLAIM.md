@@ -26,3 +26,4 @@ heartbeat: 2026-12-31T17:10:31Z
 - shots env ready (WPE 2.48.7 + lunar libs + libjpeg62, library v44 db.zst sha 13ba97ef..., Xvfb :99). harness = shots_8554m_test.dart from prbody/twin8554m-fix REPORT.md
 running: BEFORE phase (aa70ad07f) via flutter test integration_test/shots_8554m_test.dart -d linux; then PR 673f4d925, then new head db707b445
 next: strips dev/PR/new, push qa-shots/8554-mixed-real2, prbody/twin8554n-fix
+heartbeat: 2026-12-31T17:17:46Z (loop)
