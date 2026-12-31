@@ -333,6 +333,17 @@ void main() => runActionProbe([
         ? _app
         : _never,
     reset: (c) async {
+      await Future<void>.delayed(const Duration(seconds: 2));
+      final kinds = <String, int>{};
+      for (final t in c.tabs.state.tabs) {
+        final k = t is TextBookTab
+            ? 'text:${t.bloc.state.runtimeType}'
+            : t is PdfBookTab
+            ? 'pdf:${t.pdfViewerController.isReady}'
+            : t.runtimeType.toString();
+        kinds[k] = (kinds[k] ?? 0) + 1;
+      }
+      probeLog('[TABS] after workspace 1 -> 20: $kinds');
       await _switchWs(c, _idOf(c, true)!);
       await c.waitFor(
         () => c.tabs.state.tabs.length == 1,
