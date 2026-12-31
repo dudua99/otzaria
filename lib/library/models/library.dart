@@ -174,6 +174,7 @@ class Library extends Category {
   /// מחפש ספר נלווה (Companion Book) כמו גרסת PDF לגרסת טקסט או להיפך.
   /// החיפוש מתבצע תחילה תחת אותה קטגוריה בה נמצא הספר המקורי.
   /// אם לא נמצא - נופל לחיפוש גלובלי עם מניעת התנגשויות (ירושלמי <-> בבלי כדוגמה).
+  /// ספר טקסט מקבל PDF רק לפי [_isOwnPdfEdition].
   Book? getCompanionBook(Book book, Type companionType) {
     final normalizedTitle = _normalizeTitle(book.title);
 
@@ -183,7 +184,8 @@ class Library extends Category {
           .where(
             (b) =>
                 _normalizedTitleOf(b) == normalizedTitle &&
-                b.runtimeType == companionType,
+                b.runtimeType == companionType &&
+                _isOwnPdfEdition(book, b, sameShelf: true),
           )
           .toList();
 
@@ -198,7 +200,7 @@ class Library extends Category {
     }
 
     // 2. חיפוש גלובלי (מאפשר התאמה לפי נרמול הכותרת כפי שמקובל):
-    final candidates = getCompanionBooks(book, companionType);
+    final candidates = _companionsElsewhere(book, companionType);
 
     // מהדורה ממקור אחר משמשת רק כשאין אחת מאותו מקור — אחרת מהדורה אישית
     // שנוספה בשם זהה גונבת את הבחירה, ומיפוי העמודים שלה נכשל ופותח בעמוד 1.
@@ -221,7 +223,8 @@ class Library extends Category {
           .where(
             (b) =>
                 b.runtimeType == companionType &&
-                _normalizedTitleOf(b) == normalizedTitle,
+                _normalizedTitleOf(b) == normalizedTitle &&
+                _isOwnPdfEdition(book, b, sameShelf: true),
           )
           .toList();
       // מועמדים באותו מדף מכריעים, גם כשהם עמומים: מדף אחר אינו מבהיר.
@@ -229,8 +232,49 @@ class Library extends Category {
     }
     return _singleCompanion(
       book,
-      getCompanionBooks(book, companionType, byTitle: byTitle),
+      _companionsElsewhere(book, companionType, byTitle: byTitle),
     );
+  }
+
+  /// [getCompanionBooks] בלי מה ש-[_isOwnPdfEdition] פוסל מחוץ למדף.
+  List<Book> _companionsElsewhere(
+    Book book,
+    Type companionType, {
+    Map<String, List<Book>>? byTitle,
+  }) => [
+    ...getCompanionBooks(
+      book,
+      companionType,
+      byTitle: byTitle,
+    ).where((c) => _isOwnPdfEdition(book, c, sameShelf: false)),
+  ];
+
+  /// ספר טקסט מציע PDF רק כשזו באמת המהדורה שלו (#8565): מאותו מקור באותו
+  /// מדף, או מסכת בבלי מהתיקייה המצורפת. PDF אחר בשם זהה, אישי או במדף אחר,
+  /// אינו המהדורה שלו; PDF אישי מתחבר לספר ספרייה רק דרך גרסאות.csv. הכיוון
+  /// ההפוך נשאר: PDF מקבל את הפרשנים והקישורים של ספר הטקסט בשם זהה.
+  bool _isOwnPdfEdition(Book book, Book candidate, {required bool sameShelf}) {
+    if (book is PdfBook || candidate is! PdfBook) return true;
+    return _isSameBookSource(book, candidate) &&
+        (sameShelf || _isAttachedTalmudPdf(candidate));
+  }
+
+  /// מסכת PDF מהתיקייה המצורפת של הבבלי. במסד היא נושאת מזהה `talmud-pdf:`;
+  /// בקטלוג הקבצים היא יושבת ישירות במדף 'תלמוד בבלי' שבשורש.
+  static bool _isAttachedTalmudPdf(Book pdf) {
+    if (DatabaseConstants.isTalmudBavliPdfExternalLibraryId(
+      pdf.externalLibraryId,
+    )) {
+      return true;
+    }
+    if (!pdf.source.isOfficial || pdf.externalLibraryId != null) return false;
+    final category = pdf.category;
+    if (category == null) {
+      return pdf.categoryPath == DatabaseConstants.talmudBavliFolderName;
+    }
+    final parent = category.parent;
+    return category.title == DatabaseConstants.talmudBavliFolderName &&
+        (parent == null || parent is Library);
   }
 
   /// המועמד היחיד מאותו מקור, או המועמד היחיד בכלל כשאין מאותו מקור.
