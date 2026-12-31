@@ -3,6 +3,7 @@
 // and content windows per scroll, next to the probe's frames / CPU / builds.
 // Run: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reading_test.dart ...
 import 'dart:async';
+import 'dart:developer' as developer;
 import 'dart:io';
 import 'dart:ui' show FramePhase, FrameTiming;
 
@@ -96,6 +97,7 @@ ProbeAction _scroll(String title) => ProbeAction(
     });
   },
   act: (c) async {
+    _profMark(title);
     final r = c.tester.getRect(_reader.first);
     final at = Offset(r.center.dx, r.top + r.height * 0.4);
     final pointer = TestPointer(1, PointerDeviceKind.mouse);
@@ -263,6 +265,7 @@ ProbeAction _pdfScroll() => ProbeAction(
     tab.currentTitle.addListener(_countPdfTitle);
   },
   act: (c) async {
+    _profMark('pdf');
     final r = c.tester.getRect(find.byType(PdfViewer).first);
     final pointer = TestPointer(2, PointerDeviceKind.mouse);
     c.tester.binding.handlePointerEvent(pointer.hover(r.center));
@@ -286,3 +289,10 @@ ProbeAction _pdfScroll() => ProbeAction(
     await c.closeAllTabs();
   },
 );
+
+/// The VM timeline clock at the start of a measured action, for
+/// vm_profile_actions.py (CPU samples of exactly that window).
+void _profMark(String name) {
+  // ignore: avoid_print
+  print('[PROF] $name t0=${developer.Timeline.now}');
+}

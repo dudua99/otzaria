@@ -1,0 +1,5 @@
+ברכות.1: 0 samples (0 probe sampler, 0 app) over 2500 ms, period 500us
+
+## inclusive (app frames, % of app samples)
+
+## self

@@ -1,0 +1,18 @@
+[READ] ברכות moved=183 states=19 visible=17 linkWindows=1 loadingFlips=2 contentWindows=0 other=0
+[action-probe] 13:32:05.272 scroll 40 steps ברכות cold#0 reaction=97.089 content=527.741 quiet=null block=85.128 cpu=8330.0 lag=85.128@976.939 run=24.279 wait=27.273 throttled=0.0 ui_cpu=1540.097 build=31.683 raster=105.962 
+[READ] ברכות moved=183 states=17 visible=15 linkWindows=1 loadingFlips=2 contentWindows=0 other=0
+[action-probe] 13:32:25.978 scroll 40 steps ברכות warm#1 reaction=107.343 content=468.409 quiet=null block=50.926 cpu=8070.0 lag=50.926@1212.454 run=22.944 wait=26.162 throttled=0.0 ui_cpu=1517.666 build=41.152 raster=123.069 
+[READ] ברכות moved=183 states=16 visible=14 linkWindows=1 loadingFlips=2 contentWindows=0 other=0
+[action-probe] 13:32:49.458 scroll 40 steps ברכות warm#2 reaction=106.23 content=2997.074 quiet=null block=2376.891 cpu=12550.0 lag=2376.891@2478.353 run=2354.051 wait=0.126 throttled=0.0 ui_cpu=6131.433 build=51.22 raster=155.923 
+[READ] בראשית moved=252 states=25 visible=23 linkWindows=1 loadingFlips=2 contentWindows=0 other=0
+[action-probe] 13:33:11.176 scroll 40 steps בראשית cold#0 reaction=114.237 content=541.641 quiet=null block=2216.705 cpu=14970.0 lag=2216.705@15922.093 run=2206.284 wait=0.349 throttled=0.0 ui_cpu=5835.182 build=66.915 raster=188.826 
+[READ] בראשית moved=252 states=28 visible=24 linkWindows=2 loadingFlips=4 contentWindows=0 other=0
+[action-probe] 13:33:28.252 scroll 40 steps בראשית warm#1 reaction=208.194 content=744.641 quiet=10913.471 block=2455.435 cpu=14950.0 lag=2455.435@4770.295 run=2255.586 wait=141.625 throttled=0.0 ui_cpu=5222.881 build=76.793 raster=220.808 
+[READ] בראשית moved=252 states=22 visible=20 linkWindows=1 loadingFlips=2 contentWindows=0 other=0
+[action-probe] 13:33:49.898 scroll 40 steps בראשית warm#2 reaction=254.361 content=951.671 quiet=null block=2624.214 cpu=15710.0 lag=2624.214@4638.376 run=2523.743 wait=48.476 throttled=0.0 ui_cpu=6142.027 build=74.588 raster=257.187 
+[PDF] moved=7 pages titleChanges=1
+[action-probe] 13:34:14.764 pdf scroll 40 steps cold#0 reaction=295.263 content=1115.285 quiet=null block=3425.015 cpu=14390.0 lag=3425.015@11646.196 run=3414.642 wait=0.325 throttled=0.0 ui_cpu=9800.559 build=17.369 raster=270.264 
+[PDF] moved=7 pages titleChanges=1
+[action-probe] 13:34:37.269 pdf scroll 40 steps warm#1 reaction=221.425 content=1219.107 quiet=null block=2310.213 cpu=8220.0 lag=2310.213@15146.112 run=2301.478 wait=0.332 throttled=0.0 ui_cpu=3602.125 build=5.352 raster=283.284 
+[PDF] moved=7 pages titleChanges=1
+[action-probe] 13:35:00.001 pdf scroll 40 steps warm#2 reaction=385.23 content=1112.948 quiet=null block=2594.956 cpu=8170.0 lag=2594.956@15562.33 run=2590.355 wait=0.088 throttled=0.0 ui_cpu=3681.232 build=19.673 raster=261.48 
