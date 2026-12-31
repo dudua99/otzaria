@@ -20,6 +20,8 @@ import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/tabs/models/tool_tab.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
+import 'package:otzaria/workspaces/bloc/workspace_event.dart';
 
 import '../support/action_probe.dart';
 
@@ -27,8 +29,22 @@ final Finder _never = find.byKey(const ValueKey('never'));
 final Finder _app = find.byType(MaterialApp);
 
 const _wanted = [
-  'בראשית', 'שמות', 'ויקרא', 'במדבר', 'דברים', 'ברכות', 'שבת', 'עירובין',
-  'פסחים', 'יומא', 'סוכה', 'ביצה', 'תענית', 'מגילה', 'חגיגה', 'יבמות',
+  'בראשית',
+  'שמות',
+  'ויקרא',
+  'במדבר',
+  'דברים',
+  'ברכות',
+  'שבת',
+  'עירובין',
+  'פסחים',
+  'יומא',
+  'סוכה',
+  'ביצה',
+  'תענית',
+  'מגילה',
+  'חגיגה',
+  'יבמות',
 ];
 List<String>? _titles;
 
@@ -233,13 +249,15 @@ void main() => runActionProbe([
   ProbeAction(
     'close current tab',
     setup: _ensure20,
-    act: (c) async => c.tabs.add(RemoveTab(c.tabs.state.tabs[_indexOfSlot(c, 0)])),
+    act: (c) async =>
+        c.tabs.add(RemoveTab(c.tabs.state.tabs[_indexOfSlot(c, 0)])),
     expect: (c) => c.tabs.state.tabs.length == 19 ? _app : _never,
   ),
   ProbeAction(
     'close all other tabs',
     setup: _ensure20,
-    act: (c) async => c.tabs.add(CloseOtherTabs(c.tabs.state.tabs[_indexOfSlot(c, 0)])),
+    act: (c) async =>
+        c.tabs.add(CloseOtherTabs(c.tabs.state.tabs[_indexOfSlot(c, 0)])),
     expect: (c) => c.tabs.state.tabs.length == 1 ? _app : _never,
     reset: (c) => c.closeAllTabs(),
   ),
@@ -257,9 +275,7 @@ void main() => runActionProbe([
     act: (c) async => c.tabs.add(AddTab(_extra!)),
     expect: (c) {
       final t = _extra;
-      return t != null &&
-              t.bloc.state is TextBookLoaded &&
-              t.lines.isAttached
+      return t != null && t.bloc.state is TextBookLoaded && t.lines.isAttached
           ? _app
           : _never;
     },
@@ -271,6 +287,8 @@ void main() => runActionProbe([
   ProbeAction(
     'rest 10 s',
     setup: (c) async {
+      if (_rested) return;
+      _rested = true;
       await _ensure20(c);
       await _rest(c, '20 tabs');
       await c.closeAllTabs();
@@ -282,6 +300,115 @@ void main() => runActionProbe([
     act: (c) async => SchedulerBinding.instance.scheduleFrame(),
     expect: (c) => _app,
   ),
+  ProbeAction(
+    'workspace 20 tabs to 1 tab',
+    setup: _inA,
+    act: (c) => _switchWs(c, _idOf(c, true)!),
+    expect: (c) =>
+        _ws(c).state.activeWorkspaceId == _idOf(c, true) &&
+            c.tabs.state.tabs.length == 1 &&
+            _currentLoaded(c)
+        ? _app
+        : _never,
+  ),
+  ProbeAction(
+    'workspace 1 tab to 20 tabs',
+    setup: (c) async {
+      if (_ws(c).state.activeWorkspaceId != _idOf(c, true)) {
+        await _inA(c);
+        await _switchWs(c, _idOf(c, true)!);
+        await c.waitFor(
+          () =>
+              _ws(c).state.activeWorkspaceId == _idOf(c, true) &&
+              c.tabs.state.tabs.length == 1,
+          'in B',
+        );
+      }
+    },
+    act: (c) => _switchWs(c, _idOf(c, false)!),
+    expect: (c) =>
+        _ws(c).state.activeWorkspaceId == _idOf(c, false) &&
+            c.tabs.state.tabs.length == 20 &&
+            _currentLoaded(c)
+        ? _app
+        : _never,
+    reset: (c) async {
+      await _switchWs(c, _idOf(c, true)!);
+      await c.waitFor(
+        () => c.tabs.state.tabs.length == 1,
+        'in B again',
+      );
+      await c.settle();
+    },
+  ),
 ]);
 
 TextBookTab? _extra;
+
+// Workspaces: 'B' holds one text tab; the other one holds the 20 tabs.
+WorkspaceBloc _ws(ProbeContext c) => c.appContext.read<WorkspaceBloc>();
+String? _idOf(ProbeContext c, bool b) {
+  for (final w in _ws(c).state.workspaces) {
+    if ((w.name == 'B') == b) return w.id;
+  }
+  return null;
+}
+
+Future<void> _switchWs(ProbeContext c, String target) async {
+  final bloc = _ws(c);
+  bloc.add(
+    SwitchToWorkspace(
+      sourceWorkspaceId: bloc.state.activeWorkspaceId,
+      targetWorkspaceId: target,
+      readCurrentTabs: () {
+        final state = c.tabs.state;
+        return (
+          tabs: state.tabs,
+          activeTabIndex: state.currentTabIndex,
+          activePane: state.activePaneSide,
+        );
+      },
+    ),
+  );
+}
+
+Future<void> _inA(ProbeContext c) async {
+  final a = _idOf(c, false);
+  if (a == null || _ws(c).state.activeWorkspaceId != _idOf(c, true)) {
+    await _ensure20(c);
+  } else {
+    await _switchWs(c, a);
+    await c.waitFor(
+      () =>
+          _ws(c).state.activeWorkspaceId == a && c.tabs.state.tabs.length == 20,
+      'back in A',
+    );
+  }
+  if (_idOf(c, true) == null) {
+    final titles = await _bookTitles(c);
+    _ws(c).add(
+      AddWorkspace(
+        name: 'B',
+        tabs: [
+          TextBookTab(
+            book: await c.textBook(titles.last),
+            index: 0,
+            commentators: const [],
+          ),
+        ],
+        currentTabIndex: 0,
+      ),
+    );
+    await c.waitFor(() => _idOf(c, true) != null, 'workspace B');
+  }
+  await c.settle(timeout: const Duration(seconds: 8));
+}
+
+bool _currentLoaded(ProbeContext c) {
+  final t = c.tabs.state.currentTab;
+  return t is TextBookTab &&
+      t.bloc.state is TextBookLoaded &&
+      t.lines.isAttached;
+}
+
+var _rested = false;
