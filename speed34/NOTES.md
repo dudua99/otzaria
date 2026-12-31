@@ -7,3 +7,9 @@
 - library expand large (שו"ת > אחרונים): 12,950 widgets built; LibraryPanel rebuilt whole twice
   (+0 ms tap: _toggleCategory setState, 4,413; +286 ms drawer end onRowsChanged setState, 5,383).
 - settings: open + every tab 100-215 ms ui_cpu, quiet 1-2 s.
+- A/B real app normal (dev = c301c78bd with dev library_panel.dart; dev 4 launches, branch 5; warm medians; builds = count-builds rep):
+  expand top: builds 3,833 -> 1,643; ui_cpu 130 -> 111; max_build 11.8 -> 4.7 ms
+  expand large: builds 12,940 -> 6,593; ui_cpu 156 -> 150; max_build 20.7 -> 23.8 (noise)
+  collapse large: builds 8,131 -> 3,235; ui_cpu 139 -> 145 (noise); lag_run 13.2 -> 3.9
+- arrow key harness (zz_speed34_timing_test.dart, debug JIT, 15 rows, 3 runs each): dev 1,171 builds / ~25 ms per press; branch 184 / ~9 ms.
+- run_action_probe.sh line 198 `| head -80` + pipefail = exit 141 with long logs: local `|| true`.
