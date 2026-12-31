@@ -1,0 +1,35 @@
+paths root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books
+tour visible: 0
+folders before: []
+folder added /tmp/w/pbooks: msg=התיקייה נוספה. לא נמצאו ספרים חדשים. err=null
+rail labels: [עיון, ספרייה, איתור, עיון, חיפוש, הגדרות]
+find-ref panel=1 fields=1
+panel texts: [איתור מקורות, הקלד מקור מדויק והספר ייפתח במקומו, לדוגמה: בראשית פרק א, מקור אחד, סיכומי בדיקה סימן קכח, ספרים אישיים, pbooks, Enter פותח את המקור המסומן, מקשי החצים מנווטים בין התוצאות, , , , , , ]
+rows with personal book: [סיכומי בדיקה סימן קכח]
+ready findref window=1536x864 indexing=0 progress=0
+clickable rows with "סימן קכח": 1
+tabs=1 current=PdfBookTab title=סיכומי בדיקה page=6
+ready opened window=1536x864 indexing=0 progress=0
+ROWS q="סיכומי בדיקה סימן קכח" ms=[166, 25, 20] rows=[סיכומי בדיקה סימן קכח@6]
+ROWS q="סיכומי בדיקה סימן קכ" ms=[30, 17, 16] rows=[]
+ROWS q="סיכומי בדיקה קכח" ms=[15, 16, 13] rows=[סיכומי בדיקה סימן קכח@6]
+ROWS q="סיכומי בדיקה סימן ק" ms=[16, 14, 17] rows=[]
+ROWS q="סיכומי בדיקה ס" ms=[13, 13, 14] rows=[]
+ROWS q="סיכומי בדיקה ב" ms=[14, 13, 15] rows=[סיכומי בדיקה סימן ב@3]
+ROWS q="סיכומי בדיקה הקדמה" ms=[13, 14, 13] rows=[סיכומי בדיקה הקדמה@1]
+ROWS q="סיכומי בדיקה סימן קכח סעיף" ms=[14, 15, 15] rows=[סיכומי בדיקה סימן קכח@6]
+ROWS q="סיכומי בדיקה דף ב" ms=[19, 17, 18] rows=[]
+ROWS q="ספר מקונן סימן רנג" ms=[314, 70, 68] rows=[ספר מקונן הלכות שבת סימן רנג@2]
+ROWS q="ספר מקונן סימן רנג סעיף א" ms=[85, 80, 70] rows=[ספר מקונן הלכות שבת סימן רנג סעיף א@3]
+ROWS q="ספר מקונן סעיף א" ms=[71, 69, 69] rows=[ספר מקונן הלכות שבת סימן רנג סעיף א@3]
+ROWS q="ספר מקונן הלכות שבת" ms=[104, 71, 92] rows=[ספר מקונן הלכות שבת@1]
+ROWS q="ספר מקונן שסו" ms=[72, 65, 62] rows=[ספר מקונן הלכות עירובין סימן שסו@7]
+ROWS q="ספר מקונן ס" ms=[71, 59, 58] rows=[]
+ROWS q="ספר ישן סימן קכח" ms=[69, 71, 65] rows=[]
+ROWS q="ספר ישן קכח" ms=[58, 54, 62] rows=[]
+ROWS q="ספר ישן סימן ק" ms=[64, 56, 57] rows=[]
+ROWS q="ספר ישן הקדמה" ms=[64, 61, 64] rows=[]
+ROWS q="ספר ישן" ms=[74, 61, 57] rows=[ספר ישן@0]
+TIME q="בראשית פרק א" personal=false ms=[164, 37, 38]
+TIME q="בראשית פרק א" personal=true ms=[37, 35, 35]
+finished
