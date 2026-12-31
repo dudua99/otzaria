@@ -9,3 +9,8 @@ update: 2026-12-31T21:05:17Z
 branch: refactor/func35 (pushed), commit 1 = ExternalUriRouter._parseOpen 225 -> split (tests of 11 files: 374 pass branch = dev; analyze clean)
 held files = open PRs via refs/pull/*/merge (86 open), excluding #6540 #5515 #3925 #2487 #3036 #756 (conflict with dev)
 next: UserSidecarSync._applyFile, PluginStartupContributionsService._syncInternal, PluginFileDownloadService._downloadToPathOnce; then split_check, full suite, TABLE
+
+update: 2026-12-31T21:08:30Z
+branch: refactor/func35 @ 756c624e1c: 4c7e9a2a16 ExternalUriRouter._parseOpen, e477a92e1e UserSidecarSync._applyFile, 756c624e1c PluginStartupContributionsService._syncInternal. Related tests branch = dev (374, 60+286, 149).
+running: full suite branch (/home/user/f35) and dev (/home/user/base): tool/flutter_test_in_ram.sh -j 2 -r failures-only > /root/m/full-{branch,dev}.txt (re-run the same command if interrupted)
+next: split_check.py upstream/dev HEAD, TABLE.tsv, VERDICT, prbody/func35-fix
