@@ -27,3 +27,8 @@ finding 1: pdfrx viewer cancels a LOW prefetch preview as soon as its page becom
 running: /root/ap/try3 (thumbnails scroll, search, close)
 next: full dev baseline normal+weak 3 runs, then decide
 heartbeat: 2026-12-31T17:31:54Z (loop)
+heartbeat: 2026-12-31T17:34:45Z
+wip: wip/fix-speed32a cdf25ba86 (scenario works for all 7 actions now)
+finding 2: search inside 300 pages: ~52 frames in 5-8 s, each 100+ ms of llvmpipe software raster (cpu 15-19 s); experiment: pdfrx searcher repaint only for on-screen pages -> frames unchanged (they come from the results list progress, a real UI update); reverted. Not a real-user cost with a GPU.
+running: dev baseline normal 3 runs warm 2 -> /root/ap/dev-normal.tsv (log /root/logs/dev-normal.log)
+next: analyze renders per action (python3 /root/tools/waste.py style: dup renders, cancelled), weak runs, TABLE
