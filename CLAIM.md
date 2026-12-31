@@ -28,3 +28,4 @@ running: full flutter test on branch (/home/user/otzaria) and dev (/home/user/ba
 next: compare counts, flutter analyze, ui_lint, TABLE.tsv + prbody/func32-fix
 heartbeat: 2026-12-31T17:10:33Z suites running (branch ~5265 tests done, dev ~4616)
 heartbeat: 2026-12-31T17:21:42Z suites running (~7300 tests each, -9 fails on both so far)
+heartbeat: 2026-12-31T17:39:09Z suites still running
