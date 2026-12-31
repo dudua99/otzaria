@@ -19,3 +19,4 @@ done: run 52862414971 real-app Dart dumps confirm a (isButton gone, toggled kept
 a: extra commit fe14a61b4 (plugin_group_dialog_test pinned isButton).
 running: run2 52870177620 (tmp/winsem30-run2) MSAA without ensureSemantics
 next: read run2 msaa-*.tsv, finish suites (/tmp/w/run_bc.sh), write prbody/winsem30-fix
+heartbeat: 2026-12-31T00:35:42Z run2 52870177620 in MSAA step; bodies drafted in container (BODY-switch/handle/navname)
