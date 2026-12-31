@@ -29,9 +29,11 @@ void main() {
     await Settings.init(cacheProvider: MemoryCacheProvider());
   });
 
-  testWidgets('הגדרות תצוגה כלליות של ספרי התוצאות אינן בונות כרטיסים מחדש', (
-    tester,
-  ) async {
+  /// מחזיר את מספר בניות הכרטיסים בפריים הראשון ואחרי סיום הטעינות.
+  Future<(int, int)> pumpResults(
+    WidgetTester tester, {
+    required bool tanach,
+  }) async {
     const bookCount = 8;
     final library = Library(categories: const []);
     library.books.addAll([
@@ -39,7 +41,7 @@ void main() {
     ]);
     DataRepository.instance.library = Future.value(library);
     final previousFiles = FileSystemData.instance;
-    FileSystemData.instance = _NoTanachFileSystem();
+    FileSystemData.instance = _TanachFileSystem(tanach);
     addTearDown(() => FileSystemData.instance = previousFiles);
 
     final searchBloc = _StaticSearchBloc(
@@ -113,11 +115,23 @@ void main() {
     }
 
     expect(firstFrame, bookCount);
+    return (firstFrame, cardBuilds - firstFrame);
+  }
+
+  testWidgets('הגדרות תצוגה כלליות של ספרי התוצאות אינן בונות כרטיסים מחדש', (
+    tester,
+  ) async {
+    final (_, afterLoad) = await pumpResults(tester, tanach: false);
     expect(
-      cardBuilds - firstFrame,
+      afterLoad,
       0,
       reason: 'ספר בלי שינוי תצוגה אינו מצדיק בנייה של כל הכרטיסים',
     );
+  });
+
+  testWidgets('ספר תנ"ך עדיין בונה את הכרטיסים בתצוגה שלו', (tester) async {
+    final (_, afterLoad) = await pumpResults(tester, tanach: true);
+    expect(afterLoad, greaterThan(0));
   });
 }
 
@@ -130,13 +144,17 @@ class _StaticSearchBloc extends SearchBloc {
   void add(SearchEvent event) {}
 }
 
-class _NoTanachFileSystem implements FileSystemData {
+class _TanachFileSystem implements FileSystemData {
+  _TanachFileSystem(this.tanach);
+
+  final bool tanach;
+
   @override
   Future<bool> isTanachBook(
     String title, {
     int? categoryId,
     String? fileType,
-  }) async => false;
+  }) async => tanach;
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
