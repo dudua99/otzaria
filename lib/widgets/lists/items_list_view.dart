@@ -125,7 +125,16 @@ class ItemsListView extends StatefulWidget {
 
   /// הריווח בצד ההתחלה של השורות ברשימה שאפשר לסדר, משתי שורות ומעלה.
   /// [CompactListFooter.startInset] של רשימה כזו: `reorderGutter - spaceSM`.
-  static const double reorderGutter = AppTokens.spaceMD;
+  /// מהקצה: הקו של החלונית, ריווח, תיבת הנקודות, אותו ריווח, והרקע של השורה.
+  static const double reorderGutter =
+      _panelLine + _dotsGap + AppTokens.iconSM + _dotsGap;
+
+  /// החלונית הצפה מציירת את הקו שלה (1) מעל הפיקסל החיצוני של הרשימה.
+  static const double _panelLine = 1;
+
+  /// מתווסף לריווח שבתוך תיבת הנקודות (כ-4.7) משני הצדדים, כך שהריווח הנקי
+  /// מהקו לנקודות שווה לריווח הנקי מהנקודות לרקע של השורה (כ-5.7).
+  static const double _dotsGap = 1;
 
   const ItemsListView({
     super.key,
@@ -340,12 +349,13 @@ class _ItemsListViewState extends State<ItemsListView> {
       handle: ReorderHandle<_ReorderDrag>(
         data: _ReorderDrag(this, item),
         feedback: _ReorderFeedback(title: title),
+        dotsStart: ItemsListView._panelLine + ItemsListView._dotsGap,
       ),
     );
   }
 
   /// ברשימה שאפשר לסדר, הריווח שבצד ההתחלה של הרשימה עובר לתוך השורות.
-  /// משתי שורות ומעלה הוא 16, והידית (16) עומדת בו כולה, מחוץ לרקע של השורה.
+  /// משתי שורות ומעלה הוא 19, והידית עומדת בו כולה, מחוץ לרקע של השורה.
   /// הריווח נשאר גם כשהידיות נעלמות בחיפוש, כדי שהשורות לא יקפצו. בשורה
   /// אחת אין מה לסדר, והריווח 8 כמו ברשימה רגילה.
   static const _reorderGutter = ItemsListView.reorderGutter;
