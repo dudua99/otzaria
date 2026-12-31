@@ -102,9 +102,9 @@ void probeTimeline(Map<String, Object?> json) {
 final List<List<Object>> _events = [];
 
 /// Records one finished request [name] with wall start/end (epoch ms).
-void probeEvent(String name, int startEpochMs) {
+void probeEvent(String name, int startEpochMs, [String caller = '']) {
   if (!probeOn) return;
-  _events.add([name, startEpochMs, DateTime.now().millisecondsSinceEpoch]);
+  _events.add([name, startEpochMs, DateTime.now().millisecondsSinceEpoch, caller]);
   _row('_events')['n'] = _events.length;
   _scheduleEvents();
 }
@@ -117,4 +117,25 @@ void _scheduleEvents() {
       File('${_out!}.events.json').writeAsStringSync(jsonEncode(_events));
     } catch (_) {}
   });
+}
+
+String probeDescribe(String method, Map<String, Object?> args) {
+  if (method == 'batch') {
+    final items = (args['items'] as List?) ?? const [];
+    return '[' + items.map((i) => (i as Map)['method']).join(',') + ']';
+  }
+  if (method == 'linksRange') {
+    return '{${args['title']} ${args['startLineIndex']}-${args['endLineIndex']} incoming=${args['incoming'] ?? false} anchor=${args['anchorLinesOnly'] ?? false} targets=${(args['targetBookTitles'] as List?)?.length}}';
+  }
+  return '';
+}
+
+String probeCaller() {
+  if (!probeOn) return '';
+  final lines = StackTrace.current.toString().split('\n');
+  return lines
+      .where((l) => l.contains('package:otzaria/') && !l.contains('startup_probe') && !l.contains('db_read_worker.dart'))
+      .take(6)
+      .map((l) => l.replaceAll(RegExp(r'^#\d+\s+'), '').trim())
+      .join(' <- ');
 }

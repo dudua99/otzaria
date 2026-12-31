@@ -1,0 +1,97 @@
+book 2248 reveal 4326
+   794    933   139 item.breadcrumb
+        _lineRefFromDb (package:otzaria/utils/text/ref_helper.dart:75) <- refFromDbLine (package:otzaria/utils/text/ref_helper.dart:34) <- TextBookTab._resolveLocationTitle (package:otzaria/tabs/models/text_tab.dart:202) <- TextBookTab.ensureLocationTitle (package:otzaria/tabs/models/text_tab.dart:198) <- LiveTabTitleBuilder.build.<anonymous closure> (package:otzaria/navigation/view/tab_visuals.dart:387)
+   876    933    57 worker.batch[breadcrumb]
+        
+   880    933    53 fresh.metadata
+        
+   932   1502   570 worker.batch[bookCatalog]
+        
+   932   1502   570 item.bookCatalog
+        DatabaseLibraryProvider._bookCatalog (package:otzaria/data/data_providers/database_library_provider.dart:4019) <- DatabaseLibraryProvider._loadDatabaseBookKeys (package:otzaria/data/data_providers/database_library_provider.dart:3962) <- DatabaseLibraryProvider._databaseOnlyBookKeys.<anonymous closure> (package:otzaria/data/data_providers/database_library_provider.dart:3945) <- DatabaseLibraryProvider.getAvailableBookKeys (package:otzaria/data/data_providers/database_library_provider.dart:3925) <- DatabaseLibraryProvider.getAvailableBookTitles (package:otzaria/data/data_providers/database_libra
+   939   1548   609 worker.batch[bookRead]
+        
+   939   1548   609 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitle (package:otzaria/migration/database/repository/seforim_repository.dart:748) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:254) <- BookDatabaseResolver.resolveBookInCandidates (package:otzar
+  1548   1560    12 worker.batch[lines]
+        
+  1548   1560    12 item.lines
+        SqliteDataProvider._lineTexts (package:otzaria/data/data_providers/sqlite_data_provider.dart:713) <- SqliteDataProvider.getBookTextRangeFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:496) <- TextBookRepository._getBookContentRange (package:otzaria/data/repository/text_book_repository.dart:226) <- TextBookBloc._loadContentWindow (package:otzaria/text_book/bloc/text_book_bloc.dart:3232) <- TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1075)
+  1568   1574     6 worker.batch[bookRead]
+        
+  1568   1574     6 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitleAndCategory (package:otzaria/migration/database/repository/seforim_repository.dart:772) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:251) <- BookDatabaseResolver.resolveBookInCandidates (pa
+  1568   1574     6 worker.batch[bookRead]
+        
+  1568   1574     6 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitle (package:otzaria/migration/database/repository/seforim_repository.dart:748) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:254) <- BookDatabaseResolver.resolveBookInCandidates (package:otzar
+  1574   1583     9 worker.batch[lines]
+        
+  1574   1583     9 item.lines
+        SqliteDataProvider._lineTexts (package:otzaria/data/data_providers/sqlite_data_provider.dart:713) <- SqliteDataProvider.getBookTextRangeFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:496) <- TextBookRepository._getBookContentRange (package:otzaria/data/repository/text_book_repository.dart:226) <- TextBookBloc._loadContentWindow (package:otzaria/text_book/bloc/text_book_bloc.dart:3259) <- TextBookBloc._onLoadContent (package:otzaria/text_book/bloc/text_book_bloc.dart:1075)
+  1673   1678     5 worker.batch[bookRead]
+        
+  1673   1678     5 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBook (package:otzaria/migration/database/repository/seforim_repository.dart:557) <- TextBookRepository._loadBaseLinks (package:otzaria/data/repository/text_book_repository.dart:449) <- TextBookRepository.getBookLinksInRange (package:otzaria/data/repository/text_boo
+  1678   2238   560 worker.linksRange{בראשית 0-60 incoming=false anchor=false targets=null}
+        _loadOnReadWorker (package:otzaria/data/data_providers/database_library_provider.dart:2284) <- DatabaseLibraryProvider._getLinkRowsForBookRange (package:otzaria/data/data_providers/database_library_provider.dart:5492) <- DatabaseLibraryProvider.getLinksForBookRange (package:otzaria/data/data_providers/database_library_provider.dart:5419) <- TextBookRepository._loadBaseLinks (package:otzaria/data/repository/text_book_repository.dart:453) <- TextBookRepository.getBookLinksInRange (package:otzaria/data/repository/text_book_repository.dart:265) <- TextBookRepository.getBookAnchorLinesInRange (pack
+  2248   2255     7 worker.batch[bookRead]
+        
+  2248   2255     7 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBook (package:otzaria/migration/database/repository/seforim_repository.dart:557) <- TextBookRepository._loadBaseLinks (package:otzaria/data/repository/text_book_repository.dart:449) <- TextBookRepository.getBookLinksInRange (package:otzaria/data/repository/text_boo
+  2249   2255     6 worker.batch[bookRead]
+        
+  2249   2255     6 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitle (package:otzaria/migration/database/repository/seforim_repository.dart:748) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:254) <- TextBookRepository.getVisibleCommentatorsDetailed (package:
+  2255   3308  1053 worker.linksRange{בראשית 0-200 incoming=false anchor=false targets=3}
+        _loadOnReadWorker (package:otzaria/data/data_providers/database_library_provider.dart:2284) <- DatabaseLibraryProvider._getLinkRowsForBookRange (package:otzaria/data/data_providers/database_library_provider.dart:5492) <- DatabaseLibraryProvider.getLinksForBookRange (package:otzaria/data/data_providers/database_library_provider.dart:5419) <- TextBookRepository._loadBaseLinks (package:otzaria/data/repository/text_book_repository.dart:453) <- TextBookRepository.getBookLinksInRange (package:otzaria/data/repository/text_book_repository.dart:265) <- TextBookBloc._loadLinksInBackground (package:otzar
+  2255   3726  1471 worker.batch[commentatorsByBook]
+        
+  2255   3726  1471 item.commentatorsByBook
+        TextBookRepository._selectCommentatorsByBook (package:otzaria/data/repository/text_book_repository.dart:905) <- TextBookRepository.getVisibleCommentatorsDetailed (package:otzaria/data/repository/text_book_repository.dart:659) <- TextBookBloc._loadCommentatorsInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:4121)
+  2268   2630   362 fresh.dbPath
+        
+  2281   3726  1445 worker.batch[bookRead]
+        
+  2281   3726  1445 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitle (package:otzaria/migration/database/repository/seforim_repository.dart:748) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:254) <- BookDatabaseResolver.resolveBookInCandidates (package:otzar
+  2429   3726  1297 worker.batch[bookRead]
+        
+  2429   3726  1297 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitle (package:otzaria/migration/database/repository/seforim_repository.dart:748) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:254) <- BookDatabaseResolver.resolveBookInCandidates (package:otzar
+  3656   3721    65 fresh.dbPath
+        
+  3726   3728     2 worker.batch[bookRead]
+        
+  3726   3728     2 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- DefaultCommentators._fetchDefaults (package:otzaria/book_common/utils/default_commentators.dart:69) <- DefaultCommentators.getBaseCommentators (package:otzaria/book_common/utils/default_commentators.dart:204) <- TextBookBloc._loadCommentatorsInBackground (package:otzaria/text_book/bloc
+  3726   3732     6 worker.batch[lines]
+        
+  3726   3732     6 item.lines
+        SqliteDataProvider._lineTexts (package:otzaria/data/data_providers/sqlite_data_provider.dart:713) <- SqliteDataProvider.getBookTextRangeFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:496) <- TextBookRepository._getBookContentRange (package:otzaria/data/repository/text_book_repository.dart:226) <- TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3471)
+  4096   4316   220 item.breadcrumb
+        _lineRefFromDb (package:otzaria/utils/text/ref_helper.dart:75) <- refFromDbLine (package:otzaria/utils/text/ref_helper.dart:34) <- TextBookTab._resolveLocationTitle (package:otzaria/tabs/models/text_tab.dart:202) <- TextBookTab.ensureLocationTitle (package:otzaria/tabs/models/text_tab.dart:198) <- LiveTabTitleBuilder.build.<anonymous closure> (package:otzaria/navigation/view/tab_visuals.dart:387)
+  4118   4316   198 worker.inlineSectionMarks
+        _loadOnReadWorker (package:otzaria/data/data_providers/database_library_provider.dart:2284) <- DatabaseLibraryProvider.getInlineSectionMarksByLineIndex.<anonymous closure> (package:otzaria/data/data_providers/database_library_provider.dart:6049) <- DatabaseLibraryProvider._readTarget (package:otzaria/data/data_providers/database_library_provider.dart:6028) <- DatabaseLibraryProvider.getInlineSectionMarksByLineIndex (package:otzaria/data/data_providers/database_library_provider.dart:6045) <- loadInlineSectionMarks (package:otzaria/text_book/utils/inline_section_marks_loader.dart:32) <- _Combine
+  4207   4316   109 worker.batch[breadcrumb]
+        
+  4324   4327     3 worker.batch[bookRead]
+        
+  4324   4327     3 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitle (package:otzaria/migration/database/repository/seforim_repository.dart:748) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:254) <- BookDatabaseResolver.resolveBookInCandidates (package:otzar
+  4327   4384    57 worker.batch[lines]
+        
+  4327   4384    57 item.lines
+        SqliteDataProvider._lineTexts (package:otzaria/data/data_providers/sqlite_data_provider.dart:713) <- SqliteDataProvider.getBookTextRangeFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:496) <- TextBookRepository._getBookContentRange (package:otzaria/data/repository/text_book_repository.dart:226) <- TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3471)
+  4437   4510    73 fresh.dbPath
+        
+  4510   4616   106 fresh.dbPath
+        
+  4524   4528     4 worker.batch[bookRead]
+        
+  4524   4528     4 item.bookRead
+        SqliteDataProvider._readBooks (package:otzaria/data/data_providers/sqlite_data_provider.dart:197) <- SqliteDataProvider._initializeInternal.<anonymous closure> (package:otzaria/data/data_providers/sqlite_data_provider.dart:135) <- MyDatabase.readBooks (package:otzaria/migration/database/daos/database.dart:58) <- SeforimRepository.getBookByTitle (package:otzaria/migration/database/repository/seforim_repository.dart:748) <- BookDatabaseResolver.findBookInRepository (package:otzaria/data/data_providers/book_database_resolver.dart:254) <- BookDatabaseResolver.resolveBookInCandidates (package:otzar
+  4528   4530     2 worker.batch[lines]
+        
+  4528   4530     2 item.lines
+        SqliteDataProvider._lineTexts (package:otzaria/data/data_providers/sqlite_data_provider.dart:713) <- SqliteDataProvider.getBookTextRangeFromDb (package:otzaria/data/data_providers/sqlite_data_provider.dart:496) <- TextBookRepository._getBookContentRange (package:otzaria/data/repository/text_book_repository.dart:226) <- TextBookBloc._warmContentCacheInBackground (package:otzaria/text_book/bloc/text_book_bloc.dart:3471)
