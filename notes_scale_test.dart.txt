@@ -1,0 +1,161 @@
+import 'dart:io';
+
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/core/app_paths.dart';
+import 'package:otzaria/data/data_providers/file_system_data_provider.dart';
+import 'package:otzaria/personal_notes/bloc/personal_notes_bloc.dart';
+import 'package:otzaria/personal_notes/bloc/personal_notes_event.dart';
+import 'package:otzaria/personal_notes/models/personal_note.dart';
+import 'package:otzaria/personal_notes/repository/personal_notes_repository.dart';
+import 'package:otzaria/personal_notes/storage/personal_notes_database.dart';
+import 'package:otzaria/personal_notes/services/personal_notes_service.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+
+import '../test_helpers/memory_cache_provider.dart';
+
+const _bookId = 'ספר בדיקה';
+final int n = int.parse(Platform.environment['N'] ?? '2000');
+final _lines = [
+  for (var i = 0; i < 2000; i++)
+    'שורה מספר $i של הספר עם מילים שונות כמו בראשית ברא אלהים ${i * 7} סוף',
+];
+
+class _Files extends Fake implements FileSystemData {
+  @override
+  Future<String> getBookText(String title,
+          {int? categoryId, String? fileType}) async =>
+      _lines.join('\n');
+}
+
+class _Counting extends PersonalNotesRepository {
+  _Counting(FileSystemData f) : super(fileSystemData: f);
+  int stored = 0, full = 0;
+  double storedMs = 0;
+  final sw = Stopwatch();
+  @override
+  Future<List<PersonalNote>> loadStoredNotes(String bookId) async {
+    stored++;
+    final w = Stopwatch()..start();
+    final r = await super.loadStoredNotes(bookId);
+    storedMs += w.elapsedMicroseconds / 1000;
+    return r;
+  }
+
+  @override
+  Future<List<PersonalNote>> loadNotes(String bookId, {int? categoryId}) {
+    full++;
+    return super.loadNotes(bookId, categoryId: categoryId);
+  }
+}
+
+PersonalNote _note(int i) {
+  final line = i % 2000;
+  final words = _lines[line].split(' ');
+  return PersonalNote(
+    id: 'n$i',
+    bookId: _bookId,
+    lineNumber: line + 1,
+    displayTitle: _lines[line],
+    lastKnownLineNumber: null,
+    status: PersonalNoteStatus.located,
+    content: 'תוכן הערה $i ' * 5,
+    contentPlain: 'תוכן הערה $i ' * 5,
+    contentFormat: PersonalNoteContentFormat.plain,
+    anchorText: words[2],
+    createdAt: DateTime(2026, 1, 1),
+    updatedAt: DateTime(2026, 1, 1),
+  );
+}
+
+void main() {
+  WidgetsFlutterBinding.ensureInitialized();
+  final database = PersonalNotesDatabase.instance;
+  late Directory root;
+  setUpAll(() async {
+    await Settings.init(cacheProvider: MemoryCacheProvider());
+    await database.close();
+    root = await Directory.systemTemp.createTemp('notes_scale_');
+    AppPaths.debugOverrideDataRootPath(root.path);
+    await Settings.setValue(
+        SettingsRepository.keyDatabasesPath, '${root.path}/databases');
+    final svc = PersonalNotesService();
+    final text = _lines.join('\n');
+    final notes = <PersonalNote>[];
+    for (var i = 0; i < 20; i++) {
+      notes.add(await svc.createNote(
+        bookId: _bookId,
+        bookContent: text,
+        lineNumber: i + 1,
+        content: 'x',
+        contentPlain: 'x',
+        contentFormat: PersonalNoteContentFormat.plain,
+      ));
+    }
+    final stored = await database.loadNotes(_bookId);
+    await database.batchInsertNotes([
+      for (var i = 20; i < n; i++)
+        stored[i % 20].copyWith(id: 'n$i', content: 'תוכן הערה $i ' * 5, contentPlain: 'תוכן הערה $i ' * 5),
+    ]);
+  });
+
+  test('scale', () async {
+    final out = <String>[];
+    for (var run = 0; run < 3; run++) {
+      final repo = _Counting(_Files());
+      final bloc = PersonalNotesBloc(repository: repo);
+      Future<void> settle() async {
+        for (var k = 0; k < 50; k++) {
+          await Future<void>.delayed(Duration.zero);
+        }
+        await pumpEventQueue(times: 200);
+      }
+
+      var sw = Stopwatch()..start();
+      bloc.add(const LoadPersonalNotes(_bookId));
+      await bloc.stream.firstWhere((s) => !s.isLoading && s.bookId == _bookId);
+      // ignore: avoid_print
+      print('open: located=${bloc.state.locatedNotes.length} missing=${bloc.state.missingNotes.length} err=${bloc.state.errorMessage}');
+      final openMs = sw.elapsedMilliseconds;
+      await settle();
+      out.add('run$run\topen\t$openMs ms\tstored=${repo.stored}\tfull=${repo.full}\tnotes=${bloc.state.locatedNotes.length}');
+      for (var k = 0; k < 4; k++) {
+        repo.stored = 0;
+        repo.storedMs = 0;
+        repo.full = 0;
+        sw = Stopwatch()..start();
+        final before = bloc.state.locatedNotes.length;
+        // ignore: avoid_print
+        print('adding $run $k');
+        bloc.add(AddPersonalNote(
+          bookId: _bookId,
+          lineNumber: 5 + k,
+          content: 'חדשה $k',
+          contentPlain: 'חדשה $k',
+          contentFormat: PersonalNoteContentFormat.plain,
+        ));
+        await bloc.stream.firstWhere((s) => !s.isLoading && s.locatedNotes.length == before + 1);
+        final addMs = sw.elapsedMilliseconds;
+        await settle();
+        final addTotal = sw.elapsedMilliseconds;
+        out.add('run$run\tadd\t$addMs ms (settled $addTotal)\tstored=${repo.stored} (${repo.storedMs.toStringAsFixed(1)} ms)\tfull=${repo.full}');
+        repo.storedMs = 0;
+        repo.stored = 0;
+        repo.full = 0;
+        final id = bloc.state.locatedNotes.firstWhere((x) => x.content.startsWith('חדשה')).id;
+        sw = Stopwatch()..start();
+        bloc.add(DeletePersonalNote(bookId: _bookId, noteId: id));
+        await bloc.stream.firstWhere((s) => !s.isLoading && s.locatedNotes.length == before);
+        final delMs = sw.elapsedMilliseconds;
+        await settle();
+        final delTotal = sw.elapsedMilliseconds;
+        out.add('run$run\tdelete\t$delMs ms (settled $delTotal)\tstored=${repo.stored} (${repo.storedMs.toStringAsFixed(1)} ms)\tfull=${repo.full}');
+        repo.storedMs = 0;
+      }
+      await bloc.close();
+    }
+    // ignore: avoid_print
+    print(out.join('\n'));
+  }, timeout: Timeout.none);
+}

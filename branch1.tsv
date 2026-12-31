@@ -1,0 +1,27 @@
+run0	open	409 ms	stored=0	full=1	notes=2000
+run0	add	102 ms (settled 136)	stored=0 (0.0 ms)	full=0
+run0	delete	74 ms (settled 101)	stored=0 (0.0 ms)	full=0
+run0	add	71 ms (settled 97)	stored=0 (0.0 ms)	full=0
+run0	delete	136 ms (settled 166)	stored=0 (0.0 ms)	full=0
+run0	add	85 ms (settled 114)	stored=0 (0.0 ms)	full=0
+run0	delete	91 ms (settled 113)	stored=0 (0.0 ms)	full=0
+run0	add	48 ms (settled 72)	stored=0 (0.0 ms)	full=0
+run0	delete	43 ms (settled 65)	stored=0 (0.0 ms)	full=0
+run1	open	125 ms	stored=0	full=1	notes=2000
+run1	add	52 ms (settled 75)	stored=0 (0.0 ms)	full=0
+run1	delete	38 ms (settled 60)	stored=0 (0.0 ms)	full=0
+run1	add	47 ms (settled 65)	stored=0 (0.0 ms)	full=0
+run1	delete	42 ms (settled 61)	stored=0 (0.0 ms)	full=0
+run1	add	103 ms (settled 128)	stored=0 (0.0 ms)	full=0
+run1	delete	53 ms (settled 71)	stored=0 (0.0 ms)	full=0
+run1	add	51 ms (settled 73)	stored=0 (0.0 ms)	full=0
+run1	delete	43 ms (settled 64)	stored=0 (0.0 ms)	full=0
+run2	open	114 ms	stored=0	full=1	notes=2000
+run2	add	50 ms (settled 71)	stored=0 (0.0 ms)	full=0
+run2	delete	42 ms (settled 62)	stored=0 (0.0 ms)	full=0
+run2	add	53 ms (settled 75)	stored=0 (0.0 ms)	full=0
+run2	delete	46 ms (settled 65)	stored=0 (0.0 ms)	full=0
+run2	add	54 ms (settled 72)	stored=0 (0.0 ms)	full=0
+run2	delete	40 ms (settled 62)	stored=0 (0.0 ms)	full=0
+run2	add	47 ms (settled 66)	stored=0 (0.0 ms)	full=0
+run2	delete	105 ms (settled 120)	stored=0 (0.0 ms)	full=0
