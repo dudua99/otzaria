@@ -253,3 +253,24 @@ Build:
 4. Check that the scroll bar is not on the same side (Hebrew AND English, long list), that nothing is cut at the edge of the panel (floating menu and docked panel), and the insert line.
 Tests: distance of the dots from the edge of the list (fails on 18e7b412a), name/icon position equal to a row without a handle, drag that starts in the gutter, LTR and RTL, history list unchanged. Run the same 22 related files as in round two.
 Screenshots (real app, Xvfb, Hebrew, x2): list at rest light + dark, hover, dragging, each beside round two; measure in pixels the distance dots-to-list-edge before and after and write it. BODY.md = full replacement of the section "ידית גרירה (שש נקודות)" of the PR body.
+
+## Rules for the five issues of 31.12 18:15Z
+Full bug procedure: reproduce, failing test, history, root cause, fix, the same tests on dev. Read the whole issue with its triage part (written by a bot, unproven: check it). Open PRs touch the daf view: #8510 #8577 #8584 #8606 #8610 #8620 #8640; check conflicts with each and say so. Real screenshots when something visible changes. No new setting, no comments, no PR.
+
+## exp8639
+lib/printing/word_export_service.dart `_footerXml`. Word shows "11 מתוך 1 עמוד" left to right although the paragraph has bidi. Find what Word needs (rtl on every run including the field runs, separate runs for the numbers, a direction mark). Render with LibreOffice and read the positions in the PDF as numbers; compare to a file that Word itself makes in Hebrew if one is in the repo. Check headers, notes and every other mixed line in the exporter for the same mistake.
+
+## err8631
+lib/tzurat_hadaf/view/daf_selection_actions.dart `onReportError`: it sends the main book with the text that was selected in a commentary. Report the book and the line of the commentary (the text viewer does this with reportBook / reportContent). For a selection that has no line in any book: decide by what the dialog can do, never point at a wrong text.
+
+## ttl8633
+When the page shows the introductions before chapter 1, the tab title shows "בראשית, טז–פרק א · יז". It must say what is on the page (the introduction). Second screenshot of the reporter: at verse 2 the title says "פרק א · כ". So check the range in general, not only introductions. Compare the title with the verses really on the page for all pages of Bereshit and one more book.
+
+## nav8632
+In a book without daf numbers `nextDaf()` moves one page (`_stepBy` in talmud_daf_view.dart), the same as `nextPage()`. In the scroll view the Chumash alternates a page of verses and a page of commentaries, so a leaf = 2 pages, as the reporter asks. In the spread view one step is already a whole leaf: there only one of the two buttons should offer something (check what #8577 does to this toolbar first). The chapter jump that the reporter suggests = a maintainer's decision, only write it in BODY.
+
+## pdf8565
+Our own proposal in the issue (30-31.12), accepted: a text book offers a PDF only from the same shelf, or an attached Bavli tractate. A personal PDF is linked to a library book only through the existing file גרסאות.csv. The other direction stays: a personal PDF still gets the commentaries and links of the book with the same name. The test of f3c51645d pins the old behaviour: change it and say so. Check: users who already have such a PDF open keep their tabs.
+
+## speed33
+Notes, bookmarks, history with thousands of items: open, search, scroll, delete one. What is built or read again without need? Skip what older TABLE.tsv files already measured (list30, btn*, speed*).
