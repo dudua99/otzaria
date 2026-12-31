@@ -10,3 +10,4 @@ wip: wip/fix-pdf8565-r2 73aad1914 (rebased on upstream/dev 7c7efc06c: round-1 te
 done so far: tests fail on dev (7), pass with fix (30/30) - get_companion_book_test + companion_pdf_personal_folder_8565_test
 next: related tests branch vs base, analyze, ui_lint, merge-tree, prbody/pdf8565-fix2
 heartbeat: 2026-12-31T18:25:42Z
+heartbeat: 2026-12-31T18:41:17Z (loop, related tests running: /tmp/w/run.sh = flutter test -j 1 on ~179 related files, branch then base)
