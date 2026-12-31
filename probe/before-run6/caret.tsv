@@ -1,0 +1,26 @@
+﻿step	locchg+	show/hide+	owner	client	screen	blinking	focus	msaa-caret	msaa-focused-node
+start	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | client | FLUTTERVIEW | focused,focusable |  |  |  |  | 48,41,1028x711
+ctrl+comma settings	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+click editable 'Search Settings' at 930,127 rect=800,109,260x36
+clicked settings field	2	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text | Search Settings | focused,focusable,selectable |  |  |  |  | 800,109,260x36
+type a	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | a |  |  |  | 800,109,260x36
+type b	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | ab |  |  |  | 800,109,260x36
+type c	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | abc |  |  |  | 800,109,260x36
+type hebrew	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | abc בראשית |  |  |  | 800,109,260x36
+home	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | abc בראשית |  |  |  | 800,109,260x36
+end	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | abc בראשית |  |  |  | 800,109,260x36
+left x2	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | abc בראשית |  |  |  | 800,109,260x36
+idle 3s	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | abc בראשית |  |  |  | 800,109,260x36
+notepad in front	0	0	owner=none	client=0,0 0x0	screen=0,0	blinking=False	focus=none	msaa-caret=n/a	0 | editable text |  | focused,focusable,selectable | abc בראשית |  |  |  | 800,109,260x36
+back to otzaria	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | abc בראשית |  |  |  | 800,109,260x36
+tab out of field	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | push button | Clear | focused,focusable,selectable |  |  |  |  | 1032,114,26x26
+idle after tab	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | push button | Clear | focused,focusable,selectable |  |  |  |  | 1032,114,26x26
+ctrl+o findref	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text | Search Settings | focused,focusable,selectable |  |  |  |  | 800,109,260x36
+click editable 'Search Settings' at 930,127 rect=800,109,260x36
+clicked findref field	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text | Search Settings | focused,focusable,selectable |  |  |  |  | 800,109,260x36
+type xyz	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | xyz |  |  |  | 800,109,260x36
+escape	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text | Search Settings | focused,focusable,selectable |  |  |  |  | 800,109,260x36
+ctrl+shift+f search	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text | Search Settings | focused,focusable,selectable |  |  |  |  | 800,109,260x36
+click editable 'Search Settings' at 930,127 rect=800,109,260x36
+clicked search field	0	0	owner=FLUTTERVIEW	client=792,96 1x1	screen=840,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=840,137 1x1 state=0x8000	0 | editable text | Search Settings | focused,focusable,selectable |  |  |  |  | 800,109,260x36
+type search	1	0	owner=FLUTTERVIEW	client=828,96 1x1	screen=876,137	blinking=False	focus=FLUTTERVIEW	msaa-caret=876,137 1x1 state=0x8000	0 | editable text |  | focused,focusable,selectable | בדיקה |  |  |  | 800,109,260x36
