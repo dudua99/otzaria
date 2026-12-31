@@ -1,0 +1,51 @@
+commit c26137377efcd4463b3d57ad7ad009d2fe75d618
+Merge: 52c798a2b ea47cf6f7
+Author: dudua99 <99@9900.co.il>
+Date:   Thu Dec 31 16:28:06 2026 +0000
+
+    union: PR #8599 (conflict with #7417 resolved)
+
+diff --git a/lib/tabs/reading_screen.dart b/lib/tabs/reading_screen.dart
+remerge CONFLICT (content): Merge conflict in lib/tabs/reading_screen.dart
+index 5ee533766..6ee4da672 100644
+--- a/lib/tabs/reading_screen.dart
++++ b/lib/tabs/reading_screen.dart
+@@ -266,26 +266,14 @@ class ReadingScreenState extends State<ReadingScreen>
+   int? _viewId;
+   bool _viewResolved = false;
+ 
+-<<<<<<< 52c798a2b (union: PR #8627)
+   /// ההצצה מהחלונית הממוזערת של כרטיסייה ([AppWindowKeys.tabPeek]).
+   ValueNotifier<Object?>? _tabPeek;
+ 
+-  @override
+-  void didChangeDependencies() {
+-    super.didChangeDependencies();
+-    final tabPeek = AppWindowKeys.of(context).tabPeek;
+-    if (!identical(tabPeek, _tabPeek)) {
+-      _tabPeek?.removeListener(_syncPageController);
+-      _tabPeek = tabPeek..addListener(_syncPageController);
+-    }
+-    final routeIsCurrent = ModalRoute.isCurrentOf(context) ?? true;
+-=======
+   /// ה-context שתלוי במצב ה-Route במקום המסך כולו (ראו [RouteStatusScope]).
+   final _routeStatusKey = GlobalKey();
+   BuildContext get _routeContext => _routeStatusKey.currentContext ?? context;
+ 
+   void _onRouteStatusChanged(bool routeIsCurrent) {
+->>>>>>> ea47cf6f7 (ביצועים: חץ בחלונית הספרייה בונה מחדש רק את שתי השורות שהסימון שלהן השתנה)
+     final state = context.read<TabsBloc>().state;
+     final activePane = state.activePane;
+     if (_routeWasCurrent && !routeIsCurrent) {
+@@ -308,6 +296,11 @@ class ReadingScreenState extends State<ReadingScreen>
+   @override
+   void didChangeDependencies() {
+     super.didChangeDependencies();
++    final tabPeek = AppWindowKeys.of(context).tabPeek;
++    if (!identical(tabPeek, _tabPeek)) {
++      _tabPeek?.removeListener(_syncPageController);
++      _tabPeek = tabPeek..addListener(_syncPageController);
++    }
+     final viewId = View.maybeOf(context)?.viewId;
+     if (_viewResolved && viewId == _viewId) return;
+     _viewResolved = true;
