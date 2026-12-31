@@ -16,3 +16,4 @@ running: same 225 files on dev worktree /home/user/base -> /tmp/pdf_base.log
 next: compare failures, verdict + BODY
 heartbeat: 2026-12-31T19:52:06Z (dev run at ~1987)
 heartbeat: 2026-12-31T20:11:24Z (dev run at ~4443)
+done: prbody/pdf8565-qa efc7b29 (READY, no code change; branch fix/personal-pdf-same-name-8565 @ 5a59050bf) 2026-12-31T20:13:57Z
