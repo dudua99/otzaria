@@ -9,3 +9,4 @@ progress 2026-12-31T14:38:33Z:
 - no show/hide imports, no source-as-text readers
 running: fork CI Flutter Tests run 52983272787 on tmp/split31a-qa (ddc7a7977); dev reference run 52972018728 (aa70ad07f)
 next: flutter analyze, ui_lint, related tests migration/find_ref locally, merge-tree open PRs, app start Xvfb
+running 2026-12-31T14:44:23Z: related tests (201 files importing seforim_repository/find_ref) branch then base aa70ad07f: /tmp/rel_run.sh, logs /tmp/rel_branch.log /tmp/rel_base.log
