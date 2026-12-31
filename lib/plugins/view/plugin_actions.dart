@@ -131,7 +131,9 @@ Future<bool> closePluginTabsInWindow(
   BuildContext context,
   Set<String> pluginIds,
 ) async {
-  final tabsBloc = context.read<TabsBloc>();
+  // בלי TabsBloc (מסך בלי כרטיסיות) אין מה לסגור.
+  final tabsBloc = context.read<TabsBloc?>();
+  if (tabsBloc == null) return true;
   final panes = [
     for (final pane in tabsBloc.state.tabs.expand(leafPanes))
       if (pane is ToolTab && pane.isPlugin && pluginIds.contains(pane.toolId))
