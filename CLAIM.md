@@ -1,9 +1,9 @@
 claim: 2026-12-31T13:59Z worker 00-G
 will: speed31c perf per notes/dec31.md speed31+speed31c, notes/round29.md perf29
-wip: wip/fix-speed31c 53028aac8
+wip: wip/fix-speed31c c4860d5a1
 instructions: notes/dec31.md speed31/speed31c + notes/round29.md perf29 + notes/round24.md + notes/btn.md 7-12
 done so far:
 - scout: search results list (tantivy_search_results.dart), settings screen (settings_screen.dart + tabs), personal notes screen
 - candidate A: _loadBookDisplay setState for every distinct book even when display == general (not tanach, empty layer) -> rebuild of every visible card. Count test test/search/search_result_book_display_rebuild_test.dart fails on dev (8 extra card builds, expect 0)
-next: fix in lib/search/view/tantivy_search_results.dart _loadBookDisplay (skip setState when display renders like general), then related tests branch vs dev
-heartbeat: 2026-12-31T14:08:57Z
+next: fix done c4860d5a1 (count test 19,533 -> 23 element rebuilds after first screen, 20 results/20 books, local harness). Running test/search -j1 branch vs dev (logs /tmp, rerun: flutter test -j 1 test/search). Then scout settings + notes for a second win
+heartbeat: 2026-12-31T14:14:12Z
