@@ -704,3 +704,5 @@ test/data_providers/user_books_merge_scan_test.dart | kept | batch ta9-27 T1 31.
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/library_provider_manager_prefer_user_books_test.dart — auditing now.
 test/data_providers/library_provider_manager_prefer_user_books_test.dart | kept | batch ta9-27 T1 31.12 full read (10: title-candidate precedence and remap/replace, preferSource routing for text/TOC, book→provider mapping; all exact same()/values)
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/book_database_resolver_test.dart — auditing now.
+test/data_providers/book_database_resolver_test.dart | kept | batch ta9-27 T1 31.12 full read (37: likelySource table, category path incl. cycles/legacy, candidate order, full-key and filePath preference, #2766 quote-less titles, integration resolveBook/ById; every isNotNull followed by exact title/source)
+CLAIM T1 31.12 10:57Z: full read of test/migration/sync/file_sync_document_formats_test.dart — auditing now.
