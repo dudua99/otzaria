@@ -18,3 +18,5 @@ progress 2026-12-31T17:11:04Z (00-A):
 instructions: FIX.md + notes/round29.md perf29 + notes/round24.md + notes/dec31.md speed31/speed32
 done so far: flutter 3.50.1 in /root/flutter; setup_linux_probe_env from perf/action-probe-btn ok; library_index_job_test passes (engine native ok); v44 downloading via fetch_real_library.sh
 next: harness test (uncommitted) running LibraryIndexJob.runHere on real v44 for N books with timers: bookLines read, beforeBook, engine; + main-isolate cost per commit (_syncNow/openLibraryIndexNeeds, getIndexedFilePaths)
+progress 2026-12-31T17:19:01Z: harness test/zzprobe/index_probe_test.dart (local, will be pushed to wip/fix-speed32c). Full v44 (8372 books, 8.07M lines): read 64.6 s = sql 21.2 + app zstd 12.8 + rest (utf8/objects, engine pkg); layout total 82.5 s. Build job running now.
+next: build total + progress event rate; decide candidates (progress events per book -> UI; zstd copies)
