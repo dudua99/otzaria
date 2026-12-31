@@ -1,0 +1,22 @@
+diff --git a/tmp/probe/integration_test/support/action_probe.dart b/integration_test/support/action_probe.dart
+index fdc390f27..127094b24 100644
+--- a/tmp/probe/integration_test/support/action_probe.dart
++++ b/integration_test/support/action_probe.dart
+@@ -434,7 +434,9 @@ class _LagSampler {
+   }
+ 
+   void stop() {
++    if (_timer == null) return;
+     _timer?.cancel();
++    _timer = null;
+     final s = _sched == null ? const [0, 0] : _schedstat(_sched!);
+     uiCpuUs = (s[0] - _run0) ~/ 1000;
+     _sched?.close();
+@@ -584,6 +586,7 @@ Future<ProbeSample> measureAction(
+     }
+     if (foundUs == null) sample.error = 'content not found';
+     // Quiet: 300 ms with no frame and CPU under 5%.
++    if (_env('ACTION_PROBE_QUIET_NO_LAG', '0') == '1') lag.stop();
+     var quietAt = 0;
+     var cpuMark = ProcSnapshot.take().cpuMs;
+     final quietClock = Stopwatch()..start();

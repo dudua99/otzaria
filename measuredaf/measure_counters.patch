@@ -1,0 +1,18 @@
+diff --git a/lib/tzurat_hadaf/repository/integrated_page_reader.dart b/lib/tzurat_hadaf/repository/integrated_page_reader.dart
+index c1547f6ac..7ef04d485 100644
+--- a/lib/tzurat_hadaf/repository/integrated_page_reader.dart
++++ b/lib/tzurat_hadaf/repository/integrated_page_reader.dart
+@@ -97,8 +97,13 @@ class IntegratedPageReader {
+     if (!_closed.isCompleted) _closed.complete();
+   }
+ 
++  /// MEASURE (local only): requests by kind.
++  static final debugRequests = <String, int>{};
++
+   Future<T> _request<T>(_Request request) async {
+     if (_closing) throw StateError('Fixed-page reader closed');
++    final kind = request.runtimeType.toString();
++    debugRequests[kind] = (debugRequests[kind] ?? 0) + 1;
+     final id = _next++;
+     final completer = _pending[id] = Completer<Object?>();
+     _commands.send((id, request));
