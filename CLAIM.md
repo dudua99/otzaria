@@ -9,3 +9,5 @@ done so far:
 - fix commit: CompactListRow.dragHandle (start side, iconLG, onSurfaceVariant), ItemsListView._ReorderHandle (plain Draggable = immediate on touch, grab cursor, tooltip 'גרור ושחרר לשינוי סדר'); 67/67 pass
 next: related tests branch vs base, analyze/format/ui_lint, merge-tree, real shots qa-shots/8467-grip-real
 heartbeat: 2026-12-31T13:47:37Z
+update 2026-12-31T14:02:55Z: final branch feat/workspaces-drag-handle-8467 @ 2084ecc6f (pushed to origin; 2 commits on a1a6b8b9e). Handle composed into the icon slot in ItemsListView (no CompactListRow change -> no conflict with #8428/#8407). Related tests 863/856 base (+7), analyze/ui_lint clean.
+next: real shots qa-shots/8467-grip-real (before a1a6b8b9e vs after 2084ecc6f), then prbody/grip8467-fix
