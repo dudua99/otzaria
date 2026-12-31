@@ -19,3 +19,4 @@ heartbeat: 2026-12-31T08:13:56Z
 done: real shots qa-shots/twin8554-real @ b084ca4c3 (before/after 8/12/16 tabs); BODY drafted in container
 running: base suite (to compare counts)
 next: push prbody/twin8554-fix
+done: prbody/twin8554-fix b368648 (branch fix/twin-tab-book-name-8554 @ a11d27b5c, shots qa-shots/twin8554-real @ b084ca4c3)
