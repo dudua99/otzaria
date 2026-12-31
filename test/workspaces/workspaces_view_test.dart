@@ -1138,7 +1138,7 @@ void main() {
 
     group('ידית גרירה (שש נקודות)', () {
       testWidgets(
-        'ידית בכל שורה, ברווח של 16 בקצה הרשימה, והשורה מתחילה אחריו',
+        'ידית בכל שורה, ברווח של 19 בקצה הרשימה, והשורה מתחילה אחריו',
         (
           tester,
         ) async {
@@ -1156,12 +1156,14 @@ void main() {
           ]);
           expect(handle, findsNWidgets(3));
           final list = listRect(tester);
-          // RTL: תיבת הנקודות (16) ממלאת את הרווח שבין קצה הרשימה לרקע.
+          // RTL: קו החלונית (1) ופיקסל ריק, תיבת הנקודות (16), פיקסל ריק,
+          // ואז הרקע של השורה.
           final handleRect = tester.getRect(handleOf('בית'));
-          expect(list.right - handleRect.right, 0);
+          expect(list.right - handleRect.right, 2);
           expect(handleRect.width, AppTokens.iconSM);
           final rowRect = tester.getRect(rowOf('בית'));
-          expect(list.right - rowRect.right, AppTokens.spaceMD);
+          expect(list.right - rowRect.right, 19);
+          expect(handleRect.left - rowRect.right, 1);
           expect(rowRect.left - list.left, AppTokens.spaceSM);
           // השם זז יחד עם השורה, באותו מרחק מהקצה שלה.
           expect(
@@ -1240,7 +1242,7 @@ void main() {
         await tester.pumpAndSettle();
         final editor = tester.getRect(find.byType(CompactRowEditor));
         expect(editor.right, rowRect.right);
-        expect(list.right - editor.right, AppTokens.spaceMD);
+        expect(list.right - editor.right, 19);
       });
 
       testWidgets('"שולחן עבודה חדש" בקו אחד עם האייקונים של השולחנות', (
