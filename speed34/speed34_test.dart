@@ -51,6 +51,16 @@ bool? _expanded(String title, {String? parent}) {
   return (f.evaluate().first.widget as LibraryCategoryRow).isExpanded;
 }
 
+/// A book row of [sub] (under [top]) on screen.
+Finder _bookIn(String sub, String top) => find
+    .byWidgetPredicate(
+      (w) =>
+          w is LibraryBookRow &&
+          w.book.category?.title == sub &&
+          w.book.category?.parent?.title == top,
+    )
+    .hitTestable();
+
 Finder _showMore() => find.byType(LibraryShowMoreRow).hitTestable();
 
 Future<void> _toLibrary(ProbeContext c) async {
@@ -161,7 +171,7 @@ void main() => runActionProbe([
       await _setSub(c, false);
     },
     act: (c) => c.tap(_category(_sub, parent: _top)),
-    expect: (c) => _showMore(),
+    expect: (c) => _bookIn(_sub, _top),
   ),
   ProbeAction(
     'library show all',
@@ -176,7 +186,7 @@ void main() => runActionProbe([
     act: (c) async {
       if (_showMore().evaluate().isNotEmpty) await c.tap(_showMore());
     },
-    expect: (c) => find.byType(LibraryBookRow),
+    expect: (c) => _bookIn(_sub, _top),
   ),
   ProbeAction(
     'library collapse large',
