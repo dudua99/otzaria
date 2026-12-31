@@ -369,3 +369,11 @@ e.g. navigation/view/reading_tab_strip.dart:248, tabs/view/pane_drag_handle.dart
 - Compare 61a-62a with the source text: is a comment at the start of the chapter missing in the source itself, or lost in our build? Then check the same thing for the start of every chapter in all volumes of this work: table volume / daf / comments in the source / comments in the library.
 - Lost in our build = bug in SeforimLibrary (branch there, failing test first). Missing in the source = say it with the numbers; do not write text of your own and do not copy it from another edition.
 - If the source is not reachable from the container, write exactly that and stop.
+
+## engcheck108 (31.12 00:15Z)
+Commit 6ff4dc320e2b6b4503ffd9c23c5fc8d256f3e810 of Otzaria/SeforimSearchEngine should delete orphan segment files when an index is opened for writing and after a merge to one segment. The maintainer tested with files put there by hand and asks for the last row of our table with an index that v0.3.5 really produced.
+- The recipe and the corpus: prbody/idxsize8533-fix (10,000 page-sized documents, commits of 4 MB, closed and opened again while merges run).
+- Rows, bytes on disk + files in neither list: (1) index made by v0.3.5 with orphans; (2) the same folder opened with 6ff4dc32 + update(merge: true); (3) opened for writing only, no merge; (4) opened for search only: nothing deleted. A segment written in the last 10 seconds is skipped on purpose: wait, and open once more.
+- After (2): the same number of documents and the same results for 20 queries as an index that never had orphans.
+- Real case from Otzaria/otzaria#8367 (public thread): 23 .store files 14,885 MB + 22 .fast files 224 MB in neither list, live index about 3 GB, Windows. So also run many rounds (at least 20 orphan segments), and on a Windows runner if a native release for the commit exists.
+- Do not touch the engine code.
