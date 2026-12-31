@@ -1,0 +1,11 @@
+קובץ	מתודה	שורות לפני	שורות אחרי	מתודות חדשות (שורות)	מה עבר לשם	commit
+lib/update/differential/update_package.dart	UpdatePackageManifest.fromJson	172	85	_parseEntry (79), _parseRemoval (17)	הבדיקה והבנייה של רשומת קובץ אחת ושל רשומת הסרה אחת, באותו סדר בדיקות ובאותן הודעות. הסכום payload מחושב אחרי שהרשומה נבנתה (חריגה עוצרת הכל ממילא)	54bed3828
+lib/tools/gematria/gematria_search_screen.dart	GematriaSearchScreenState._performSearch	165	118	_withoutDuplicates (13), _screenResults (45)	סינון הכפילויות בלי ניקוד; המרת התוצאות לשורות המסך והמיון לפי סדר התנ"ך. ההשמה נשארה בתוך אותו setState	8dafca881
+lib/migration/generator/generator.dart	DatabaseGenerator.createAndProcessBook	164	119	_updateExistingBook (66)	הענף של ספר שכבר קיים (עיבוד התוכן מחדש או מעבר לקובץ, עדכון האחסון, עדכון המקור). המונה וההתקדמות וה-return נשארו במקום. לפניו commit פורמט נפרד (29d8a1830): dart format מוסיף שורה ריקה בייבוא, הקובץ ב-dev לא היה מפורמט	cb3a70e2a
+lib/migration/generator/generator.dart	DatabaseGenerator.processLinesWithTocEntries	159	159	—	לא נגעתי: לולאה אחת על שורות עם מצב משותף (רמות הכותרות, האב הנוכחי); הוצאה דורשת להעביר את כל המצב	—
+lib/search/utils/category_query_parser.dart	_CategoryQueryResolver._facetsForName	174	174	—	לא נגעתי: חיפוש, נשאר לסבב הבא	—
+lib/tabs/models/searching_tab.dart	SearchingTab.fromJson	198	198	—	לא נגעתי: שחזור לשוניות; רוב השורות הן קריאת שדות	—
+lib/text_book/view/selection/selected_text_copy.dart	buildSelectedTextCopy	200	200	—	לא נגעתי: speed42 (העתקה, יצוא) עובד עכשיו על אותו תחום	—
+lib/tzurat_hadaf/view/daf_print.dart	buildDafPrintPdf	194	194	—	לא נגעתי: speed42 (הדפסה)	—
+lib/personal_notes/search/personal_notes_search_sql.dart	_readPage	163	163	—	לא נגעתי: speed39 (הערות אישיות) עובד עכשיו	—
+lib/tools/calendar/services/notification_service.dart	NotificationService.requestPermissions	141	141	—	לא נגעתי: speed41 (לוח שנה) עובד עכשיו	—

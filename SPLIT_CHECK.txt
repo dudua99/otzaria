@@ -1,0 +1,82 @@
+
+MISSING code: 11
+  x1 ),
+  x1 finalResults = finalResults.where((result) {
+  x1 _searchResults = finalResults.map((result) {
+  x1 _searchResults.sort((a, b) {
+  x1 payload += entrySize;
+  x1 entries.add(
+  x1 UpdatePackageEntry(
+  x1 final removals = <ManagedRemoval>[];
+  x1 for (final raw in rawRemovals) {
+  x1 removals.add(
+  x1 ManagedRemoval._(path, oldSha, oldSize is int ? oldSize : null),
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 43
+  x1 }) async {
+  x1 bookPath,
+  x1 await _updateExistingBook(
+  x1 existingBook,
+  x1 format: format,
+  x1 insertContent: insertContent,
+  x1 processContent: processContent,
+  x1 targetFilePath: targetFilePath,
+  x1 sourceId: sourceId,
+  x1 Future<void> _updateExistingBook(
+  x1 Book existingBook,
+  x1 String bookPath, {
+  x1 required DocumentFormat? format,
+  x1 required bool insertContent,
+  x1 required bool processContent,
+  x1 required String? targetFilePath,
+  x1 required int sourceId,
+  x1 ];
+  x1 finalResults = _withoutDuplicates(finalResults);
+  x1 _searchResults = _screenResults(finalResults, libraryPath);
+  x1 static List<SearchResult> _withoutDuplicates(List<SearchResult> results) {
+  x1 return results.where((result) {
+  x1 List<GematriaSearchResult> _screenResults(
+  x1 List<SearchResult> results,
+  x1 String libraryPath,
+  x2 ) {
+  x1 final screenResults = results.map((result) {
+  x1 screenResults.sort((a, b) {
+  x1 return screenResults;
+  x1 final entry = _parseEntry(raw, kind, paths, entryNames);
+  x1 payload += entry.entrySize;
+  x1 entries.add(entry);
+  x1 final removals = <ManagedRemoval>[
+  x1 for (final raw in rawRemovals) _parseRemoval(raw, paths),
+  x1 static UpdatePackageEntry _parseEntry(
+  x1 Object? raw,
+  x1 UpdatePackageKind kind,
+  x1 Set<String> paths,
+  x1 Set<String> entryNames,
+  x1 return UpdatePackageEntry(
+  x1 static ManagedRemoval _parseRemoval(Object? raw, Set<String> paths) {
+  x1 return ManagedRemoval._(path, oldSha, oldSize is int ? oldSize : null);
+
+ADDED imports/parts/extensions/comments/brackets: 11
+  x4 }
+  x1 /// ספר באותו שם, קטגוריה וסוג קובץ כבר קיים: התוכן, מיקום האחסון והמקור
+  x1 /// שלו מתעדכנים במקום ליצור ספר חדש.
+  x1 /// הופעה ראשונה של כל טקסט, בהשוואה בלי ניקוד וטעמים.
+  x1 /// שורות המסך לתוצאות החיפוש, ממוינות לפי סדר התנ"ך ואז לפי שורה.
+  x1 /// רשומת קובץ אחת של המניפסט. [paths] ו-[entryNames] אוספים את מה שכבר
+  x1 /// נקרא, לזיהוי כפילויות.
+  x1 /// הסרה אחת של המניפסט; נתיב שגם נכתב ([paths]) אסור.
+
+RUNS
+
+NAMES top-level: 25 -> 25
+  gone: []
+  new: []
+
+SIZES
+  lib/migration/generator/generator.dart: 685 -> 708
+  lib/tools/gematria/gematria_search_screen.dart: 506 -> 519
+  lib/update/differential/update_package.dart: 555 -> 566
+
+RESULT: CHECK: something is missing
