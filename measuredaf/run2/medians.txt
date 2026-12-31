@@ -1,0 +1,16 @@
+dev-normal.tsv open בראשית fixed page cold n 3 ui_cpu 762.0 cpu 6080.0 content 989.8 block 119.4 max_build 39.9
+dev-normal.tsv open בראשית fixed page warm n 9 ui_cpu 417.9 cpu 4710.0 content 767.2 block 119.0 max_build 19.7
+dev-normal.tsv turn 20 pages cold n 3 ui_cpu 2109.8 cpu 34360.0 content 8597.1 block 101.1 max_build 8.4
+dev-normal.tsv turn 20 pages warm n 9 ui_cpu 2033.7 cpu 34610.0 content 8736.4 block 57.2 max_build 12.4
+dev-weak.tsv open בראשית fixed page cold n 3 ui_cpu 295.0 cpu 8640.0 content 2640.8 block 208.9 max_build 92.1
+dev-weak.tsv open בראשית fixed page warm n 3 ui_cpu 163.7 cpu 5770.0 content 1404.9 block 274.9 max_build 80.9
+dev-weak.tsv turn 20 pages cold n 3 ui_cpu 2050.8 cpu 31050.0 content 12419.0 block 202.2 max_build 70.2
+dev-weak.tsv turn 20 pages warm n 3 ui_cpu 2025.0 cpu 36370.0 content 13282.2 block 198.6 max_build 72.9
+fix-normal.tsv open בראשית fixed page cold n 3 ui_cpu 508.0 cpu 5900.0 content 1138.1 block 116.0 max_build 39.8
+fix-normal.tsv open בראשית fixed page warm n 9 ui_cpu 459.9 cpu 4990.0 content 775.6 block 130.9 max_build 18.4
+fix-normal.tsv turn 20 pages cold n 3 ui_cpu 1995.4 cpu 34070.0 content 8581.8 block 39.3 max_build 9.7
+fix-normal.tsv turn 20 pages warm n 9 ui_cpu 2098.0 cpu 34370.0 content 8703.1 block 41.4 max_build 12.6
+fix-weak.tsv open בראשית fixed page cold n 3 ui_cpu 334.6 cpu 9410.0 content 2646.2 block 285.3 max_build 93.5
+fix-weak.tsv open בראשית fixed page warm n 3 ui_cpu 212.8 cpu 6750.0 content 1718.4 block 193.7 max_build 25.3
+fix-weak.tsv turn 20 pages cold n 3 ui_cpu 1977.9 cpu 40590.0 content 13719.5 block 224.1 max_build 23.3
+fix-weak.tsv turn 20 pages warm n 3 ui_cpu 2135.2 cpu 39960.0 content 14102.1 block 289.2 max_build 74.2
