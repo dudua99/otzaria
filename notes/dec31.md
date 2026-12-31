@@ -97,3 +97,10 @@ test/navigation/startup_reveal_without_tabs_test.dart, tearDownAll: `dataRoot.de
 
 ## a11y31s (31.12 10:20Z)
 Real app, real library, Hebrew UI: a search result card with the counter of merged results, collapsed and expanded, before (dev) and after (the branch). The arrow now turns instead of being swapped: check from the log or the widget tree that collapsed points down and expanded points up, as before. Images to qa-shots/a11y31-real. BODY.md = only section 3 of prbody/a11y31-qa:BODY.md (without TABLE.tsv / MANUAL.md references) + its tests + the images. The build and the index of eng6351s can be used again if they are still there.
+
+## close7883f (31.12 11:15Z)
+Branch fix/close-disabled-plugin-tabs-7883-v5 @ 0f8cc07af. The independent QA found the code correct and complete; only test/plugins/bloc/plugin_disable_other_window_test.dart fails now and then under CPU load (details in prbody/close7883e-qa:VERDICT.md).
+1. PluginSystemDatabase._connection: an open that started before resetForTests must not replace the database of the next test. Use the guard the QA tried, with a deterministic test (a delayed open + reset), failing first. Check that close() during an open in the product behaves as before.
+2. The second cause ("delayed open", focus): find it, do not add waiting times. If it is the test only, fix the test.
+3. Acceptance: 30 parallel runs of the file under CPU load, 0 failures; then test/plugins with -j 1.
+Do not change the rest of the branch. Rebase on the latest dev only if it conflicts. After READY a short QA of these commits only.
