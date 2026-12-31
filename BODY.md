@@ -8,6 +8,7 @@ Base: upstream/dev aa70ad07f (31.12 00:14Z). Data: search API (title, body, labe
 - #8401 — PR #8438 merged (13677248f).
 - #8403 — PR #8439 merged (4ac591320).
 - #8418, #8375 — PR #8480 merged (dialog no longer rebuilds background books); close if no new hang report from a build ≥ aa70ad07f.
+- #8399 — SeforimLibrary PR #338 merged 29.12; closes with library v45.
 - #8404 — part 1 fixed by cfbf567d6 (#6583); part 2 is a new setting.
 - Partial / diagnostics only: #8429 (PR #8444, sync part left), #8458 (PR #8464 diag), #8537 (PR #8548 diag).
 - #8521 — fixed in the engine (SeforimSearchEngine 8b85a3c2, PR #107), but the app pin is still a4748615 (v0.3.5): needs a pin bump.
