@@ -17,3 +17,4 @@ progress (00-D 2026-12-31T17:37:37Z):
 - fix branch rebased onto upstream/dev 7c7efc06c (4 commits, clean), will push as wip/fix-speed31d-branch2
 - container measurements of 00-B were lost (only in /root/ap); redoing dev + fix normal 3 runs with measure31d/tabs20_test.dart
 next: build devm/fixm profile, run normal 3 runs each, weak --only switch actions, related tests, merge-tree, prbody
+heartbeat: 2026-12-31T18:04:46Z (loop 00-D)
