@@ -9,3 +9,4 @@ found+fixed: (1) misplaced doc comment of _limitsDistance; (2) engine throws alt
 next: related tests branch vs dev, merge-tree, BODY/VERDICT
 heartbeat 2026-12-31T08:36:37Z: running /root/engtests.sh (187 files, eng then base)
 heartbeat 2026-12-31T08:51:34Z: base suite running; branch done +2621 ~5 -2
+done: prbody/eng6351-qa b2f6c65, branch fix/multiword-alternative-6351 @ fe4b7b46b (2026-12-31T08:52:07Z)
