@@ -1,0 +1,1 @@
+pad8664 probe (local, not for a PR). Copy pad8664_probe_test.dart to test/pdf_book/ and run: flutter test test/pdf_book/pad8664_probe_test.dart (needs build/native_assets/linux/libpdfium.so from a previous flutter test/build). rows.txt = [PAD] summary + per-frame rows (f = fingers, p = page, px forward).
