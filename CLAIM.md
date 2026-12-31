@@ -9,3 +9,8 @@ done so far:
 - round-3 shots measured: rest dots outlineVariant contrast 1.39:1 light / 1.54:1 dark on panel (243,230,218)/(47,41,33); outer dot column ends 0.5 px before the list edge, where the panel edge shading starts
 - test commit f1cfa6fd4, fix commit d01130cff: gutter 16 (spaceMD), icon box 0..16 (ink 4.67..11.33), row bg at 16, end 8, gutter 8 with one item, colour outline / hover onSurfaceVariant
 next: verify tests fail on b539fbd6a lib, related 22 files branch vs base, real shots x1/x2 (env ready: WPE, lunar libs, library v44 in ~/.local/share/otzaria), design agent
+heartbeat: 2026-12-31T18:41:32Z
+- tests f1cfa6fd4 + fixup 55a? (wip head e41c502de): 9 new fail on b539fbd6a lib, 89/0 on branch for the two files
+- fractional DPR offscreen check (own, not pushed): six dots equal at 1/1.25/1.5/2, outline contrast 3.3-3.9 light / 4.6-5.2 dark (seed theme)
+running: real-app AFTER x2 capture (bash /tmp/w/run_shots.sh after 2; harness integration_test/shots_8467d_test.dart local only), base suite of 22 files in worktree b539fbd6a
+next: AFTER x1, BEFORE x1 (round-3 x2 shots reused from qa-shots/8467-grip-real3), pixel measurement, crops, design agent, prbody
