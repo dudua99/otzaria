@@ -1,0 +1,68 @@
+﻿depth	role	name	state	value	description	defaultAction	help	location
+0	pane							48,41,1028x711
+1	grouping		focusable,selectable					48,41,1028x711
+2	grouping		focusable,selectable					48,41,1028x711
+3	grouping		focusable,selectable					48,41,1028x711
+4	grouping		focusable,selectable					48,41,1028x711
+5	text		focusable,selectable					48,41,199x39
+5	push button	Close	focusable,selectable					1030,41,46x39
+5	push button	Maximize	focusable,selectable					984,41,46x39
+5	push button	Minimize	focusable,selectable					938,41,46x39
+5	text	Settings	focusable,selectable					246,41,692x39
+5	grouping		focusable,selectable					48,81,74x671
+6	push button	Library. CTRL + L	focusable,selectable					48,85,74x58
+6	push button	Find. CTRL + O	focusable,selectable					48,151,74x58
+6	push button	Learn. CTRL + R	focusable,selectable					48,217,74x58
+6	push button	Search. CTRL + SHIFT + F	focusable,selectable					48,283,74x58
+6	push button	Tools. CTRL + M	focusable,selectable					48,349,74x58
+6	push button	Extensions	focusable,selectable					48,415,74x58
+6	push button	Settings. CTRL + ,‎	selected,focusable,selectable					48,690,74x58
+5	grouping		focusable,selectable					123,81,953x671
+6	grouping		focusable,selectable					123,81,953x671
+7	grouping	Settings Appearance	focusable,selectable					123,81,953x671
+8	editable text	Search Settings	focusable,selectable					800,109,260x36
+8	grouping		focusable,selectable					133,158,190x566
+9	grouping		focusable,selectable					133,158,190x566
+10	text	Appearance	selected,focusable,selectable					133,158,190x44
+10	text	Text	focusable,selectable					133,202,190x44
+10	text	Library	focusable,selectable					133,246,190x44
+10	text	Tools	focusable,selectable					133,290,190x44
+10	text	Keyboard Shortcuts	focusable,selectable					133,334,190x44
+10	text	System	focusable,selectable					133,378,190x44
+10	text	About	focusable,selectable					133,422,190x44
+8	grouping		focusable,selectable					333,149,743x603
+9	grouping		focusable,selectable					333,149,743x603
+10	grouping	Settings Language	focusable,selectable					365,189,142x24
+10	grouping	Settings Language Title bar, navigation bar, settings, dialogs and reporting forms; book a...	focusable,selectable					349,225,711x78
+11	push button	Automatic	focusable,selectable					886,248,150x32
+10	grouping	Theme	focusable,selectable					365,327,52x24
+10	grouping	Theme The system will use light colors	focusable,selectable					349,363,711x64
+11	push button	Light	selected,focusable,selectable					688,379,116x32
+11	push button	System	focusable,selectable					804,379,116x32
+11	push button	Dark	focusable,selectable					920,379,116x32
+10	grouping	System Color Golden Brown	focusable,selectable					349,428,711x65
+11	push button	Change Color	focusable,selectable					900,444,136x33
+10	grouping	Display	focusable,selectable					365,516,57x25
+10	grouping	Toolbar Density Currently Normal, by window size	focusable,selectable					349,552,711x65
+11	push button	Normal	focusable,selectable					616,568,140x33
+11	push button	Automatic	selected,focusable,selectable					756,568,140x33
+11	push button	Compact	focusable,selectable					896,568,140x33
+10	grouping		focusable,selectable					349,618,711x78
+11	push button	Open books in a new tab For a normal open, a book that is already open opens in its existi...	focusable,selectable					349,618,711x78
+10	grouping	Tab strip position Tabs appear in the title bar strip	focusable,selectable					349,697,711x55
+11	push button	Top	selected,focusable,selectable					828,713,104x33
+11	push button	Side	focusable,selectable					932,713,104x33
+10	grouping		focusable,selectable					349,763,711x64
+11	push button	Hide the toolbar in full screen The toolbar appears when the mouse is at the top of the sc...	focusable,selectable					349,763,711x64
+10	grouping	PDF view	focusable,selectable					365,851,71x24
+10	grouping		focusable,selectable					349,887,711x64
+11	push button	Sefer view for PDFs All PDF seforim will open in the regular view	focusable,selectable					349,887,711x64
+10	grouping	Side Panels	focusable,selectable					365,975,87x24
+5	grouping	Switch workspace (CTRL + K)	focusable,selectable					112,44,131x33
+6	push button	⁨שולחן עבודה 1⁩	focusable,selectable					112,44,131x33
+5	push button	Show bookmarks (CTRL + SHIFT + B)	focusable,selectable					80,44,32x33
+5	push button	Show history (CTRL + H)	focusable,selectable					48,44,32x33
+3	text		focusable,selectable					1068,41,8x8
+3	text		focusable,selectable					56,41,1012x8
+3	text		focusable,selectable					48,41,8x8
+# nodes=66
