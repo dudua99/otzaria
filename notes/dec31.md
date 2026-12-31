@@ -130,3 +130,16 @@ Proof per file: list of all declarations before = after, public imports unchange
 
 ## speed31 (31.12 12:40Z)
 Speed, one branch, one commit per change, rules = notes/round29.md perf29 rules. Look first at PR #8599 and at all LOADS.tsv / NEXT.md so nothing is done twice. This round: what the app does while the user only READS (scroll, next page, change of the visible line) in a text book with 3 commentators, in the PDF viewer and in the tzurat hadaf page. Count DB reads, rebuilds and timers per scroll step, name who uses each result, remove what nobody uses. Weak PC = one core. Every number before / after, same scenario, 3 runs.
+
+## NO MORE ACCESSIBILITY (31.12 13:40Z)
+Y-PLONI on #8597: "I demand to stop with the accessibility PRs". No new ones, no more pushes to #8576 #8583 #8595 #8596 #8597 #8598 #8601 #8602 #8603. A maintainer's question on them is answered by the main session.
+
+## note8605s (31.12 13:40Z)
+Branch fix/daf-note-hover-8605 @ bb4abae50 is READY (prbody/note8605-qa). Missing: real before / after screenshots, described in the REAL SHOTS NEEDED comment of its BODY.md. Library v44 has no fixed_page_* tables, so use the public pre-release v45-20261229144852 of Otzaria/SeforimLibrary (check the size and the free disk first; delete it at the end; never upload it anywhere).
+Berakhot 2a in the fixed page shape, Hebrew UI, light theme, a personal note anchored on a few words of the first mishna, one note over two lines. Shots: mouse outside; mouse on the note after ~1 s; dev next to branch. Push to qa-shots/8605-real as in QA.md, put the links into BODY.md, remove the comment, keep the rest of the body.
+If the page shape still does not open: say exactly why in VERDICT.md, do not fake it.
+
+## daf8608 (31.12 13:40Z)
+#8608 (0.9.99+99900, library 45, Windows 11): in the new fixed page shape (lib/tzurat_hadaf), after choosing the book view (two pages), turning the FIRST page jumps. Book: Shemot. Needs library v45 (see note8605s).
+First look at PR #8577 (open): does it already fix this, or change the same code (#8571, #8572)? If it fixes it: verdict "COVERED BY 8577" with the test that proves it, no branch. If it touches the same lines: build on it only as a test branch and say WAIT 8577.
+Otherwise reproduce in a widget test: single first page -> spread: dx, scale and vertical offset before / during / after the page turn, in both directions, with fit width / fit page / custom zoom. Find the cause (_applyFit / constrain), smallest fix, permanent test, real shots. Fixes #8608.
