@@ -15,3 +15,4 @@ done so far: search_scope_menu 1405->681 (summary, layout, part content, part vi
 running: fork CI Flutter Tests 53056296973 (branch) and 53056315040 (tmp/split36-dev = dev b9993cfda); flutter analyze; ui_lint
 next: related tests locally, merge-tree vs 73 open PRs, Xvfb start, TABLE/VERDICT/BODY; delete tmp/split36-dev at the end
 heartbeat: 2026-12-31T23:41:16Z — analyze whole project clean, ui_lint 0 new, baseline unchanged, merge-tree 0 new conflicts (73 PRs + 30 our branches). running: local related tests (test/pdf_book + test/search scope/dialog), linux debug build for Xvfb smoke (/tmp/s36/build.sh), fork CI 53056296973 / 53056315040
+heartbeat: 2026-12-31T23:52:36Z — linux debug build OK, Xvfb start 70s no FLUTTER ERROR (no library). CI branch: Analyze+Build(Linux) success, shards running. local related tests branch running (-j2), dev worktree /home/user/s36base ready. TABLE.tsv drafted in /tmp/s36/out
