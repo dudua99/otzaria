@@ -1,0 +1,20 @@
+--- /tmp/w/pdfrx_pdfium.dart.orig	2026-12-31 15:18:03.819068253 +0000
++++ /root/.pub-cache/hosted/pub.dev/pdfrx_engine-0.10.9/lib/src/native/pdfrx_pdfium.dart	2026-12-31 15:18:08.956365407 +0000
+@@ -2123,6 +2123,8 @@
+       );
+     }
+     final ct = cancellationToken as PdfPageRenderCancellationTokenPdfium?;
++    // ignore: avoid_print
++    print('[PDF32R] render p=$pageNumber w=${width ?? fullWidth?.toInt()} h=${height ?? fullHeight?.toInt()} fw=${fullWidth?.toInt()} prio=$priority');
+ 
+     fullWidth ??= this.width;
+     fullHeight ??= this.height;
+@@ -2229,6 +2231,8 @@
+     T Function(PdfPageRawText raw) transform, {
+     PdfPageRenderCancellationToken? cancellationToken,
+   }) async {
++    // ignore: avoid_print
++    print('[PDF32R] text p=$pageNumber');
+     if (document.isDisposed || !isLoaded) return null;
+     if (cancellationToken != null && cancellationToken is! PdfPageRenderCancellationTokenPdfium) {
+       throw ArgumentError(
