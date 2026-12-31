@@ -904,3 +904,7 @@ CLAIM T1 29.12 09:45Z (dev 1305517a6): test/text_book/bloc/links_load_coalescing
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12 07:55Z: taking over T1's 29.12 09:45Z claim (no result for 2 days): test/text_book/bloc/links_load_coalescing_test.dart test/text_book/toc_filter_test.dart test/text_book/view/toc_navigator_amud_search_test.dart — auditing now on dev aa70ad07f.
+test/text_book/bloc/links_load_coalescing_test.dart | kept | T3 31.12 diff read on dev aa70ad07f (#8381: +3 blocTests — config load after same window = no refetch, other commentators = refetch, retry after failure; distinct inputs, exact call lists)
+test/text_book/toc_filter_test.dart | kept | T3 31.12 diff read (issue #8327 group, 5 cases: literal comma, heading/sub-heading table, direct sub-heading wins, middle level skip, no-comma unchanged)
+test/text_book/view/toc_navigator_amud_search_test.dart | kept | T3 31.12 diff read (issue #8327 Enter opens the verse; helper gained `headings`)
+T3 31.12: no commits (kept). Green on dev aa70ad07f.
