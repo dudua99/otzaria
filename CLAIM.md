@@ -13,3 +13,4 @@ heartbeat: 2026-12-31T08:12:27Z
 - with _plainTerms deduped by a Set (local engine copy): 20k 392ms, 50k 1.1s -> root = _plainTerms List.contains in otzaria_search otzaria_text.dart (engine repo Otzaria/SeforimSearchEngine); the app sets maxExpandedTerms=_maxForms=50000 (seforim_search_engine_operations.dart:186) so one fuzzy word can bring tens of thousands of terms
 - running: real index build of library v41 (/root/lib41/seforim.db -> /root/idx41) + term counts for 4 six-word fuzzy queries: test/tmp_h/real_terms_test.dart (flutter test, log /root/build.log)
 next: read counts + longest main stall; fix (engine dedupe -> NEEDS LIBRARY MERGE, or app-side) + test
+heartbeat: 2026-12-31T08:27:29Z (loop)
