@@ -9,3 +9,4 @@ wip: wip/fix-idle32 73d23fb (harness: measure/run_idle2.sh, make_session2.py, NO
 done so far: env ready (WPE, lib v44 verified), plain profile build of dev 7c7efc06c OK
 running: instrumented build (/root/winstr), then scenarios book/pdf/search/two (launch:60,idle:300,hidden:300) on both builds
 next: measure, push results/*.json to wip
+heartbeat: 2026-12-31T16:57:27Z measuring (/root/measure/all.sh, ~70 min, re-run: measure/run_idle2.sh per scenario). Note: set_pref must run with HOME=/root, else auto-index runs during idle (first attempt invalid: 169% CPU from indexing).
