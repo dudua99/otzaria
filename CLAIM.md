@@ -17,3 +17,5 @@ heartbeat: 2026-12-31T15:14:30Z (loop)
 heartbeat: 2026-12-31T15:29:32Z (loop)
 takeover: 2026-12-31T17:32:19Z from 7596b33 by worker 00-B (no heartbeat since 15:29Z)
 next: fetch wip/fix-speeddaf31 + perf/daf-3112, set up v45 + probe, continue from 'next' above
+progress 2026-12-31T17:33:14Z: v45 fetch running (/root/fetch45.sh), probe overlay (action-probe f1509e686 + quiet.patch + measure_counters.patch + daf_test) applied in /root/app (branch 97e9b0d10) and /root/appdev (aa70ad07f); profile builds running. Machine differs (2.3GHz) -> dev re-measured here.
+next: tests test/tzurat_hadaf branch vs base; then runs: --only 'open בראשית fixed page,turn 20 pages' normal+weak x3 dev and branch (--no-build)
