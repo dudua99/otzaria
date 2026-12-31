@@ -5,3 +5,7 @@ instructions: QA.md + notes/dec31.md section lib8642
 wip: wip/qa-lib8642 (none yet)
 done so far: -
 next: setup SeforimLibrary checkout, build, rerun tests base vs branch
+heartbeat: 2026-12-31T22:00:06Z
+wip: none (QA, no code yet)
+done so far: diff read (2 files, retitleRetainedHeading); ForDbTitleGate / scripts/qa/common.py split checks use heRef+title+line ids only (unaffected); local build needs JDK25 (apt openjdk-25-jdk-headless) and removing android plugin/compose runtime locally (dl.google.com blocked); Maven Central 429s -> retry loop
+next: SefariaPeriMegadimSplitTest base(a6d85ff) vs branch, full :sefariasqlite:jvmTest, hardening review of tocText insert
