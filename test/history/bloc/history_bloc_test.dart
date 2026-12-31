@@ -28,6 +28,12 @@ class _BlockingHistoryRepository extends HistoryRepository {
   /// שהופך שתי כתיבות רצופות לצטברות במקום לדרוס.
   List<Bookmark> stored = [];
 
+  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
+  @override
+  Future<List<Bookmark>> mutateInWorker(
+    List<Bookmark> Function(List<Bookmark> current) apply,
+  ) => mutate(apply);
+
   @override
   Future<List<Bookmark>> mutate(
     List<Bookmark> Function(List<Bookmark> current) apply,
@@ -50,6 +56,12 @@ class _MemoryHistoryRepository extends HistoryRepository {
 
   @override
   Future<List<Bookmark>> load() async => stored;
+
+  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
+  @override
+  Future<List<Bookmark>> mutateInWorker(
+    List<Bookmark> Function(List<Bookmark> current) apply,
+  ) => mutate(apply);
 
   @override
   Future<List<Bookmark>> mutate(
