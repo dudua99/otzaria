@@ -415,3 +415,7 @@ test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T3 31.12 diff =
 test/widgets/progressive_scrolling_test.dart | kept | T3 31.12 diff read (issue #8401 +2)
 test/widgets/smart_text/book_background_selection_visible_test.dart | kept | T3 31.12 read fully (new, #8484)
 T3 31.12: no commits (all kept). Goldens changed on dev not opened (rule). test/windows/ui_wait_chain_test.cpp (C++, no area) not audited.
+
+## T2 31.12 (helping) — upstream/dev aa70ad07f: test files on dev in no ledger
+test/widgets/smart_text/smart_text_highlight_display_additions_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/widgets/smart_text/smart_text_highlight_whitespace_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
