@@ -14,12 +14,15 @@ Future<void> main(List<String> a) async {
   final clean = a.length > 4 && a[4] == 'clean';
   SeforimNative.load(native);
   const opts = IndexOptions(positions: true, keepMarks: true, textParts: true);
-  final lib = SeforimIndex.create('$root/library', opts);
-  final w = lib.openWriter(heapBytes: 30000000, threads: 1);
-  w.add(const LineDocument(lineId: 5, position: 0, bookId: 1, text: 'alpha beta'));
-  w.commit();
-  w.close();
-  lib.close();
+  if (!Directory('$root/library').existsSync()) {
+    final lib = SeforimIndex.create('$root/library', opts);
+    final w = lib.openWriter(heapBytes: 30000000, threads: 1);
+    w.add(const LineDocument(lineId: 5, position: 0, bookId: 1, text: 'alpha beta'));
+    w.commit();
+    w.close();
+    lib.close();
+  }
+  final stampBase = int.tryParse(Platform.environment['STAMP'] ?? '') ?? 0;
   final worker = await SearchWorker.spawn('$root/library', nativePath: native);
   final dir = '$root/user';
   final flushMb = int.tryParse(Platform.environment['FLUSH_MB'] ?? '') ?? 4;
@@ -33,7 +36,7 @@ Future<void> main(List<String> a) async {
   }
   for (var r = 1; r <= rounds; r++) {
     final sw = Stopwatch()..start();
-    var (user, _) = await UserIndex.open(worker, dir, create: true, library: opts);
+    var (user, _) = await UserIndex.open(worker, dir, create: !Directory(dir).existsSync(), library: opts);
     var pending = <(String, String, List<UserDocumentLine>, bool)>[];
     var bytes = 0;
     Future<void> flush() async {
@@ -48,7 +51,7 @@ Future<void> main(List<String> a) async {
       final ps = (v['pages'] as List).cast<String>();
       final pages = [for (var i = 0; i < ps.length; i++) PdfPageText(i, ps[i], reference: '$title, עמוד ${i + 1}')];
       // a new stamp each round: the app replaces a changed file
-      final doc = UserDocuments.fromPdfPages(v['path'] as String, 'otz1;m=$r;s=2;t=3', pages);
+      final doc = UserDocuments.fromPdfPages(v['path'] as String, 'otz1;m=${stampBase + r};s=2;t=3', pages);
       pending.add((doc.key, doc.stamp, doc.lines, true));
       bytes += ps.fold(0, (s, p) => s + utf8.encode(p).length);
       if (bytes >= flushMb << 20) await flush();
@@ -66,6 +69,6 @@ Future<void> main(List<String> a) async {
     stdout.writeln('ROUND $r ${sw.elapsed.inSeconds}s ${state(dir)}');
   }
   await worker.close();
-  await Future<void>.delayed(const Duration(seconds: 30));
+  await Future<void>.delayed(Duration(seconds: int.tryParse(Platform.environment['FINAL_WAIT'] ?? '') ?? 30));
   stdout.writeln('FINAL ${state(dir)}');
 }

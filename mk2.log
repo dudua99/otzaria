@@ -1,0 +1,12 @@
+P1 ROUND 1 11s bytes=113497144 files=22 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P1 FINAL bytes=113497144 files=22 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P2 ROUND 1 11s bytes=159435803 files=26 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P2 FINAL bytes=168069575 files=26 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P3 ROUND 1 12s bytes=207482015 files=32 live_segments=1 orphan_files=14 orphan_segments=3 orphan_bytes=109339158
+P3 FINAL bytes=211864498 files=32 live_segments=1 orphan_files=14 orphan_segments=3 orphan_bytes=109339158
+P4 ROUND 1 12s bytes=255694811 files=38 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P4 FINAL bytes=255694811 files=38 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P5 ROUND 1 11s bytes=304844385 files=42 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P5 FINAL bytes=310244840 files=42 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P6 ROUND 1 12s bytes=327496828 files=47 live_segments=1 orphan_files=30 orphan_segments=7 orphan_bytes=251521138
+P6 FINAL bytes=354088048 files=48 live_segments=1 orphan_files=30 orphan_segments=7 orphan_bytes=251521138

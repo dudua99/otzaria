@@ -3,6 +3,7 @@
 // query: lines + 20 query counts.
 import 'dart:io';
 import 'package:otzaria_search/otzaria_search.dart';
+import 'package:otzaria_search/seforim_db.dart';
 import 'common.dart';
 
 const queries = ['אמר', 'רבי', 'שבת', 'תורה', 'ישראל', 'משה', 'הלכה', 'מצוה', 'ברכה', 'קדוש',
