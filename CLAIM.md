@@ -12,3 +12,4 @@ update: 0.000000Tupdate: 2026-12-31T20:50:50Z
 done so far: branch tests 806 pass 8 skip 0 fail; merge-tree vs dev f7585107a clean; diff vs #8620 = only +import app_tokens (#8606 dropped theme_exports import); analyze lib/tzurat_hadaf clean
 running: base tests; linux debug build in /home/user/shots (integration_test/shots_8606_test.dart, local only); library v45 unpack
 next: full analyze, run shots (Xvfb), push qa-shots/8605-on8606, BODY/VERDICT
+done: prbody/hover8606-qa 02161845c (shots qa-shots/8605-on8606 dd74ad670) 2026-12-31T20:59:39Z
