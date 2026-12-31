@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:isolate';
 
 import 'package:otzaria/search/models/search_engine_types.dart';
@@ -23,6 +24,7 @@ import 'package:otzaria/tabs/models/reading_tab_history.dart';
 import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/tabs/models/semantic_search_tab.dart';
 import 'package:otzaria/tabs/models/tab.dart';
+import 'package:otzaria/utils/file/hive_utils.dart';
 
 /// חיווי קצר להגדרות החיפוש הכלליות שאינן ברירת מחדל, לתצוגה בפריט
 /// ההיסטוריה (מצב, מרחק, טווח, סדר, התאמת מילים, איחוד תוצאות, רגקס). ערכי
@@ -301,10 +303,18 @@ class HistoryBloc extends Bloc<HistoryEvent, HistoryState> {
     );
   }
 
+  /// כל ההיסטוריה מפוענחת ונכתבת ב-isolate הכותב, ולא ב-isolate של הממשק.
   Future<List<Bookmark>> _updateAndSaveHistory(List<Bookmark> snapshots) =>
-      _repository.mutateHistory(
-        (current) => _withSnapshots(current, snapshots),
-      );
+      _repository.mutateInWorker(_snapshotsApplier(jsonEncode(snapshots)));
+
+  // כטקסט JSON: ה-Book של טאב פתוח מצביע על עץ הקטגוריות של הספרייה.
+  static List<Bookmark> Function(List<Bookmark>) _snapshotsApplier(
+    String snapshots,
+  ) =>
+      (current) => _withSnapshots(current, [
+        for (final json in jsonDecode(snapshots) as List)
+          Bookmark.fromJson(castMap(json)),
+      ]);
 
   /// רשומות ההיסטוריה של טאב: אחת לכל חלונית בטאב מפוצל, בסדר התצוגה.
   ///
