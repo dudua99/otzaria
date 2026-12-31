@@ -91,7 +91,7 @@ Future<_Fixture> _mount(
   final notes = StubPersonalNotesBloc(const PersonalNotesState.initial());
   final settings = StubSettingsBloc(SettingsState.initial());
   final navigation = StubNavigationBloc(
-    const NavigationState(currentScreen: Screen.reading),
+    const NavigationState(currentScreen: Screen.settings),
   );
   final tab = TextBookTab(
     book: initial.book,
