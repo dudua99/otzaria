@@ -33,7 +33,7 @@ void main() {
     final db = UserStateDatabase.openAt('${dir.path}/s.db');
     final store = UserStateListStore(database: db);
     final repo = HistoryRepository(store: store);
-    await repo.overwrite([for (var i = 0; i < 5000; i++) _entry(i)]);
+    await repo.overwrite([for (var i = 0; i < int.parse(Platform.environment["N"] ?? "5000"); i++) _entry(i)]);
     final bloc = HistoryBloc(repo);
     await bloc.stream.firstWhere((s) => s is HistoryLoaded);
     final rows = <String>[];
