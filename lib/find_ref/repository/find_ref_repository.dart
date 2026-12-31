@@ -2966,40 +2966,53 @@ class FindRefRepository {
     }
     if (!plan.isPdfOutline) return const [];
 
-    final outlineFn =
-        getPdfOutlineEntries ??
-        ReferenceBooksCache.instance.getPdfOutlineEntries;
-    final outlineEntries = await _awaitCurrent(outlineFn(hit.filePath));
-    final normalizedBookTitle = _normalizeForMatch(title);
-
-    // ציטוט דף: התאמה מיקומית (מספר מול מספר, עמוד מול עמוד) — כדי ש-"ב"
-    // בודד לא ייתפס ע"י סימון צד ע"ב ("דף ג:") של כל דף ב-outline.
-    final cite = parseDafCitation(remainingTokens);
-
-    final results = <DbReferenceResult>[];
-    for (final (normChapter, origChapter, pageNumber) in outlineEntries) {
-      if (normChapter == normalizedBookTitle) continue;
-      final chapterWords = _tokenize(normChapter);
-      final matches =
-          (cite == null ? null : matchDafCitation(chapterWords, cite)) ??
-          remainingTokens.every(
-            (t) => chapterWords.any((w) => w.startsWith(t)),
-          );
-      if (!matches) continue;
-      results.add(
+    return [
+      for (final (chapter, page) in await _pdfOutlineMatches(
+        title,
+        hit.filePath,
+        remainingTokens,
+      ))
         DbReferenceResult(
           title: title,
-          reference: '$title $origChapter',
-          segment: pageNumber,
+          reference: '$title $chapter',
+          segment: page,
           isPdf: true,
           fileType: hit.fileType,
           filePath: hit.filePath,
           orderIndex: hit.orderIndex,
           tocLevel: 2,
         ),
-      );
+    ];
+  }
+
+  /// ערכי ה-outline של [filePath] שמתאימים לזנב: (שם הערך, עמוד).
+  Future<List<(String, int)>> _pdfOutlineMatches(
+    String title,
+    String filePath,
+    List<String> remainingTokens,
+  ) async {
+    final outlineFn =
+        getPdfOutlineEntries ??
+        ReferenceBooksCache.instance.getPdfOutlineEntries;
+    final outlineEntries = await _awaitCurrent(outlineFn(filePath));
+    final normalizedBookTitle = _normalizeForMatch(title);
+
+    // ציטוט דף: התאמה מיקומית (מספר מול מספר, עמוד מול עמוד) — כדי ש-"ב"
+    // בודד לא ייתפס ע"י סימון צד ע"ב ("דף ג:") של כל דף ב-outline.
+    final cite = parseDafCitation(remainingTokens);
+
+    final matches = <(String, int)>[];
+    for (final (normChapter, origChapter, pageNumber) in outlineEntries) {
+      if (normChapter == normalizedBookTitle) continue;
+      final chapterWords = _tokenize(normChapter);
+      final isMatch =
+          (cite == null ? null : matchDafCitation(chapterWords, cite)) ??
+          remainingTokens.every(
+            (t) => chapterWords.any((w) => w.startsWith(t)),
+          );
+      if (isMatch) matches.add((origChapter, pageNumber));
     }
-    return results;
+    return matches;
   }
 
   /// תוצאות ספר מהמסד: שורות מדויקות, ותוכן העניינים וה-AltToc שלו מתוך
@@ -4053,6 +4066,26 @@ class FindRefRepository {
             isPartialTocMatch: entry['partialMatch'] == true,
           ),
         );
+      }
+      // ל-PDF אישי אין תוכן עניינים במסד: הסימניות שבקובץ הן תוכן העניינים.
+      final filePath = record.filePath ?? '';
+      if (isPdf &&
+          toc.isEmpty &&
+          remainingTokens.isNotEmpty &&
+          filePath != '') {
+        for (final (chapter, page) in await _pdfOutlineMatches(
+          record.title,
+          filePath,
+          remainingTokens,
+        )) {
+          out.add(
+            result(
+              reference: '${record.title} $chapter',
+              segment: page,
+              tocLevel: 2,
+            ),
+          );
+        }
       }
       // כשכינוי אינו מציין חלק, או שהזנב הוא שם התיקייה, מציגים את הספר.
       if (toc.isEmpty &&
