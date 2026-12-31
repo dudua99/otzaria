@@ -12,3 +12,4 @@ heartbeat: 2026-12-31T13:47:37Z
 update 2026-12-31T14:02:55Z: final branch feat/workspaces-drag-handle-8467 @ 2084ecc6f (pushed to origin; 2 commits on a1a6b8b9e). Handle composed into the icon slot in ItemsListView (no CompactListRow change -> no conflict with #8428/#8407). Related tests 863/856 base (+7), analyze/ui_lint clean.
 next: real shots qa-shots/8467-grip-real (before a1a6b8b9e vs after 2084ecc6f), then prbody/grip8467-fix
 heartbeat 2026-12-31T14:07:05Z: building real app for shots (phase.sh before/after, harness integration_test/shots_grip_test.dart from prbody/drag8467-shots adapted)
+done: prbody/grip8467-fix 595a5b5be (2026-12-31T14:18:41Z); branch feat/workspaces-drag-handle-8467 @ 2084ecc6f; shots qa-shots/8467-grip-real @ 0708473e6
