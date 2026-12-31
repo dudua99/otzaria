@@ -11,3 +11,4 @@ done so far:
 - count test: base fails (Actual 8), branch passes
 next: test/search -j 1 branch (/home/user/otzaria) vs base (/tmp/w/base), logs /tmp/w/qa_branch.log /tmp/w/qa_base.log; then merge-tree vs open PRs, result prbody/speed31c-qa
 heartbeat: 2026-12-31T14:54:06Z (loop, test/search running)
+done: prbody/speed31c-qa 9184e86e2 (READY, no commits) at 2026-12-31T14:56:29Z
