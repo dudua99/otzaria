@@ -16,3 +16,9 @@ heartbeat: 2026-12-31T22:22:57Z (loop)
 heartbeat: 2026-12-31T22:37:59Z (loop)
 heartbeat: 2026-12-31T22:53:01Z (loop)
 heartbeat: 2026-12-31T23:08:04Z (loop)
+heartbeat: 2026-12-31T23:11:32Z
+done so far (2):
+- flutter analyze whole project clean; dart format 4 files clean; ui_lint --check 0 new (branch and base)
+- affected tests (1120 files) branch: +16574 ~42 -13, the 13 = root-permission tests; base run nearly done, same 13 so far (logs /root/m/aff-*.txt)
+- no PR >= 7500 touches the files except #7698 (google_calendar_repository.dart): NEW conflict with the branch; open/closed state unknown (api blocked)
+next: finish base compare, WPE SDK setup per notes/linuxshots/SHOTS.md, Xvfb smoke (/root/m/it/split34_smoke_test.dart), prbody/split34-qa
