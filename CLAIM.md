@@ -24,3 +24,4 @@ next: read Windows out branch, write BODY/VERDICT/TABLE.tsv, push prbody/engchec
 heartbeat: 2026-12-31T08:26:52Z (loop, 00-A)
 correction: the earlier note "in one process each round cleans the previous ones" was a script bug (create: true wiped the folder); not a finding.
 done: prbody/engcheck108-fix da88aaf (2026-12-31T08:41:43Z, 00-A)
+done: prbody/engcheck108-fix 019f877 (final, tmp branches listed in VERDICT)
