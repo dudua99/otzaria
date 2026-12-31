@@ -391,3 +391,6 @@ T3 31.12: no commits (all kept).
 test/reports/link_target_report_dialog_test.dart | skipped(open PR #8570) | #8079 merged 30.12, but open #8570 now edits the file — still skipped.
 Port: nothing. QA: nothing free (ta1f-g, ta12d-g claimed by T1). test/audit-ta10/ta10b/ta10c merge-tree with aa70ad07f clean; ta10 × #8588 (target_line_links_service_test) clean; ta10c × #8342 still CONFLICT (known, #8342 open). No commits. Details: claim/ta7 run line 31.12.
 T2 31.12: link_target_report_dialog_test diff cfbd210aa→aa70ad07f (+240, #8079) read: link_problem choice loop (exact payload link_problem / no proposed_target / targetLines.last 13), restored draft form, saved-report edit keeps choice, revision +1 — exact asserts, nothing to change when it frees.
+
+## RUN T2 31.12 12:47Z — upstream/dev aa70ad07f (unchanged)
+T2 31.12 13:30Z: link_target_report_dialog_test still skipped (open PR #8570). Port/QA/audit in ta10: nothing. Details: claim/ta7 run line 31.12 12:47Z. No commits.
