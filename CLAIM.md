@@ -36,3 +36,5 @@ progress 2026-12-31T13:49:50Z:
 next: collect results, push prbody/split31b-fix (BODY, VERDICT, TABLE, split_check.txt) from /tmp/out31b.
 heartbeat: 2026-12-31T13:53:24Z (loop)
 heartbeat: 2026-12-31T14:08:26Z (loop)
+
+done: prbody/split31b-fix 8a7f210 (READY, refactor/split31-b @ a6fbefbb3; tabs_bloc split parked on wip/fix-split31b-tabs because of PR #8616) 2026-12-31T14:17:08Z
