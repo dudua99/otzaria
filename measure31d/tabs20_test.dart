@@ -2,7 +2,9 @@
 // and opening costs, and what the tabs in the background still do.
 // Run: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/tabs20_test.dart ...
 import 'dart:async';
-import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
@@ -43,7 +45,7 @@ Future<List<String>> _bookTitles(ProbeContext c) async {
   return _titles = found;
 }
 
-String _pdfPath(int i) => '${Platform.environment['HOME']}/sc/book$i.pdf';
+String _pdfPath(int i) => '/root/sc/book$i.pdf';
 
 void _reader(ProbeContext c) => c.appContext.read<NavigationBloc>().add(
   const NavigateToScreen(Screen.reading),
@@ -137,9 +139,90 @@ ProbeAction _switch(String name, int slot) => ProbeAction(
     await _ensure20(c);
     _target = _indexOfSlot(c, slot);
   },
-  act: (c) async => c.tabs.add(SetCurrentTab(_target)),
+  act: (c) async {
+    _watchBlocs(c);
+    c.tabs.add(SetCurrentTab(_target));
+  },
   expect: (c) => c.tabs.state.currentTabIndex == _target ? _app : _never,
+  reset: (c) async {
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    _reportBlocs(name);
+  },
 );
+
+// State changes of every text tab's bloc during one action: which tab, and
+// what changed (visible lines, content, links, other).
+final List<StreamSubscription<TextBookState>> _subs = [];
+final Map<String, Map<String, int>> _changes = {};
+void _watchBlocs(ProbeContext c) {
+  for (final s in _subs) {
+    unawaited(s.cancel());
+  }
+  _subs.clear();
+  _changes.clear();
+  final tabs = c.tabs.state.tabs;
+  for (var i = 0; i < tabs.length; i++) {
+    final tab = tabs[i];
+    if (tab is! TextBookTab) continue;
+    final key = 'slot${_slotOf(tab)}';
+    var last = tab.bloc.state;
+    _subs.add(
+      tab.bloc.stream.listen((next) {
+        final m = _changes.putIfAbsent(key, () => {});
+        void inc(String k) => m[k] = (m[k] ?? 0) + 1;
+        inc('states');
+        if (last is TextBookLoaded && next is TextBookLoaded) {
+          final a = last as TextBookLoaded;
+          if (!identical(a.content, next.content)) inc('content');
+          if (!identical(a.linksByLine, next.linksByLine)) inc('links');
+          if (!identical(a.visibleIndices, next.visibleIndices)) {
+            inc('visible');
+          }
+          if (a.contentVersion != next.contentVersion) inc('contentVersion');
+        }
+        last = next;
+      }),
+    );
+  }
+}
+
+void _reportBlocs(String name) {
+  for (final s in _subs) {
+    unawaited(s.cancel());
+  }
+  _subs.clear();
+  probeLog('[TABS] $name blocs: $_changes');
+}
+
+// What the app does at rest for 10 s: frames, CPU, read syscalls, builds.
+// The probe's lag sampler is not running here.
+Future<void> _rest(ProbeContext c, String label) async {
+  await c.settle(timeout: const Duration(seconds: 8));
+  await Future<void>.delayed(const Duration(seconds: 3));
+  final frames = <FrameTiming>[];
+  void onT(List<FrameTiming> t) => frames.addAll(t);
+  SchedulerBinding.instance.addTimingsCallback(onT);
+  debugProfileBuildsEnabled = true;
+  FlutterTimeline.debugCollectionEnabled = true;
+  FlutterTimeline.debugReset();
+  final a = ProcSnapshot.take();
+  await Future<void>.delayed(const Duration(seconds: 10));
+  final b = ProcSnapshot.take();
+  final timings = FlutterTimeline.debugCollect();
+  FlutterTimeline.debugCollectionEnabled = false;
+  debugProfileBuildsEnabled = false;
+  SchedulerBinding.instance.removeTimingsCallback(onT);
+  final counts = <String, int>{};
+  for (final t in timings.timedBlocks) {
+    counts[t.name] = (counts[t.name] ?? 0) + 1;
+  }
+  probeLog(
+    '[REST] $label tabs=${c.tabs.state.tabs.length} frames=${frames.length} '
+    'cpu_ms=${(b.cpuMs - a.cpuMs).toStringAsFixed(0)} '
+    'syscr=${b.syscr - a.syscr} read_kb=${(b.readBytes - a.readBytes) ~/ 1024} '
+    'ctx=${b.ctxSwitches - a.ctxSwitches} builds=$counts',
+  );
+}
 
 void main() => runActionProbe([
   // text -> another text tab (slot 0 -> 7).
@@ -186,9 +269,17 @@ void main() => runActionProbe([
     },
   ),
   ProbeAction(
-    'rest 10 s with 20 tabs',
-    setup: _ensure20,
-    act: (c) => Future<void>.delayed(const Duration(seconds: 10)),
+    'rest 10 s',
+    setup: (c) async {
+      await _ensure20(c);
+      await _rest(c, '20 tabs');
+      await c.closeAllTabs();
+      await c.openBook((await _bookTitles(c)).first);
+      await _rest(c, '1 tab');
+      await c.closeAllTabs();
+      await _rest(c, '0 tabs');
+    },
+    act: (c) async => SchedulerBinding.instance.scheduleFrame(),
     expect: (c) => _app,
   ),
 ]);
