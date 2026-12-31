@@ -15,3 +15,4 @@ dev real-app numbers (1 run, /tmp only, see wip after push): per 200-line pass b
 running: AFTER measurement 3 runs (run36.sh RUNS=3), then dev 3 runs; related tests branch/dev running (/tmp/w/b36.log d36.log)
 next: TABLE.tsv, BODY, VERDICT, merge-tree vs open PRs, analyze
 heartbeat: 2026-12-31T22:04:25Z (loop)
+done: prbody/speed36-fix 7083245ca (branch perf/side-3112 @ 51377b8ee, data wip/fix-speed36 @ e19d1ae8da959ad86182e2e0e4291f41cd2f5ca3) 2026-12-31T22:16:57Z
