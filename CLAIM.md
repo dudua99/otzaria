@@ -24,3 +24,4 @@ progress 2026-12-31T15:05:05Z:
 running: same on base (/tmp/rel_base.log)
 next: base counts, rerun the 2 flaky files 3x branch+dev, write prbody/split31a-qa
 heartbeat: 2026-12-31T15:14:28Z (loop)
+done: prbody/split31a-qa 1d97be40f (READY, no new commits; fix branch head ddc7a7977) 2026-12-31T15:19:23Z
