@@ -11,3 +11,7 @@ heartbeat: 2026-12-31T08:41:54Z
 done: merge-tree vs 45 open PRs: only #8583 (ours) conflicts for a (find_ref_panel) and c (nav_side_panel), as producer said; dev unchanged aa70ad07f. Twins search: no Semantics with button:true + checked/toggled left; tools_management_panel selection rows keep a separate unnamed Checkbox node (not this bug). MSAA in CI: producer retried 6x, bridge never opened; not repeated.
 running: /tmp/qw_run.sh (branch suites) + /tmp/qw_base.sh (base suites)
 next: counts, BODY/VERDICT prbody/winsem30-qa
+heartbeat: 2026-12-31T08:44:29Z
+done: QA test commit 32de38c88 on fix/switch-row-state-screen-reader (find-ref selection-mode row: checkbox not button; fails on dev, passes on branch). analyze/format clean on a.
+running: suites (branch/base)
+next: counts, analyze b/c, ui_lint, BODY/VERDICT
