@@ -10,9 +10,9 @@ done so far (reading only):
 - Open lead from readerlinks30 VERDICT: quiet_ms empty in every sample, also on dev: the app does not go quiet 15 s after scrolling. Not checked by anyone -> good first target (timers/frames after the last scroll step).
 - tzurat hadaf (TalmudDafView) CANNOT be measured on this machine: library v44 has no fixed_page_* tables, and releases/latest of SeforimLibrary is still v44 (checked 31.12 12:45Z via the latest/download redirect); v45 is not published. Measure only text book (3 commentators) + PDF, say so in the VERDICT.
 - Linux build env recipe that worked today in ~10 min: see prbody/note8605-fix VERDICT (apt list of SHOTS.md, WPE 2.48.7, lunar libicu72/libavif15 (pool/universe/liba/libavif)/libdav1d6, libjpeg 2.1.5); library v44 parts sha256 896855774120.../dfbd9a0eb8be...
-next: all measured; weak run with ACTION_PROBE_QUIET_NO_LAG=1 running (/tmp/ap/dev-weak-nolag.tsv); then write prbody/speed31-fix (report only, no code)
+next: none (done)
 takeover: 2026-12-31T12:53:00Z from 0375fd7 by worker 00-F
-next: all measured; weak run with ACTION_PROBE_QUIET_NO_LAG=1 running (/tmp/ap/dev-weak-nolag.tsv); then write prbody/speed31-fix (report only, no code)
+next: none (done)
 heartbeat: 2026-12-31T12:57:41Z
 wip: wip/fix-speed31 55d09b763
 heartbeat: 2026-12-31T13:00:43Z
@@ -21,3 +21,4 @@ heartbeat: 2026-12-31T13:15:38Z
 heartbeat: 2026-12-31T13:23:05Z
 heartbeat: 2026-12-31T13:35:21Z
 heartbeat: 2026-12-31T13:46:12Z
+done: prbody/speed31-fix a22a26609 (REPORT ONLY, no code; wip/fix-speed31 @ ba951b98e)
