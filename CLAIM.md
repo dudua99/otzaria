@@ -410,3 +410,9 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Port: nothing. QA: the two READY results without -g-qa (ta2e, ta9f) were both claimed by T2 at 12:49Z (claim/qa-ta2e-g, claim/qa-ta9f-g) — left to T2. ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
 - No upstream PR closed since 07:00Z (search API) → no skipped file freed. 68 open PRs; 28 new since 07:00Z (#8586–#8616): 4 touch a file of a group branch — #8588 test/services/target_line_links_service_test.dart (ta10), #8600 test/search/search_panel_surface_test.dart (ta6b), #8606 test/tzurat_hadaf/talmud_daf_view_test.dart (ta7), #8616 test/navigation/tab_context_menu_test.dart (ta8c) — git merge-tree of each group branch with the PR head: clean (no conflict).
 - Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
+
+## RUN T3 31.12 16:20Z–16:35Z — nothing to do. upstream/dev aa70ad07f → 7c7efc06c (#8612 #8618).
+- The only test files changed on dev: test/plugins/services/plugin_installed_archive_prover_test.dart (new) and plugin_trust_store_test.dart (+64) — ta12, claimed by T1 31.12 15:45Z (claim/ta12; any change → test/audit-ta12e). Left to T1.
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes / dev-merge, as before); ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
+- Closed since 13:00Z: only #8612 #8618 (merged) → no skipped file freed. New open PRs #8619 #8620 #8621 #8623 #8625 #8627 (heads fetched): none touches a file of any test/audit-ta* branch.
+- Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
