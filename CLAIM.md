@@ -21,3 +21,4 @@ next: full suite on union running (log /home/user/runs/union.log); then rerun fa
 heartbeat: 2026-12-31T16:50:54Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
 heartbeat: 2026-12-31T17:05:57Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
 heartbeat: 2026-12-31T17:21:00Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
+heartbeat: 2026-12-31T17:36:03Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
