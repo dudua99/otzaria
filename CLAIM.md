@@ -48,3 +48,8 @@ wip: wip/fix-close7883e-r3 b2124df3e
 done (00-B): fix 5 = ViewWindowOpener.openWindow takes PluginTabClosures.latestSeq at call -> ViewWindowEntry.pluginClosureSeq -> WindowScopeProviders.initialPluginClosureSeq marks the new TabsBloc watermark before AddTab/ReplaceAllTabs. test/tools/plugin_tabs_torn_out_window_test.dart 4/4 (3 fail on d36463cac, the 'disabled before the move' case passes on both). Env note: flutter test needs apt libgtk-3-dev (super_native_extensions native build).
 next: clean branch fix/close-disabled-plugin-tabs-7883-v5 (test commit before each fix), suites vs dev, merge-tree, BODY
 heartbeat: 2026-12-31T07:47:53Z (loop, suites running: /tmp/suite.sh on branch and base)
+heartbeat: 2026-12-31T08:00:14Z
+done (00-B): clean branch fix/close-disabled-plugin-tabs-7883-v5 @ 7ed56bb88 (v3 2 commits + test/fix per item 1..5 + item 6). analyze clean, format clean, ui_lint no new, merge-tree 40 open PRs no new conflicts.
+found in suite: fix 2 made loadWorkspaces depend on plugin DB (workspace_metadata_test 2 fail; unreadable plugins DB would block workspaces) -> test 'unreadable plugins database' + catch in _readStoredClosures / readLatestSeqSync (commits on v5).
+running: full related suite on base (/tmp/suite_base.log) and on wip (/tmp/suite_branch.log); then rerun on v5 head.
+next: suite on v5 head, BODY (draft in session) + VERDICT -> prbody/close7883e-fix
