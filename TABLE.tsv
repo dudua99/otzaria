@@ -1,0 +1,8 @@
+setup	query	first_result_ms	counts_ms	ui_stall_ms	ours_ms	note
+library only 15500x300 (4.65M lines)	1 word, 139k-1.4M hits	8.5-16 (first of process 104)	66-507	3.8-8 (first 43)	facets 6-19, byPath 2.5-9 (cached in bloc)	run-15500x300.txt
+library only 15500x300	2 words + grammatical prefixes/suffixes, 757-10k hits	11-16	50-150	3.8-8	facets 0.4-8	run-15500x300.txt
+library 15500x100 + 7319 user PDF docs x10 pages (9 segments)	1 word	52-180	173-756	29-82	facets 17-31, byPath 4-20	run-15500x100-user7319x10.txt
+library 15500x100 + 7319 user PDF docs	2 words + grammar, 613-8017 hits	59-139	182-295	24-41	facets 0.6-7	same
+library 2000x100 + 3938 PDF + 3200 text docs, 24 segments	2 words + grammar	103-189	239-345	15-36	UserHeadings._load 55-95 per search (userLineTexts first call)	run-instr-pdf3938-text3200-24seg.log
+same, user index merged to 1 segment	2 words + grammar	121-170	209-365	24-36	same 53-70	run-instr-merged-1seg.log: segments are not the cause
+idle engine, 3938 PDF docs	userLineTexts 50 first lines	-	-	-	1.6-4.8 (busy search: 3.6-5)	run-idle-busy-userLineTexts.log
