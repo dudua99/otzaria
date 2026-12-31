@@ -8,3 +8,4 @@ done so far:
 - env: flutter 3.50.1, WPE+lunar libs, v44 DB sha ok
 next: first debug build + app indexing (index test), then shots before/after
 heartbeat: 2026-12-31T10:18:50Z
+heartbeat: 2026-12-31T10:33:52Z (loop)
