@@ -16,3 +16,4 @@ running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_
 next: push scenario+instrumentation to wip/fix-speed35, analyze log: phases + db requests between act and finish
 heartbeat: 2026-12-31T21:15:28Z (loop)
 heartbeat: 2026-12-31T21:30:32Z (loop)
+heartbeat: 2026-12-31T21:45:34Z (loop)
