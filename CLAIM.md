@@ -13,3 +13,5 @@ done so far:
 next: related suites branch vs 2084ecc6f, analyze/format/ui_lint, merge-tree, real shots (notes/linuxshots/SHOTS.md) -> qa-shots/8467-grip-real2, prbody
 
 heartbeat 2026-12-31T16:35:41Z: running related suites (branch + base 2084ecc6f, /tmp logs) and real-app BEFORE shots build (integration_test/shots_8467b_test.dart from prbody/drag8467-shots harness, adapted; kept in prbody when done)
+
+heartbeat 2026-12-31T16:50:46Z: suites done (branch 625/0, base 618/0), flutter analyze clean, ui_lint 0 new, merge-tree clean vs dev + 73 open PRs. Shots: final before/after runs in progress (/tmp/w/both.sh). next: push qa-shots/8467-grip-real2 + prbody/grip8467b-fix
