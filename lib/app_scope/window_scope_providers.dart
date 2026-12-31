@@ -49,6 +49,7 @@ class WindowScopeProviders extends StatelessWidget {
     super.key,
     required this.historyRepository,
     this.initialTab,
+    this.initialPluginClosureSeq,
     this.takeInitialGroup,
     this.onInitialGroupApplied,
     this.tabsSession,
@@ -61,6 +62,9 @@ class WindowScopeProviders extends StatelessWidget {
 
   /// כרטיסיה שהחלון נפתח איתה; נוספת פעם אחת, ביצירת `TabsBloc`.
   final OpenedTab? initialTab;
+
+  /// עד איזו רשומה ביומן סגירות התוספים [initialTab] והקבוצה נקיות (#7883).
+  final int? initialPluginClosureSeq;
 
   /// מסירת הבעלות על קבוצת הכרטיסיות ל־[TabsBloc] עם יצירתו.
   final List<OpenedTab> Function()? takeInitialGroup;
@@ -135,6 +139,11 @@ class WindowScopeProviders extends StatelessWidget {
               );
               final tab = initialTab;
               final group = takeInitialGroup?.call() ?? const <OpenedTab>[];
+              // ה-PluginTabClosureWatcher של החלון סוגר מה שנרשם מאז ההעתקה.
+              if (initialPluginClosureSeq case final seq?
+                  when tab != null || group.isNotEmpty) {
+                bloc.markPluginClosuresSeen(seq);
+              }
               if (group.isEmpty) {
                 bloc.add(LoadTabs());
                 if (tab != null) bloc.add(AddTab(tab));
@@ -204,6 +213,8 @@ class WindowScopeProviders extends StatelessWidget {
                 windowKeys: windowKeys,
                 isOpenInOtherWindow: (id) => InProcessTabDrops.current
                     .isWorkspaceOpenElsewhere(windowId, id),
+                // צילום של הכרטיסיות נושא את ה-seq שעד אליו הן נקיות (#7883).
+                readPluginClosureSeq: () => tabsBloc.pluginClosureSeq,
                 repository: WorkspaceRepository(
                   slot: session == null ? null : () => session.slot,
                 ),

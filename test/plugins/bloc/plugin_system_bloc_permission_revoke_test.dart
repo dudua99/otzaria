@@ -19,11 +19,18 @@ import 'package:otzaria/plugins/services/plugin_correction_session_service.dart'
 import 'package:otzaria/plugins/services/plugin_lazy_activation_service.dart';
 import 'package:otzaria/plugins/services/plugin_shortcut_registry.dart';
 import 'package:otzaria/plugins/services/plugin_toolbar_registry.dart';
+import 'package:otzaria/plugins/services/plugin_tab_closures.dart';
 import 'package:otzaria/plugins/declarative/models/declarative_program.dart';
 import 'package:otzaria/plugins/declarative/services/declarative_plugin_host_service.dart';
 import 'package:otzaria/models/books.dart';
 
+import '../../test_helpers/plugin_usage_harness.dart' show usagePlugin;
+
 class _FakeRepo implements PluginRegistryRepository {
+  @override
+  Future<InstalledPlugin?> getPlugin(String id) async =>
+      usagePlugin(id, sourceType: 'development');
+
   @override
   Future<void> setPermission(String id, String perm, bool granted) async {}
 
@@ -43,8 +50,17 @@ class _FakeRepo implements PluginRegistryRepository {
   @override
   Future<List<InstalledPlugin>> getDevelopmentPlugins() async => [];
 
+  /// ניתוק שביקש רישום ביומן; במסד הרישום באותה טרנזקציה (#7883).
+  final detachedWithClosure = <String>[];
+
   @override
-  Future<void> detachDevelopmentPlugin(String id) async {}
+  Future<void> detachDevelopmentPlugin(
+    String id, {
+    bool reloadPluginList = true,
+    bool recordTabClosure = false,
+  }) async {
+    if (recordTabClosure) detachedWithClosure.add(id);
+  }
 
   @override
   dynamic noSuchMethod(Invocation i) => super.noSuchMethod(i);
@@ -257,7 +273,10 @@ void main() {
 
     test('ניתוק תוסף פיתוח מסיים את הסשן שלו', () async {
       await beginFor('p1', 'tab-1');
-      final bloc = PluginSystemBloc(repository: _FakeRepo());
+      final closures = PluginTabClosures.memory();
+      addTearDown(closures.dispose);
+      final repo = _FakeRepo();
+      final bloc = PluginSystemBloc(repository: repo, tabClosures: closures);
       addTearDown(bloc.close);
 
       bloc.add(const DetachDevelopmentPluginRequested('p1'));
@@ -269,6 +288,7 @@ void main() {
         isFalse,
       );
       expect(events.single.$2['reason'], 'plugin_unavailable');
+      expect(repo.detachedWithClosure, ['p1']);
     });
 
     test('שלילת הרשאה אחרת משאירה את הסשן', () async {

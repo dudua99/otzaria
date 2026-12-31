@@ -50,6 +50,14 @@ class WindowTabsSession {
   /// מקצה לעץ החדש דור שמירה; אירועי העץ הקודם אינם שומרים עוד.
   int beginRuntime() => ++_generation;
 
+  /// סימן המים של יומן סגירות התוספים לשמירה עם הכרטיסיות
+  /// ([WindowSession.pluginClosureSeq]); `TabsBloc` מחבר אותו לשלו.
+  int? Function()? readPluginClosureSeq;
+
+  /// סימן המים של הסשן ש-[TabsRepository.loadTabs] האחרון קרא; null — לא ידוע.
+  int? get restoredPluginClosureSeq => _restoredPluginClosureSeq;
+  int? _restoredPluginClosureSeq;
+
   /// האינדקס הפעיל שממתין לכתיבה, והמשבצת שאליה.
   Timer? _indexTimer;
   int? _pendingIndex;
@@ -229,11 +237,13 @@ class TabsRepository {
   /// ⚠️ סינכרוני — נקרא מבנאי של bloc. מחייב שהמסד כבר נפתח באתחול.
   List<OpenedTab> loadTabs({bool newRuntime = false}) {
     _restoredCurrentIndex = null;
+    window._restoredPluginClosureSeq = null;
     final slot = _sessionSlot;
     if (slot == null) return const [];
     try {
       final session = _store.loadOpened(slot);
       if (session == null) return const [];
+      window._restoredPluginClosureSeq = session.pluginClosureSeq;
       final tabs = <OpenedTab>[];
       final indexByOriginal = <int, int>{};
       final rawTabs = _decodeTabs(session.tabsJson);
@@ -300,6 +310,7 @@ class TabsRepository {
       slot,
       tabsJson: jsonEncode(tabs.map((tab) => tab.toJson()).toList()),
       currentIndex: persistedCurrentIndex,
+      pluginClosureSeq: window.readPluginClosureSeq?.call(),
     );
   }
 

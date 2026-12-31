@@ -43,8 +43,15 @@ class _FakeRepo implements PluginRegistryRepository {
   final choices = <(String, bool)>[];
 
   @override
-  Future<void> saveEnabledChoice(String pluginId, bool enabled) async =>
-      choices.add((pluginId, enabled));
+  Future<bool> saveEnabledChoice(
+    String pluginId,
+    bool enabled, {
+    bool reloadPluginList = true,
+    bool recordTabClosure = false,
+  }) async {
+    choices.add((pluginId, enabled));
+    return true;
+  }
 
   @override
   Future<List<InstalledPlugin>> getAllPlugins() async => [_plugin()];

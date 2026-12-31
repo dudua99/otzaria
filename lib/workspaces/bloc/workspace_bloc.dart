@@ -41,8 +41,30 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
     return tabs.map(OpenedTab.from).toList(growable: false);
   }
 
+  /// עד איזו רשומה ביומן סגירות התוספים הכרטיסיות החיות של החלון נקיות
+  /// (`TabsBloc.pluginClosureSeq`, #7883); null — לא ידוע.
+  final int? Function()? readPluginClosureSeq;
+
+  /// ה-seq של צילום שהוקפא כשהאירוע נשלח — ראו [add].
+  final Expando<int> _snapshotSeqs = Expando('workspace snapshot seq');
+
+  /// ה-seq של כרטיסיות שנקראות מהחלון עכשיו.
+  int? _liveClosureSeq() =>
+      readPluginClosureSeq?.call() ?? _repository.currentClosureSeq;
+
+  /// ה-seq של הצילום שב-[event]: מרגע השליחה, ולא מרגע הטיפול — כתיבה שממתינה
+  /// בתור מאחורי השבתה נגזמת לפיה במאגר ([WorkspaceRepository.mutateWorkspaces]).
+  int? _snapshotSeq(WorkspaceEvent event) =>
+      _snapshotSeqs[event] ?? _liveClosureSeq();
+
   @override
   void add(WorkspaceEvent event) {
+    if (event is UpdateCurrentWorkspaceTabs ||
+        event is SetWorkspacePinned ||
+        event is AddWorkspace) {
+      // הצילום נלקח בבניית האירוע, באותו צעד סינכרוני.
+      if (_liveClosureSeq() case final seq?) _snapshotSeqs[event] = seq;
+    }
     final changesTabs =
         event is SwitchToWorkspace || event is MoveTabsToWorkspace;
     if (!changesTabs || isClosed) {
@@ -81,6 +103,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
     required this._repository,
     this.onWorkspaceTabsChanged,
     this.isOpenInOtherWindow,
+    this.readPluginClosureSeq,
     WorkspaceDeleteCleanup? deleteCleanup,
     AppWindowKeys? windowKeys,
   }) : _deleteCleanup = deleteCleanup ?? WorkspaceDeleteCleanup(),
@@ -143,7 +166,12 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
   ) async {
     emit(state.copyWith(isLoading: true, clearError: true));
     try {
-      final (workspaces, activeId) = await _repository.loadWorkspaces();
+      var (workspaces, activeId) = await _repository.loadWorkspaces();
+      if (_repository.hasUnappliedClosures) {
+        // טעינה מוצלחת שמצאה שולחן שעוד מכיל כרטיסייה של תוסף שהמשתמש השבית
+        // או הסיר: הגיזום נשמר (#7883). רק אז נכתב משהו — לא בכל טעינה.
+        workspaces = await _repository.mutateWorkspaces((current) => current);
+      }
 
       List<Workspace> finalWorkspaces = List.from(workspaces);
       String? finalActiveId = activeId;
@@ -206,6 +234,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
         name: event.name,
         tabs: _cloneTabs(event.tabs),
         activeTabIndex: event.currentTabIndex,
+        pluginClosureSeq: _snapshotSeq(event),
       );
 
       final saved = await _repository.mutateWorkspaces(
@@ -324,6 +353,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
       emit(state.copyWith(clearError: true));
       final currentId = event.sourceWorkspaceId;
       final currentTabs = event.readCurrentTabs();
+      final snapshotSeq = _liveClosureSeq();
       final snapshotTabs = _cloneTabs(currentTabs.tabs);
       sourceTabs = snapshotTabs;
       List<Workspace> stash(List<Workspace> current) {
@@ -341,6 +371,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
               tabs: snapshotTabs,
               activeTabIndex: currentTabs.activeTabIndex,
               activePane: currentTabs.activePane,
+              pluginClosureSeq: snapshotSeq,
             ),
           ];
         }
@@ -351,6 +382,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
               tabs: snapshotTabs,
               activeTabIndex: currentTabs.activeTabIndex,
               activePane: currentTabs.activePane,
+              pluginClosureSeq: snapshotSeq,
             );
           }
           return w;
@@ -363,9 +395,15 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
       //
       // ⚠️ `firstWhereOrNull`: השולחן יכול להיעלם בין בניית התפריט
       // לבחירה, אם חלון אחר מחק אותו. `firstWhere` זרק `StateError`.
-      final targetWorkspace = saved.firstWhereOrNull(
+      // ⚠️ גזום לפי היומן כפי שהוא **עכשיו**, באותו צעד סינכרוני שבו
+      // ReplaceAllTabs נשלח: השבתה שנרשמה אחרי הכתיבה כבר שלחה גיזום לחלון,
+      // והיא חלה גם על הכרטיסיות שייטענו כאן (#7883).
+      final savedTarget = saved.firstWhereOrNull(
         (w) => w.id == event.targetWorkspaceId,
       );
+      final targetWorkspace = savedTarget == null
+          ? null
+          : _repository.applyClosures(savedTarget);
       if (targetWorkspace == null) {
         UiSnack.showError(
           LibraryMessages.workspaceNoLongerExists,
@@ -489,6 +527,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
               tabs: event.restoreTabs(),
               activeTabIndex: event.activeTabIndex,
               activePane: event.activePane,
+              pluginClosureSeq: _snapshotSeq(event),
             );
           }
           return w;
@@ -502,6 +541,24 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
     } finally {
       event.onCompleted?.call(completed);
     }
+  }
+
+  /// השולחנות השמורים שהעותק השמור שלהם הוא מה שיחזור — לאזהרה לפני השבתת
+  /// תוסף או הסרתו (#7883). נקרא תמיד מהמאגר, ולא מה-state: אחרי כשל טעינה
+  /// ה-state ריק או ישן, וגיזום מאוחר היה מוחק כרטיסייה בלי שהוזהרו עליה.
+  /// כשל קריאה מתפשט — "לא ידוע" אינו "אין", והאזהרה מוצגת אז בכל מקרה.
+  ///
+  /// בלי השולחן הפעיל כאן או בחלון מוצג אחר כשאינו מקובע: שם הכרטיסיות החיות
+  /// קובעות, והעותק השמור מתיישן עד היציאה ממנו.
+  Future<List<Workspace>> savedWorkspaces() async {
+    final (all, savedActiveId) = await _repository.loadWorkspaces();
+    final activeId = state.activeWorkspaceId ?? savedActiveId;
+    return [
+      for (final w in all)
+        if (w.isPinned ||
+            (w.id != activeId && !(isOpenInOtherWindow?.call(w.id) ?? false)))
+          w,
+    ];
   }
 
   Future<void> _onSetWorkspacePinned(
@@ -522,6 +579,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
                   tabs: tabs,
                   activeTabIndex: event.tabIndexToSave,
                   activePane: event.activePaneToSave,
+                  pluginClosureSeq: _snapshotSeq(event),
                 );
           return snapshot.copyWith(isPinned: event.isPinned);
         }).toList(),
@@ -576,6 +634,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
       final activePane = identical(previousActive, nextActive)
           ? live.activePane
           : null;
+      final liveSeq = _liveClosureSeq();
       sourceTabs = _cloneTabs(remaining);
       movedTabs = _cloneTabs(event.tabs);
 
@@ -592,10 +651,29 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
               tabs: sourceTabs!,
               activeTabIndex: activeIndex,
               activePane: activePane,
+              pluginClosureSeq: liveSeq,
             );
           }
           if (w.id == event.targetWorkspaceId) {
-            return w.copyWith(tabs: [..._cloneTabs(w.tabs), ...movedTabs!]);
+            // שני מקורות, ולכל אחד סימן מים משלו: כל חלק נגזם לפי שלו, והיעד
+            // נקי עד הרשומה האחרונה הידועה.
+            final target = _repository.applyClosures(w);
+            final moved = _repository
+                .applyClosures(
+                  Workspace(
+                    name: '',
+                    tabs: movedTabs!,
+                    pluginClosureSeq: liveSeq,
+                  ),
+                )
+                .tabs;
+            return target
+                .copyWith(
+                  tabs: [..._cloneTabs(target.tabs), ...moved],
+                )
+                .withPluginClosureSeq(
+                  _repository.currentClosureSeq ?? target.pluginClosureSeq,
+                );
           }
           return w;
         }).toList();
