@@ -9,3 +9,6 @@ done so far: SeforimLibrary 75318fe9 cloned, old patch (2af9833) applies cleanly
 running: downloads v44 DB (/tmp/w/db) + Sefaria export 2026-12-29 (/tmp/w/sef.tar.zst)
 next: rework patch (dedupe consecutive entries like #1942, add Hafla'ah she-ba'Arakhin if same structure, 5 part rows in section_topics.tsv), tests, counts per book from export
 heartbeat: 2026-12-31T07:33:50Z
+done: Sefaria export 2026-12-29 (sha aa65fbeb) + v44 DB at /tmp/w (redownloadable). Facts: Arukh 8329 bold-big entries, 2568 consecutive repeats -> 5761 headings with #1942 dedupe; Hafla'ah ShebaArakhin (Sefaria book 5812) uses <b>headword</b>, Letter nodes 2059 bold openings, 340 consecutive repeats, skip 'נשלם…' lines and Introduction/Addenda nodes. Gradle builds with local workarounds (mirror in settings, Android off, Stable stub, JDK 25 /root/jdk25).
+next: implement rule in SefariaImportText.kt + reader (refPrefix ', Letter '), tests, real-export counts
+heartbeat: 2026-12-31T07:41:07Z
