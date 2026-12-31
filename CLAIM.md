@@ -25,3 +25,4 @@ next: merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT -> prbody/mem31-fix
 heartbeat: 2026-12-31T16:53:30Z (loop, tests running)
 heartbeat: 2026-12-31T17:08:33Z (loop, tests running)
 heartbeat: 2026-12-31T17:23:37Z (loop, tests running)
+done: prbody/mem31-fix 8c35f5c (READY, perf/memory-3112 @ 61fb40c45)
