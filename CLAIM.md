@@ -13,3 +13,4 @@ progress 2026-12-31T14:23:02Z:
 done so far: proofs 1-3 OK (split_check OK, ref counts equal, flutter analyze clean, format, ui_lint exit 0). related tests test/update test/search test/semantic_search test/indexing: branch = dev (3862 pass / 23 skip / 4 fail, same 4 root/permission failures). gpg matrix 69/69 both. merge-tree vs 70 open PRs: 0 new conflicts. Fork CI flutter_tests run 52980792641 on tmp/split31c-probe (dev baseline 52972018728 aa70ad07f all success); signing_guard dispatched.
 running: Xvfb app start harness (/tmp/claude-0/sc/run_app.sh, local only), CI run.
 next: check app log (0 FLUTTER ERROR, catalogue + operations), CI result, TABLE/BODY/VERDICT, final branch refactor/split31-c, prbody/split31c-fix
+heartbeat: 2026-12-31T14:34:54Z (loop)
