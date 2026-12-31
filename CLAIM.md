@@ -22,3 +22,8 @@ next: maybe one more free file, then proofs (split_check.py, ref counts, flutter
 
 progress 2026-12-31T13:08:16Z: running the full suite (long). branch = wip/fix-split31b3 head, dev = aa70ad07f in a worktree. Re-run: 'flutter test -j 4 --file-reporter json:<out>' on each side. Heartbeat loop active.
 heartbeat: 2026-12-31T13:23:19Z (loop)
+
+progress 2026-12-31T13:24:57Z:
+done so far: proofs 1-3 + conflicts done (split_check MISSING=14 static prefix lines only, NAMES 12->12; refcount: only +15 PluginRuntimeDispatcher, +5 TabsBloc, +6 'on' = extension headers/prefixes; flutter analyze clean; format clean; ui_lint 0 new; merge-tree vs 63 open PRs: no new conflict). Draft TABLE.tsv + BODY.md in /tmp/out31b (container only).
+running: fork Actions flutter_tests.yml run 52972015389 (branch tmp/split31b-probe = 0cb842477) and 52972018728 (dev tmp/split31b-dev = aa70ad07f); Linux WPE plugin probe run 52970742432 (proof 5). Local full suite also running.
+next: compare runs, write VERDICT, push prbody/split31b-fix + final branch refactor/split31-b.
