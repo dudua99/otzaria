@@ -685,3 +685,6 @@ T2 31.12 16:05Z: port — nothing. QA: no READY -g-fix without -g-qa (ta7 IN PRO
 
 ## RUN T2 31.12 18:47Z — upstream/dev 7c7efc06c (unchanged since 15:47Z)
 T2 31.12 19:05Z: port — nothing. QA: prbody/ta12e-g-fix (T1, READY 18:37Z) → claim qa-ta12e-g → prbody/ta12e-g-qa beb3d9783 READY (mutation :140 return null → continue reproduced: dev file 8/8 passes, branch case fails; own mutation :139 followLinks: true fails the other case; test/plugins/services 2471/0/12 → 2472/0/12; prover coverage 54 = 54). Audit: no test change on dev since last run; nothing new. ta7 blockers #8224 #3036 #8156 #8337 and ta10 blocker #8570 still open (78 open PRs, heads fetched ~19:05Z). Group branches ta6/ta6b/ta7/ta10/ta10b/ta10c: merge-tree with 7c7efc06c clean; vs open PRs touching their files all clean except ta10c × #8342 (known). prbody/ta7-g-fix stays IN PROGRESS. No commits on any group branch. No QUEUE CLOSE line.
+
+## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
+CLAIM T1 31.12 21:35Z: test/book_common/partial_book_mark_places_test.dart test/tzurat_hadaf/daf_source_coverage_resolver_test.dart — new/changed on dev since 7c7efc06c; auditing now.
