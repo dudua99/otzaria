@@ -1,0 +1,90 @@
+diff --git a/tmp/m8585/rbc.orig b/tmp/m8585/rbc.instrumented
+index 70beb3a53e..b1ccf654ed 100644
+--- a/tmp/m8585/rbc.orig
++++ b/tmp/m8585/rbc.instrumented
+@@ -151,6 +151,7 @@ class ReferenceBooksCache {
+       if (myGen != _generation) return;
+       final acronyms = AcronymsCache.instance.officialSnapshot;
+ 
++_mk('start-loop');
+       // Pre-compute normalized titles for fast matching.
+       // בונים למפה מקומית — ה-cache החי לא נוגע עד ה-swap בסוף.
+       // יציאה ל-event loop כל chunk כדי לא לחסום את ה-UI thread על
+@@ -167,12 +168,15 @@ class ReferenceBooksCache {
+         localTitleTokens[book.id] = _splitTitleTokens(normalized);
+         localMatchTitles[book.id] = bookNameMatchForm(normalized);
+         if (++processed % yieldBatch == 0) {
++          _mk('loop-batch');
+           await Future<void>.delayed(Duration.zero);
++          _mk('after-yield');
+           if (myGen != _generation) return;
+         }
+       }
+ 
+       // Duplicate FS PDFs stay in the cache so one can surface if its DB twin is hidden.
++_mk('loop-tail');
+       final dbPdfTitles = BooksCache.instance.books
+           .where((b) => b.fileType == 'pdf')
+           .map((b) => b.title)
+@@ -226,6 +230,7 @@ class ReferenceBooksCache {
+         }
+       }
+ 
++      _mk('order+pdfs');
+       // Swap אטומי — רק אם הדור עדיין שלנו.
+       if (myGen != _generation) return;
+ 
+@@ -243,7 +248,9 @@ class ReferenceBooksCache {
+       _categoryPaths.clear();
+       _eraBooks = null;
+ 
++      _mk('installTitles+clears');
+       await _official.prewarmDerivedAliases();
++      _mk('derived-aliases(after await)');
+       if (myGen != _generation) return;
+       if (!await _prewarmFuzzyVocabulary(localNormalizedTitles, myGen)) return;
+       if (myGen != _generation) return;
+@@ -462,7 +469,9 @@ class ReferenceBooksCache {
+         paths[book.id] = path;
+         _addEraBook(buckets, erasByPath, book, path);
+         if (++processed % yieldBatch == 0) {
++          _mk('loop-batch');
+           await Future<void>.delayed(Duration.zero);
++          _mk('after-yield');
+           if (myGen != _generation) return true; // ביטול.
+         }
+       }
+@@ -875,11 +884,14 @@ class ReferenceBooksCache {
+     for (var i = 0; i < entries.length; i += batch) {
+       final end = i + batch < entries.length ? i + batch : entries.length;
+       _official.collectFuzzyWords(booksByWord, entries.getRange(i, end));
++      _mk('fuzzy-collect-batch');
+       await Future<void>.delayed(Duration.zero);
++      _mk('after-yield');
+       if (myGen != _generation) return false;
+     }
+ 
+     _official.installFuzzyVocabulary(booksByWord);
++    _mk('installFuzzyVocabulary');
+     return true;
+   }
+ 
+@@ -1212,6 +1224,7 @@ class BookTitleIndex {
+     final literals = {
+       for (final id in titles.keys) id: ?_acronymsOf(id),
+     };
++    _mk('derived-aliases pre-isolate');
+     final data = await Isolate.run(
+       () => _buildDerivedAliasIndex(titles, (id) => literals[id], rules),
+     );
+@@ -2310,3 +2323,10 @@ class _QueryScan {
+     return a.title.length.compareTo(b.title.length);
+   }
+ }
++
++final _mkSw = Stopwatch()..start();
++final mkStats = <String, List<int>>{};
++void _mk(String label) {
++  (mkStats[label] ??= []).add(_mkSw.elapsedMicroseconds);
++  _mkSw.reset();
++}
