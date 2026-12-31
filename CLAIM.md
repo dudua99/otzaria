@@ -9,3 +9,4 @@ done so far:
 next: first debug build + app indexing (index test), then shots before/after
 heartbeat: 2026-12-31T10:18:50Z
 heartbeat: 2026-12-31T10:33:52Z (loop)
+heartbeat: 2026-12-31T10:48:54Z (loop)
