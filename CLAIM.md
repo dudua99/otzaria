@@ -687,3 +687,5 @@ test/attached_libraries/attached_library_rich_content_test.dart | kept | batch t
 CLAIM T1 31.12 10:46Z: full read of test/data_providers/books_cache_catalog_seed_test.dart — auditing now.
 test/data_providers/books_cache_catalog_seed_test.dart | kept | batch ta9-27 T1 31.12 full read (9: one shared book-table read with exact counters for catalog/warmUp orderings, fresh read after finished warmUp, FindRef fallback, clear invalidates seed, worker paused in external write, TOC routing)
 CLAIM T1 31.12 10:46Z: full read of test/data_providers/file_system_data_provider_test.dart — auditing now.
+test/data_providers/file_system_data_provider_test.dart | kept | batch ta9-27 T1 31.12 full read (14: metadata read sharing/refresh with exact read paths, path ownership, retry after bad JSON; HebrewBooks scan exact maps; probe concurrency peak 8, root precedence order, wait only for earlier checks)
+CLAIM T1 31.12 10:47Z: full read of test/data_providers/file_system_library_provider_test.dart — auditing now.
