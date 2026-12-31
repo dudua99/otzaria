@@ -1,0 +1,4 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/search/seforim/seforim_backend.dart	1640	1356	lib/search/seforim/book_catalog.dart	295	הקטלוג של הספרים שבאינדקס: CatalogBook (ספר אחד והתגיות שלו) ו-BookCatalog (מיפוי מזהי הספרים של המנוע לספרי האפליקציה, סדר התוצאות, ספרים מוסתרים, ספרים לפי תגית). קובץ רגיל עם ייבוא משלו; seforim_backend.dart מייצא אותו, כך שכל הקוראים הקיימים לא השתנו	5bca0b9c0
+lib/search/seforim/seforim_backend.dart	1356	1252	lib/search/seforim/seforim_user_index_store.dart	107	האינדקס של הספרים האישיים של המשתמש (_UserIndexOfBackend): עדכון המסמכים, המיזוג של המנוע וההמתנה לסיומו. קובץ part, כי הוא משתמש במשתנים הפרטיים של SeforimBackend	54689057a
+lib/update/signature/openpgp.dart	1655	1512	lib/update/signature/openpgp_armor.dart	150	פענוח ASCII armor של חתימות ומפתחות: OpenPgpArmorBlock, dearmorAll, dearmor ובדיקת CRC-24. קובץ רגיל; openpgp.dart מייצא אותו, כך שכל הקוראים הקיימים לא השתנו	cec4c071c
