@@ -9,3 +9,7 @@ next: failing semantics tests per gap on branches fix/a11y-*-a11y31
 heartbeat: 2026-12-31T07:56:03Z
 done: G2 headings: branch fix/reader-heading-semantics-a11y31 (local) test commit + fix in SmartTextWidget._withHeadingSpacing (Semantics header+headingLevel); test 10/10 after, 8 fail before. Env: apt libgtk-3-dev needed.
 next: push wip/fix-a11y31, cost measurement (nodes/frame, 20k lines), G1 siblings expanded (ExpandingChevron), G3 search card open action
+heartbeat: 2026-12-31T08:04:00Z
+done: G2 pushed wip/fix-a11y31 (= fix/reader-heading-semantics-a11y31). Cost (20k-line ListView of SmartTextWidget, 1/20 heading, semantics on, 200 jumps): nodes 33/39 base = 33/39 branch; ms/frame base 18.06/16.75/16.10, branch 15.74/16.51/17.09 (noise). Related suites (91 files importing SmartTextWidget) running branch+base: logs /tmp/g2-*.log (local).
+done: G1 siblings expanded: wip/fix-a11y31-g1 (test fails on dev: missing isButton,hasExpandedState; fix = Semantics(button)+ExpandingChevron in MergedSiblingsSection).
+next: G3 = AppContextMenuRegion custom semantics action 'תפריט הקשר' (reader lines etc.), worktree ../g3; then suites, BODY/VERDICT/TABLE/MANUAL
