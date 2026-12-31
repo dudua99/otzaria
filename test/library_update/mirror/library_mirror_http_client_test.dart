@@ -449,7 +449,13 @@ void main() {
     test('קובץ קטוע (גודל שונה מהאינדקס): LibraryMirrorException', () async {
       await expectLater(
         request(build(), _truncatedUrl),
-        throwsA(isA<LibraryMirrorException>()),
+        throwsA(
+          isA<LibraryMirrorException>().having(
+            (e) => e.message,
+            'message',
+            LibraryMessages.mirrorFileUnavailable('c.bin'),
+          ),
+        ),
       );
     });
   });
