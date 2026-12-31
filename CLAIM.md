@@ -448,3 +448,6 @@ T3 31.12: no commits (all kept). All changed ta11–ta14 kept files run on dev: 
 test/semantic_search/engine/keyed_vectors_download_isolate_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new, 5; took over T1's 29.12 claim)
 test/semantic_search/engine/keyed_semantic_backend_test.dart | kept | T3 31.12 diff read (env-gated isolate install/cancel case)
 test/semantic_search/semantic_keyed_update_test.dart | kept | T3 31.12 diff = client! only
+
+## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
+CLAIM T1 31.12 21:35Z: test/find_ref/find_ref_literal_parasha_rank_test.dart test/find_ref/find_ref_parasha_word_test.dart test/find_ref/find_ref_result_title_test.dart test/find_ref/global_alt_toc_prune_test.dart test/indexing/indexing_panel_steady_test.dart — new/changed on dev since 7c7efc06c; auditing now.
