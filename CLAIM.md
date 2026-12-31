@@ -17,3 +17,6 @@ done so far:
 heartbeat: 2026-12-31T15:17:00Z
 - fix committed 88e54dc55 on wip/fix-daf8608 (applyFit inside update() before the turn's after-capture; .then removed); new test passes
 next: related tests branch vs base (worktree /home/user/base), analyze, ui_lint, merge-tree with open PRs (#8577 #8584 touch same file), then real shots with library v45 Shemot
+heartbeat: 2026-12-31T15:20:58Z
+- final local fix 61fb5d702 on wip/fix-daf8608-2 (keeps the .then(_applyFit) to avoid conflict with PR #8610; adds _applyFit in update()). merge-tree: only PR #8510 (our split PR, moves the file) conflicts. analyze/format clean.
+next: tests running: /home/user/branch_tests.log and /home/user/base_tests.log (flutter test -j 1 test/tzurat_hadaf), then shots with v45 Shemot
