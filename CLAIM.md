@@ -13,3 +13,4 @@ progress 2026-12-31T07:59:36Z (00-A):
 wip: wip/fix-engcheck108 cd65b33 (scripts + NOTES.md)
 done so far: corpus 10000 pages from v41; engine worktrees v0.3.5 + 6ff4dc32 building with --no-default-features --features onnx
 next: mk108.dart with v0.3.5 (25 rounds, FLUSH_MB=4) -> row 1; copy folder 4x; rows108 search / writer / merge with 6ff; clean index with 6ff (1 round, clean) for query comparison
+heartbeat: 2026-12-31T08:11:49Z (loop, 00-A)
