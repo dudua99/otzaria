@@ -1137,87 +1137,88 @@ void main() {
     });
 
     group('ידית גרירה (שש נקודות)', () {
-      testWidgets('ידית בכל שורה, ברווח שבקצה הרשימה, והשורה לא זזה', (
-        tester,
-      ) async {
-        await _pumpSwitcherAt(tester, const Size(1200, 1600), ['בית']);
-        expect(handle, findsNothing);
-        final alone = tester.getRect(rowOf('בית'));
-        final titleAlone = tester.getRect(row('בית'));
-        final iconAlone = tester.getRect(
-          find.descendant(of: rowOf('בית'), matching: find.byType(Icon)).first,
-        );
+      testWidgets(
+        'ידית בכל שורה, ברווח של 16 בקצה הרשימה, והשורה מתחילה אחריו',
+        (
+          tester,
+        ) async {
+          await _pumpSwitcherAt(tester, const Size(1200, 1600), ['בית']);
+          expect(handle, findsNothing);
+          final alone = tester.getRect(rowOf('בית'));
+          final titleAlone = tester.getRect(row('בית'));
+          // שולחן אחד: אין מה לסדר, והשורה כמו ב-dev, 8 מהקצה.
+          expect(listRect(tester).right - alone.right, AppTokens.spaceSM);
 
-        await _pumpSwitcherAt(tester, const Size(1200, 1600), [
-          'בית',
-          'אלף',
-          'גימל',
-        ]);
-        expect(handle, findsNWidgets(3));
-        final list = listRect(tester);
-        // RTL: הנקודות במרכז הרווח של 8 שבין קצה הרשימה לרקע של השורה.
-        final handleCenter = tester.getCenter(handleOf('בית'));
-        expect(list.right - handleCenter.dx, AppTokens.spaceSM / 2);
-        expect(tester.getSize(handleOf('בית')).width, AppTokens.iconSM);
-        // הרקע, האייקון והשם בדיוק במקום של שורה בלי ידית.
-        expect(tester.getRect(rowOf('בית')), alone);
-        expect(list.right - alone.right, AppTokens.spaceSM);
-        expect(tester.getRect(row('בית')), titleAlone);
-        expect(
-          tester.getRect(
-            find
-                .descendant(of: rowOf('בית'), matching: find.byType(Icon))
-                .first,
-          ),
-          iconAlone,
-        );
-        expect(
-          find.ancestor(
-            of: handleOf('בית'),
-            matching: find.byWidgetPredicate(
-              (w) => w is MouseRegion && w.cursor == SystemMouseCursors.grab,
+          await _pumpSwitcherAt(tester, const Size(1200, 1600), [
+            'בית',
+            'אלף',
+            'גימל',
+          ]);
+          expect(handle, findsNWidgets(3));
+          final list = listRect(tester);
+          // RTL: תיבת הנקודות (16) ממלאת את הרווח שבין קצה הרשימה לרקע.
+          final handleRect = tester.getRect(handleOf('בית'));
+          expect(list.right - handleRect.right, 0);
+          expect(handleRect.width, AppTokens.iconSM);
+          final rowRect = tester.getRect(rowOf('בית'));
+          expect(list.right - rowRect.right, AppTokens.spaceMD);
+          expect(rowRect.left - list.left, AppTokens.spaceSM);
+          // השם זז יחד עם השורה, באותו מרחק מהקצה שלה.
+          expect(
+            rowRect.right - tester.getRect(row('בית')).right,
+            alone.right - titleAlone.right,
+          );
+          expect(
+            find.ancestor(
+              of: handleOf('בית'),
+              matching: find.byWidgetPredicate(
+                (w) => w is MouseRegion && w.cursor == SystemMouseCursors.grab,
+              ),
             ),
-          ),
-          findsOneWidget,
-        );
-      });
+            findsOneWidget,
+          );
+        },
+      );
 
-      testWidgets('הידית בהירה מהטקסט, ומתחזקת בריחוף; גם בשורה הנבחרת', (
-        tester,
-      ) async {
-        await _pumpSwitcherAt(tester, const Size(1200, 1600), [
-          'אלף',
-          'בית',
-        ]);
-        final cs = Theme.of(tester.element(handle.first)).colorScheme;
-        Color? colorOf(String name) =>
-            tester.widget<Icon>(handleOf(name)).color;
+      testWidgets(
+        'הנקודות בצבע outline על רקע הלוח, ומתחזקות בריחוף; גם בפעיל',
+        (
+          tester,
+        ) async {
+          await _pumpSwitcherAt(tester, const Size(1200, 1600), [
+            'אלף',
+            'בית',
+          ]);
+          final cs = Theme.of(tester.element(handle.first)).colorScheme;
+          Color? colorOf(String name) =>
+              tester.widget<Icon>(handleOf(name)).color;
 
-        expect(colorOf('בית'), cs.outlineVariant);
-        expect(colorOf('אלף'), cs.outline); // השולחן הפעיל
-        expect(cs.outlineVariant, isNot(cs.onSurfaceVariant));
+          // הנקודות על הרקע של הלוח ולא על הרקע של השורה, גם בשולחן הפעיל.
+          expect(colorOf('בית'), cs.outline);
+          expect(colorOf('אלף'), cs.outline); // השולחן הפעיל
 
-        final mouse = await tester.createGesture(
-          kind: PointerDeviceKind.mouse,
-        );
-        addTearDown(mouse.removePointer);
-        await mouse.addPointer(location: tester.getCenter(handleOf('בית')));
-        await tester.pump();
-        expect(colorOf('בית'), cs.outline);
-        // מעל הידית השורה נשארת בריחוף (הפעולות שלה מוצגות).
-        expect(
-          find.descendant(
-            of: rowOf('בית'),
-            matching: find.byIcon(FluentIcons.delete_24_regular),
-          ),
-          findsOneWidget,
-        );
+          final mouse = await tester.createGesture(
+            kind: PointerDeviceKind.mouse,
+          );
+          addTearDown(mouse.removePointer);
+          await mouse.addPointer(location: tester.getCenter(handleOf('בית')));
+          await tester.pump();
+          expect(colorOf('בית'), cs.onSurfaceVariant);
+          // מעל הידית השורה נשארת בריחוף (הפעולות שלה מוצגות).
+          expect(
+            find.descendant(
+              of: rowOf('בית'),
+              matching: find.byIcon(FluentIcons.delete_24_regular),
+            ),
+            findsOneWidget,
+          );
 
-        await mouse.moveTo(tester.getCenter(handleOf('אלף')));
-        await tester.pump();
-        expect(colorOf('אלף'), AppSurfaces.onSelectedRow(cs));
-        expect(colorOf('בית'), cs.outlineVariant);
-      });
+          await mouse.moveTo(tester.getCenter(handleOf('אלף')));
+          await tester.pump();
+          expect(colorOf('אלף'), cs.onSurfaceVariant);
+          expect(colorOf('בית'), cs.outline);
+        },
+      );
 
       testWidgets('אין ידית בזמן חיפוש, והיא חוזרת כשהחיפוש מתנקה', (
         tester,
@@ -1370,7 +1371,10 @@ void main() {
           addTearDown(mouse.removePointer);
           await mouse.addPointer(location: edgeOf('בית'));
           await tester.pump();
-          expect(tester.widget<Icon>(handleOf('בית')).color, cs.outline);
+          expect(
+            tester.widget<Icon>(handleOf('בית')).color,
+            cs.onSurfaceVariant,
+          );
           expect(
             find.descendant(
               of: rowOf('בית'),
