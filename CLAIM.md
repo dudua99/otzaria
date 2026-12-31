@@ -28,3 +28,6 @@ heartbeat: 2026-12-30T23:45:58Z
 - BODY draft ready (Windows table pending).
 next: read tmp/caret30-out-{after,before}-52867443551 caret.tsv; finish BODY/VERDICT; delete tmp/caret30-*
 heartbeat: 2026-12-31T00:05:56Z
+- run5 after (tmp/caret30-out-after-52867443551 caret.tsv): caret follows in the real exe (settings search field, inside field rect, typing/home/end/arrows, park on tab, restored after notepad, hidden state 0x8000, LOCATIONCHANGE events). run6 52868088822 = before (dev) still building.
+next: read before caret.tsv, finish BODY/VERDICT, push prbody/wincaret30-fix, delete tmp/caret30-*
+heartbeat: 2026-12-31T00:24:40Z
