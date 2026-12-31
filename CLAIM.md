@@ -12,3 +12,5 @@ files (73 open PRs at 16:40Z, none touches these; not split31a-e/split32a): lib/
 done so far: library_bloc search -> library_bloc_search.dart (part+private extension), split_check OK, analyze lib/library clean
 next: library_bloc paths/zip handlers (lines 512-691) -> library_bloc_paths.dart; then page_shape_settings_panel cards; then attached_libraries_repository
 helper: scripts in claim not saved; split via part + private extension, split_check.py from cloud-notes
+progress 2026-12-31T16:55:59Z: wip/fix-split32b @ 50968ae71: 4 commits done (library_bloc -> _search + _paths parts; page_shape_settings_panel -> page_shape_commentator_picker part (+ destructive_button_contract_test lists the new file); attached_libraries_repository -> attached_libraries_file_ops part, 5 prefixed lines). split_check: MISSING 5 = prefixes only. analyze of the 3 folders clean.
+next: full flutter analyze, ui_lint, related tests branch vs dev, full suite (fork CI tmp/ branch like split31e), merge-tree vs open PRs, app start under Xvfb, then prbody/split32b-fix
