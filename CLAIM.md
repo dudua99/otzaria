@@ -12,3 +12,4 @@ heartbeat: 2026-12-31T14:44:24Z (loop)
 progress 2026-12-31T14:59:12Z: wip: wip/fix-speeddaf31 (measuredaf/: scenario, patches, dev-normal.tsv). Branch perf/daf-3112 pushed: d685b8be3 count test (fails on dev: 82 vs 6 version checks), 97e9b0d10 fix (DafOutputPolicy.include/protectionOf: PRAGMA data_version per run -> per source; 14% of UI CPU in 20 page turns, profile in measuredaf).
 running: weak dev 3 runs (--warm 1 --no-build, QUIET_NO_LAG=1) -> /root/work/data/dev-weak.tsv
 next: build branch, after-normal (3 runs, same flags as dev-normal: no QUIET flag) + after-weak; tzurat_hadaf tests branch vs base; analyze/format/ui_lint; merge-tree open PRs; prbody.
+heartbeat: 2026-12-31T14:59:27Z (loop)
