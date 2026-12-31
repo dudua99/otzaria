@@ -22,3 +22,7 @@ done: related tests dev = branch: +4303 ~30 -1, same failing test (root). smoke 
 running: smoke on dev for comparison; fork CI 53018551850
 next: VERDICT/BODY, recheck open PRs + merge-tree, push prbody/split33-fix, delete tmp/split33-probe after CI
 heartbeat: 2026-12-31T19:08:54Z
+done so far: branch refactor/split33 @ 66674a000 pushed (4 move commits). fork CI run 53018551850 green, same tests as dev run 53003773424 (one flaky txt test passed on retry). smoke on dev also shows the IndexingBloc after-close teardown error (1/2 runs) = not from the split.
+interrupted: 2026-12-31T19:15:47Z pushing the result branch prbody/split33-fix was blocked by this session's auto mode (permission classifier). BODY/VERDICT/TABLE exist only in this container. tmp/split33-probe could not be deleted (branch deletion refused).
+STOP-TAKEOVER: owner decides how the result is published
+next: owner/coordinator: publish the result for refactor/split33 @ 66674a000 (or re-run the proofs), delete tmp/split33-probe
