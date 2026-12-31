@@ -12,3 +12,9 @@ done so far:
 next: pub get; nested-region test (AppSelectionArea wraps a region around lines that have their own region: does the inner action survive?); talmud_daf prepareMenu at centre; fail-on-base for 3 tests; related suites
 progress 2026-12-31T09:04:13Z: fail-on-base ok (13 new tests: base +3 -10). running suites: base (225 files /tmp/w/setbase.txt) and branch1 (121) with flutter test -j 1 -r json; then branch2 (146), branch3 (86)
 next: compare per-file counts; review heading/expanded in real views; shots for branch 3 if time
+progress 2026-12-31T09:12:29Z:
+- own tests: nested regions ok (inner menu wins); headings do not spread to neighbours (8 combos), heading with a link = header node with empty label (note); card InkWell around siblings toggle keeps own flags
+- dev already exposes semantics longPress that opens the menu where openOnLongPress=true -> BODY claim of branch 1 must be corrected (gain: VoiceOver custom actions + areas with long press off)
+- analyze/format/ui_lint/l10n --check clean; merge-tree 45 open PRs: no new conflict
+- shots for branch 3 NOT made (needs WPE build + new-engine index); left as REAL SHOTS NEEDED
+next: suites b1/base running, then b2/b3 auto-start (/tmp/w/run.sh); write prbody/a11y31-qa
