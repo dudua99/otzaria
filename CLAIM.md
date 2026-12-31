@@ -451,3 +451,9 @@ test/semantic_search/semantic_keyed_update_test.dart | kept | T3 31.12 diff = cl
 
 ## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
 CLAIM T1 31.12 21:35Z: test/find_ref/find_ref_literal_parasha_rank_test.dart test/find_ref/find_ref_parasha_word_test.dart test/find_ref/find_ref_result_title_test.dart test/find_ref/global_alt_toc_prune_test.dart test/indexing/indexing_panel_steady_test.dart — new/changed on dev since 7c7efc06c; auditing now.
+test/find_ref/find_ref_literal_parasha_rank_test.dart | kept | T1 31.12 read fully (new, 1: literal parasha beats tie commentaries, foundational tier still wins, no effect without a literal flag — exact comparator signs)
+test/find_ref/find_ref_parasha_word_test.dart | kept | T1 31.12 read fully (new, #8617, 7: per-book path, global flat index, global-serving-book path, without "פרשת" unchanged incl. maxRefTokens, not added to non-parasha / no double "פרשת", full FindRefRepository path, "פרשת" binds to the next word — exact reference lists)
+test/find_ref/find_ref_result_title_test.dart | kept | T1 31.12 read fully (new, #8619, 5: mark between name and comma by text boxes; none for non-partial/PDF/user; at end when reference does not start with the name; long reference/title clipped with mark hit-testable)
+test/find_ref/global_alt_toc_prune_test.dart | kept | T1 31.12 diff = fake worker matches with withParashaKeys like the real index (#8617)
+test/indexing/indexing_panel_steady_test.dart | kept | T1 31.12 read fully (new, #8546, 6: run of PDF states ×3 variants — card never shrinks and buttons fixed while card unchanged; collapse returns to collapsed height; narrow→wide window returns to wide size; finished second job → same size as indexing alone — exact Rect/Size)
+T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
