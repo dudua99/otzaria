@@ -21,3 +21,5 @@ update 2026-12-30T23:38:35Z: run2 failed to build (probe const set duplicate); r
 update 2026-12-30T23:57:02Z: run3 (52863571339) after: TOC opened (12 tiles, 1 selected), toc/rail/hover/focus 0 below in Night sky + yellow; the two old icons gone. Remaining items in library/findref/tools/plugins states are TOC texts COVERED by the side panel (pixels show the panel, not the TOC) -> probe false positives. run4 (52866174291, tmp/re8564-run4) adds a covered-text filter. Branch suite 175 files: 5572 pass 0 fail. next: read run4 logs, write BODY/VERDICT, push prbody/re8564c-fix + fix branch.
 
 update 2026-12-31T00:19:17Z: fix pushed to feat/windows-contrast-theme-3012b @ 0081fa8fc (ff). shots qa-shots/re8564c-real @ 9704ff2. Writing BODY/VERDICT -> prbody/re8564c-fix.
+
+done: prbody/re8564c-fix 96d5ee2 (READY, branch feat/windows-contrast-theme-3012b @ 0081fa8fc) 2026-12-31T00:20:28Z
