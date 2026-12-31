@@ -4,3 +4,5 @@ started: 2026-12-31T23:36:48Z
 what: independent QA per QA.md of prbody/func37-fix (refactor/func37)
 instructions: QA.md + notes/dec31.md (split31d, split32, func32)
 next: read VERDICT/BODY, set up flutter
+2026-12-31T23:38:27Z done so far: code review of 3 commits: literal moves (payload sum after full entry validation: only on success path, same result); merge-tree vs dev b9993cfda clean; no unmerged upstream PR 7000+ touches the 3 files.
+next: flutter 3.50.1 pub get, analyze/format/ui_lint, related tests branch vs 0cb9cc1b4 -j 1 (update/differential, gematria, migration), own tests for _parseEntry error order, prbody/func37-qa
