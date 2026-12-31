@@ -691,3 +691,4 @@ test/data_providers/file_system_data_provider_test.dart | kept | batch ta9-27 T1
 CLAIM T1 31.12 10:47Z: full read of test/data_providers/file_system_library_provider_test.dart — auditing now.
 test/data_providers/file_system_library_provider_test.dart | kept | batch ta9-27 T1 31.12 full read (16: bundled Bavli + fallback matrix with exact paths, personal-first, display-name collisions exact key maps, cyclic symlink, reload/reset, link content, twin types, #2691)
 CLAIM T1 31.12 10:47Z: full read of test/data_providers/link_visibility_sql_test.dart — auditing now.
+test/data_providers/link_visibility_sql_test.dart | changed | batch ta9-27 → test/audit-ta9f 62231beab (T1 31.12 full read, 17): strengthened 'בסכמה 2 נשמרת ההתנהגות הישנה ללא זרוע הפוכה' (absence-only → exact 7 forward rows; mutation database_library_provider.dart:1072 schema-2-only self-link filter → old + all test/data_providers pass, new fails). Other 16 kept.
