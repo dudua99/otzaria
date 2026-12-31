@@ -4,3 +4,6 @@ instructions: QA.md + notes/pal30.md section new30e
 wip: wip/qa-key8555 (none yet)
 done so far:
 next: setup, read fix, fail-on-base, review, related tests branch vs dev
+done: fail-on-base: new test file on dev lib 40 pass / 3 fail; branch 43/43 (needs libgtk-3-dev for native assets)
+next: real Chromium harness: iframe, shadow DOM, repeat, Hebrew layout; related suites branch vs dev
+heartbeat: 2026-12-31T08:45:23Z
