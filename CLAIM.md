@@ -427,3 +427,6 @@ test/widgets/smart_text/heading_semantics_test.dart | kept | T1 31.12 read fully
 test/goldens/partial_book_mark/partial_book_mark_golden_test.dart | kept | T1 31.12 golden (protected; image not opened)
 test/test_helpers/error_log_flush.dart | kept | T1 31.12 new helper used by test/navigation/startup_reveal_without_tabs_test
 T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
+
+## RUN T2 31.12 21:47Z (helping) — upstream/dev 0cb9cc1b4
+test/widgets/lists/nav_tree_tile_compact_density_test.dart | kept | T2 31.12 22:15Z — freed (#8156 and #8046 closed; none of the 71 open PRs, heads fetched 22:05Z, edits it). Read fully on dev 0cb9cc1b4 (5 cases, #7855 in the header): heading row windows/android × children — exact regular height (42 / 48 / 56), exact minTapTarget (40 / kMinInteractiveDimension), compact = exactly minTap or unchanged when already ≤ minTap, expand button inside the row and same size on touch; category row unchanged by density. No other test pumps NavTreeTile with compactMenuMode: true (git grep over the 48 importers) — unique. Nothing to change (not run here; read-only verdict).
