@@ -9,3 +9,4 @@ done so far:
 - test 51a298b45 fails on dev (header+footer: no bidi pPr, runs without rtl); fix 03d7df188 passes
 - LibreOffice renders footer correctly on dev and fix (identical positions) -> Word not reproducible here
 next: related tests branch vs dev, merge-tree, prbody
+done: prbody/exp8639-fix 4ac9152 (READY + WORD-LOCAL-CHECK), branch fix/word-footer-page-order-8639 03d7df188
