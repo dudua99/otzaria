@@ -1,0 +1,94 @@
+// LOCAL BENCH, never committed.
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/data/data_providers/db_read_worker.dart';
+import 'package:sqlite3/sqlite3.dart' as sqlite3;
+
+typedef L = ({String title, int? cat, int index2});
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final dbPath = Platform.environment['OTZARIA_BENCH_DB']!;
+  final reps = int.parse(Platform.environment['Z_REP'] ?? '5');
+
+  List<L> linksOf(String where) {
+    final db = sqlite3.sqlite3.open(dbPath, mode: sqlite3.OpenMode.readOnly);
+    try {
+      final rows = db.select('''
+        SELECT b.title AS title, b.categoryId AS cat, l.targetLineIndex AS ti
+        FROM link l
+        JOIN line s ON s.id = l.sourceLineId
+        JOIN book b ON b.id = l.targetBookId
+        JOIN connection_type ct ON ct.id = l.connectionTypeId
+        WHERE l.sourceBookId = 1 AND ct.name = 'COMMENTARY' AND $where
+        ORDER BY s.lineIndex, l.targetBookOrderIndex, l.targetLineIndex''');
+      return [
+        for (final r in rows)
+          (title: r['title'] as String, cat: r['cat'] as int?, index2: (r['ti'] as int) + 1),
+      ];
+    } finally {
+      db.close();
+    }
+  }
+
+  Map<String, Object?> args(L l) => {
+    'dbPath': dbPath,
+    'title': l.title,
+    'categoryId': l.cat,
+    'index2': l.index2,
+    'index2End': null,
+    'includeLines': true,
+  };
+
+  Future<(int, int)> serial(List<L> links) async {
+    final sw = Stopwatch()..start();
+    var chars = 0;
+    for (final l in links) {
+      final r = await DbReadWorker.batched('linkContent', args(l)) as Map;
+      for (final line in (r['lines'] as List)) {
+        chars += (line as dynamic).content.length as int;
+      }
+    }
+    return (sw.elapsedMicroseconds, chars);
+  }
+
+  Future<(int, int)> chunked(List<L> links) async {
+    final sw = Stopwatch()..start();
+    var chars = 0;
+    for (var i = 0; i < links.length; i += 64) {
+      final rs = await Future.wait([
+        for (final l in links.skip(i).take(64))
+          DbReadWorker.batched('linkContent', args(l)),
+      ]);
+      for (final r in rs) {
+        for (final line in ((r as Map)['lines'] as List)) {
+          chars += (line as dynamic).content.length as int;
+        }
+      }
+    }
+    return (sw.elapsedMicroseconds, chars);
+  }
+
+  test('speed42 bench', () async {
+    final scenarios = {
+      'chapter1_5comm': linksOf(
+        "s.lineIndex BETWEEN 2 AND 32 AND b.title IN ('רש\"י על בראשית','רמב\"ן על בראשית','אבן עזרא על בראשית','ספורנו על בראשית','אור החיים על בראשית')",
+      ),
+      'chapter1_all': linksOf('s.lineIndex BETWEEN 2 AND 32'),
+      'book_rashi': linksOf("b.title = 'רש\"י על בראשית'"),
+    };
+    final out = StringBuffer('scenario\tlinks\tmode\trun\tms\tchars\n');
+    for (final e in scenarios.entries) {
+      for (var r = 0; r < reps; r++) {
+        for (final mode in r.isEven ? ['serial', 'chunked'] : ['chunked', 'serial']) {
+          final (us, chars) = mode == 'serial' ? await serial(e.value) : await chunked(e.value);
+          out.writeln('${e.key}\t${e.value.length}\t$mode\t$r\t${(us / 1000).toStringAsFixed(1)}\t$chars');
+        }
+      }
+    }
+    File(Platform.environment['Z_OUT'] ?? '/tmp/speed42_bench.tsv').writeAsStringSync(out.toString());
+    // ignore: avoid_print
+    print(out);
+  }, timeout: const Timeout(Duration(minutes: 30)));
+}
