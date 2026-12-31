@@ -14,18 +14,14 @@ import 'package:otzaria/tabs/tabs_repository.dart';
 
 import '../helpers/memory_settings_cache.dart';
 import '../support/search_engine_test_init.dart';
+import '../helpers/inline_worker_mutation.dart';
 
-class _MemoryHistoryRepository extends HistoryRepository {
+class _MemoryHistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   List<Bookmark> stored = [];
 
   @override
   Future<List<Bookmark>> load() async => stored;
-
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
 
   @override
   Future<List<Bookmark>> mutate(

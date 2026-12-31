@@ -49,6 +49,7 @@ import 'package:provider/provider.dart';
 
 import '../helpers/memory_settings_cache.dart';
 import '../support/side_panel_harness.dart';
+import '../helpers/inline_worker_mutation.dart';
 
 /// מחזיר תוצאות קבועות לכל שאילתה — החלונית נבדקת על הפריסה, לא על המנוע.
 class _FakeRepository implements FindRefRepository {
@@ -2165,15 +2166,10 @@ class _NoTabsRepository extends TabsRepository {
   ) async {}
 }
 
-class _EmptyHistoryRepository extends HistoryRepository {
+class _EmptyHistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   @override
   Future<List<Bookmark>> load() async => const [];
-
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
 
   @override
   Future<List<Bookmark>> mutate(

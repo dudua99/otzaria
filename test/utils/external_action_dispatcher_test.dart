@@ -19,6 +19,7 @@ import 'package:otzaria/utils/navigation/book_open_coordinator.dart';
 import 'package:otzaria/utils/navigation/external_action_dispatcher.dart';
 
 import '../helpers/memory_settings_cache.dart';
+import '../helpers/inline_worker_mutation.dart';
 
 // ─── Fakes (זהה ל-book_open_coordinator_mark_test.dart) ──────────────────────
 
@@ -48,17 +49,12 @@ class _CapturingTabsBloc extends TabsBloc {
   }
 }
 
-class _FakeHistoryRepository extends HistoryRepository {
+class _FakeHistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   _FakeHistoryRepository([this.entries = const []]);
   final List<Bookmark> entries;
   @override
   Future<List<Bookmark>> load() async => entries;
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
-
   @override
   Future<List<Bookmark>> mutate(
     List<Bookmark> Function(List<Bookmark> current) apply,

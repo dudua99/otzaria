@@ -42,6 +42,7 @@ import 'package:provider/provider.dart';
 import '../../helpers/memory_settings_cache.dart';
 import '../../support/golden_fonts.dart';
 import '../../support/side_panel_harness.dart';
+import '../../helpers/inline_worker_mutation.dart';
 
 typedef FormatPair = ({TextBook text, PdfBook pdf, Category category});
 
@@ -220,17 +221,12 @@ class FormatTabsBloc extends TabsBloc {
   }
 }
 
-class _HistoryRepository extends HistoryRepository {
+class _HistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   _HistoryRepository(this.entries);
   final List<Bookmark> entries;
   @override
   Future<List<Bookmark>> load() async => entries;
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
-
   @override
   Future<List<Bookmark>> mutate(
     List<Bookmark> Function(List<Bookmark>) apply,

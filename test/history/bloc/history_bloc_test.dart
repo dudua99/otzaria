@@ -11,7 +11,10 @@ import 'package:otzaria/workspaces/bloc/workspace_state.dart';
 import 'package:otzaria/workspaces/workspace.dart';
 import 'package:otzaria/workspaces/workspace_scope.dart';
 
-class _BlockingHistoryRepository extends HistoryRepository {
+import '../../helpers/inline_worker_mutation.dart';
+
+class _BlockingHistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   final loadStarted = Completer<void>();
   final releaseLoad = Completer<List<Bookmark>>();
   final firstSaveStarted = Completer<void>();
@@ -28,12 +31,6 @@ class _BlockingHistoryRepository extends HistoryRepository {
   /// שהופך שתי כתיבות רצופות לצטברות במקום לדרוס.
   List<Bookmark> stored = [];
 
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
-
   @override
   Future<List<Bookmark>> mutate(
     List<Bookmark> Function(List<Bookmark> current) apply,
@@ -48,7 +45,8 @@ class _BlockingHistoryRepository extends HistoryRepository {
   }
 }
 
-class _MemoryHistoryRepository extends HistoryRepository {
+class _MemoryHistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   List<Bookmark> stored = [];
 
   @override
@@ -56,12 +54,6 @@ class _MemoryHistoryRepository extends HistoryRepository {
 
   @override
   Future<List<Bookmark>> load() async => stored;
-
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
 
   @override
   Future<List<Bookmark>> mutate(
@@ -92,6 +84,11 @@ class _ReloadingHistoryRepository extends HistoryRepository {
     return reload.future;
   }
 }
+
+/// שמירה בהיסטוריה עוברת דרך JSON, ולכן משווים תוכן ולא זהות אובייקט.
+List<Map<String, dynamic>> _json(List<Bookmark> items) => [
+  for (final item in items) item.toJson(),
+];
 
 Bookmark _bookmark(String title) => Bookmark(
   ref: title,
@@ -227,7 +224,7 @@ void main() {
 
       final history = await addAll(bloc, [text, pdf]);
 
-      expect(history, [pdf, text]);
+      expect(_json(history), _json([pdf, text]));
     });
 
     test('שני קובצי PDF שונים באותה כותרת נשמרים בנפרד', () async {
@@ -242,7 +239,7 @@ void main() {
 
       final history = await addAll(bloc, [first, second]);
 
-      expect(history, [second, first]);
+      expect(_json(history), _json([second, first]));
     });
 
     test('ביקור חוזר באותו ספר מחליף את הרשומה הקודמת שלו', () async {
@@ -365,7 +362,7 @@ void main() {
           bloc.add(RemoveHistory(originalIndex, bookmark: mine));
           await removed;
 
-          expect(repository.stored, [arrived, hidden]);
+          expect(_json(repository.stored), _json([arrived, hidden]));
         },
       );
     }

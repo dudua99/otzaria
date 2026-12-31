@@ -24,6 +24,8 @@ import '../helpers/memory_settings_cache.dart';
 
 import 'package:otzaria/text_book/utils/reading_position.dart';
 
+import '../helpers/inline_worker_mutation.dart';
+
 // ─── Fakes ───────────────────────────────────────────────────────────────────
 
 class _FakeNavigationRepository implements NavigationRepository {
@@ -56,19 +58,14 @@ class _CapturingTabsBloc extends TabsBloc {
 }
 
 /// HistoryRepository מינימלי שלא דורש Hive
-class _FakeHistoryRepository extends HistoryRepository {
+class _FakeHistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   final List<Bookmark> _items;
 
   _FakeHistoryRepository([this._items = const []]);
 
   @override
   Future<List<Bookmark>> load() async => _items;
-
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
 
   @override
   Future<List<Bookmark>> mutate(

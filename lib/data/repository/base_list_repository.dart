@@ -32,7 +32,7 @@ abstract class BaseListRepository<T> {
       _repo.mutate(apply);
 
   /// ראו [UserStateListRepository.mutateInWorker].
-  Future<List<T>> mutateInWorker(List<T> Function(List<T> current) apply) =>
+  Future<R> mutateInWorker<R>((List<T>, R) Function(List<T> current) apply) =>
       _repo.mutateInWorker(apply);
 
   /// דריסה מוחלטת, בלי מיזוג. שחזור מגיבוי בלבד.

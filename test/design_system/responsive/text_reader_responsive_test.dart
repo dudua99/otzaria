@@ -72,6 +72,7 @@ import '../../test_helpers/stub_settings_bloc.dart';
 import '../../test_helpers/stub_tabs_bloc.dart';
 import '../../test_helpers/stub_text_book_bloc.dart';
 import 'responsive_harness.dart';
+import '../../helpers/inline_worker_mutation.dart';
 
 const _longBookTitle =
     'שולחן ערוך אורח חיים עם נושאי כלים ומפרשים רבים ושונים מאוד לבדיקת כותרת ארוכה';
@@ -903,15 +904,10 @@ class _NoTabsRepository extends TabsRepository {
   ) async {}
 }
 
-class _EmptyHistoryRepository extends HistoryRepository {
+class _EmptyHistoryRepository extends HistoryRepository
+    with InlineWorkerMutation<Bookmark> {
   @override
   Future<List<Bookmark>> load() async => const [];
-
-  // ה-bloc כותב היסטוריה דרך [mutateInWorker]; כאן אין isolate כותב.
-  @override
-  Future<List<Bookmark>> mutateInWorker(
-    List<Bookmark> Function(List<Bookmark> current) apply,
-  ) => mutate(apply);
 
   @override
   Future<List<Bookmark>> mutate(
