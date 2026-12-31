@@ -26,3 +26,4 @@ done so far: scenario fixed (pages tab by tooltip, pane via toggleNavPaneNotifie
 finding 1: pdfrx viewer cancels a LOW prefetch preview as soon as its page becomes visible (pdf_viewer.dart ~2579), also when the engine already finished it -> same page rendered again at high: p300 scroll rep1 2 of 9 renders, 64 of 209 ms render work; rep2 0. Small vs action cpu (~5000 ms) -> library-only, below 20%.
 running: /root/ap/try3 (thumbnails scroll, search, close)
 next: full dev baseline normal+weak 3 runs, then decide
+heartbeat: 2026-12-31T17:31:54Z (loop)
