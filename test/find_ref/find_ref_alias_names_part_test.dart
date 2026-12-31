@@ -1,0 +1,82 @@
+import 'package:flutter_test/flutter_test.dart';
+
+import 'support/seeded_reference_library.dart';
+
+/// issue #8666: "טור יוד" באיתור הביא את הטור כולו, ולא את החלק יורה דעה.
+/// "טור יו"ד" הוא כינוי של הספר "טור", והזנב שלו ("יו"ד") נוקב בחלק שבתוכו.
+/// הכינוי בלע את כל השאילתה, ולכן לא נשאר זנב, ותוכן העניינים לא נבדק.
+
+// --- נתוני אמת מ-seforim.db (v44) ---
+
+const _tur = (
+  id: 380,
+  title: 'טור',
+  acronyms: [
+    'ארבע טורים',
+    'ארבעה טורים',
+    'הטור',
+    'טור אבן העזר',
+    'טור אה"ע',
+    'טור או"ח',
+    'טור חו"מ',
+    'טור חושן משפט',
+    'טור יו"ד',
+    'טור יורה דעה',
+  ],
+);
+
+// הכותרת של החלק בתוכן העניינים של הטור (tocEntry ברמה 1, שורה 1441).
+const _yorehDeahHeading = <String, dynamic>{
+  'reference': 'טור יורה דעה',
+  'segment': 1441,
+  'level': 1,
+};
+
+void main() {
+  tearDown(resetSeededLibrary);
+
+  for (final (query, section) in [
+    ('טור יוד', 'יוד'),
+    ('טור יו"ד', 'יוד'),
+    ('טור יורה דעה', 'יורה'),
+  ]) {
+    test('"$query" — התוצאה הראשונה היא החלק יורה דעה', () async {
+      seedLibrary(const [_tur]);
+      final seen = <List<String>?>[];
+      final results = await buildFindRefRepo(
+        tocEntries: const {
+          380: [_yorehDeahHeading],
+        },
+        tocQueryTokensSeen: seen,
+      ).findRefs(query);
+
+      expect(seen, isNotEmpty, reason: 'שם החלק חייב להגיע לתוכן העניינים');
+      expect(seen.first!.first, section);
+      expect(results, isNotEmpty);
+      expect(results.first.title, 'טור');
+      expect(results.first.reference, 'טור יורה דעה');
+      expect(results.first.segment, 1441);
+    });
+  }
+
+  test('"טור יוד" — חלק שלא נמצא בתוכן העניינים משאיר את הספר', () async {
+    seedLibrary(const [_tur]);
+    final results = await buildFindRefRepo().findRefs('טור יוד');
+
+    expect(results.map((r) => (r.reference, r.segment)), [('טור', 0)]);
+  });
+
+  test('"הטור" — כינוי שמזהה רק את הספר מביא את הספר', () async {
+    seedLibrary(const [_tur]);
+    final seen = <List<String>?>[];
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        380: [_yorehDeahHeading],
+      },
+      tocQueryTokensSeen: seen,
+    ).findRefs('הטור');
+
+    expect(seen, isEmpty);
+    expect(results.map((r) => (r.reference, r.segment)), [('טור', 0)]);
+  });
+}
