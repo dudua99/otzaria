@@ -43,3 +43,7 @@ wip: wip/fix-close7883e-r3 d36463cac (= r2 2365c0e78 rebased cleanly on upstream
 done (00-B): flutter analyze on r2 showed 2 compile errors (test fakes of WindowSessionStore.save lacked pluginClosureSeq after fix 4) -> fixed d36463cac
 fix 5 design: tab torn out to a NEW window = copies in ViewWindowEntry until its TabsBloc is built; watcher baseline = latestSeq at build -> closure between copy and build is missed. Carry PluginTabClosures.latestSeq taken at openWindow call into the entry; WindowScopeProviders marks the new TabsBloc watermark with it before AddTab/ReplaceAllTabs; watcher._setBaseline prunes the rest. Existing-window transfer (sendTabToWindow) is synchronous copy+insert: no in-flight state.
 next: failing test for fix 5, implement, then clean branch
+heartbeat: 2026-12-31T07:28:15Z
+wip: wip/fix-close7883e-r3 b2124df3e
+done (00-B): fix 5 = ViewWindowOpener.openWindow takes PluginTabClosures.latestSeq at call -> ViewWindowEntry.pluginClosureSeq -> WindowScopeProviders.initialPluginClosureSeq marks the new TabsBloc watermark before AddTab/ReplaceAllTabs. test/tools/plugin_tabs_torn_out_window_test.dart 4/4 (3 fail on d36463cac, the 'disabled before the move' case passes on both). Env note: flutter test needs apt libgtk-3-dev (super_native_extensions native build).
+next: clean branch fix/close-disabled-plugin-tabs-7883-v5 (test commit before each fix), suites vs dev, merge-tree, BODY
