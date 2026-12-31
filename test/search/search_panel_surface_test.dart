@@ -21,6 +21,7 @@ import 'package:otzaria/search/active_lexical_searches.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/search_scope_preferences.dart';
 import 'package:otzaria/search/view/search_dialog.dart';
+import 'package:otzaria/search/view/search_panel_rows.dart';
 import 'package:otzaria/search/view/search_scope_menu.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
@@ -413,6 +414,15 @@ Future<void> main() async {
       await tester.pumpAndSettle();
     }
 
+    Future<void> setOrdered(WidgetTester tester, bool ordered) async {
+      final row = find.byKey(const ValueKey('search-word-order'));
+      await tester.ensureVisible(row);
+      if (tester.widget<SearchSwitchRow>(row).value != ordered) {
+        await tapRow(tester, 'search-word-order');
+      }
+      expect(tester.widget<SearchSwitchRow>(row).value, ordered);
+    }
+
     String fieldText(WidgetTester tester) => tester
         .widget<TextField>(
           find.descendant(
@@ -460,13 +470,14 @@ Future<void> main() async {
       await tester.enterText(_query, 'פרק י"א');
       await tester.pumpAndSettle();
 
-      // בכל סדר (ברירת המחדל בספרייה) המנוע אינו מציב ביטוי במקום המילה.
+      // בכל סדר המנוע אינו מציב ביטוי במקום המילה.
+      await setOrdered(tester, false);
       await addAlternative(tester, 1, 'אחד עשר');
       expect(find.text(settingsMessage), findsOneWidget);
       expect(find.widgetWithText(InputChip, 'אחד עשר'), findsNothing);
       expect(fieldText(tester), 'אחד עשר');
 
-      await tapRow(tester, 'search-word-order');
+      await setOrdered(tester, true);
       await addAlternative(tester, 1, 'אחד עשר');
       expect(find.text(settingsMessage), findsNothing);
       expect(find.widgetWithText(InputChip, 'אחד עשר'), findsOneWidget);
