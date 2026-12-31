@@ -660,3 +660,6 @@ test/library/view/library_tree_probe.dart | kept | T3 31.12 helper (new)
 test/library_update/library_runtime_refresh_service_test.dart | kept | T3 31.12 diff = responsaUnitAlias field
 test/migration/seforim_repository_toc_cache_test.dart | kept | T3 31.12 diff read (#8486 group at the SQL/toc layer; find_ref_toc_batch_test #8486 covers the batch/cap layer — different code)
 T3 31.12: no commits (all kept).
+
+## RUN T1 31.12 10:27Z (helping; T1/T2/T3 lists done) — upstream/dev aa70ad07f. DEPTH RULE: 29 ta9 files still carry only 'kept (scan: ...)' lines.
+CLAIM T1 31.12 10:27Z: full read of test/library_update/library_changes_notes_test.dart test/library_update/mirror/library_mirror_http_client_test.dart, then test/data/repository/book_search_request_order_test.dart test/data/cache/attached_library_caches_test.dart test/data/data_providers/scan_external_books_test.dart test/data/repository/book_search_fuzzy_match_test.dart — auditing now. Any change → NEW group test/audit-ta9f.
