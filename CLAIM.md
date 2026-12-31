@@ -30,3 +30,7 @@ next: fix 4 (closed windows keep plugin tabs after disable: store closure seq wi
 
 takeover: 2026-12-31T05:48Z from e21d544 (worker 00-E)
 next: fix 4 per NOTES-close7883e.md on wip/fix-close7883e-r2 2a106b3d2
+heartbeat: 2026-12-31T06:01:11Z
+wip: wip/fix-close7883e-r2 2365c0e78
+done (00-E): fix 4 = watermark column window_sessions.plugin_closure_seq (migration by table_info), stamped by TabsBloc via TabsRepository.readPluginClosureSeq, carried in closed list JSON closureSeq + activate + adopt/compact (oldest); TabsBloc._onLoadTabs prunes when journal loaded, watcher baseline uses restored seq otherwise. test/tools/plugin_tabs_closed_window_test.dart 8/8 (3 fail on wip 2a106b3d2).
+next: fix 5 (drag in flight), then clean branch
