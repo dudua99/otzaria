@@ -236,3 +236,7 @@ test/plugins/services/plugin_dev_loader_service_test.dart | kept | T3 31.12 +2 r
 test/plugins/services/plugin_installer_service_test.dart | kept | T3 31.12 diff = fake API adaptation (deletePlugin(approved), alertsClient)
 test/plugins/services/plugin_report_service_test.dart | kept | T3 31.12 diff = 3 script asserts dropped with the lib change; test still checks CRLF, id, endpoint
 T3 31.12: NEW group test/audit-ta12d @ 7cecc0fd3 (1 commit on upstream/dev aa70ad07f). test/plugins/services base 2460/0/12 = branch 2460/0/12; coverage 24562 = 24562, 0 lost; analyze/format clean. prbody/ta12d-g-fix READY c2973029f — needs QA qa-ta12d-g (not T3).
+
+## T2 31.12 (helping) — upstream/dev aa70ad07f: test files on dev in no ledger
+test/plugins/services/plugin_highlight_reveal_service_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/plugins/services/text_source_map_holy_names_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
