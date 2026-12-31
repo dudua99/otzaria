@@ -105,3 +105,34 @@ index 99847a059..51f3763ad 100644
  
    return rootEntries;
  }
+diff --git a/lib/find_ref/repository/find_ref_db_isolate.dart b/lib/find_ref/repository/find_ref_db_isolate.dart
+index 1a4bc5e14..6c6c8bbe1 100644
+--- a/lib/find_ref/repository/find_ref_db_isolate.dart
++++ b/lib/find_ref/repository/find_ref_db_isolate.dart
+@@ -545,7 +545,12 @@ class FindRefDbIsolate {
+   /// ערכי ה-TOC של ספר מ-`seforim.db`. נשלחים כאובייקטים ולא כ-Map: העתקת
+   /// אלפי Map ל-isolate הראשי חוסמת אותו פי 10 יותר (בית יוסף, 20 אלף ערכים).
+   Future<List<TocEntry>> getBookTocEntries(int bookId) async {
+-    return await _request('bookToc', {'bookId': bookId}) as List<TocEntry>;
++    // ignore: avoid_print
++    print('[S35] fr-main bookToc send ${DateTime.now().microsecondsSinceEpoch}');
++    final s35 = await _request('bookToc', {'bookId': bookId}) as List<TocEntry>;
++    // ignore: avoid_print
++    print('[S35] fr-main bookToc got ${DateTime.now().microsecondsSinceEpoch}');
++    return s35;
+   }
+ 
+   // ── Reset / lifecycle ───────────────────────────────────────────────────────
+@@ -1394,7 +1399,11 @@ void _workerMain(_Bootstrap bootstrap) {
+         if (repo == null) {
+           throw StateError('seforim.db unavailable for bookToc');
+         }
+-        return repo.database.tocDao.selectByBookId(args['bookId'] as int);
++        final s35t = DateTime.now().microsecondsSinceEpoch;
++        final s35r = await repo.database.tocDao.selectByBookId(args['bookId'] as int);
++        // ignore: avoid_print
++        print('[S35] fr-worker bookToc start=$s35t end=${DateTime.now().microsecondsSinceEpoch} n=${s35r.length}');
++        return s35r;
+       case 'allAltTocFlat':
+         final repo = await ensureRepo();
+         if (repo == null) return const <Map<String, dynamic>>[];
