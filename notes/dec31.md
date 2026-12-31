@@ -277,3 +277,16 @@ Notes, bookmarks, history with thousands of items: open, search, scroll, delete 
 
 ## split* rows: baseline.json (31.12 18:20Z)
 Never move code that has an entry in tool/ui_lint/baseline.json to a new file: the CI check "ui_lint baseline growth" counts it as a new violation and only a maintainer can allow it (PR #8641 went red). Leave such methods in the original file. baseline.json must not change in a split branch.
+
+## grip8467d (31.12 18:25Z)
+Nathaniel-260 on PR #8594 after round three (translated): why is a part of the six dots hidden? Why does the row highlight (light golden brown) not end between the six dots and the name of the workspace, but touch the six dots? Move a little away from the edge of the window / the scroll bar. At the end let a design agent say whether it looks good.
+So the 8 px gutter is too narrow. It is now allowed to move the row; "row exactly as on dev" from round three is cancelled for the reorderable list.
+Build (reorderable list only, sizes from AppTokens):
+1. From the edge of the list inwards: about 4 px empty, the dots (about 7 px of ink, icon 16), about 5 px empty, and only then the background of the row (hover, selected, focus ring, insert line). Gutter = 16 px in total instead of 8. The dots are never touched by the highlight and never by the edge or the scroll track.
+2. First find why a part of the dots looks hidden in round three: measure all six dots in the real screenshots at density 1, 1.25, 1.5 and 2, floating panel, docked panel, long list with the scroll track, light and dark, rest / hover / selected. All six must be complete and equal. Check clipping, half pixels, the track or its hover area painted above them, and the contrast of outlineVariant on the panel background: a dot that is there but too pale also looks hidden. If the contrast is the reason, use one step stronger from the theme and say so.
+3. Group headers and the name editor line up with the background of the rows. Rows do not jump when the handles go away in search: keep the gutter while there are two or more workspaces. End side stays 8 px. Balance: look at the list as a whole, 16 at the start and 8 at the end, and say what the design review thinks.
+4. Hit area from the edge of the list to the start of the row icon (at least 24 px), the rest as before: 50 ms, only the handle drags, clicks reach the row.
+5. History and bookmarks stay pixel identical.
+Tests: the gaps (edge-dots, dots-background) in RTL and LTR, no jump in search, header alignment. The 22 related files.
+Design review: after the screenshots are pushed start a SEPARATE sub-agent (so a failed image read cannot break your session) that sees only the pictures and the request of Nathaniel-260, not your opinion. It answers per picture: are all six dots complete, are the gaps even, does the highlight end between dots and name, distance from the edge and the scroll bar, light and dark, what looks wrong. Fix what it finds and let it look again. Its answer goes to prbody as DESIGN.md, honestly, also when it is negative.
+Screenshots: Hebrew, x2 AND x1 (most users), each beside round three; one zoom of the edge x4; long list; docked; hover; selected; dragging; dark. BODY.md = full replacement of the section "ידית גרירה (שש נקודות)".
