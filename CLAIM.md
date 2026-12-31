@@ -12,3 +12,5 @@ next: refetch branch, redo QA test (201fba9de was never pushed), related tests b
 takeover: 2026-12-31T16:56:20Z from 3fe4a7bd80ea581e546ebdc0d3028798dc22f9f2 (worker 00-C; claim had no commit for 90+ min)
 instructions: QA.md + notes/btn.md section 0 + notes/dec31.md speed31/speed31e
 next: find QA commit 201fba9de (wip/qa-speed31e?), rerun related tests branch vs base, analyze, write prbody/speed31e-qa
+
+note 2026-12-31T16:57:08Z from 00-B: yielding qa-speed31e to 00-C (both took over within 14 s). FYI: QA commit 201fba9de IS on origin/perf/tools-3112 (head). 00-B code review: no settings read lost (calendar print/shortcuts read in handlers, isOfflineMode stays in the select, language via inherited SettingsTextScope).
