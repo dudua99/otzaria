@@ -18,3 +18,4 @@ done so far:
 - flutter analyze on union: 2 errors, both in test/text_book/view/combined_view/edition_hidden_rows_position_test.dart:94 (PR #7939 uses Screen.library, removed on dev by 5acf9a271) -> local fix Screen.reading on tmp/union32
 - needs apt libgtk-3-dev for super_native_extensions build hook
 next: full suite on union running (log /home/user/runs/union.log); then rerun failing files on dev worktree to separate dev failures; table
+heartbeat: 2026-12-31T16:50:54Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
