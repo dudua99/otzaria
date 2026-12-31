@@ -19,3 +19,7 @@ heartbeat: 2026-12-31T08:51:45Z
 done: a branch 685/0 (incl. QA test) vs dev 677/0 (dev without new tests); b branch 173/0 vs dev 172/0; ui_lint a,b exit 0 no new; analyze/format a,b clean
 running: c branch + base suites
 next: c counts, BODY/VERDICT prbody/winsem30-qa
+heartbeat: 2026-12-31T08:59:03Z
+done: c analyze/format/ui_lint clean; BODY draft in container
+running: c suites (pdf tests slow)
+next: fill c counts, push prbody/winsem30-qa
