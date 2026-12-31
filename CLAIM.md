@@ -18,3 +18,8 @@ progress 2026-12-31T14:58:08Z:
 running: CI run 52983272787; local related tests rerun (gtk-dev installed)
 next: compare CI counts with dev run 52972018728, write prbody/split31a-qa
 heartbeat: 2026-12-31T14:59:26Z (loop)
+progress 2026-12-31T15:05:05Z:
+- CI run 52983272787 (ddc7a7977): all jobs success. passing test lines 53716 vs dev run 52972018728 53718; the 2 missing = plain_text_book_off_main_isolate_test + pdf_personal_note_viewer_test failed first run, passed on CI's automatic rerun (flaky, unrelated); every other test name identical
+- local related 201 files on branch: +3699 ~11 -9 (2 helper non-test files + 7 root/readonly env)
+running: same on base (/tmp/rel_base.log)
+next: base counts, rerun the 2 flaky files 3x branch+dev, write prbody/split31a-qa
