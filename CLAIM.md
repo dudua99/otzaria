@@ -28,3 +28,7 @@ running: BEFORE phase (aa70ad07f) via flutter test integration_test/shots_8554m_
 next: strips dev/PR/new, push qa-shots/8554-mixed-real2, prbody/twin8554n-fix
 heartbeat: 2026-12-31T17:17:46Z (loop)
 heartbeat: 2026-12-31T17:32:49Z (loop)
+heartbeat: 2026-12-31T17:38:54Z
+- shots pushed: qa-shots/8554-mixed-real2 @ 02072beec (dev/PR/new strips 8/12/16); final branch fix/twin-tab-book-name-8554n @ db707b445 (= wip/twin8554n)
+- BODY drafted (/home/user/work/pb). running: test/design_system/responsive branch vs base
+next: push prbody/twin8554n-fix
