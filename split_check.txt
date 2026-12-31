@@ -1,0 +1,62 @@
+
+MISSING code: 5
+  x1 final library = _fromProbe(
+  x1 priority: _nextPriority(libraries),
+  x1 final holder = result.isOk ? _slugHolder(libraries, result.slug) : null;
+  x1 await _deleteDatabaseFiles(current.path);
+  x1 files = await _listDatabaseFiles(folder);
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 8
+  x1 final holder = result.isOk
+  x1 ? AttachedLibrariesRepository._slugHolder(libraries, result.slug)
+  x1 : null;
+  x1 final library = AttachedLibrariesRepository._fromProbe(
+  x1 priority: AttachedLibrariesRepository._nextPriority(libraries),
+  x1 await _AttachedLibrariesFileOps._deleteDatabaseFiles(current.path);
+  x1 files = await _AttachedLibrariesFileOps._listDatabaseFiles(folder);
+  x1 File('lib/text_book/view/page_shape/page_shape_commentator_picker.dart'),
+
+ADDED imports/parts/extensions/comments/brackets: 23
+  x1 part of 'attached_libraries_repository.dart';
+  x1 /// פעולות הקבצים של המסדים המצורפים: העתקת קובץ מיובא לתיקייה המנוהלת,
+  x1 /// החלפת קובץ מסד עם גיבוי ושחזור, ורשימה, העתקה ומחיקה של קובצי מסד.
+  x1 extension _AttachedLibrariesFileOps on AttachedLibrariesRepository {
+  x4 }
+  x1 part 'attached_libraries_file_ops.dart';
+  x1 part 'library_bloc_paths.dart';
+  x1 part 'library_bloc_search.dart';
+  x2 part of 'library_bloc.dart';
+  x1 /// תיקיות הספרייה: החלפת תיקיית הספרייה ותיקיית HebrewBooks, חילוץ קובץ
+  x1 /// zip של ספרייה, וניקוי ספרים של תיקיות אישיות שהוסרו.
+  x1 extension _LibraryBlocPaths on LibraryBloc {
+  x1 /// חיפוש ספרים במסך הספרייה: השאילתה, התוצאות, ספרי מחבר, והסינון לפי
+  x1 /// נושאים, מחבר וקטגוריה.
+  x1 extension _LibraryBlocSearch on LibraryBloc {
+  x1 part of 'page_shape_settings_panel.dart';
+  x1 /// בחירת מפרש לטור בצורת הדף: הרשימה הנפתחת, והקבוצות והמסננים שלה.
+  x1 extension _PageShapeCommentatorPicker on _PageShapeSettingsPanelState {
+  x1 part 'page_shape_commentator_picker.dart';
+
+RUNS
+  lib/attached_libraries/repository/attached_libraries_file_ops.dart: 195 lines, 14 blocks
+  lib/library/bloc/library_bloc_paths.dart: 186 lines, 4 blocks
+  lib/library/bloc/library_bloc_search.dart: 242 lines, 3 blocks
+  lib/text_book/view/page_shape/page_shape_commentator_picker.dart: 148 lines, 2 blocks
+
+NAMES top-level: 13 -> 13
+  gone: []
+  new: []
+
+SIZES
+  lib/attached_libraries/repository/attached_libraries_file_ops.dart: 0 -> 195
+  lib/attached_libraries/repository/attached_libraries_repository.dart: 989 -> 803
+  lib/library/bloc/library_bloc.dart: 941 -> 526
+  lib/library/bloc/library_bloc_paths.dart: 0 -> 186
+  lib/library/bloc/library_bloc_search.dart: 0 -> 242
+  lib/text_book/view/page_shape/page_shape_commentator_picker.dart: 0 -> 148
+  lib/text_book/view/page_shape/page_shape_settings_panel.dart: 942 -> 800
+  test/design_system/contracts/destructive_button_contract_test.dart: 141 -> 142
+
+RESULT: CHECK: something is missing
