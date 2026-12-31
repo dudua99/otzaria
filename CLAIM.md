@@ -15,3 +15,9 @@ update: 2026-12-31T19:59:21Z
 done so far: trial on dev 7c7efc06c (wip speed34/trial-normal-dev.tsv): settings open/tabs 100-215 ms ui_cpu, quiet 1-2 s (nothing big). LIBRARY OPEN: quiet ~8.5 s, process CPU ~8 s, only 23 frames; per-thread sampler: llvmpipe (software GL) ~6.5 s + DartWorker 0.6 s + UI 0.5 s.
 running: frames run with local per-frame BUILD logging (/root/m/frames-normal.tsv)
 next: find what keeps drawing for 8 s after the library opens (cursor blink? animation?), count test + fix
+
+update: 2026-12-31T20:13:16Z
+branch: perf/screens-3112 @ 044009073 (999d59a3d count test fails on dev, 044009073 row cache in lib/library/view/library_panel.dart)
+done so far: library open 8 s quiet = RtlTextField designed blink (not a target). Expand large folder rebuilt LibraryPanel twice incl. ~30 rows each; arrow key in tree rebuilt every visible row. Fix: _cachedTreeRow (key + inputs record). Test test/library/view/library_tree_rows_rebuild_test.dart.
+running: weak run on dev binary (/root/m/weak-dev.tsv)
+next: test/library suite branch vs dev; rebuild app with fix, probe 'library expand large/top/collapse' normal x5 before/after count-builds; TABLE.tsv
