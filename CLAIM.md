@@ -28,3 +28,9 @@ done so far: proofs 1-3 + conflicts done (split_check MISSING=14 static prefix l
 running: fork Actions flutter_tests.yml run 52972015389 (branch tmp/split31b-probe = 0cb842477) and 52972018728 (dev tmp/split31b-dev = aa70ad07f); Linux WPE plugin probe run 52970742432 (proof 5). Local full suite also running.
 next: compare runs, write VERDICT, push prbody/split31b-fix + final branch refactor/split31-b.
 heartbeat: 2026-12-31T13:38:21Z (loop)
+
+progress 2026-12-31T13:49:50Z:
+- PR #8616 (opened 13:20Z) changes tabs_bloc.dart -> tabs_bloc split DROPPED from this unit, kept on wip/fix-split31b-tabs (3 commits on top of the dispatcher ones).
+- final branch pushed: refactor/split31-b @ a6fbefbb3 (3 dispatcher commits). CI on the 6-commit head: branch = dev (45,279 test lines, 0 failures); WPE probe success.
+- running on a6fbefbb3: fork flutter_tests 52975991784, WPE probe 52975994942, local test/plugins.
+next: collect results, push prbody/split31b-fix (BODY, VERDICT, TABLE, split_check.txt) from /tmp/out31b.
