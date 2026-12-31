@@ -23,3 +23,5 @@ update 2026-12-30T23:57:02Z: run3 (52863571339) after: TOC opened (12 tiles, 1 s
 update 2026-12-31T00:19:17Z: fix pushed to feat/windows-contrast-theme-3012b @ 0081fa8fc (ff). shots qa-shots/re8564c-real @ 9704ff2. Writing BODY/VERDICT -> prbody/re8564c-fix.
 
 done: prbody/re8564c-fix 96d5ee2 (READY, branch feat/windows-contrast-theme-3012b @ 0081fa8fc) 2026-12-31T00:20:28Z
+
+done (corrected): prbody/re8564c-fix c25dded — open-PR conflicts corrected (#8576 flutter_window.cpp, #8545 CI_ENFORCEMENT.md; both pre-existing on 0059c747f) 2026-12-31T00:34:21Z
