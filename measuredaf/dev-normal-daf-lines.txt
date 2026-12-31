@@ -1,0 +1,72 @@
+[DAF] open readerRequests={_Index: 1, _EditionSources: 1, _LoadPage: 3, _CheckVersion: 3, _Font: 5, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 9, _Profile: 7} pageReads=7 dafStates=7 bookStates=2 visible=1 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 7, _Profile: 7} pageReads=7 dafStates=7 bookStates=2 visible=1 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 7, _Profile: 7} pageReads=7 dafStates=7 bookStates=2 visible=1 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 7, _Profile: 7} pageReads=7 dafStates=7 bookStates=3 visible=2 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_Index: 1, _EditionSources: 1, _LoadPage: 3, _CheckVersion: 3, _Font: 5, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 7, _Profile: 7} pageReads=7 dafStates=7 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 7, _Profile: 7} pageReads=7 dafStates=7 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 3, _Profile: 7} pageReads=7 dafStates=6 bookStates=2 visible=1 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 7, _Profile: 7} pageReads=7 dafStates=7 bookStates=2 visible=1 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_Index: 1, _EditionSources: 1, _LoadPage: 3, _CheckVersion: 3, _Font: 5, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] open readerRequests={_CheckVersion: 4, _Profile: 2} pageReads=3 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] turn20 readerRequests={_LoadPage: 20, _CheckVersion: 20, _Profile: 20} pageReads=20 dafStates=20 bookStates=12 visible=6 linkWindows=0 contentWindows=0 index=36 shown={בראשית לז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] zoom readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 8, _Profile: 7} pageReads=7 dafStates=7 bookStates=3 visible=2 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 7, _Profile: 7} pageReads=7 dafStates=7 bookStates=2 visible=1 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 5, _Profile: 7} pageReads=7 dafStates=7 bookStates=2 visible=1 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] scroll40 readerRequests={_LoadPage: 7, _CheckVersion: 9, _Profile: 7} pageReads=7 dafStates=7 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=23 shown={בראשית כד}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] pane readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
+[DAF] hover readerRequests={} pageReads=0 dafStates=0 bookStates=0 visible=0 linkWindows=0 contentWindows=0 index=16 shown={בראשית, פרק א · יז}
