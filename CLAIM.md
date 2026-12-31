@@ -24,3 +24,5 @@ next: quantify heading walk, then decide fix (candidate: UserHeadings)
 heartbeat: 2026-12-31T08:35:03Z
 - segments not the cause (24 vs 1 same); first page of searches hitting user PDFs waits 55-95 ms on userLineTexts (bookmarks) behind running search
 next: idle vs busy userLineTexts check (running), then TABLE.tsv + BODY/VERDICT
+
+done: prbody/speed8560-fix c69692d35 (NOT READY measurement; wip/fix-speed8560 @ 097bc03)
