@@ -133,6 +133,7 @@ void main() => runActionProbe([
   _scroll('בראשית'),
   _tail('ברכות'),
   _pdfScroll(),
+  _tail('pdf', open: _pdfOpen, scroll: _pdfWheel),
 ]);
 
 // The seconds after a scroll: what draws, and which widgets build, per second.
@@ -150,10 +151,14 @@ Future<void> _scrollOnce(ProbeContext c) async {
   }
 }
 
-ProbeAction _tail(String title) => ProbeAction(
+ProbeAction _tail(
+  String title, {
+  Future<void> Function(ProbeContext c)? open,
+  Future<void> Function(ProbeContext c)? scroll,
+}) => ProbeAction(
   'after scroll $title',
   setup: (c) async {
-    await _open(c, title);
+    await (open ?? (c) => _open(c, title))(c);
   },
   act: (c) async {
     _tailFrames.clear();
@@ -163,7 +168,7 @@ ProbeAction _tail(String title) => ProbeAction(
     FlutterTimeline.debugReset();
     final t0 = DateTime.now().microsecondsSinceEpoch;
     final threads0 = _threadCpu();
-    await _scrollOnce(c);
+    await (scroll ?? _scrollOnce)(c);
     for (var i = 1; i <= 15; i++) {
       await Future<void>.delayed(const Duration(seconds: 1));
       final now = _threadCpu();
@@ -243,22 +248,7 @@ void _countPdfTitle() => _pdfStates++;
 ProbeAction _pdfScroll() => ProbeAction(
   'pdf scroll 40 steps',
   setup: (c) async {
-    await c.closeAllTabs();
-    final tab = _pdfTab = PdfBookTab(
-      book: PdfBook(title: 'speed31 pdf', path: '/tmp/sc/book.pdf'),
-      pageNumber: 1,
-    );
-    c.tabs.add(AddTab(tab));
-    c.appContext.read<NavigationBloc>().add(
-      const NavigateToScreen(Screen.reading),
-    );
-    await c.waitFor(
-      () => tab.pdfViewerController.isReady,
-      'pdf ready',
-      timeout: const Duration(seconds: 90),
-    );
-    await c.settle();
-    await c.tester.pump(const Duration(seconds: 2));
+    final tab = await _pdfOpen(c);
     _pdfStartPage = tab.pdfViewerController.pageNumber ?? 1;
     _pdfStates = 0;
     tab.currentTitle.removeListener(_countPdfTitle);
@@ -266,13 +256,7 @@ ProbeAction _pdfScroll() => ProbeAction(
   },
   act: (c) async {
     _profMark('pdf');
-    final r = c.tester.getRect(find.byType(PdfViewer).first);
-    final pointer = TestPointer(2, PointerDeviceKind.mouse);
-    c.tester.binding.handlePointerEvent(pointer.hover(r.center));
-    for (var i = 0; i < 40; i++) {
-      c.tester.binding.handlePointerEvent(pointer.scroll(const Offset(0, 300)));
-      await Future<void>.delayed(const Duration(milliseconds: 16));
-    }
+    await _pdfWheel(c);
   },
   expect: (c) {
     final page = _pdfTab?.pdfViewerController.pageNumber ?? 0;
@@ -295,4 +279,34 @@ ProbeAction _pdfScroll() => ProbeAction(
 void _profMark(String name) {
   // ignore: avoid_print
   print('[PROF] $name t0=${developer.Timeline.now}');
+}
+
+Future<PdfBookTab> _pdfOpen(ProbeContext c) async {
+  await c.closeAllTabs();
+  final tab = _pdfTab = PdfBookTab(
+    book: PdfBook(title: 'speed31 pdf', path: '/tmp/sc/book.pdf'),
+    pageNumber: 1,
+  );
+  c.tabs.add(AddTab(tab));
+  c.appContext.read<NavigationBloc>().add(
+    const NavigateToScreen(Screen.reading),
+  );
+  await c.waitFor(
+    () => tab.pdfViewerController.isReady,
+    'pdf ready',
+    timeout: const Duration(seconds: 90),
+  );
+  await c.settle();
+  await c.tester.pump(const Duration(seconds: 2));
+  return tab;
+}
+
+Future<void> _pdfWheel(ProbeContext c) async {
+  final r = c.tester.getRect(find.byType(PdfViewer).first);
+  final pointer = TestPointer(2, PointerDeviceKind.mouse);
+  c.tester.binding.handlePointerEvent(pointer.hover(r.center));
+  for (var i = 0; i < 40; i++) {
+    c.tester.binding.handlePointerEvent(pointer.scroll(const Offset(0, 300)));
+    await Future<void>.delayed(const Duration(milliseconds: 16));
+  }
 }
