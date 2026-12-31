@@ -10,3 +10,4 @@ done so far:
 - diff reviewed: skipped setState only when loaded display == general (profile depends only on isTanach+bookLayer) -> same output
 - count test: base fails (Actual 8), branch passes
 next: test/search -j 1 branch (/home/user/otzaria) vs base (/tmp/w/base), logs /tmp/w/qa_branch.log /tmp/w/qa_base.log; then merge-tree vs open PRs, result prbody/speed31c-qa
+heartbeat: 2026-12-31T14:54:06Z (loop, test/search running)
