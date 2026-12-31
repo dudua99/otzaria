@@ -326,3 +326,7 @@ test/plugins/models/plugin_permission_labels_test.dart | kept | T1 28.12 diff re
 
 ## RUN T1 29.12 09:21Z — upstream/dev 6e2933a3e.. → 1305517a6 (#8364 hidden books in plugins)
 CLAIM T1 29.12 09:45Z (dev 1305517a6): test/plugins/bridge/plugin_bridge_adapter_test.dart test/plugins/bridge/plugin_bridge_links_api_test.dart test/plugins/view/plugin_reference_resolver_wiring_test.dart (changed, #8364) — auditing now. Any change → NEW group test/audit-ta2e.
+
+## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
+test/plugins/bridge/plugin_bridge_adapter_test.dart | kept | T3 31.12 #8364 diff read (hidden-books group + identity case); now also touched by open PRs #8337 #8072 #3036
+test/plugins/bridge/plugin_bridge_links_api_test.dart | kept | T3 31.12 #8364 diff read (hidden commentator group, 2 cases)
