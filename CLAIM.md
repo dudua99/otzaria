@@ -12,3 +12,5 @@ done so far:
 - line.heRef = 'פרי מגדים על אורח חיים, משבצות זהב,  א, א, א' -> reporter string = book title + heRef words.
 - real findRefs probe (worker, v45): no result equals reporter string; TOC results 'title משבצות זהב סימן א', heRef results 'פרי מגדים על אורח חיים, משבצות זהב,  מז, א, א'
 next: find surface that prints title + heRef (find-ref? tab/history/bookmark?)
+
+done: prbody/toc8642-fix 9ebc7b4 (2026-12-31T19:27:14Z) NOT READY / NEEDS REPORT
