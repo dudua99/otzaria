@@ -13,3 +13,4 @@ done so far: branch tests 806 pass 8 skip 0 fail; merge-tree vs dev f7585107a cl
 running: base tests; linux debug build in /home/user/shots (integration_test/shots_8606_test.dart, local only); library v45 unpack
 next: full analyze, run shots (Xvfb), push qa-shots/8605-on8606, BODY/VERDICT
 done: prbody/hover8606-qa 02161845c (shots qa-shots/8605-on8606 dd74ad670) 2026-12-31T20:59:39Z
+heartbeat: 2026-12-31T21:01:37Z (loop)
