@@ -15,3 +15,6 @@ done: split_check OK (MISSING 0, ADDED code 0, names 38->38); refcounts equal; f
 running: fork CI run 53018551850 on tmp/split33-probe @ 66674a000 (dev baseline run 53003773424 @ 7c7efc06c); local related tests (195 files) branch
 next: related tests on dev (/home/user/s33base), Xvfb start, TABLE/VERDICT/BODY
 heartbeat: 2026-12-31T18:42:50Z
+done: related tests branch (195 files, -j2): +4303 ~30 -1 (semantic_models_test "מחיקה שנכשלה באמצע..." — root)
+running: related tests on dev (/home/user/s33base); smoke: local integration test (not committed) via xvfb-run flutter test -d linux, library v41 in ~/.local/share/otzaria; fork CI 53018551850
+heartbeat: 2026-12-31T18:56:17Z
