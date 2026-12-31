@@ -10,3 +10,11 @@ done so far:
 - finding: UiSnack.showSuccess without window: (second window) -> plan: capture AppWindowKeys.of(context) before pop
 next: env setup (apt + WPE + library v41) running; then fail-on-base, related tests, shots
 heartbeat: 2026-12-31T12:44:45Z
+wip: wip/qa-draft8581 5f1f4d37f (QA tests: every way out + queued shows nothing)
+done so far:
+- new test fails on dev aa70ad07f (line 1320, notice not found), passes on branch
+- QA test added: Esc / X / click outside -> notice; discard -> none; EN text; queued link report -> none
+- env: apt deps installed, library v41 db unpacked to ~/.local/share/otzaria/books
+running: /tmp/w/run_related.sh (related tests branch then base, logs /tmp/w/*.log) — re-run: flutter test -j 1 on the list in this script
+next: WPE SDK + linux build for real shots (SHOTS.md), merge-tree vs open PRs
+heartbeat: 2026-12-31T12:53:34Z
