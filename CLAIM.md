@@ -31,3 +31,8 @@ heartbeat: 2026-12-31T00:05:56Z
 - run5 after (tmp/caret30-out-after-52867443551 caret.tsv): caret follows in the real exe (settings search field, inside field rect, typing/home/end/arrows, park on tab, restored after notepad, hidden state 0x8000, LOCATIONCHANGE events). run6 52868088822 = before (dev) still building.
 next: read before caret.tsv, finish BODY/VERDICT, push prbody/wincaret30-fix, delete tmp/caret30-*
 heartbeat: 2026-12-31T00:24:40Z
+- before run6 (dev): caret jumps once to field start bottom on click (engine IME path, ime_active_ from WM_IME_SETCONTEXT), then stuck while typing and after leaving.
+- found race: engine moves caret on setMarkedTextRect (post-frame of EditableText) after our persistent cb. commit 5 72a4d8303: sync in post-frame registered in persistent phase. new test fails before / passes after. 11/11.
+- run7 52871559524 (after only) on tmp/caret30-run7.
+next: read tmp/caret30-out-after-52871559524, finish BODY/VERDICT (save caret.tsv files into prbody), delete tmp/caret30-*
+heartbeat: 2026-12-31T00:35:07Z
