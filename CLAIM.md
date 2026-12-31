@@ -22,3 +22,8 @@ update 2026-12-31T00:34:23Z: suites 23 files: branch 300 pass/2 skip, dev 296/2.
 next: read table-before/after.tsv, write BODY (Refs #8493, continues #8506) + VERDICT, push prbody/segall8506-qa; push branch fix/segmented-labels-all-controls
 
 takeover: 2026-12-31T07:53:15Z from 28eb104e620bf1648bf83d584bee50bcd9f54f6c (worker 00-F)
+
+update 2026-12-31T08:01:06Z (00-F):
+wip: wip/qa-segall8506 e25f43b7c
+found: _fitCache did not clear on fontsChange (system fonts loaded by FontLoader under the same family name, app_fonts.dart) -> stale measure; test c00946a42 fails before, fix pushed. segmented_control_test 22/22.
+next: rerun 23 related files branch vs dev, write BODY+VERDICT, push prbody/segall8506-qa
