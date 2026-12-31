@@ -6,4 +6,6 @@ instructions: WORKER.md + FIX.md + notes/dec31.md section flaky31
 done so far:
 - holder found: <dataRoot>/logs/errors.txt, written by LibraryBloc catch (ErrorLogFile.appendInBackground, isolate) after the injected catalog error in test 2; the drain continuation lives in the testWidgets fake zone and never completes (tearDownAll flushPending waits full timeout on dev, deterministic)
 - commit 1 tearDownAll check fails on dev (10s), commit 2 flushErrorLog helper; passes 3/3 on Linux
-next: twins scan (tests that leave a stuck ErrorLogFile drain), Windows 30x verification in a tmp/ branch
+- twin scan: 89 files with temp data root + testWidgets, instrumented drain: only this test leaves a stuck drain
+- Windows probe run 52941537502 (30 copies -j 4): before 120/120 pass (no repro in 30), after 120/120 pass
+next: running test/navigation -j 1 branch vs base (cd ../base and repo; flutter test -j 1 test/navigation/), then prbody
