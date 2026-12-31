@@ -3,3 +3,9 @@ instructions: WORKER.md + QA.md + notes/dec31.md section union33
 plan: merge every open dudua99 PR (search API: 38 open) except 8436 8576 8595 8597 8598 8601 8603 8620 on newest upstream/dev; conflicts + diff file; flutter analyze; full suite -j 2 vs dev; union-only failures -> pair of PRs
 wip: wip/qa-union33 (not yet)
 next: set up flutter, build union
+heartbeat: 2026-12-31T23:12:32Z
+wip: wip/qa-union33 e57065cf0 (union of 31 PRs on dev 0cb9cc1b4, ascending order)
+done so far:
+- 31 PRs (search API open author:dudua99 = 38 minus 8436-list); each alone vs dev: merge-tree clean 31/31
+- conflicts: 8640, 8649, 8661 each with 8510 in talmud_daf_view.dart; resolved by applying the PR's talmud_daf_view hunks to talmud_daf_pager.dart (applied cleanly). Diffs = git diff dev...pr/N -- talmud_daf_view.dart with path renamed
+next: flutter 3.50.1 setup, pub get, analyze union, full suite -j 2 union and dev
