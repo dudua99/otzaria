@@ -19,3 +19,4 @@ heartbeat: 2026-12-31T13:30:04Z (loop)
 progress 2026-12-31T13:38:43Z: chunk_00 done (+9837 ~56 -6, all permission/root). Failing files (9) on dev vs branch -j1: both 333/3/13, same names. open PRs (64): none touches lib/migration/database/repository, no new conflict. BODY drafted (/tmp/claude-0/out).
 next: chunks 01-03, then their failing files on dev, then push prbody/split31a-fix (BODY, VERDICT, TABLE.tsv)
 heartbeat: 2026-12-31T13:45:06Z (loop)
+heartbeat: 2026-12-31T14:00:09Z (loop)
