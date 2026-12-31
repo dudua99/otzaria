@@ -689,3 +689,5 @@ test/data_providers/books_cache_catalog_seed_test.dart | kept | batch ta9-27 T1 
 CLAIM T1 31.12 10:46Z: full read of test/data_providers/file_system_data_provider_test.dart — auditing now.
 test/data_providers/file_system_data_provider_test.dart | kept | batch ta9-27 T1 31.12 full read (14: metadata read sharing/refresh with exact read paths, path ownership, retry after bad JSON; HebrewBooks scan exact maps; probe concurrency peak 8, root precedence order, wait only for earlier checks)
 CLAIM T1 31.12 10:47Z: full read of test/data_providers/file_system_library_provider_test.dart — auditing now.
+test/data_providers/file_system_library_provider_test.dart | kept | batch ta9-27 T1 31.12 full read (16: bundled Bavli + fallback matrix with exact paths, personal-first, display-name collisions exact key maps, cyclic symlink, reload/reset, link content, twin types, #2691)
+CLAIM T1 31.12 10:47Z: full read of test/data_providers/link_visibility_sql_test.dart — auditing now.
