@@ -12,3 +12,4 @@ running: suites /tmp/S.txt on branch and dev (-j 1 json)
 next: suite results, rerun touched tests at a1a6b8b9e, push to feat/workspaces-drag-order-8467, prbody/drag8467-qa
 heartbeat: 2026-12-31T08:49:48Z (loop, suites running)
 heartbeat: 2026-12-31T09:04:52Z (loop, suites running)
+done: prbody/drag8467-qa b1355e98b (READY feat/workspaces-drag-order-8467 @ a1a6b8b9e) at 2026-12-31T09:06:12Z
