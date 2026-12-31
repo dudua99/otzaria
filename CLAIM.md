@@ -29,3 +29,4 @@ heartbeat: 2026-12-31T17:45:29Z
 - running: Xvfb start check integration_test/start_split_test.dart (local) in /home/user/app
 next: wait CI, dev start check, merge-tree open PRs, TABLE.tsv + prbody/split32a-fix
 heartbeat: 2026-12-31T17:53:00Z waiting CI 53010803506; Xvfb start check branch == dev (0 errors); merge-tree 75 open PRs + split32-b: no new conflict
+done: prbody/split32a-fix 2dbc7b965330457ae626de5f7278df4660d6f8f5 (READY, refactor/split32-a @ b056ab54e) 2026-12-31T18:13:04Z
