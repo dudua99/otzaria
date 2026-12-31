@@ -13,3 +13,12 @@ done so far:
 running: snapshot 18,355 queries (q0 + 16,304 multi-word aliases with a section tail + every 10th of both.txt) dev vs branch: /root/w/run.sh <tree> <out> FV_TOP=200
 next: compare snapshots, related tests branch vs dev, analyze/format/ui_lint, merge-tree vs open PRs touching find_ref_repository.dart, result prbody/find8666-fix
 heartbeat: 2026-12-31T22:43:45Z (loop)
+
+progress 2026-12-31T22:55:49Z
+wip: wip/fix-find8666 3f5ad82604ad923075dc1bcc25782fd8f2235831
+done so far:
+- fix narrowed: only a TOC entry whose whole location (after the title) is the alias' part (spelled out / initials without a numeral), not a part already in the title
+- snapshot 18,355 queries v44 dev vs branch: 11 changed, all reviewed (8 Tur part queries, בית אהרן בבא קמא, ירושלמי סנהדרין פרק י, ירושלמי עירובין פרק ג); v45 q0: same 8
+- merge-tree vs 73 open PRs: no new conflict; none touches find_ref_repository.dart
+running: related tests (test/find_ref + importers) branch and dev: /root/w/rt.sh <tree> <out>
+next: counts, ui_lint, build final branch fix/find-ref-part-only-8666 (test commit, fix commit), prbody/find8666-fix
