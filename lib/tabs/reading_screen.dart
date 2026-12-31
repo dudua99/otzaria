@@ -181,7 +181,7 @@ class ReadingScreenState extends State<ReadingScreen>
   bool restoreSelectionAfterPageShow(OpenedTab? pane) {
     final saved = _selectionFocusBeforePageHide;
     if (saved == null) return false;
-    if (ModalRoute.isCurrentOf(context) == false) return true;
+    if (isRouteCurrent(_routeContext) == false) return true;
     _selectionFocusBeforePageHide = null;
     final (savedPane, focus) = saved;
     final owner = focus.selectionOwner?.target;
@@ -269,15 +269,11 @@ class ReadingScreenState extends State<ReadingScreen>
   /// ההצצה מהחלונית הממוזערת של כרטיסייה ([AppWindowKeys.tabPeek]).
   ValueNotifier<Object?>? _tabPeek;
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    final tabPeek = AppWindowKeys.of(context).tabPeek;
-    if (!identical(tabPeek, _tabPeek)) {
-      _tabPeek?.removeListener(_syncPageController);
-      _tabPeek = tabPeek..addListener(_syncPageController);
-    }
-    final routeIsCurrent = ModalRoute.isCurrentOf(context) ?? true;
+  /// ה-context שתלוי במצב ה-Route במקום המסך כולו (ראו [RouteStatusScope]).
+  final _routeStatusKey = GlobalKey();
+  BuildContext get _routeContext => _routeStatusKey.currentContext ?? context;
+
+  void _onRouteStatusChanged(bool routeIsCurrent) {
     final state = context.read<TabsBloc>().state;
     final activePane = state.activePane;
     if (_routeWasCurrent && !routeIsCurrent) {
@@ -295,7 +291,16 @@ class ReadingScreenState extends State<ReadingScreen>
       _paneBeforeModal = null;
     }
     _routeWasCurrent = routeIsCurrent;
+  }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final tabPeek = AppWindowKeys.of(context).tabPeek;
+    if (!identical(tabPeek, _tabPeek)) {
+      _tabPeek?.removeListener(_syncPageController);
+      _tabPeek = tabPeek..addListener(_syncPageController);
+    }
     final viewId = View.maybeOf(context)?.viewId;
     if (_viewResolved && viewId == _viewId) return;
     _viewResolved = true;
@@ -327,7 +332,7 @@ class ReadingScreenState extends State<ReadingScreen>
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _tabFocusScheduled = false;
       if (!mounted ||
-          isContentCovered(context) ||
+          isContentCovered(_routeContext) ||
           _viewBlurred ||
           !AppWindowKeys.isActiveWindow(context)) {
         return;
@@ -454,8 +459,7 @@ class ReadingScreenState extends State<ReadingScreen>
       leafPanes(tab).map((pane) => pane.title).join('\n');
 
   Widget _cachedTabView(OpenedTab tab) => (_tabViewCache[tab] ??= (
-    // ה-context של המסך תלוי במצב ה-Route בכל מקרה (didChangeDependencies).
-    view: RouteStatusAnchor(routeContext: context, child: _buildTabView(tab)),
+    view: _buildTabView(tab),
     titles: _paneTitles(tab),
   )).view;
 
@@ -578,6 +582,14 @@ class ReadingScreenState extends State<ReadingScreen>
 
   @override
   Widget build(BuildContext context) {
+    return RouteStatusScope(
+      key: _routeStatusKey,
+      onChanged: _onRouteStatusChanged,
+      child: _buildScreen(),
+    );
+  }
+
+  Widget _buildScreen() {
     return MultiBlocListener(
       listeners: [
         BlocListener<TabsBloc, TabsState>(
