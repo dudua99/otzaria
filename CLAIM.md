@@ -9,3 +9,4 @@ next: own edge tests (text scale, LTR, short book name, tiny width), test/naviga
 heartbeat: 2026-12-31T18:04:02Z
 done so far: analyze/format clean; merge-tree clean vs dev and vs open PR 8156 (only other PR touching files); own edge test (dir x scale x widths) no overflow.
 running: flutter test -j 1 test/navigation test/design_system/responsive on branch then on ../base (upstream/dev 7c7efc06c), logs /tmp/qa_*.log
+done: prbody/twin8554n-qa bc9f8d7db (2026-12-31T18:21:22Z) READY, no QA commits
