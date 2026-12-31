@@ -16,3 +16,4 @@ heartbeat: 2026-12-31T20:19:22Z (loop, real shots running)
 next: re-shoot AFTER x1/x2 (running /tmp/w/all2.sh), measure, related suites, prbody
 heartbeat: 2026-12-31T20:34:25Z (loop, real shots running)
 done: prbody/grip8467e-fix daa442acb (READY; branch feat/workspaces-grip-edge-gap-8467 @ 6584a7626; shots qa-shots/8467-grip-real5 @ 478f31ad5)
+heartbeat: 2026-12-31T20:49:28Z (loop, real shots running)
