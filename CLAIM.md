@@ -53,3 +53,4 @@ done (00-B): clean branch fix/close-disabled-plugin-tabs-7883-v5 @ 7ed56bb88 (v3
 found in suite: fix 2 made loadWorkspaces depend on plugin DB (workspace_metadata_test 2 fail; unreadable plugins DB would block workspaces) -> test 'unreadable plugins database' + catch in _readStoredClosures / readLatestSeqSync (commits on v5).
 running: full related suite on base (/tmp/suite_base.log) and on wip (/tmp/suite_branch.log); then rerun on v5 head.
 next: suite on v5 head, BODY (draft in session) + VERDICT -> prbody/close7883e-fix
+heartbeat: 2026-12-31T08:02:58Z (loop, suites running: /tmp/suite.sh on branch and base)
