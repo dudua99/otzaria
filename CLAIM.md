@@ -20,3 +20,7 @@ heartbeat: 2026-12-31T08:28:11Z
 - with 7319 user PDF docs: first 50-180 ms, counts up to 756 ms, UI stalls 24-82 ms; suspect UserHeadings._load (documents() of all docs per chunk, heading walk one FFI call per heading)
 - running: 2000x100 + 3938 PDF + 3200 text books with headings, instrumented (wip instrumentation.patch)
 next: quantify heading walk, then decide fix (candidate: UserHeadings)
+
+heartbeat: 2026-12-31T08:35:03Z
+- segments not the cause (24 vs 1 same); first page of searches hitting user PDFs waits 55-95 ms on userLineTexts (bookmarks) behind running search
+next: idle vs busy userLineTexts check (running), then TABLE.tsv + BODY/VERDICT
