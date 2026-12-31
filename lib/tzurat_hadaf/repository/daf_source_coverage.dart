@@ -559,6 +559,7 @@ class DafOutputPolicy {
         for (var i = source.firstLine; i <= source.lastLine; i++) i,
       ]);
     }
+    assertCurrentLibrary();
   }
 
   /// The verified protection of [source], resolved once per policy.
@@ -570,10 +571,8 @@ class DafOutputPolicy {
       source.lastLine,
       source.contentSha256,
     );
-    assertCurrentLibrary();
-    final policy = _resolved[key] ??= await verifySource(source);
-    assertCurrentLibrary();
-    return policy;
+    // verifySource בודק את גרסת הספרייה לפני האימות ואחריו.
+    return _resolved[key] ??= await verifySource(source);
   }
 
   /// שורות [bookId] שנכללו, למגבלות ספר הבסיס.
