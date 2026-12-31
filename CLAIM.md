@@ -400,3 +400,8 @@ test/personal_notes/saved_notes_compat_test.dart | skipped(open PR #8337 #3036) 
 test/personal_notes/storage/personal_notes_locations_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
 test/personal_notes/utils/note_print_html_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
 test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+
+## RUN T3 31.12 10:20Z–10:35Z — nothing to do. upstream/dev aa70ad07f unchanged since the 07:20Z run (0 new commits).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta12d-g-qa 10:15Z, ta1f-g-qa 10:03Z by others); ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
+- No PR closed since 07:00Z (search API). Blockers of skipped files still open: #8337 #3036 #8582 #8428 #8322 #6319 #8224 #6283 #8156 #8046 #6220 #8342; #8114/#8079 already handled (claim/ta7 656, claim/ta10 391).
+- Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
