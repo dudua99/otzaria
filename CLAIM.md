@@ -15,3 +15,8 @@ heartbeat: 2026-12-31T08:20:04Z
 - 15500x300 library only: first 9-16 ms, counts <=507 ms, Dart part <=20 ms (wip run-15500x300.txt)
 - running: 15500x100 + 7319 user docs x 10 pages (P_USER=7319 P_PAGES=10)
 next: user-doc numbers, segments, then report
+
+heartbeat: 2026-12-31T08:28:11Z
+- with 7319 user PDF docs: first 50-180 ms, counts up to 756 ms, UI stalls 24-82 ms; suspect UserHeadings._load (documents() of all docs per chunk, heading walk one FFI call per heading)
+- running: 2000x100 + 3938 PDF + 3200 text books with headings, instrumented (wip instrumentation.patch)
+next: quantify heading walk, then decide fix (candidate: UserHeadings)
