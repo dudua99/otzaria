@@ -10,3 +10,10 @@ progress 2026-12-31T14:38:33Z:
 running: fork CI Flutter Tests run 52983272787 on tmp/split31a-qa (ddc7a7977); dev reference run 52972018728 (aa70ad07f)
 next: flutter analyze, ui_lint, related tests migration/find_ref locally, merge-tree open PRs, app start Xvfb
 running 2026-12-31T14:44:23Z: related tests (201 files importing seforim_repository/find_ref) branch then base aa70ad07f: /tmp/rel_run.sh, logs /tmp/rel_branch.log /tmp/rel_base.log
+progress 2026-12-31T14:58:08Z:
+- flutter analyze whole project clean (81s); dart analyze clean at each of the 5 commits; format clean; ui_lint --check 0 new
+- refs of 40 moved names dev==branch (SeforimRepository +3 = extension headers)
+- no member name shadowed by a top-level name (lexical lookup unchanged)
+- merge-tree vs 72 open PRs: same conflict set as dev (3036 6220 6283 6319 8072 8337 8339 8528), none touches the folder; clean vs dev df9820af5
+running: CI run 52983272787; local related tests rerun (gtk-dev installed)
+next: compare CI counts with dev run 52972018728, write prbody/split31a-qa
