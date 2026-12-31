@@ -1,0 +1,138 @@
+// speed8560 probe (local only, not for a PR): the app's search stream on a
+// synthetic seforim library; times of each update from the request.
+import 'dart:async';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/data/book_identity.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/search/models/search_configuration.dart';
+import 'package:otzaria/search/utils/facet_helper.dart';
+import 'package:otzaria/search/models/search_engine_types.dart';
+import 'package:otzaria/search/search_engine_gateway.dart';
+import 'package:otzaria/search/search_repository.dart';
+
+import '../support/search_engine_test_init.dart';
+import '../support/small_seforim_library.dart';
+
+final _books = int.parse(Platform.environment['P_BOOKS'] ?? '500');
+final _lines = int.parse(Platform.environment['P_LINES'] ?? '200');
+final _runs = int.parse(Platform.environment['P_RUNS'] ?? '5');
+
+const _letters = 'אבגדהוזחטיכלמנסעפצקרשת';
+
+List<String> _vocabulary(Random r, int n) => [
+  for (var i = 0; i < n; i++)
+    String.fromCharCodes([
+      for (var j = 0; j < 3 + r.nextInt(4); j++)
+        _letters.codeUnitAt(r.nextInt(_letters.length)),
+    ]),
+];
+
+void main() {
+  test('speed8560 probe', () async {
+    final r = Random(8560);
+    final vocab = _vocabulary(r, 20000);
+    // common query words, with prefixes in the text
+    const words = ['תורה', 'שבת', 'משה', 'ישראל', 'אמר', 'כהן', 'מלך', 'עולם'];
+    for (final (i, w) in words.indexed) {
+      vocab[i] = w;
+    }
+    String word() {
+      // zipf-like
+      final i = (pow(r.nextDouble(), 3) * vocab.length).floor();
+      final w = vocab[i];
+      return r.nextInt(8) == 0 ? 'ו$w' : (r.nextInt(10) == 0 ? 'ב${w}ים' : w);
+    }
+
+    expect(await tryInitSearchEngine(), isTrue);
+    SearchRepository.debugEngine = null;
+    final lib = await SmallSeforimLibrary.create(books: 0);
+    final sw = Stopwatch()..start();
+    lib.edit((db) {
+      for (var id = 1; id <= _books; id++) {
+        SmallSeforimLibrary.writeBook(db, id, [
+          for (var i = 0; i < _lines; i++)
+            [for (var k = 0; k < 12; k++) word()].join(' '),
+        ]);
+      }
+    });
+    await lib.loadLibrary();
+    print('DB books=$_books lines=$_lines ${sw.elapsedMilliseconds}ms');
+    sw.reset();
+    await lib.buildIndex();
+    print('INDEX ${sw.elapsedMilliseconds}ms');
+    final repo = SearchRepository();
+    const grammar = {'קידומות דקדוקיות': true, 'סיומות דקדוקיות': true};
+    for (final name in ['exact', 'exact-grammar', 'exact-2words-grammar']) {
+      for (var run = 0; run < _runs; run++) {
+        // another word each run: the engine holds the last searches
+        final w1 = words[run % words.length];
+        final w2 = words[(run + 3) % words.length];
+        final query = name.contains('2words') ? '$w1 $w2' : w1;
+        final options = name == 'exact'
+            ? const <String, Map<String, bool>>{}
+            : {
+                '${w1}_0': grammar,
+                if (name.contains('2words')) '${w2}_1': grammar,
+              };
+        // the UI isolate's longest stop while the search runs
+        var lastTick = Stopwatch()..start();
+        var maxGap = 0;
+        final ticker = Timer.periodic(const Duration(milliseconds: 1), (_) {
+          maxGap = max(maxGap, lastTick.elapsedMicroseconds);
+          lastTick = Stopwatch()..start();
+        });
+        final t = Stopwatch()..start();
+        Map<String, int>? bookCounts;
+        int? first, counts, end;
+        var n = 0;
+        int? total;
+        await for (final u in repo.searchTextsStreamWithCounts(
+          SearchEngineRequest(
+            query: query,
+            facets: const ['/'],
+            limit: 100,
+            order: ResultsOrder.catalogue,
+            searchMode: SearchMode.exact,
+            distance: 0,
+            searchOptions: options,
+          ),
+          chunkSize: 50,
+        )) {
+          final update = u is SearchSnapshotUpdate ? u.update : u;
+          if (update.results.isNotEmpty && first == null) {
+            first = t.elapsedMicroseconds;
+          }
+          n += update.results.length;
+          if (update.totalCount != null && update is! SearchCountProgress) {
+            counts ??= t.elapsedMicroseconds;
+            total = update.totalCount;
+            bookCounts = update.bookCounts;
+          }
+        }
+        end = t.elapsedMicroseconds;
+        ticker.cancel();
+        final f = Stopwatch()..start();
+        final library = await DataRepository.instance.library;
+        final byPath = <String, Book>{
+          for (final book in library.getIndexableBooks())
+            BookIdentity.indexedFilePath(book): book,
+        };
+        final pathMs = f.elapsedMicroseconds / 1000;
+        f.reset();
+        final facets = FacetHelper.buildFacetCountsFromBookCounts(
+          bookCounts ?? const {},
+          byPath,
+        );
+        final facetMs = f.elapsedMicroseconds / 1000;
+        print(
+          'RUN $name #$run q=$query first=${(first ?? -1) / 1000}ms counts=${(counts ?? -1) / 1000}ms end=${end / 1000}ms results=$n total=$total books=${bookCounts?.length} maxStallUI=${maxGap / 1000}ms byPath=${pathMs}ms facets=${facetMs}ms(${facets.length})',
+        );
+      }
+    }
+    await lib.dispose();
+  }, timeout: const Timeout(Duration(hours: 2)));
+}
