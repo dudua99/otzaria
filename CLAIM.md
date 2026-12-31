@@ -9,3 +9,7 @@ done so far:
 - target+highlights tests pass 62/62
 next: related tests branch vs base, ui_lint, merge-tree open PRs, real shots per SHOTS.md
 heartbeat: 2026-12-31T12:32:53Z
+- related tests: branch 748 pass/8 skip, base 745/8 (test/tzurat_hadaf + text_book_bloc_test + fixed_page_reader_responsive_test); new tests do not compile on dev (noteId/onNoteHover)
+- ui_lint no new; merge-tree: new conflict only with #8510 (split of talmud_daf_view.dart)
+next: real shots (check tzurat hadaf data availability on linux), then prbody
+heartbeat: 2026-12-31T12:38:25Z
