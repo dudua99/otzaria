@@ -9,3 +9,4 @@ next: plugin_disable_other_window_test.dart 10x parallel x3 under CPU load; flut
 progress 2026-12-31T12:26:38Z: load test (4 cores + 4 busy loops, 10 parallel x 3): branch 30/30, base 0f8cc07af 28/30 (2x 'פתיחה מושהית ... (מיקוד: false)').
 running: flutter test -j 1 test/plugins on branch (/home/user/otzaria, log /tmp/suite_b.log) and base (/home/user/base, /tmp/suite_a.log)
 next: compare counts; analyze/format; merge-tree; write prbody/close7883f-qa
+done: prbody/close7883f-qa 133bc89 (2026-12-31T12:40:26Z)
