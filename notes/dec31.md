@@ -104,3 +104,29 @@ Branch fix/close-disabled-plugin-tabs-7883-v5 @ 0f8cc07af. The independent QA fo
 2. The second cause ("delayed open", focus): find it, do not add waiting times. If it is the test only, fix the test.
 3. Acceptance: 30 parallel runs of the file under CPU load, 0 failures; then test/plugins with -j 1.
 Do not change the rest of the branch. Rebase on the latest dev only if it conflicts. After READY a short QA of these commits only.
+
+## NO MORE CRASHES (owner, 31.12 ~12:30Z)
+The owner stopped the work on crashes and hangs. Nobody takes a new crash / hang issue, and no new diagnostics for them. Only what was already started is finished (open PRs, #8566 waits for the engine). Speed work that is not a hang report goes on.
+
+## note8605 (31.12 12:40Z)
+#8605: in the tzurat hadaf page (lib/tzurat_hadaf) hovering a personal note shows nothing; in the normal text view a floating popup shows the note. Today only a click opens the note (DafHighlightController.tapped / onNoteTap -> _openNote in talmud_daf_strategy.dart; isNote marking in daf_highlights.dart; the only MouseRegion of talmud_daf_view.dart is for the cursor and the page edges).
+First `git log -S` on both views: did hover ever exist there (regression) or was it never built? Say so in the VERDICT.
+Then: reuse the SAME popup and the same delay as the text view (#8191, #8192 closed: how it looks was decided there), no second implementation, no new setting. Check: note over several lines, two notes on one word, note + highlight, zoomed page, page turn while the popup is open, moving from the text into the popup, click still opens the side pane, touch unchanged, selection drag never opens a popup, commentaries around the page and not only the main text. No work per mouse move when the page has no notes. Real screenshots before / after (SHOTS.md). Fixes #8605.
+
+## smart7948 (31.12 12:40Z)
+Independent QA of fix/smart-search-tree-counts-7948 @ 8b0c04164 (prbody/audit31c-fix, VERDICT + TABLE row 7948). Nathaniel-260 chose option A on 25.12: the smart-search tree shows no numbers. Read the whole thread again: is it still the last word? Check: loading state, categories with 0 results, narrowing + back, the normal search keeps its numbers everywhere (all callers of SearchNavigationTree), screen reader text of a row (no "null"). In semantic_facet_filtering.dart the comment is 3 lines and one sentence has no full stop: at most 2 lines. BODY.md with real before / after screenshots. Title and Fixes line: item 1 is in #8445, so Fixes #7948 only if nothing is left open.
+
+## find8237 (31.12 12:40Z, the owner allowed a PR)
+Independent QA + real screenshots of feat/find-ref-personal-pdf-outline-8237 @ bf78a0a4e (prbody/sug31a-fix BODY-8237.md). Break it: a PDF without an outline, an outline of thousands of entries, a missing / locked file, an encrypted PDF, 200 personal PDFs with matching names (how many files are opened per key press? must be bounded and cached), typing fast (old query cancelled), a personal PDF with the same name as a library book, the click opens the right page. Measure find-ref time with personal PDFs on / off.
+
+## draft8581 (31.12 12:40Z, the owner allowed a PR)
+Independent QA + real screenshots of fix/book-report-draft-saved-notice-8581 @ abdc03e3a (prbody/sug31b-fix). Check: every way to close the dialog (X, Esc, cancel, click outside, send), an empty draft shows nothing, a sent report shows nothing, a draft discarded on purpose shows nothing, the path in the message is the real path in the settings of today, both languages, the l10n tests.
+
+## split31 (31.12 12:40Z)
+Second round of splits, rules = notes/round29.md split29 rules (move only, nothing lost, TABLE.tsv in plain Hebrew). Base: latest dev. Not touching files of the open split PRs #8510 #8342 #8345 #8346 and no file that another open PR changes (check again before you start).
+- split31a: lib/migration/database/repository/seforim_repository.dart (4,237 lines) by subject.
+- split31b: lib/plugins/services/plugin_runtime_dispatcher.dart (2,247), then the next longest lib files no open PR touches.
+Proof per file: list of all declarations before = after, public imports unchanged, analyze clean, related tests branch = dev.
+
+## speed31 (31.12 12:40Z)
+Speed, one branch, one commit per change, rules = notes/round29.md perf29 rules. Look first at PR #8599 and at all LOADS.tsv / NEXT.md so nothing is done twice. This round: what the app does while the user only READS (scroll, next page, change of the visible line) in a text book with 3 commentators, in the PDF viewer and in the tzurat hadaf page. Count DB reads, rebuilds and timers per scroll step, name who uses each result, remove what nobody uses. Weak PC = one core. Every number before / after, same scenario, 3 runs.

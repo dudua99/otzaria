@@ -79,3 +79,5 @@ Before a TAKEOVER, read CLAIM.md: if it has a `STOP-TAKEOVER` line, do not take 
 **30.12:** never write `@palmoni5` anywhere (they are away). Name maintainers without the @ sign.
 
 RULE 30.12: a suggestion / feature request WITHOUT milestone 0.9.99 and WITHOUT an explicit yes of a maintainer in the thread gets NO code and NO branch: verdict `WAIT-MAINT`. "The request is reasonable" in the automatic triage is not an approval. (A PR like that was closed angrily on 30.12.)
+
+**31.12 12:40Z (owner):** no new work on crashes and hangs (app hang reports, 0xc0000005, freezes). Finish only a unit that you already hold; do not take or propose a new one.
