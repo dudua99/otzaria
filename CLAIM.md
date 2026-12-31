@@ -3,3 +3,10 @@ time: 2026-12-31T05:53:12Z
 worker: 00-F
 instructions: FIX.md + notes/dec31.md section hang8547
 next: read notes, reproduce
+heartbeat: 2026-12-31T06:00:31Z
+done so far:
+- issue #8547 read (public): one sample, stack _rejectEditDuringProcessQuit+0x0 <- _endCorrectionSessions+0x74 <- _onUninstallPluginRequested; triage: memory pressure (ws 105MB vs private 1192MB), other hangs in other trivial frames
+- on dev the uninstall path no longer calls _endCorrectionSessions (3dc874023, 29.12): purgeOwner moved into PluginInstallerService.finishRemoval
+- measurement test test/perf_tmp/purge_stall_8547_test.dart (env SESSIONS/EDITS/LEN): max main-loop gap during purgeOwner. S=1 E=10: gap 2.8ms
+- env: needs apt libgtk-3-dev for super_native_extensions native build
+next: measure S=32 E=500 L=2000 on dev and on tag 0.9.98.3+809, under 1GB memory limit
