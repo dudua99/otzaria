@@ -19,3 +19,4 @@ heartbeat: 2026-12-31T21:29:45Z
 done so far: shots pushed qa-shots/8632-words @ 1129d5ace (before "הדף הבא", after "העמוד הבא"); fix commit 52d1e40f0 on wip/leaf-words-8632 (test uses cover instead of pairs, which #8577/#8606 remove; fails without the step fix); branch+dev merged 831/8/0 vs dev 829/8/0
 running: related set on #8606+branch merge, then on branch head
 next: BODY/VERDICT -> prbody/words8632-qa
+done: prbody/words8632-qa c329cb432 (branch wip/leaf-words-8632 @ 52d1e40f0, shots qa-shots/8632-words @ 1129d5ace) 2026-12-31T21:37:50Z
