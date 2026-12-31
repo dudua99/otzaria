@@ -11,3 +11,5 @@ done so far:
 - lib/widgets/lists/reorder_handle.dart (ReorderHandleRow hit-all stack, ReorderHandle, 50 ms held drag); row ReorderDraggable removed; plugin_reorder_draggable back to dev
 - test/workspaces/workspaces_view_test.dart: 40/40 pass on branch; 4 new tests fail on 2084ecc6f
 next: related suites branch vs 2084ecc6f, analyze/format/ui_lint, merge-tree, real shots (notes/linuxshots/SHOTS.md) -> qa-shots/8467-grip-real2, prbody
+
+heartbeat 2026-12-31T16:35:41Z: running related suites (branch + base 2084ecc6f, /tmp logs) and real-app BEFORE shots build (integration_test/shots_8467b_test.dart from prbody/drag8467-shots harness, adapted; kept in prbody when done)
