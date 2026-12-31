@@ -710,3 +710,5 @@ test/migration/sync/file_sync_document_formats_test.dart | kept | batch ta9-25 T
 CLAIM T1 31.12 10:57Z: full read of test/migration/sync/file_sync_service_prune_test.dart — auditing now.
 test/migration/sync/file_sync_service_prune_test.dart | kept | batch ta9-25 T1 31.12 full read (20: prune after reopen, new root-level folder kept, stale snapshot, category_closure lag, verify order across sources, deep-tree source/path ownership, deletes off the reader isolate under writer lock; weak-looking matchers are preconditions / not-deleted guards)
 CLAIM T1 31.12 10:57Z: full read of test/empty_library/raw_library_import_test.dart — auditing now.
+test/empty_library/raw_library_import_test.dart | kept | batch ta9-24 T1 31.12 full read (22: Android bundle scan/import with byte-exact targets and exact import report, split DB, SAF volumes, part problems by name, failure/cancel leave no staging, corrupt flag rules, raw folder links/empty dirs, isolate job)
+CLAIM T1 31.12 10:58Z: full read of test/empty_library/library_package_import_bloc_test.dart — auditing now.
