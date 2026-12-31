@@ -10,3 +10,8 @@ wip: wip/fix-speed34 27c181aeb (speed34/speed34_test.dart = scenario, quiet.patc
 done so far: env ready (Flutter 3.50.1 in /root/sw/flutter, library v44 no index, probe tool from perf/action-probe-btn f1509e686 + quiet patch); worktree /home/user/w = perf/screens-3112 on upstream/dev 7c7efc06c
 running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/speed34_test.dart --cpu normal --data real --runs 1 --warm 2 --count-builds --out /root/m/trial-normal.tsv (first build ~20 min)
 next: read trial, pick candidates (whole-tab setState in library settings tab initState: 4 async setStates), count tests, fixes
+
+update: 2026-12-31T19:59:21Z
+done so far: trial on dev 7c7efc06c (wip speed34/trial-normal-dev.tsv): settings open/tabs 100-215 ms ui_cpu, quiet 1-2 s (nothing big). LIBRARY OPEN: quiet ~8.5 s, process CPU ~8 s, only 23 frames; per-thread sampler: llvmpipe (software GL) ~6.5 s + DartWorker 0.6 s + UI 0.5 s.
+running: frames run with local per-frame BUILD logging (/root/m/frames-normal.tsv)
+next: find what keeps drawing for 8 s after the library opens (cursor blink? animation?), count test + fix
