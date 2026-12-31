@@ -15,3 +15,7 @@ branch refactor/split32-c from upstream/dev 7c7efc06c; flutter 3.50.1 /root/flut
 next: the three move commits, push wip/fix-split32c, then proofs
 progress 2026-12-31T17:32:42Z: wip/fix-split32c @ 49f68f606: 3 move commits done (9d5de84c9 raised overlay, 85541f24c disk queue, then index input types). full flutter analyze clean.
 next: split_check.py, ref counts, ui_lint, related tests branch vs dev, full suite via fork CI tmp/ (like split32b), merge-tree vs open PRs, Xvfb start, prbody
+progress 2026-12-31T17:42:51Z: split_check: MISSING/ADDED only the _queueDisk->searchFeedbackQueueDisk rename (2 lines); names 52->52. ref counts of 21 moved names equal (dev=branch). flutter analyze clean, format clean, ui_lint output identical to dev, merge-tree vs 74 open PRs 0 new conflicts; vs refactor/split31-a..e, split32-a/b, wip func32/speed32a/b/idle32/start33 clean.
+ fork CI Flutter Tests: branch run 53009266673 (tmp/split32c-probe = 49f68f606), dev run 53003773424 (same dev 7c7efc06c, from split32b) success.
+ running: related tests 152 files -j2 branch then dev (/tmp/claude-0/rel-{br,base}.log; cmd: flutter test -j 2 $(cat rel.txt)); env /opt/otzaria-probe-env.sh ready, library v41 sha OK. TABLE.tsv drafted.
+next: Xvfb start (integration_test/start_split32c_test.dart local only: opens 4 books, counts RaisedMarkerOverlay, lets indexing run 60s) branch then dev; compare CI; prbody
