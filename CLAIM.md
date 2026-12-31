@@ -18,3 +18,7 @@ update 2026-12-31T15:13:38Z: branch perf/memory-3112 @ 61fb40c45: count test 8b2
 
 takeover: 2026-12-31T16:37:31Z from 8df0095 by worker 00-F (stale, no heartbeat 75+ min)
 next: read wip/fix-mem31 NOTES.md, continue run5 (dev vs fix) or measure TabsState.rawActivePane fix, suites, prbody
+--- 2026-12-31T16:38:13Z 00-F
+done so far: read wip (runs 1-4, mem35/36 dev vs fix: TextBookBloc after close 1 -> 0, mainHeap after close ~174 -> ~170/159); branch perf/memory-3112 @ 61fb40c45 reviewed (copyWith drops rawActivePane in no tab; identity contains like _resolveLastReadingPane)
+running: flutter analyze + related tests (grep TabsState/rawActivePane/tabs_bloc in test) branch vs base aa70ad07f
+next: merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT -> prbody/mem31-fix
