@@ -36,3 +36,4 @@ done so far (00-G):
 - reproduced on dev aa70ad07f with the unit probe; root cause a6626a878 (#1546, fold added only to buildLiteralPattern)
 - commit 1 test (literal_search_pattern_test '8552') fails on dev; commit 2 fix: literalPartialRegularLetter shared rule + _withPartialRegularLetter alternative in _resolveHighlightPattern for partial (3 sites). literal_search_pattern_test 32/32.
 next: related tests branch vs base, analyze/ui_lint, merge-tree, BODY/VERDICT -> prbody/hl8552-fix
+heartbeat: 2026-12-31T07:49:33Z real-app Windows probe on the fix: tmp/hl8552-run4 run 52926264125 (results -> tmp/hl8552-out-52926264125 log-fix.txt, WALK lines for 'יין'); related tests running (91 files branch then base)
