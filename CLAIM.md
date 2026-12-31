@@ -433,3 +433,15 @@ CLAIM T1 29.12 10:40Z: test/semantic_search/engine/keyed_semantic_backend_test.d
 
 ## RUN T3 31.12 07:20Z — upstream/dev cfbd210aa → aa70ad07f (69 merges, incl. #8460 #8480 #8504 #8506 #8540 #8548 #8568). 40 open PRs (search API, heads fetched).
 CLAIM T3 31.12 07:40Z: test/find_ref/find_ref_daf_in_siman_book_test.dart(new) test/find_ref/find_ref_mishna_gemara_word_test.dart(new) test/find_ref/find_ref_section_initials_after_al_test.dart(new) test/find_ref/find_ref_thousands_numeral_test.dart(new) test/find_ref/find_ref_title_heading_test.dart test/find_ref/find_ref_toc_batch_test.dart test/find_ref/find_ref_toc_batch_worker_test.dart test/find_ref/global_alt_toc_host_title_test.dart test/find_ref/helpers/find_ref_format_harness.dart test/semantic_search/semantic_drive_files_test.dart — changed on dev since cfbd210aa, not touched by an open PR; auditing now. Any change → NEW group test/audit-ta13b-style key (next free letter).
+test/find_ref/find_ref_daf_in_siman_book_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new; rosh partial / daf exists / halacha / containment rank 2 / fuzzy ranks — distinct inputs)
+test/find_ref/find_ref_mishna_gemara_word_test.dart | kept | T3 31.12 read fully (new; #6892 tag; layer-word tables + findRefTalmudLayerWord unit cases)
+test/find_ref/find_ref_section_initials_after_al_test.dart | kept | T3 31.12 read fully (new; each case a different book/acronym collision)
+test/find_ref/find_ref_thousands_numeral_test.dart | kept | T3 31.12 read fully (new, #8378; the two cases on the same שיטות קמאי fixture assert different queries)
+test/find_ref/find_ref_title_heading_test.dart | kept | T3 31.12 diff (#8423 table rows + new case) read
+test/find_ref/find_ref_toc_batch_test.dart | kept | T3 31.12 diff (#8486, 6 cases) read; the two "cap" cases differ (1 alias + 100 rows vs 120 alias + 30 rows)
+test/find_ref/find_ref_toc_batch_worker_test.dart | kept | T3 31.12 diff = responsaUnitAlias field only
+test/find_ref/global_alt_toc_host_title_test.dart | kept | T3 31.12 diff (#8424, 2 cases + 2 table rows) read
+test/find_ref/helpers/find_ref_format_harness.dart | kept | T3 31.12 diff = pumpFormatUntil real-time bound (#8460)
+test/semantic_search/semantic_drive_files_test.dart | kept | T3 31.12 diff = FIFO-based blocking-read case (#8460 flaky fix)
+Took over T1's 29.12 10:40Z claim (no result for 2 days): test/semantic_search/engine/keyed_semantic_backend_test.dart (diff: _FixtureDrive.open + env-gated isolate install/cancel case) kept; test/semantic_search/engine/keyed_vectors_download_isolate_test.dart (new, 5 cases, fake updates in the isolate; not a dup of the env-gated real case) kept; test/semantic_search/semantic_keyed_update_test.dart (diff = client! only) kept. find_ref_visibility_test still skipped (#6283 open).
+T3 31.12: no commits (all kept). All changed ta11–ta14 kept files run on dev: 288 pass / 13 skip / 0 fail.
