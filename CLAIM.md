@@ -19,3 +19,7 @@ done: G3 = wip/fix-a11y31-g3 d956adb56 (AppContextMenuRegion Semantics customSem
 running: G1 suite (80 files) on ../g1, G3 suite (110 files) on ../g3, base union 189 files -> /tmp/g1-branch.log /tmp/g3-branch.log /tmp/g13-base.log (local)
 next: merge-tree vs open PRs, G3 cost measurement, BODY/VERDICT/TABLE/MANUAL
 heartbeat: 2026-12-31T08:29:56Z suites still running (no failures yet); TABLE/MANUAL drafted in scratch
+heartbeat: 2026-12-31T08:47:43Z
+done: suites G1 +1750 -0 (81 files), G3 +2203 (-1 = heading test file absent on that branch). merge-tree vs 45 open PRs: no new conflict (3 branches).
+COST G3 (20k lines each wrapped in AppContextMenuRegion, debug harness, 200 jumps): nodes 33/39 = base; ms/frame g3 24.3-26.2 vs without 21-24 (+~1.5ms, also with semantics off); caching map did not help (reverted).
+next: wait base union log /tmp/g13-base.log, then prbody/a11y31-fix (BODY, VERDICT, TABLE.tsv, MANUAL.md, COST.txt), push final branches
