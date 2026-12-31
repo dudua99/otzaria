@@ -499,3 +499,17 @@ T1 29.12: ta6 file of dev cfbd210aa done; no commits.
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12: test/search/in_book_search_dialog_isolation_test.dart test/search/search_ctrl_facet_from_root_test.dart test/search/search_dialog_build_index_full_library_test.dart test/search/search_facet_counts_rerun_test.dart test/search/search_jump_to_facet_test.dart test/search/search_results_jump_view_test.dart test/search/search_scope_menu_test.dart test/search/search_snapshot_test.dart test/search/seforim/first_row_of_facet_test.dart test/search/seforim/library_index_life_test.dart test/search/seforim/remove_foreign_index_test.dart test/search/snippet_taamim_font_test.dart test/search/tantivy_search_results_test.dart — changed on dev since cfbd210aa, no open PR; auditing now. Any change → NEW group test/audit-ta6c.
+test/search/in_book_search_dialog_isolation_test.dart | kept | T3 31.12 diff = fake indexedBooksAvailabilityChanges
+test/search/tantivy_search_results_test.dart | kept | T3 31.12 diff = same fake field
+test/search/search_snapshot_test.dart | kept | T3 31.12 diff read (+1: generation change while locating a facet row rejects it)
+test/search/search_dialog_build_index_full_library_test.dart | kept | T3 31.12 diff read (+1: open dialog reacts to the first indexed book)
+test/search/seforim/remove_foreign_index_test.dart | kept | T3 31.12 diff read (#8533 +2: old engine's book-order files, also leftovers)
+test/search/seforim/library_index_life_test.dart | kept | T3 31.12 diff read (+1: books a running build wrote are searched)
+test/search/search_scope_menu_test.dart | kept | T3 31.12 diff read (#8451 +2). Folder tap asserts isNotEmpty + prefix, but scopeCheck(...) isTrue pins all base books (a 1-book mutation of _baseFolderRow makes the check partial → fails)
+test/search/search_ctrl_facet_from_root_test.dart | kept | T3 31.12 read fully (new, 2 cases)
+test/search/search_facet_counts_rerun_test.dart | kept | T3 31.12 read fully (new, 6 cases, each a different rerun trigger)
+test/search/search_jump_to_facet_test.dart | kept | T3 31.12 read fully (new, #7625, 12 cases)
+test/search/search_results_jump_view_test.dart | kept | T3 31.12 read fully (new, 4 cases)
+test/search/seforim/first_row_of_facet_test.dart | kept | T3 31.12 read fully (new; the empty skipped case is the engine-missing skip marker, same pattern as engine_request_test)
+test/search/snippet_taamim_font_test.dart | kept | T3 31.12 read fully (new, #8469, 9 cases over 3 span builders)
+T3 31.12: no commits (all kept).
