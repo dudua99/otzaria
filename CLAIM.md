@@ -22,3 +22,9 @@ done so far:
 - (committing) tikkun page indicator -> view/widgets/tikkun_page_indicator.dart (_PageIndicator renamed TikkunPageIndicator + super.key; ui_lint baseline entry path moved). test/tools/tikkun_korim 589 pass.
 - plugin_webview_host.dart: leave (one security mixin, 360-line initPluginHost, tests read the file as text by path).
 next: tikkun top bar + selectors as part/extension, then split_check, analyze, fork CI probe tmp/split32a-probe vs dev run of tmp/split32b-dev (same 7c7efc06c), Xvfb start check
+heartbeat: 2026-12-31T17:45:29Z
+- branch refactor/split32-a @ b056ab54e: a453a89fb link_anchor commentator styles; 83f740ba7 TikkunPageIndicator (+baseline path); b056ab54e tikkun selectors part/extension (top bar stays: setState not allowed in extension)
+- split_check: MISSING 5 = the _PageIndicator rename lines only; names 43->43; ref counts equal; flutter analyze clean
+- CI: probe run 53010803506 (tmp/split32a-probe, workflow_dispatch) vs dev run 53003773424 (tmp/split32b-dev, all success)
+- running: Xvfb start check integration_test/start_split_test.dart (local) in /home/user/app
+next: wait CI, dev start check, merge-tree open PRs, TABLE.tsv + prbody/split32a-fix
