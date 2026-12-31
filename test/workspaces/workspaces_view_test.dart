@@ -1243,6 +1243,41 @@ void main() {
         expect(list.right - editor.right, AppTokens.spaceMD);
       });
 
+      testWidgets('"שולחן עבודה חדש" בקו אחד עם האייקונים של השולחנות', (
+        tester,
+      ) async {
+        double rowIconRight(String name) => tester
+            .getRect(
+              find
+                  .descendant(of: rowOf(name), matching: find.byType(Icon))
+                  .first,
+            )
+            .right;
+        double addIconRight() => tester
+            .getRect(
+              find.descendant(
+                of: find.byType(CompactListFooter),
+                matching: find.byIcon(FluentIcons.add_24_regular),
+              ),
+            )
+            .right;
+
+        await _pumpSwitcherAt(tester, const Size(1200, 1600), ['בית']);
+        expect(addIconRight(), rowIconRight('בית'));
+
+        await _pumpSwitcherAt(tester, const Size(1200, 1600), [
+          'בית',
+          'אלף',
+          'גימל',
+        ]);
+        expect(addIconRight(), rowIconRight('בית'));
+        // הקו שמעל הכפתור נשאר לכל הרוחב.
+        expect(
+          tester.getRect(find.byType(CompactListFooter)).right,
+          listRect(tester).right,
+        );
+      });
+
       testWidgets('אין ידית בזמן חיפוש, והיא חוזרת כשהחיפוש מתנקה', (
         tester,
       ) async {
