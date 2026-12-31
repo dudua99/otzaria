@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	44.9	find-ref typing long	cold	0	127.9	5520.4	12321.2	191.6	53	53	53		15830.0	829.6	8936	1752	16708	5887		191.6	5472.5	107.1	59.2	0.0	684.0	12.2	128.7	1
+normal	1	44.9	find-ref typing long	warm	1	127.4	5176.2	13113.6	107.2	52	52	52		16360.0	830.2	0	8	16797	4879		107.2	5019.3	52.9	40.4	0.0	585.9	25.5	115.1	1
+normal	1	44.9	find-ref typing long	warm	2	158.4	5154.1	13082.9	66.3	53	53	53		15160.0	831.5	0	8	16976	4982		66.3	5011.7	38.1	28.0	0.0	561.0	8.6	92.9	0
+normal	1	44.9	find-ref typing short	cold	0	123.1	1598.9	9516.2	27.5	31	31	31		8710.0	834.2	8036	0	9995	1834		27.5	1502.3	13.9	12.4	0.0	163.9	17.4	89.8	0
+normal	1	44.9	find-ref typing short	warm	1	130.2	1453.1	9411.5	22.8	30	30	30		8490.0	835.1	0	0	9390	1723		22.8	220.1	2.7	6.7	0.0	139.6	6.5	91.3	0
+normal	1	44.9	find-ref typing short	warm	2	160.2	1471.3	9445.5	27.9	30	30	30		9610.0	835.4	0	0	9268	1683		27.9	189.1	2.7	6.1	0.0	166.3	6.8	104.6	0

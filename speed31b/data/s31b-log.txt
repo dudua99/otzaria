@@ -1,0 +1,325 @@
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req bookAcronymCache 545195
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req prewarmAltTocFlat 1192986
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "ברכות ב"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req altBookIds 2075
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 62364
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "ברכות ב" 103227 n=96
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6113
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6188
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 8855
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38603
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38683
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38697
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38707
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38713
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38717
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38728
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 38737
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:40:09.114 paste 0 cold#0 reaction=98.539 content=614.796 quiet=1769.928 block=70.622 cpu=3520.0 lag=70.622@527.897 run=34.209 wait=18.84 throttled=0.0 ui_cpu=126.023 build=14.605 raster=104.615 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "ברכות ב"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 8168
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "ברכות ב" 18528 n=96
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:40:14.285 paste 0 warm#1 reaction=100.635 content=454.858 quiet=3754.153 block=20.953 cpu=4710.0 lag=20.953@263.527 run=3.481 wait=1.154 throttled=0.0 ui_cpu=64.159 build=9.812 raster=107.172 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "ברכות ב"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 8291
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "ברכות ב" 18411 n=96
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:40:24.177 paste 0 warm#2 reaction=130.09 content=464.457 quiet=8432.707 block=30.414 cpu=7310.0 lag=30.414@365.808 run=12.827 wait=15.891 throttled=0.0 ui_cpu=59.394 build=11.63 raster=86.775 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "ברכות ב"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 3786
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "ברכות ב" 13897 n=96
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:40:34.088 paste 0 warm#3 reaction=131.704 content=416.394 quiet=8394.373 block=19.969 cpu=7040.0 lag=19.969@151.934 run=3.002 wait=0.878 throttled=0.0 ui_cpu=54.697 build=10.259 raster=87.313 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 318915
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 1868
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 2724
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים סימן א" 384521 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35169
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35222
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35231
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35237
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35243
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35250
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35257
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35261
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 35265
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:40:44.072 paste 1 cold#0 reaction=121.908 content=803.797 quiet=8466.346 block=68.719 cpu=8160.0 lag=68.719@714.932 run=36.822 wait=14.395 throttled=0.0 ui_cpu=128.088 build=14.425 raster=89.216 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 14631
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 2346
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1938
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים סימן א" 59600 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:40:47.029 paste 1 warm#1 reaction=133.489 content=466.557 quiet=2252.566 block=31.71 cpu=3490.0 lag=31.71@364.999 run=29.928 wait=0.007 throttled=0.0 ui_cpu=87.023 build=17.014 raster=90.014 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 18768
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 8889
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 4342
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים סימן א" 83093 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:40:56.937 paste 1 warm#2 reaction=122.628 content=527.707 quiet=8448.795 block=53.239 cpu=7300.0 lag=53.239@388.822 run=35.662 wait=11.018 throttled=0.0 ui_cpu=96.288 build=6.713 raster=78.282 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 9006
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 16041
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 2358
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים סימן א" 75938 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:03.175 paste 1 warm#3 reaction=122.143 content=510.272 quiet=4743.57 block=41.975 cpu=4950.0 lag=41.975@426.492 run=11.189 wait=11.397 throttled=0.0 ui_cpu=93.022 build=10.422 raster=70.743 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 15133
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים" 32884 n=24
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6414
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6438
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6444
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6450
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6433
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6438
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6444
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6449
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6454
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6460
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 6465
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:06.817 paste 2 cold#0 reaction=83.808 content=462.986 quiet=2232.305 block=25.618 cpu=3300.0 lag=25.618@367.697 run=12.011 wait=11.965 throttled=0.0 ui_cpu=64.191 build=17.534 raster=86.438 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 6343
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים" 14589 n=24
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:16.576 paste 2 warm#1 reaction=85.371 content=404.962 quiet=8355.908 block=22.768 cpu=6520.0 lag=22.768@172.402 run=2.57 wait=6.01 throttled=0.0 ui_cpu=48.333 build=10.7 raster=94.256 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 12983
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים" 21345 n=24
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:21.839 paste 2 warm#2 reaction=142.816 content=447.351 quiet=3753.849 block=42.583 cpu=4360.0 lag=42.583@186.144 run=4.562 wait=9.443 throttled=0.0 ui_cpu=57.622 build=16.492 raster=87.8 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 13128
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים" 21428 n=24
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:31.087 paste 2 warm#3 reaction=120.935 content=444.297 quiet=7754.645 block=24.735 cpu=6460.0 lag=24.735@352.935 run=12.802 wait=7.978 throttled=0.0 ui_cpu=55.084 build=16.196 raster=81.647 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שוע אוח סימן קכח ס ה"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 94318
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 3183
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 2025
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 6331
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שוע אוח סימן קכח ס ה" 122654 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 18255
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:38.286 paste 3 cold#0 reaction=125.34 content=585.912 quiet=5737.647 block=17.738 cpu=5260.0 lag=17.738@206.937 run=2.901 wait=13.292 throttled=0.0 ui_cpu=73.832 build=2.857 raster=78.5 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שוע אוח סימן קכח ס ה"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 16792
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 3818
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1917
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 3268
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שוע אוח סימן קכח ס ה" 35384 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:44.090 paste 3 warm#1 reaction=130.559 content=507.353 quiet=4744.471 block=23.798 cpu=4170.0 lag=23.798@155.031 run=2.855 wait=2.152 throttled=0.0 ui_cpu=53.954 build=2.625 raster=71.712 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שוע אוח סימן קכח ס ה"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 12924
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 5663
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 3383
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 3062
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שוע אוח סימן קכח ס ה" 35537 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:49.895 paste 3 warm#2 reaction=132.325 content=518.818 quiet=4733.593 block=28.434 cpu=4230.0 lag=28.434@161.705 run=3.133 wait=3.528 throttled=0.0 ui_cpu=62.626 build=4.037 raster=70.121 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "שוע אוח סימן קכח ס ה"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 15106
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 1525
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 2612
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 6417
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "שוע אוח סימן קכח ס ה" 35395 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:41:59.413 paste 3 warm#3 reaction=132.178 content=549.449 quiet=8456.645 block=23.386 cpu=6070.0 lag=23.386@437.542 run=7.692 wait=1.281 throttled=0.0 ui_cpu=65.66 build=3.022 raster=81.156 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "רמבם הלכות שבת פרק ג"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 7445
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 2379
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 4275
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 12639
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "רמבם הלכות שבת פרק ג" 116049 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 84747
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:08.543 paste 4 cold#0 reaction=160.461 content=618.864 quiet=8539.407 block=88.267 cpu=6550.0 lag=88.267@400.478 run=88.022 wait=0.0 throttled=0.0 ui_cpu=149.629 build=2.833 raster=82.341 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "רמבם הלכות שבת פרק ג"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 1569
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 6313
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 5918
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 6213
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "רמבם הלכות שבת פרק ג" 60426 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:12.756 paste 4 warm#1 reaction=132.784 content=541.726 quiet=3239.166 block=39.418 cpu=3510.0 lag=39.418@347.596 run=40.146 wait=0.0 throttled=0.0 ui_cpu=95.887 build=2.382 raster=70.142 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "רמבם הלכות שבת פרק ג"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 1581
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 5297
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 5598
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 11873
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "רמבם הלכות שבת פרק ג" 63934 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:21.075 paste 4 warm#2 reaction=120.684 content=538.031 quiet=7236.508 block=38.673 cpu=5610.0 lag=38.673@346.813 run=39.19 wait=0.0 throttled=0.0 ui_cpu=88.311 build=7.564 raster=74.766 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "רמבם הלכות שבת פרק ג"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 1581
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 5566
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1763
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req searchAltTocFlat 5319
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "רמבם הלכות שבת פרק ג" 56680 n=1
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:24.380 paste 4 warm#3 reaction=136.933 content=488.828 quiet=2236.829 block=41.734 cpu=2670.0 lag=41.734@357.823 run=42.108 wait=0.004 throttled=0.0 ui_cpu=86.285 build=1.937 raster=96.884 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "משנה ברורה סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 88192
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 23832
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 18918
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "משנה ברורה סימן א" 165496 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 7241
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 57362
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 57406
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58588
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58659
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58670
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58686
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58693
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58695
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58699
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 58703
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:34.384 paste 5 cold#0 reaction=136.163 content=620.981 quiet=8549.306 block=28.942 cpu=7760.0 lag=28.942@339.078 run=29.743 wait=0.0 throttled=0.0 ui_cpu=106.197 build=18.231 raster=87.739 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "משנה ברורה סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 2570
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 7630
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 4305
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "משנה ברורה סימן א" 36244 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:37.333 paste 5 warm#1 reaction=119.416 content=466.046 quiet=2245.225 block=22.374 cpu=3750.0 lag=22.374@367.78 run=13.123 wait=7.884 throttled=0.0 ui_cpu=71.761 build=14.292 raster=85.27 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "משנה ברורה סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 2549
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 9231
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1584
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "משנה ברורה סימן א" 34133 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:41.077 paste 5 warm#2 reaction=135.941 content=458.889 quiet=2243.853 block=31.205 cpu=3780.0 lag=31.205@168.476 run=3.062 wait=3.019 throttled=0.0 ui_cpu=67.675 build=10.527 raster=105.798 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "משנה ברורה סימן א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 2447
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 8537
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 7615
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "משנה ברורה סימן א" 40056 n=100
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:51.139 paste 5 warm#3 reaction=166.721 content=477.101 quiet=8508.552 block=37.696 cpu=7720.0 lag=37.696@199.914 run=5.317 wait=8.481 throttled=0.0 ui_cpu=74.073 build=14.842 raster=104.775 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "בראשית פרק א פסוק א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 462152
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 52259
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 6116
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 11986
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1321
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "בראשית פרק א פסוק א" 550180 n=21
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 10454
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 37724
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 37855
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 37856
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 37860
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 37873
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 37877
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 57774
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 57845
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 57852
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req commentators 63934
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:42:56.255 paste 6 cold#0 reaction=132.254 content=1028.665 quiet=3738.014 block=34.853 cpu=6390.0 lag=34.853@783.566 run=2.997 wait=2.577 throttled=0.0 ui_cpu=133.452 build=18.237 raster=104.133 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "בראשית פרק א פסוק א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 15219
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 8602
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 1380
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1484
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1391
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "בראשית פרק א פסוק א" 38600 n=21
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:43:04.899 paste 6 warm#1 reaction=95.172 content=521.303 quiet=7229.687 block=28.405 cpu=6680.0 lag=28.405@433.456 run=12.761 wait=11.98 throttled=0.0 ui_cpu=68.124 build=15.367 raster=99.636 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "בראשית פרק א פסוק א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 19273
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 4879
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 4682
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 5726
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1948
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "בראשית פרק א פסוק א" 46725 n=21
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:43:14.843 paste 6 warm#2 reaction=121.536 content=533.477 quiet=8470.421 block=25.006 cpu=7370.0 lag=25.006@212.98 run=2.856 wait=4.577 throttled=0.0 ui_cpu=75.375 build=8.651 raster=94.508 
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs start "בראשית פרק א פסוק א"
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req tocBatch 14031
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 5967
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req lineRefs 11783
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 3889
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] req partialLineRefs 1939
+/home/user/work/out/fr-normal.work/run-1/app.log:[S31B] findRefs done "בראשית פרק א פסוק א" 47372 n=21
+/home/user/work/out/fr-normal.work/run-1/app.log:[action-probe] 14:43:19.552 paste 6 warm#3 reaction=169.714 content=538.334 quiet=3252.831 block=34.86 cpu=4860.0 lag=34.86@461.997 run=18.234 wait=14.683 throttled=0.0 ui_cpu=80.523 build=15.701 raster=95.485 
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req bookAcronymCache 715779
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req prewarmAltTocFlat 1409025
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing start
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing end
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים סימן א"
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req altBookIds 2111
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req tocBatch 337016
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req lineRefs 9275
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req partialLineRefs 6067
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים סימן א" 463714 n=100
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61065
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61250
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61292
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61312
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61341
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61351
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61369
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61373
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 61374
+/home/user/work/out/ft-normal.work/run-1/app.log:[action-probe] 14:49:46.832 find-ref typing long cold#0 reaction=127.909 content=5520.372 quiet=12321.208 block=191.556 cpu=15830.0 lag=191.556@5472.507 run=107.079 wait=59.179 throttled=0.0 ui_cpu=683.965 build=12.19 raster=128.673 
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing start
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing end
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים סימן א"
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req tocBatch 16058
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req lineRefs 2670
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req partialLineRefs 9084
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים סימן א" 120298 n=100
+/home/user/work/out/ft-normal.work/run-1/app.log:[action-probe] 14:50:01.495 find-ref typing long warm#1 reaction=127.357 content=5176.151 quiet=13113.608 block=107.178 cpu=16360.0 lag=107.178@5019.254 run=52.949 wait=40.371 throttled=0.0 ui_cpu=585.917 build=25.457 raster=115.097 
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing start
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing end
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs start "שולחן ערוך אורח חיים סימן א"
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req tocBatch 15361
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req lineRefs 8998
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req partialLineRefs 2044
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs done "שולחן ערוך אורח חיים סימן א" 101935 n=100
+/home/user/work/out/ft-normal.work/run-1/app.log:[action-probe] 14:50:15.275 find-ref typing long warm#2 reaction=158.443 content=5154.14 quiet=13082.923 block=66.253 cpu=15160.0 lag=66.253@5011.738 run=38.08 wait=27.999 throttled=0.0 ui_cpu=560.954 build=8.642 raster=92.929 
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing start
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing end
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs start "ברכות ב"
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req tocBatch 96590
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs done "ברכות ב" 112879 n=96
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 13394
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 13445
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 17571
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45752
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45807
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45821
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45830
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45836
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45843
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45853
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req commentators 45861
+/home/user/work/out/ft-normal.work/run-1/app.log:[action-probe] 14:50:26.264 find-ref typing short cold#0 reaction=123.076 content=1598.936 quiet=9516.206 block=27.49 cpu=8710.0 lag=27.49@1502.264 run=13.87 wait=12.367 throttled=0.0 ui_cpu=163.852 build=17.396 raster=89.831 
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing start
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing end
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs start "ברכות ב"
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req tocBatch 4333
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs done "ברכות ב" 15693 n=96
+/home/user/work/out/ft-normal.work/run-1/app.log:[action-probe] 14:50:37.157 find-ref typing short warm#1 reaction=130.243 content=1453.123 quiet=9411.538 block=22.829 cpu=8490.0 lag=22.829@220.074 run=2.736 wait=6.733 throttled=0.0 ui_cpu=139.617 build=6.484 raster=91.252 
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing start
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] typing end
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs start "ברכות ב"
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] req tocBatch 3980
+/home/user/work/out/ft-normal.work/run-1/app.log:[S31B] findRefs done "ברכות ב" 15557 n=96
+/home/user/work/out/ft-normal.work/run-1/app.log:[action-probe] 14:50:48.057 find-ref typing short warm#2 reaction=160.21 content=1471.339 quiet=9445.514 block=27.928 cpu=9610.0 lag=27.928@189.067 run=2.66 wait=6.082 throttled=0.0 ui_cpu=166.279 build=6.8 raster=104.591 
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] req bookAcronymCache 541865
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] open tap
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] req bookToc 1460
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 first
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 book,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=36 links,linksByLine,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 flags,contentVersion,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[action-probe] 14:54:42.960 book open from library cold#0 reaction=147.868 content=538.066 quiet=1620.188 block=88.286 cpu=4070.0 lag=88.286@362.563 run=51.948 wait=36.409 throttled=0.0 ui_cpu=126.697 build=75.314 raster=184.493 
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] open tap
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] req bookToc 1995
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 first
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 book,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 flags,contentVersion,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=34 links,linksByLine,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[action-probe] 14:54:48.587 book open from library warm#1 reaction=107.981 content=400.188 quiet=1254.92 block=44.836 cpu=3610.0 lag=44.836@265.915 run=37.758 wait=1.863 throttled=0.0 ui_cpu=98.765 build=41.233 raster=106.645 
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] open tap
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] req bookToc 1970
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 first
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=36 book,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=36 links,linksByLine,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 flags,contentVersion,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[action-probe] 14:54:54.123 book open from library warm#2 reaction=122.065 content=345.11 quiet=1145.329 block=48.503 cpu=3720.0 lag=48.503@194.378 run=38.522 wait=0.293 throttled=0.0 ui_cpu=97.205 build=19.833 raster=116.409 
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] open tap
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] req bookToc 1959
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 first
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 book,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 links,linksByLine,flags,contentVersion,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[action-probe] 14:54:59.799 book open from library warm#3 reaction=99.754 content=370.725 quiet=1282.67 block=102.023 cpu=3960.0 lag=102.023@342.294 run=40.018 wait=31.854 throttled=0.0 ui_cpu=99.826 build=52.641 raster=99.095 
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] open tap
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] req bookToc 1621
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 first
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 book,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[S31B] clear items=0 links,linksByLine,flags,contentVersion,policy
+/home/user/work/out/op-normal.work/run-1/app.log:[action-probe] 14:55:05.473 book open from library builds#4 reaction=117.705 content=502.122 quiet=1320.636 block=84.759 cpu=4250.0 lag=84.759@358.273 run=40.06 wait=44.678 throttled=0.0 ui_cpu=116.768 build=51.686 raster=145.717 

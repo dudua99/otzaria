@@ -1,0 +1,6 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	46.2	book open from library	cold	0	147.9	538.1	1620.2	88.3	12	12	12		4070.0	886.7	109832	84	10283	449		88.3	362.6	51.9	36.4	0.0	126.7	75.3	184.5	0
+normal	1	46.2	book open from library	warm	1	108.0	400.2	1254.9	44.8	11	11	11		3610.0	927.0	46232	24	11237	381		44.8	265.9	37.8	1.9	0.0	98.8	41.2	106.6	0
+normal	1	46.2	book open from library	warm	2	122.1	345.1	1145.3	48.5	11	11	11		3720.0	890.4	11644	16	7887	335		48.5	194.4	38.5	0.3	0.0	97.2	19.8	116.4	0
+normal	1	46.2	book open from library	warm	3	99.8	370.7	1282.7	102.0	12	12	12		3960.0	894.8	9980	28	8207	379		102.0	342.3	40.0	31.9	0.0	99.8	52.6	99.1	1
+normal	1	46.2	book open from library	builds	4	117.7	502.1	1320.6	84.8	11	11	11	11431	4250.0	899.6	0	16	8504	368		84.8	358.3	40.1	44.7	0.0	116.8	51.7	145.7	0

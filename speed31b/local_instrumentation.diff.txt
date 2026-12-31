@@ -1,0 +1,78 @@
+diff --git a/lib/find_ref/bloc/find_ref_bloc.dart b/lib/find_ref/bloc/find_ref_bloc.dart
+index 8337e93af..c06b7c211 100644
+--- a/lib/find_ref/bloc/find_ref_bloc.dart
++++ b/lib/find_ref/bloc/find_ref_bloc.dart
+@@ -220,6 +220,9 @@ class FindRefBloc extends Bloc<FindRefEvent, FindRefState> {
+       final preferences = personalized
+           ? FindRefPreferenceStore.snapshot()
+           : null;
++      final s31b = Stopwatch()..start();
++      // ignore: avoid_print
++      print('[S31B] findRefs start "${event.refText}"');
+       final List<DbReferenceResult> refs = await findRefRepository.findRefs(
+         event.refText,
+         includePersonalBooks: includePersonalBooks,
+@@ -228,6 +231,8 @@ class FindRefBloc extends Bloc<FindRefEvent, FindRefState> {
+       // emit.isDone יהיה true אם ה-handler בוטל ע"י restartable
+       // (event חדש הגיע באמצע ה-fetch). במצב כזה לא נכתוב את התוצאות
+       // המיושנות.
++      // ignore: avoid_print
++      print('[S31B] findRefs done "${event.refText}" ${s31b.elapsedMicroseconds} n=${refs.length}');
+       if (emit.isDone || requestGeneration != _requestGeneration) return;
+       _shownNormalizedQuery = normalized;
+       _shownIncludePersonalBooks = includePersonalBooks;
+diff --git a/lib/find_ref/repository/find_ref_db_isolate.dart b/lib/find_ref/repository/find_ref_db_isolate.dart
+index 1a4bc5e14..ba47a9e6c 100644
+--- a/lib/find_ref/repository/find_ref_db_isolate.dart
++++ b/lib/find_ref/repository/find_ref_db_isolate.dart
+@@ -676,6 +676,9 @@ class FindRefDbIsolate {
+     final id = _nextId++;
+     final completer = Completer<dynamic>();
+     _pending[id] = completer;
++    final s31bWatch = Stopwatch()..start();
++    // ignore: avoid_print
++    completer.future.then((_) => print('[S31B] req $method ${s31bWatch.elapsedMicroseconds}'), onError: (_) => print('[S31B] req $method ERR ${s31bWatch.elapsedMicroseconds}'));
+     _commandPort!.send({
+       'id': id,
+       'method': method,
+diff --git a/lib/text_book/view/combined_view/combined_book_screen.dart b/lib/text_book/view/combined_view/combined_book_screen.dart
+index 5869ee4b4..15a32a347 100644
+--- a/lib/text_book/view/combined_view/combined_book_screen.dart
++++ b/lib/text_book/view/combined_view/combined_book_screen.dart
+@@ -384,6 +384,8 @@ class _ParagraphStateKey extends GlobalKey {
+   int get hashCode => Object.hash(identityHashCode(scope), index);
+ }
+ 
++const bool _s31bClear = false;
++
+ class _CombinedViewState extends State<CombinedView> {
+   late final NavigationKeyTracker _navigationKeys;
+ 
+@@ -3095,6 +3097,18 @@ class _CombinedViewState extends State<CombinedView> {
+           _withLineScopedFields(previous.state, state),
+           state,
+         )) {
++      // ignore: avoid_print
++      print('[S31B] clear items=${_readerItems.length} ' + (previous == null ? 'first' : [
++        if (!identical(previous.notes, noteMap)) 'notes',
++        if (previous.viewport != _viewportHeight) 'viewport',
++        if (!identical(previous.state.links, state.links)) 'links',
++        if (!identical(previous.state.linksByLine, state.linksByLine)) 'linksByLine',
++        if (!identical(previous.state.tableOfContents, state.tableOfContents)) 'toc',
++        if (!identical(previous.state.loadedLineFlags, state.loadedLineFlags)) 'flags',
++        if (previous.state.contentVersion != state.contentVersion) 'contentVersion',
++        if (!identical(previous.state.book, state.book)) 'book',
++        if (shouldRebuildIgnoringSelection(_withLineScopedFields(previous.state, state), state)) 'policy',
++      ].join(',')));
+       _readerItems.clear();
+     } else {
+       final before = previous.state;
+@@ -4278,7 +4292,7 @@ class _CombinedViewState extends State<CombinedView> {
+   @override
+   Widget build(BuildContext context) {
+     // הפריטים קוראים שדות של ה-State ושל ההקשר; כאן הם אולי השתנו.
+-    if (_preserveReaderItems != true) _readerItems.clear();
++    if (_preserveReaderItems != true && _s31bClear) _readerItems.clear();
+     _preserveReaderItems = null;
+     // קישורים פנימיים מנווטים דרך ה-scope — גם בתצוגה המקדימה, שאינה בתוך הקורא.
+     final bloc = context.select<TextBookBloc, TextBookBloc>((bloc) => bloc);
