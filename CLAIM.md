@@ -16,3 +16,5 @@ done so far: data provider 1178->767 (3 parts), semantic results screen 1146->50
 running: fork Actions Flutter Tests 52985514270 on tmp/split31e-probe; dev baseline = run 52985300324 (tmp/dead31-dev = df9820af5)
 next: Xvfb app start (shamor zachor + semantic screen), compare CI, TABLE/BODY/VERDICT, final branch refactor/split31-e, delete tmp/split31e-probe
 heartbeat: 2026-12-31T15:25:26Z (loop)
+
+done: prbody/split31e-fix c530308 (READY, refactor/split31-e @ be469044a) 2026-12-31T15:27:06Z
