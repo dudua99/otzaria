@@ -14,3 +14,4 @@ done so far: proofs 1-3 OK (split_check OK, ref counts equal, flutter analyze cl
 running: Xvfb app start harness (/tmp/claude-0/sc/run_app.sh, local only), CI run.
 next: check app log (0 FLUTTER ERROR, catalogue + operations), CI result, TABLE/BODY/VERDICT, final branch refactor/split31-c, prbody/split31c-fix
 heartbeat: 2026-12-31T14:34:54Z (loop)
+done: prbody/split31c-fix 8b8aee7 (READY, branch refactor/split31-c @ cec4c071c) 2026-12-31T14:49:00Z
