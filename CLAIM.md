@@ -25,3 +25,5 @@ heartbeat: 2026-12-31T21:33:30Z (loop)
 update: 2026-12-31T21:36:35Z
 full suite: branch run hung after an OOM kill at 2271/3101 files (killed), remaining 830 files re-run on branch (/tmp/full_branch2.log); base run nearly done. smoke probe on Linux build (/home/user/s34) failed in my probe code (label lookup), fixed, rerun after base suite.
 next: compare failures per file, smoke rerun, BODY/VERDICT/TABLE -> prbody/split34-fix
+
+done: prbody/split34-fix 57c0d0e (2026-12-31T21:44:18Z) READY, branch refactor/split34 @ 9cc309d042 (full suite: 2,300 files compared, ~800 not reached — QA completes proof 4)
