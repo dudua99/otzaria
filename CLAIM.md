@@ -11,3 +11,7 @@ done so far:
 - QA commit b66316a65: comments shortened to 2 lines
 - own scenarios (zero-count rows, loading -1, narrowing, semantics labels) pass (scratch test, not committed)
 next: related suites branch vs dev counts, merge-tree vs dev + open PRs, real screenshots per SHOTS.md, prbody/smart7948-qa
+heartbeat: 2026-12-31T12:49:57Z
+- related suites (list in wip notes): branch +1523 ~13 -1, dev +1522 ~13 -2 (shared fail semantic_models_test, root)
+- merge-tree dev clean; open PRs #8046/#8156 (mmichaelush) one-line adjacent conflict at _buildBook count/leading (also with the original head)
+next: real shots (SHOTS.md + 7686a recipe: v41 DB, qa491 model+vectors, catalog harness) — setup running in /tmp/sh; if blocked by ~14:45Z push prbody/7948-shots FAILED and finish
