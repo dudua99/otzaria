@@ -431,3 +431,6 @@ test/settings/panels/app_report_pending_issue_test.dart | kept | T3 31.12 diff r
 test/shortcuts/keyboard_shortcuts_multi_window_test.dart | kept | T3 31.12 diff read (shortcut counts as plugin use: isNull before, isNotNull after — the property is "recorded or not")
 test/theme/white_selected_test.dart | kept | T3 31.12 diff read (+1, PR #8506 two-row radii)
 T3 31.12: no commits (all kept). Goldens changed on dev not opened (rule).
+
+## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
+CLAIM T1 31.12 21:35Z: test/navigation/startup_reveal_without_tabs_test.dart test/design_system/contracts/partial_book_mark_contract_test.dart — new/changed on dev since 7c7efc06c; auditing now.
