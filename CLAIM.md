@@ -11,3 +11,7 @@ heartbeat: 2026-12-31T07:56:09Z
 done: ui_lint 0 new; analyze clean; shots env ready (WPE+lunar libs+libjpeg, library v44 at ~/.local/share/otzaria). Harness drafted.
 running: flutter test -j 1 test/navigation test/design_system/responsive on branch (then base in ../base)
 next: compare counts, merge-tree vs open PRs, real shots (8/12/16 twin tabs of SA OC), BODY/VERDICT
+heartbeat: 2026-12-31T08:01:53Z
+done: branch suite test/navigation+test/design_system/responsive: +2810 -1 (navigation_repository_test unreadable-db as root); merge-tree vs 42 open PRs: no new conflict
+running: base suite in ../base; real-app BEFORE build+shots (bash /tmp/shots/run.sh before, harness integration_test/shots_8554_test.dart in worktree /home/user/shotwt on upstream/dev aa70ad07f)
+next: AFTER shots (cherry-pick 7c52385e5 a11d27b5c), push qa-shots/8554-real, prbody/twin8554-fix
