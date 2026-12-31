@@ -8,3 +8,7 @@ done so far:
 - fix: closePluginTabsInWindow in plugin_actions.dart, used by togglePluginEnabled, showDeletePluginsDialog, tools_management_panel _onToggleEnabled; 21/21 pass
 next: related tests branch vs base, ui_lint, merge-tree open PRs, prbody
 heartbeat: 2026-12-31T22:37:40Z running related tests (see /tmp/w/T.txt list in CLAIM next)
+heartbeat: 2026-12-31T22:39:17Z
+clean branch fix/plugin-tabs-close-local-7883 @ f1e6ee9e1 (pushed)
+running: related tests (FIX.md step 4) on branch and base
+next: counts -> prbody/re7883c-fix
