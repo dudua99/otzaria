@@ -909,3 +909,19 @@ test/text_book/toc_filter_test.dart | kept | T3 31.12 diff read (issue #8327 gro
 test/text_book/view/toc_navigator_amud_search_test.dart | kept | T3 31.12 diff read (issue #8327 Enter opens the verse; helper gained `headings`)
 T3 31.12: no commits (kept). Green on dev aa70ad07f.
 CLAIM T3 31.12 07:55Z: changed on dev cfbd210aa → aa70ad07f, not touched by an open PR: test/text_book/bloc/content_window_reread_test.dart test/text_book/utils/commentators_context_menu_test.dart test/text_book/utils/text_mark_selection_test.dart test/text_book/view/alt_toc_sidebar_dibburim_test.dart test/text_book/view/alt_toc_sidebar_far_heading_test.dart test/text_book/view/alt_toc_sidebar_lazy_test.dart test/text_book/view/alt_toc_sidebar_unnamed_user_structure_test.dart test/text_book/view/combined_view/arrow_hold_lost_key_up_test.dart test/text_book/view/combined_view/heading_under_section_heading_gap_test.dart test/text_book/view/heading_section_context_menu_test.dart test/text_book/view/page_shape/page_shape_settings_panel_narrow_test.dart test/text_book/view/page_shape/page_shape_super_commentary_wait_test.dart test/text_book/view/page_shape/simple_text_viewer_test.dart test/text_book/view/reader_workspace_rebuild_test.dart test/text_book/view/text_book_hidden_tab_settings_test.dart test/text_book/view/text_correction_editor_test.dart — auditing now. Any change → NEW group test/audit-ta1f.
+test/text_book/bloc/content_window_reread_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new, 5)
+test/text_book/utils/commentators_context_menu_test.dart | kept | T3 31.12 diff read (#8054 +1)
+test/text_book/utils/text_mark_selection_test.dart | kept | T3 31.12 diff read (#8131 table + 2)
+test/text_book/view/alt_toc_sidebar_dibburim_test.dart | kept | T3 31.12 diff (lazy list: built < 984, last reached by scrolling)
+test/text_book/view/alt_toc_sidebar_far_heading_test.dart | changed | batch ta1-? → test/audit-ta1f 3bb6c3c27: removed dup ':316 אחרי גלילה הרחק מהכותרת המסומנת, הכניסה לרשימה במקלדת עדיין מגיעה אליה' (parallel :452 finds the same row by isSelected, focuses it and walks arrows; mutation alt_toc_sidebar_view.dart:1492 holdsActive→false fails both + 2 others). Other 22 cases read: #3247 case is protected (tag) though :469 implies it.
+test/text_book/view/alt_toc_sidebar_lazy_test.dart | kept | T3 31.12 read fully (new, 3)
+test/text_book/view/alt_toc_sidebar_unnamed_user_structure_test.dart | kept | T3 31.12 diff read (+2, #8305)
+test/text_book/view/combined_view/arrow_hold_lost_key_up_test.dart | kept | T3 31.12 read fully (new, 2)
+test/text_book/view/combined_view/heading_under_section_heading_gap_test.dart | kept | T3 31.12 read fully (new, #8496, 3)
+test/text_book/view/heading_section_context_menu_test.dart | kept | T3 31.12 diff read (onOpen isNotNull = wiring of onOpenLink; selection kept)
+test/text_book/view/page_shape/page_shape_settings_panel_narrow_test.dart | kept | T3 31.12 diff read (issue #8493 group)
+test/text_book/view/page_shape/page_shape_super_commentary_wait_test.dart | kept | T3 31.12 diff = fixed rounds → wait for result (#8460)
+test/text_book/view/page_shape/simple_text_viewer_test.dart | kept | T3 31.12 diff read (issue #8412: asserts linkSelectedLine == index, not the line; no one-line mutation separates it — `primaryLineIndex ?? 0` at :3808 fails 10 other tests; commentary_content_loaded_test pins 9200 for the commentary pane)
+test/text_book/view/reader_workspace_rebuild_test.dart | kept | T3 31.12 read fully (new)
+test/text_book/view/text_book_hidden_tab_settings_test.dart | kept | T3 31.12 read fully (new, 7)
+test/text_book/view/text_correction_editor_test.dart | kept | T3 31.12 diff read (+1 font by cantillation)
