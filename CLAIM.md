@@ -18,3 +18,4 @@ progress 2026-12-31T17:01:42Z: fork CI Flutter Tests: branch run 53003769985 (tm
 next: Xvfb app start (library search + page-shape settings + attached libraries panel), compare CI, TABLE/BODY/VERDICT, final branch refactor/split32-b, delete tmp/split32b-*
 progress 2026-12-31T17:14:47Z: related tests (140 files incl. 6 harness files w/o main) -j2: branch +3489 ~16 -6 = dev +3489 ~16 -6 (the 6 = load errors of helper files, same names). Env: /opt/otzaria-probe-env.sh via speed32a's setup_linux_probe_env.sh; library v41 sha OK. Running: real app start (integration_test/start_split32b_test.dart, local only) -d linux under Xvfb on branch, then dev. TABLE.tsv drafted.
 next: compare start logs, CI runs 53003769985 vs 53003773424, BODY/VERDICT, push refactor/split32-b + prbody/split32b-fix, delete tmp/split32b-*
+done: prbody/split32b-fix dc52faf (READY; branch refactor/split32-b @ 50968ae71) 2026-12-31T17:27:43Z
