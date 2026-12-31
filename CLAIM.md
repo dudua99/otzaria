@@ -5,3 +5,7 @@ wip: wip/fix-func37 (not yet)
 done so far:
 - claimed
 next: read notes + func36 result/claim to know which methods func36 took
+update: 2026-12-31T23:15:48Z
+plan: branch refactor/func37 on upstream/dev 0cb9cc1b4. Methods (not widget trees, not in files of 73 open PRs, not in our READY/in-flight branches, not func32/35/36): (1) UpdatePackageManifest.fromJson 172 -> _parseEntry/_parseRemoval; (2) GematriaSearchScreenState._performSearch 165 -> _searchPaths/_withoutDuplicates/_screenResults; (3) DatabaseGenerator.createAndProcessBook 164 -> _updateExistingBook.
+notes: mlen tool = func35/mlen.dart.txt (wip/fix-func35); flutter 3.50.1 at ~/flutter; apt libgtk-3-dev needed
+next: extract (1), tests of the file before/after
