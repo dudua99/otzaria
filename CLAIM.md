@@ -21,3 +21,8 @@ wip: wip/fix-func32 ab1acee2b8
 done so far: commit 1 CfbFile.parse (test/utils/file 1427 pass 42 skip). Chosen: CfbFile.parse, PluginPackager.packDirectory, PluginBookCorrectionService.submit. Not taken: paginateAllTokens (closures over mutable locals -> would need a class), initPluginHost (plugin bridge callbacks, risk per lesson 30.12)
 next: packDirectory, then submit; then full suite branch vs dev
 note: tests need apt-get install libgtk-3-dev (super_native_extensions build hook)
+heartbeat: 2026-12-31T16:56:17Z
+wip: wip/fix-func32 84f719d339
+done so far: 3 commits (CfbFile.parse ab1acee2b, packDirectory 87ab7af3a, submit 84f719d33); related tests green; split_check: names 9->9, MISSING only renames skipDirs->_skipDirs etc, correction= -> return, // -> ///
+running: full flutter test on branch (/home/user/otzaria) and dev (/home/user/base); re-run: flutter test -j 2
+next: compare counts, flutter analyze, ui_lint, TABLE.tsv + prbody/func32-fix
