@@ -1,0 +1,21 @@
+﻿step	locchg+	show/hide+	owner	client	screen	blinking	focus	msaa-caret	msaa-focused-node
+start	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | client | FLUTTERVIEW | focused,focusable |  |  |  |  | 48,41,1028x711
+ctrl+o findref	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+type a	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+type b	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+type c	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+type hebrew	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+home	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+end	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	accFocus=null
+left x2	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+idle 3s	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+notepad in front	0	0	owner=none	client=0,0 0x0	screen=0,0	blinking=False	focus=none	msaa-caret=n/a	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+back to otzaria	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+escape	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+idle after escape	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+ctrl+shift+f search	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+type search	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+escape 2	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+ctrl+o again	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+type xyz	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
+escape 3	0	0	owner=FLUTTERVIEW	client=0,0 1x1	screen=48,41	blinking=False	focus=FLUTTERVIEW	msaa-caret=48,41 1x1 state=0x8000	0 | push button | איתור מקור | focused,focusable,selectable |  |  |  |  | 449,530,137x33
