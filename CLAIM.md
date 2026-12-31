@@ -1,0 +1,5 @@
+claim: qa-note8605
+start: 2026-12-31T12:54:16Z
+worker: 00-A
+instructions: QA.md + notes/dec31.md section note8605, fix branch fix/daf-note-hover-8605 @ bb4abae50
+next: read prbody/note8605-fix, build env, review + tests
