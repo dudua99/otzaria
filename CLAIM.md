@@ -8,3 +8,4 @@ next: setup flutter, read fix result + notes, fail-on-base, review diff
 next: per-item fail-before-fix runs, related suites branch vs dev, Y-PLONI questions, merge-tree
 2026-12-31T09:16:23Z done so far: mutation checks: items 1-5 + read-failure each caught by the author's tests; GAP found: delete dialog + duplicate dialog re-check had no test -> my test commit 0f8cc07af (wip/qa-close7883e), fails with the re-check removed, passes on branch
 next: suites (running), merge-tree vs dev + open PRs, BODY/VERDICT
+heartbeat: 2026-12-31T09:22:38Z (loop; suites running: /tmp/suite.sh <dir> <log> on qa head and upstream/dev; dirs test/plugins tools workspaces tabs core app_scope navigation settings)
