@@ -12,3 +12,5 @@ done so far:
 - fix: book width = min(bookPart, max(min(24, w/2), w - suffix)) in buildFadedTabTitle
 next: related tests branch vs base (test/navigation, tabs), analyze, ui_lint, merge-tree, then real shots per twin8554m (notes/linuxshots/SHOTS.md, 8/12/16 mixed tabs, dev above, new head below)
 heartbeat: 2026-12-31T15:32:03Z (loop, real shots build running)
+takeover: 2026-12-31T16:47:27Z from 0b1327172 (worker 00-E run 16:46Z)
+next: related tests, analyze, ui_lint, merge-tree, real shots
