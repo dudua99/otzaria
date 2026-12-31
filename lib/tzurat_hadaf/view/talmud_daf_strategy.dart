@@ -219,6 +219,8 @@ class _TalmudDafBookViewState extends State<TalmudDafBookView> {
         currentSelection: () => _commands.selection,
         verifiedSources: () async =>
             await _commands.verifiedSources?.call() ?? const [],
+        completeReportSources: () async =>
+            await _commands.completeReportSources?.call() ?? const [],
       );
       _commands.attachSelectionPrint(_printSelection);
       _commands.flushSelection = () async {
