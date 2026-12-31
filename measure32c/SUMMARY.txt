@@ -1,0 +1,18 @@
+/root/work/run_full.log:PROBE bookContentHashes 30 ms 8372
+/root/work/run_full.log:PROBE lineTable (count+lineIdKeys) 486 ms 8372
+/root/work/run_full.log:PROBE ownBookOrder 16 ms 8372
+/root/work/run_full.log:PROBE read bookLines (sql+decode) 64594 ms 8068680
+/root/work/run_full.log:PROBE bookLineDocuments (read+notes+layout) 82459 ms 8068680 docs 3393303630 chars
+/root/work/run_full.log:PROBE timed read: total 64558 ms 8068680
+/root/work/run_full.log:PROBE timed read: sql select (step rows) 21151 ms 
+/root/work/run_full.log:PROBE timed read: zstd decodeFrame (app codec) 12784 ms 8068680 frames 5847782814 bytes
+/root/work/run_full.log:PROBE prepareLibraryIndex (empty) 23 ms build: true, update: false, to write: 8372, stale: 0
+/root/work/run_full.log:PROBE build job: until first book 624 ms 
+/root/work/run_full.log:PROBE build job: total 462849 ms 8372 books
+/root/work/run_full.log:PROBE progress events 8372 ms seconds with events 211; median/s 20; p90/s 82; max/s 503
+/root/work/run_full.log:PROBE progress events if at most one per 100 ms 1176 ms 
+/root/work/run_full.log:PROBE openLibraryIndexNeeds (per commit on UI side) #0 28 ms build: false, update: false, to write: 0, stale: 0
+/root/work/run_full.log:PROBE openLibraryIndexNeeds (per commit on UI side) #1 16 ms build: false, update: false, to write: 0, stale: 0
+/root/work/run_full.log:PROBE openLibraryIndexNeeds (per commit on UI side) #2 15 ms build: false, update: false, to write: 0, stale: 0
+/root/work/job_dev.log:JOB build 544416 ms; book progress messages 8372; all progress 8373; commits 40
+/root/work/job_branch.log:JOB build 546280 ms; book progress messages 1298; all progress 1299; commits 40

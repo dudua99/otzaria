@@ -1,0 +1,11 @@
+bookContentHashes	32	8372
+lineTable (count+lineIdKeys)	492	8372
+ownBookOrder	16	8372
+read bookLines (sql+decode)	1579	335743
+bookLineDocuments (read+notes+layout)	2222	335743 docs 70514039 chars
+prepareLibraryIndex (empty)	25	build: true, update: false, to write: 8372, stale: 0
+build job: until first book	639	
+build job: total	6439	301 books
+openLibraryIndexNeeds (per commit on UI side) #0	14	build: true, update: false, to write: 8187, stale: 0
+openLibraryIndexNeeds (per commit on UI side) #1	10	build: true, update: false, to write: 8187, stale: 0
+openLibraryIndexNeeds (per commit on UI side) #2	7	build: true, update: false, to write: 8187, stale: 0

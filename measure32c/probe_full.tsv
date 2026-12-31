@@ -1,0 +1,16 @@
+bookContentHashes	30	8372
+lineTable (count+lineIdKeys)	486	8372
+ownBookOrder	16	8372
+read bookLines (sql+decode)	64594	8068680
+bookLineDocuments (read+notes+layout)	82459	8068680 docs 3393303630 chars
+timed read: total	64558	8068680
+timed read: sql select (step rows)	21151	
+timed read: zstd decodeFrame (app codec)	12784	8068680 frames 5847782814 bytes
+prepareLibraryIndex (empty)	23	build: true, update: false, to write: 8372, stale: 0
+build job: until first book	624	
+build job: total	462849	8372 books
+progress events	8372	seconds with events 211; median/s 20; p90/s 82; max/s 503
+progress events if at most one per 100 ms	1176	
+openLibraryIndexNeeds (per commit on UI side) #0	28	build: false, update: false, to write: 0, stale: 0
+openLibraryIndexNeeds (per commit on UI side) #1	16	build: false, update: false, to write: 0, stale: 0
+openLibraryIndexNeeds (per commit on UI side) #2	15	build: false, update: false, to write: 0, stale: 0

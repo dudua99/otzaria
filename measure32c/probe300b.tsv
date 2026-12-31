@@ -1,0 +1,8 @@
+bookContentHashes	31	8372
+lineTable (count+lineIdKeys)	494	8372
+ownBookOrder	16	8372
+read bookLines (sql+decode)	1588	335743
+bookLineDocuments (read+notes+layout)	2243	335743 docs 70514039 chars
+timed read: total	1525	335743
+timed read: sql select (step rows)	622	
+timed read: zstd decodeFrame (app codec)	344	335743 frames 120964792 bytes
