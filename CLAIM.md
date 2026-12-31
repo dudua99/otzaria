@@ -7,3 +7,4 @@ done so far:
 - code review of 858da19bb: _MarkedRow logic sound (row recomputed on every parent rebuild; marked changes without parent rebuild never change rows)
 next: tests branch vs dev aa70ad07f (test/library + 4 files), fail-on-dev of library_panel_mark_rebuild_test
 heartbeat: 2026-12-31T11:03:48Z
+done: prbody/perf8419b-qa dfa3910 (READY, no new commits; same code already in PR #8599)
