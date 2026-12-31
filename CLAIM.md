@@ -11,3 +11,4 @@ done so far:
 - 71 open PRs: none touches the 5 files; merge-tree vs dev 7c7efc06c clean, no new conflicts with any PR
 next: flutter 3.50.1 in /root/fl, analyze, per-commit analyze, ref counts, tests branch vs dev, dart compile tool/verify
 heartbeat: 2026-12-31T15:15:37Z (loop, tests running: flutter test -j 2 on branch and dev, dirs in CLAIM)
+heartbeat: 2026-12-31T15:30:40Z (loop, tests running: flutter test -j 2 on branch and dev, dirs in CLAIM)
