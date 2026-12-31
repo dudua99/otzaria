@@ -11,3 +11,5 @@ done so far (reading only):
 - tzurat hadaf (TalmudDafView) CANNOT be measured on this machine: library v44 has no fixed_page_* tables, and releases/latest of SeforimLibrary is still v44 (checked 31.12 12:45Z via the latest/download redirect); v45 is not published. Measure only text book (3 commentators) + PDF, say so in the VERDICT.
 - Linux build env recipe that worked today in ~10 min: see prbody/note8605-fix VERDICT (apt list of SHOTS.md, WPE 2.48.7, lunar libicu72/libavif15 (pool/universe/liba/libavif)/libdav1d6, libjpeg 2.1.5); library v44 parts sha256 896855774120.../dfbd9a0eb8be...
 next: tool/perf_probe from perf/action-probe-btn (>= 68c650bb3), profile build, scenario = text book with 3 commentators 40 wheel steps + PDF page turns; count DB reads, rebuilds, timers per step; then the quiet_ms lead.
+takeover: 2026-12-31T12:53:00Z from 0375fd7 by worker 00-F
+next: read perf29 rules, set up flutter + linux build, probe text book 3 commentators scroll
