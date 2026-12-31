@@ -235,3 +235,9 @@ Nathaniel-260 on PR #8594 after the pictures: "בוצע בצורה לא יפה, 
 3. Dragging starts ONLY from the handle, for mouse and touch. The rest of the row does not drag any more: remove the row's own ReorderDraggable from this list (remove code, do not add a flag; keep ReorderDraggable if other screens use it). Touch: long press on the row does again what it did on dev, and swiping scrolls.
 4. The drag starts after a short hold of 50 ms on the handle (one named constant), for mouse and touch. A quick mouse drag that starts to move before the 50 ms must still become a drag and not get lost: test press + move at 0, 20, 60 ms. A click on the handle without moving still opens the workspace.
 Update the tests of the PR that expected dragging from the whole row. Real screenshots: list at rest light + dark, hover, dragging, the previous version next to the new one. Also give the new wording for the section "ידית גרירה" of the PR body (the full section, it replaces the old one) and a check that the older part of the body does not still say that the whole row can be dragged.
+
+## start33 (31.12 17:05Z)
+Release build, one core, cold and warm, 5 starts each: time to the first frame, to the restored book, and what runs in the first 30 seconds after the reveal. Follow the "Startup Path" part of AGENTS.md. What is done twice, or could wait until the user needs it? Read older LOADS.tsv / startup reports first, do not repeat them.
+
+## dead33 (31.12 17:05Z)
+PR #8630 holds dead31 + dead32; do not touch their files. Unused: assets that no code or pubspec path loads (prove per file, plugins and installers too), Hebrew strings in settings_en.arb that no code asks for, and test fakes copied into 5 or more files (one shared fake in test/support; the same tests pass). At most 6 commits.
