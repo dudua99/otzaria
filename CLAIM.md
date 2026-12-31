@@ -14,3 +14,8 @@ finding: Linux PluginProtocolRegistrationService rewrites otzaria.desktop + ~8 P
 next: table of dev runs; per-thread CPU 30 s after reveal; candidate fix = writeIfChanged for the desktop file + run the commands only when it changed.
 heartbeat: 2026-12-31T17:30:22Z (loop)
 heartbeat: 2026-12-31T17:45:25Z (loop)
+progress 2026-12-31T17:57:09Z:
+app branch: perf/start-3112 @ bf589c57d (pushed as wip/fix-start33-app): 41bf52ada count test (fails on dev: 6 processes), bf589c57d fix (Linux protocol registration: writeIfChanged for otzaria.desktop, update-desktop-database/xdg-mime only on change).
+done so far: realistic baseline runs/dev2 (session with categoryId; titles-only session caused a full catalog read before the book -> runs/dev invalid for users). related tests branch +269~1, base +268~1.
+running: /root/probe/ab.sh A/B warm 5x2 (bundle-ev vs bundle-fix, xdg-utils installed).
+next: A/B numbers, merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT, prbody/start33-fix.
