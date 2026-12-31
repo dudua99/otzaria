@@ -375,3 +375,14 @@ Port: nothing. QA: no READY -g-fix without -g-qa (ta7 IN PROGRESS; ta4e NOT READ
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12: test/services/direct_error_report_service_test.dart test/services/link_target_report_script_test.dart test/services/link_target_report_service_test.dart test/services/offline_report_script_payload_test.dart test/services/offline_send_all_reports_script_test.dart test/services/plugin_report_offline_images_test.dart test/tabs/reading_screen_background_resize_test.dart test/tabs/reading_screen_text_input_focus_test.dart test/user_content_import/user_alt_toc_repository_test.dart test/user_content_import/user_headings_import_test.dart — changed on dev since cfbd210aa, no open PR; auditing now. Any change → NEW group test/audit-ta10d.
+test/services/direct_error_report_service_test.dart | kept | T3 31.12 diff read on dev aa70ad07f (script asserts follow the new progress window)
+test/services/link_target_report_script_test.dart | kept | T3 31.12 diff read (upstream moved the JSON-ack table into one PowerShell run with 4 reports; +1 case)
+test/services/link_target_report_service_test.dart | kept | T3 31.12 diff read (link_problem field, unsupported server, old-server table, rejection; Windows-only file-send group)
+test/services/offline_report_script_payload_test.dart | kept | T3 31.12 diff read (Windows send group: failure keeps file, retry, close while sending, new export not overwritten)
+test/services/offline_send_all_reports_script_test.dart | kept | T3 31.12 diff = runner moved to test_helpers/offline_report_script_runner.dart
+test/services/plugin_report_offline_images_test.dart | kept | T3 31.12 diff = same runner move
+test/tabs/reading_screen_background_resize_test.dart | kept | T3 31.12 diff read (+3: incoming tab gets the font before a swipe selects it; focus; covered content)
+test/tabs/reading_screen_text_input_focus_test.dart | kept | T3 31.12 diff read (+1 page-shape does not steal focus from another window's button)
+test/user_content_import/user_alt_toc_repository_test.dart | kept | T3 31.12 diff read (#8305 follow-up: named/unnamed "כותרות", Headings, alternate keys)
+test/user_content_import/user_headings_import_test.dart | kept | T3 31.12 diff read (+1 parser keys)
+T3 31.12: no commits (all kept).
