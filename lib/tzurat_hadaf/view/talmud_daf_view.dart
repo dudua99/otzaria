@@ -998,6 +998,9 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
       if (_mode != DafBookLayout.single) {
         await _visibleReady();
         if (!mounted || revision != _navigationRevision) return;
+        // הכפולה החדשה מותאמת לפני שההנפשה מצלמת אותה; אחרת היא נראית בזום
+        // של הכפולה הקודמת וקופצת בסוף (#8608).
+        _applyFit();
       }
       _prepared();
       widget.onPageChanged?.call(state.current);
@@ -1019,9 +1022,6 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
       unawaited(
         _bookTurn
             .turn(forward: state.index > previous, update: update)
-            .then((_) {
-              if (mounted && revision == _navigationRevision) _applyFit();
-            })
             .catchError((Object error) {
               if (mounted) UiSnack.showError(CommonMessages.loadFailed);
             }),
