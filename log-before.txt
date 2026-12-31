@@ -1,0 +1,64 @@
+label=before sys(start)=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000 flag=false
+app up=true
+books=8372
+state off flag=false sys=ffffff/000000/0066cc/6d6d6d/0078d4/ffffff/f0f0f0/000000
+toc tab labels=1
+toc tiles=12 selected tiles=1
+shot off-toc 1028x751 top: #fff8f4:68% #f3e6da:19% #201b13:2%
+audit off-toc texts=87 hidden=7 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+audit off-toc-hover-selected texts=87 hidden=7 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+shot off-toc-hover-selected 1028x751 top: #fff8f4:68% #f3e6da:19% #201b13:2%
+audit off-toc-hover-other texts=87 hidden=7 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+audit off-toc-tabkey texts=87 hidden=7 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+rail selected=1
+audit off-rail-hover texts=88 hidden=7 below=2 worst: "icon" 978f87/f3e6da=2.61 @866,58 [DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton<ReaderBackButton<ExcludeFocus] | "icon" 978f87/f3e6da=2.61 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+shot off-library 1028x751 top: #ddd7d3:38% #fff8f4:25% #f6ede5:8%
+audit off-library texts=163 hidden=18 below=0 worst: 
+shot off-findref 1028x751 top: #ddd7d3:38% #fff8f4:22% #f6ede5:8%
+audit off-findref texts=114 hidden=22 below=1 worst: "icon" 938b83/ede0d4=2.59 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+shot off-tools 1028x751 top: #ddd7d3:38% #f6ede5:31% #f3e6da:7%
+audit off-tools texts=105 hidden=21 below=1 worst: "icon" 938b83/ede0d4=2.59 @837,61 [RotationTransition<AnimatedRotation<DefaultSelectionStyle<OverlayPortal<RawTooltip<NotificationListener<BarSplitButton]
+shot off-plugins 1028x751 top: #ddd7d3:38% #f6ede5:27% #f3e6da:7%
+audit off-plugins texts=85 hidden=25 below=0 worst: 
+set "High Contrast #2" flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+state nightsky flag=true sys=000000/ffffff/8080ff/a6a6a6/d6b4fd/2b2b2b/000000/ffee32
+toc tab labels=1
+toc tiles=12 selected tiles=1
+shot nightsky-toc 1028x751 top: #000000:88% #ffffff:3% #d6b4fd:2%
+audit nightsky-toc texts=87 hidden=7 below=1 worst: "icon" 2b2b2b/000000=1.48 @913,56 [DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OverlayPortal<RawTooltip<NotificationListener<NavPanelToggleButton]
+audit nightsky-toc-hover-selected texts=87 hidden=7 below=1 worst: "icon" 2b2b2b/000000=1.48 @913,56 [DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OverlayPortal<RawTooltip<NotificationListener<NavPanelToggleButton]
+shot nightsky-toc-hover-selected 1028x751 top: #000000:88% #ffffff:3% #121212:2%
+audit nightsky-toc-hover-other texts=87 hidden=7 below=1 worst: "icon" 2b2b2b/000000=1.48 @913,56 [DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OverlayPortal<RawTooltip<NotificationListener<NavPanelToggleButton]
+audit nightsky-toc-tabkey texts=87 hidden=7 below=1 worst: "icon" 2b2b2b/000000=1.48 @913,56 [DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OverlayPortal<RawTooltip<NotificationListener<NavPanelToggleButton]
+rail selected=1
+audit nightsky-rail-hover texts=88 hidden=7 below=1 worst: "icon" 2b2b2b/000000=1.48 @913,56 [DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OverlayPortal<RawTooltip<NotificationListener<NavPanelToggleButton]
+shot nightsky-library 1028x751 top: #000000:87% #d6b4fd:3% #0f0f1f:2%
+audit nightsky-library texts=162 hidden=19 below=3 worst: "ניווט" 2b2b2b/0f0f1f=1.34 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "פרק ב" 2b2b2b/000000=1.48 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener] | "פרק ג" ffffff/d6b4fd=1.78 @687,343 [OverflowTooltipText<OnSelectedRow<DefaultSelectionStyle<NotificationListener<FocusTraversalOrder<NavTreeTile<ContextMenuRegion]
+shot nightsky-findref 1028x751 top: #000000:86% #d6b4fd:4% #0f0f1f:2%
+audit nightsky-findref texts=114 hidden=22 below=2 worst: "icon" 2b2b2b/2c2c3a=1.03 @525,130 [DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OverlayPortal<RawTooltip<NotificationListener<AppIconButton] | "ניווט" 2b2b2b/0f0f1f=1.34 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget]
+shot nightsky-tools 1028x751 top: #000000:90% #0f0f1f:2% #dddddd:2%
+audit nightsky-tools texts=105 hidden=21 below=1 worst: "פרק ב" 2b2b2b/000000=1.48 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener]
+shot nightsky-plugins 1028x751 top: #000000:91% #0f0f1f:2% #dddddd:2%
+audit nightsky-plugins texts=85 hidden=25 below=1 worst: "פרק ב" 2b2b2b/000000=1.48 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener]
+yellow-on-black ret=1
+state yellow flag=true sys=000000/ffff00/00ffff/00c000/ffff00/000000/000000/ffff00
+toc tab labels=1
+toc tiles=12 selected tiles=1
+shot yellow-toc 1028x751 top: #000000:88% #ffff00:5% #121200:2%
+audit yellow-toc texts=86 hidden=8 below=0 worst: 
+audit yellow-toc-hover-selected texts=86 hidden=8 below=0 worst: 
+shot yellow-toc-hover-selected 1028x751 top: #000000:88% #ffff00:5% #121200:2%
+audit yellow-toc-hover-other texts=86 hidden=8 below=0 worst: 
+audit yellow-toc-tabkey texts=86 hidden=8 below=0 worst: 
+rail selected=1
+audit yellow-rail-hover texts=87 hidden=8 below=0 worst: 
+shot yellow-library 1028x751 top: #000000:87% #ffff00:3% #001f1f:2%
+audit yellow-library texts=162 hidden=19 below=3 worst: "פרק ב" 000000/000000=1.00 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener] | "פרק ג" ffff00/ffff00=1.00 @687,343 [OverflowTooltipText<OnSelectedRow<DefaultSelectionStyle<NotificationListener<FocusTraversalOrder<NavTreeTile<ContextMenuRegion] | "ניווט" 000000/001f1f=1.22 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget]
+shot yellow-findref 1028x751 top: #000000:86% #ffff00:5% #001f1f:2%
+audit yellow-findref texts=114 hidden=22 below=2 worst: "ניווט" 000000/001f1f=1.22 @892,118 [Tab<DefaultSelectionStyle<NotificationListener<TabBar<FocusTraversalOrder<NavPanelTabHeader<TextBookNavPanelTourTarget] | "icon" 000000/1f3a1b=1.68 @525,130 [DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OverlayPortal<RawTooltip<NotificationListener<AppIconButton]
+shot yellow-tools 1028x751 top: #000000:90% #001f1f:2% #ffff00:2%
+audit yellow-tools texts=105 hidden=21 below=1 worst: "פרק ב" 000000/000000=1.00 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener]
+shot yellow-plugins 1028x751 top: #000000:91% #001f1f:2% #dddd00:2%
+audit yellow-plugins texts=85 hidden=25 below=1 worst: "פרק ב" 000000/000000=1.00 @687,300 [OverflowTooltipText<DefaultSelectionStyle<InheritedCupertinoTheme<CupertinoTheme<OnSelectedRow<DefaultSelectionStyle<NotificationListener]
+shot offagain-toc 1028x751 top: #fff8f4:68% #f3e6da:19% #201b13:2%
+done
