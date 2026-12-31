@@ -12,3 +12,4 @@ done so far:
 - app consumers checked: refUpToDaf, turShulchanAruchTarget, parseHeRefAmud (needs . or :), anchorMarkerLetter, display depth -> "שער הציון, שטז, יח"
 - local build: jvmToolchain 21 + android/cli removed locally only (no JDK25 / dl.google.com)
 next: gradle :otzariasqlite:jvmTest branch vs base 75318fe, generator-common line_ref check, BODY/VERDICT
+done: prbody/lib8644-qa 8f8b4cd6924c8509cefeafa69887dd30045a32b4 (READY, no code commits; branch 7b7bcee unchanged)
