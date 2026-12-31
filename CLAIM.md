@@ -5,3 +5,4 @@ plan: list PRs merged into dev since 28.12 (git log --merges upstream/dev), revi
 instructions: WORKER.md + notes/dec31.md section regress31
 wip: wip/fix-regress31
 next: list merges
+heartbeat: 2026-12-31T14:07:05Z 97 first-parent commits on dev since 28.12 (upstream/dev aa70ad07f) split in 3 lists, reviewed by 3 parallel agents; next: collect proven regressions
