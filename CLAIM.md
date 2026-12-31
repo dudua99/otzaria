@@ -18,3 +18,4 @@ next: run pdfrx selection test files before/after (drag, hit_testing, memory, co
 - running: full pdfrx package suite branch vs pin: (cd packages/pdfrx && flutter test -j 1) logs /tmp/pdfrx_full_{branch,base}.log
 next: otzaria side (selection code in pdf_book unaffected, local pin), BODY/VERDICT with NEEDS LIBRARY MERGE
 heartbeat: 2026-12-31T16:39:10Z (loop)
+heartbeat: 2026-12-31T16:54:13Z (loop)
