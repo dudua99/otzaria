@@ -1220,6 +1220,29 @@ void main() {
         },
       );
 
+      testWidgets('שורת עריכת השם מתחילה איפה שהרקע של השורות מתחיל', (
+        tester,
+      ) async {
+        await _pumpSwitcherAt(tester, const Size(1200, 1600), [
+          'אלף',
+          'בית',
+          'גימל',
+        ]);
+        final rowRect = tester.getRect(rowOf('בית'));
+        // לפני העריכה: גם לשדה העריכה יש Scrollable.
+        final list = listRect(tester);
+        await tester.tap(
+          find.descendant(
+            of: rowOf('בית'),
+            matching: find.byIcon(FluentIcons.edit_24_regular),
+          ),
+        );
+        await tester.pumpAndSettle();
+        final editor = tester.getRect(find.byType(CompactRowEditor));
+        expect(editor.right, rowRect.right);
+        expect(list.right - editor.right, AppTokens.spaceMD);
+      });
+
       testWidgets('אין ידית בזמן חיפוש, והיא חוזרת כשהחיפוש מתנקה', (
         tester,
       ) async {
