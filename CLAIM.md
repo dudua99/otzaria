@@ -23,3 +23,4 @@ heartbeat: 2026-12-31T08:47:43Z
 done: suites G1 +1750 -0 (81 files), G3 +2203 (-1 = heading test file absent on that branch). merge-tree vs 45 open PRs: no new conflict (3 branches).
 COST G3 (20k lines each wrapped in AppContextMenuRegion, debug harness, 200 jumps): nodes 33/39 = base; ms/frame g3 24.3-26.2 vs without 21-24 (+~1.5ms, also with semantics off); caching map did not help (reverted).
 next: wait base union log /tmp/g13-base.log, then prbody/a11y31-fix (BODY, VERDICT, TABLE.tsv, MANUAL.md, COST.txt), push final branches
+done: prbody/a11y31-fix 2d2218278 (READY; branches fix/context-menu-semantics-action-a11y31 d956adb56, fix/reader-heading-semantics-a11y31 a562e13a6, fix/search-siblings-expanded-a11y31 37de6f392)
