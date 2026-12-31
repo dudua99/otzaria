@@ -7,3 +7,4 @@ finding (candidate): _isLinksWindowSufficient compares only with the LAST fetche
 measuring: local-only counters patch (db.linksInRange, db.linkContent, db.contentWindow, build.commentaryItem) + integration_test/side36_test.dart (split view, Bereshit, 3 commentators, wheel 200 down/up/down/up, 3 runs), library v45, debug Linux build in /home/user/shots on dev f7585107a. Not pushed yet.
 next: numbers on dev; count test (bloc, fake repo) failing; fix (track covered range = union clipped to retain range); numbers after; TABLE/BODY/VERDICT
 heartbeat: 2026-12-31T21:19:16Z (loop)
+heartbeat: 2026-12-31T21:34:20Z (loop)
