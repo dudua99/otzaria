@@ -33,3 +33,4 @@ finding 2: search inside 300 pages: ~52 frames in 5-8 s, each 100+ ms of llvmpip
 running: dev baseline normal 3 runs warm 2 -> /root/ap/dev-normal.tsv (log /root/logs/dev-normal.log)
 next: analyze renders per action (python3 /root/tools/waste.py style: dup renders, cancelled), weak runs, TABLE
 heartbeat: 2026-12-31T17:46:57Z (loop)
+heartbeat: 2026-12-31T17:49:02Z dev-normal 77 samples of ~126
