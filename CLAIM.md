@@ -19,3 +19,4 @@ running: /tmp/w/run_related.sh (related tests branch then base, logs /tmp/w/*.lo
 next: WPE SDK + linux build for real shots (SHOTS.md), merge-tree vs open PRs
 heartbeat: 2026-12-31T12:53:34Z
 heartbeat: 2026-12-31T13:08:27Z (loop)
+done: prbody/draft8581-qa d34734cdb (fix branch head 5f1f4d37f, shots qa-shots/draft8581-real 720fa1935, prbody/draft8581-shots 23c46a5a4) 2026-12-31T13:13:43Z
