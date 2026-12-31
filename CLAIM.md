@@ -7,8 +7,10 @@ wip: wip/fix-ttl8633 9a8949eb7
 done so far:
 - root cause: TalmudDafIndexMap.labelForPage (80495f631) = "<toc heading> · <page stem>"; in Mikraot Gedolot the stem (יז, כ) reads as a verse; intro pages (א-טז) have no lines of the book -> bare stem
 - library v45 at ~/lib45/seforim.db (download v45-20261229144852 parts 000/001, zstd)
-next: related tests branch vs base (test/tzurat_hadaf + text_tab_fixed_page_mode + plugin_bridge_reader_fixed_page), analyze/format/ui_lint, merge-tree, real shots
+next: real shots: BEFORE (dev 7c7efc06c) then AFTER (9a8949eb7), harness integration_test/shots_8633_test.dart (local), then prbody/ttl8633-fix
 heartbeat: 2026-12-31T18:14:56Z
 - test 26611f32f, fix 9a8949eb7 on branch fix/daf-title-introductions-8633 (wip/fix-ttl8633)
 - real v45 check: Bereshit 804 pages + Shemot 735 pages, titleForPages bad=0 (scratch test kept in wip NOTES)
 heartbeat: 2026-12-31T18:20:24Z
+- tests branch 791/8/0 vs dev 786/8/0; analyze/format/ui_lint clean; merge-tree vs 77 open PRs: no new conflict
+heartbeat: 2026-12-31T18:28:09Z (building linux app for shots)
