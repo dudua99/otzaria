@@ -14,3 +14,4 @@ heartbeat: 2026-12-31T20:19:22Z (loop, real shots running)
 - round A shots measured: floating equal 5.9/5.9 but docked RTL 6.9/5.9 (rail line outside list) -> added reorderEdgeLine (WorkspacesView: floating, or docked with LTR chrome); now 18 without line, 19 under the line
 - off-screen 1/1.25/1.5/2: after 5.9/5.9 everywhere (floating), base 3.9/4.9
 next: re-shoot AFTER x1/x2 (running /tmp/w/all2.sh), measure, related suites, prbody
+heartbeat: 2026-12-31T20:34:25Z (loop, real shots running)
