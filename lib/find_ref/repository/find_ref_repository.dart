@@ -2742,7 +2742,7 @@ class FindRefRepository {
             !_isExplicitLocationToken(queryTokens, t) &&
             !_isTractateInitials(t, hit.titleTokens),
       );
-      if (remainingTokens.isEmpty ||
+      if ((remainingTokens.isEmpty && _acronymSectionTokens(hit).isEmpty) ||
           (initialsAt >= 0 &&
               (initialsAt == 0 ||
                   search.books
@@ -2822,7 +2822,9 @@ class FindRefRepository {
         bookId: hit.bookId,
         bookTitle: hit.title,
         queryTokens: [...sectionTokens, ...remainingTokens],
-        fallbackTokens: sectionTokens.isEmpty ? null : remainingTokens,
+        fallbackTokens: sectionTokens.isEmpty || remainingTokens.isEmpty
+            ? null
+            : remainingTokens,
         altTocTokens: altBookIds != null && !altBookIds.contains(hit.bookId)
             ? null
             : [
@@ -3016,6 +3018,24 @@ class FindRefRepository {
 
   /// תוצאות ספר מהמסד: שורות מדויקות, ותוכן העניינים וה-AltToc שלו מתוך
   /// [toc] (`null` = הספר לא הגיע לחיפוש TOC).
+  DbReferenceResult _tocEntryResult(
+    ReferenceBookHit hit,
+    Map<String, dynamic> entry,
+  ) => DbReferenceResult(
+    title: hit.title,
+    reference: entry['reference'] as String,
+    segment: entry['segment'] as int,
+    isPdf: hit.fileType == 'pdf',
+    fileType: hit.fileType,
+    filePath: hit.filePath,
+    orderIndex: hit.orderIndex,
+    tocLevel: entry['level'] as int,
+    bookId: hit.bookId,
+    sourceLineId: entry['dbLineId'] as int? ?? 0,
+    isPartialTocMatch: entry['partialMatch'] == true,
+    isUnitAlias: entry['unitAlias'] == true,
+  );
+
   List<DbReferenceResult> _dbHitResults(
     ReferenceBookHit hit,
     List<String> remainingTokens, {
@@ -3045,8 +3065,15 @@ class FindRefRepository {
       );
     }
 
-    // הוקלדה רק כותרת הספר — הספר בלבד, בלי ערכי TOC.
-    if (remainingTokens.isEmpty) return results..add(_bookResult(hit));
+    // הוקלדה רק כותרת הספר — הספר בלבד, בלי ערכי TOC. כינוי שזנבו נוקב בחלק
+    // ("טור יוד", #8666) מביא את החלק שנמצא בתוכן העניינים.
+    if (remainingTokens.isEmpty) {
+      final sections = [
+        for (final entry in toc?.toc ?? const <Map<String, dynamic>>[])
+          if (entry['partialMatch'] != true) _tocEntryResult(hit, entry),
+      ];
+      return results..addAll(sections.isEmpty ? [_bookResult(hit)] : sections);
+    }
     if (toc == null) {
       // בדיקת הקטגוריה אינה שאילתה, ולכן אינה כפופה לתקרת ה-TOC: "רמבם זמנים"
       // תופס עשרות ספרי "רמבם על משנה" שקודמים לספרי משנה תורה.
@@ -3062,24 +3089,7 @@ class FindRefRepository {
     }
 
     final resultsBeforeToc = results.length;
-    for (final entry in toc.toc) {
-      results.add(
-        DbReferenceResult(
-          title: title,
-          reference: entry['reference'] as String,
-          segment: entry['segment'] as int,
-          isPdf: isPdf,
-          fileType: hit.fileType,
-          filePath: hit.filePath,
-          orderIndex: hit.orderIndex,
-          tocLevel: entry['level'] as int,
-          bookId: bookId,
-          sourceLineId: entry['dbLineId'] as int? ?? 0,
-          isPartialTocMatch: entry['partialMatch'] == true,
-          isUnitAlias: entry['unitAlias'] == true,
-        ),
-      );
-    }
+    results.addAll([for (final entry in toc.toc) _tocEntryResult(hit, entry)]);
 
     final hasLiteralTocMatch =
         toc.altToc.isNotEmpty &&
