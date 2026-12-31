@@ -16,3 +16,4 @@ done so far: related suite on first fix: 3 failures, all expected flips/fixtures
 next: rerun related suite on 5a59050bf, ui_lint, verify new tests fail on dev, push fix/personal-pdf-same-name-8565, prbody/pdf8565-fix2
 heartbeat: 2026-12-31T18:42:04Z
 heartbeat: 2026-12-31T18:56:20Z (loop, related tests running: /tmp/w/run.sh = flutter test -j 1 on ~179 related files, branch then base)
+done: prbody/pdf8565-fix2 7da905776 (READY, branch fix/personal-pdf-same-name-8565 @ 5a59050bf) 2026-12-31T19:02:05Z
