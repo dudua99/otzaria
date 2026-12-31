@@ -39,3 +39,4 @@ wip: wip/fix-speed32a 5de3d5eca (measure/results32: dev-normal.tsv/.md, renders 
 done so far: dev normal 3 runs x (1 cold + 2 warm), 300 + 1000 pages, all 7 actions. App side: nothing rendered that nobody sees (thumbnails: renders only on-screen items, 0 discarded; open: 4 renders = preview + sharp of 2 pages; zoom 2). Library side: scroll discards ~1.6 of ~9 finished prefetch renders (avg 55 of 250 ms pdfium work), finding 1. Thumbnails-scroll 'content not found' samples = scenario flaw (expects text 30 that scrolled past).
 running: dev weak 3 runs (open, scroll, zoom, close) -> /root/ap/dev-weak.tsv
 next: weak results, then prbody/speed32a-fix NOT READY-style report (nothing >=20% in app code) with TABLE.tsv
+heartbeat: 2026-12-31T18:02:00Z (loop)
