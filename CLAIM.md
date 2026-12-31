@@ -15,3 +15,6 @@ update 2026-12-31T14:54:09Z: run1 done (wip run1/): no per-cycle growth over 5 s
 update 2026-12-31T15:01:12Z: run2 (variant close): after closing 5 search tabs + clearing recently closed + resize + navigation, all 5 SearchBloc / TantivyFullTextSearch / 500 SearchResult stay; TabsState.rawActivePane = closed TextBookTab. run1 showed it is bounded (no per-cycle growth). running run3: inbound references of SearchBloc/SearchingTab/_TantivyFullTextSearchState/TextBookTab (mem33_test.dart)
 
 update 2026-12-31T15:13:38Z: branch perf/memory-3112 @ 61fb40c45: count test 8b2c17002 + fix (TabsState.copyWith drops a rawActivePane that is in no tab). run3: 5 closed search tabs held via closures + provider _previousWidget in a LayoutBuilder BuildScope._dirtyElements (not fixed yet). running run5 (VARIANT=one: בראשית open/close x3) on dev; next: same with the fix applied in /home/user/base (then git checkout the file back), suites, prbody
+
+takeover: 2026-12-31T16:37:31Z from 8df0095 by worker 00-F (stale, no heartbeat 75+ min)
+next: read wip/fix-mem31 NOTES.md, continue run5 (dev vs fix) or measure TabsState.rawActivePane fix, suites, prbody
