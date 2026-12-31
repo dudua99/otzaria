@@ -11,3 +11,7 @@ next: fail-on-base of the new tests, analyze/format/ui_lint, scenario checks (sp
 heartbeat: 2026-12-31T21:10:05Z
 done so far: code read; library v45 downloaded+sha ok (unpacking to ~/.local/share/otzaria/books); WPE SDK setup running; shot harness written (/root/work/shots_8632_test.dart, local)
 running: related tests branch then base (log /home/user/branch_tests.log)
+heartbeat: 2026-12-31T21:22:28Z
+done so far: branch 827/8/0 (base dev 829/8/0; diff = 2 new tests on branch, 4 dev-only tests newer than branch base); mutations (_stepsByPage=false, registry removed) fail the new overflow test; analyze 0, format 0, ui_lint 0 new; merge-tree dev clean; open PRs: only #8510 conflicts, already from #8661 itself; BEFORE shot done (dev: tooltip "הדף הבא")
+running: AFTER real-app run (/root/work/run_phase.sh after), tests on branch+dev merge
+next: push qa-shots/8632-words, BODY/VERDICT -> prbody/words8632-qa
