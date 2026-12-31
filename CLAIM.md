@@ -706,3 +706,5 @@ test/data_providers/library_provider_manager_prefer_user_books_test.dart | kept 
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/book_database_resolver_test.dart — auditing now.
 test/data_providers/book_database_resolver_test.dart | kept | batch ta9-27 T1 31.12 full read (37: likelySource table, category path incl. cycles/legacy, candidate order, full-key and filePath preference, #2766 quote-less titles, integration resolveBook/ById; every isNotNull followed by exact title/source)
 CLAIM T1 31.12 10:57Z: full read of test/migration/sync/file_sync_document_formats_test.dart — auditing now.
+test/migration/sync/file_sync_document_formats_test.dart | kept | batch ta9-25 T1 31.12 full read (16: per-format fileType, HTML sanitised, xml only if Word, stored path read, §90/§91 rescan, #2684 headings replaced not duplicated, refresh keeps headings, failures; corrupt-file case alone checks good files in the same run — vs external_book_import_paths_test:267)
+CLAIM T1 31.12 10:57Z: full read of test/migration/sync/file_sync_service_prune_test.dart — auditing now.
