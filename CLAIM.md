@@ -21,3 +21,8 @@ done so far: env set up again (flutter 3.50.1 /opt/fl, probe env, pdfrx count ho
 running: dev baseline: native deps + build + run_action_probe.sh --scenario integration_test/action_probe/pdf32_test.dart --cpu normal --data synthetic --runs 3 --out /root/ap/dev-normal.tsv (env PDF32_COUNT=1 ACTION_PROBE_QUIET_NO_LAG=1)
 next: weak runs dev, then look for renders nobody sees in [PDF32R] log lines
 heartbeat: 2026-12-31T17:16:51Z (loop)
+heartbeat: 2026-12-31T17:18:50Z
+done so far: scenario fixed (pages tab by tooltip, pane via toggleNavPaneNotifier, settle before tap) -> wip 100fa7fc0+; hook2 (measure/pdfrx_count_hook2.patch) logs [PDF32W] real pdfium work per task.
+finding 1: pdfrx viewer cancels a LOW prefetch preview as soon as its page becomes visible (pdf_viewer.dart ~2579), also when the engine already finished it -> same page rendered again at high: p300 scroll rep1 2 of 9 renders, 64 of 209 ms render work; rep2 0. Small vs action cpu (~5000 ms) -> library-only, below 20%.
+running: /root/ap/try3 (thumbnails scroll, search, close)
+next: full dev baseline normal+weak 3 runs, then decide
