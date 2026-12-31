@@ -421,3 +421,10 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes / dev-merge, as before); ta3e/ta4e NOT READY (#6319 still open), ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
 - No PR closed since 16:00Z → no skipped file freed. New open PRs #8630 #8638 #8640 #8641 #8647–#8651 (heads fetched): overlap with group branches only #8650 ↔ test/audit-ta13e (release_index_builder_cli_test) and test/audit-ta7 (bookmark_bloc_test), #8640 ↔ test/audit-ta7 (talmud_daf_view_test); git merge-tree: no conflict in all three.
 - Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
+
+## RUN T3 31.12 22:20Z–22:40Z — nothing to do. upstream/dev 7c7efc06c → 0cb9cc1b4 (#8592 #8625 #8607 #8586 #8596 #8619 #8602 #8599 #8648).
+- All 25 changed test files already read by T1 (21:21Z, claim/ta11 ta13 ta9 ta10 ta3 …) and T2 (word_export_service_test, still skipped #3036). ta11–ta14: mac_edit_menu_shortcuts, find_ref ×4, indexing_panel_steady — all kept by T1.
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes, as before); ta3e/ta4e NOT READY, ta7 IN PROGRESS. No QUEUE CLOSE line.
+- Closed since 19:00Z: 19 PRs incl. #8156 #8046 (unmerged) — freed files handled by T2 (claim/ta3, ta8). 72 open PRs (heads fetched): every skipped-only file on dev is still touched by an open PR (#8337 #3036 #6319 #6283 #8224 #6220); ta11–ta14 skipped files all wait for #8337/#3036.
+- All 49 test/audit-ta* branches merge-tree clean with 0cb9cc1b4; new open PRs #8653–#8668 overlap only #8661 ↔ test/audit-ta7 (talmud_daf_view_test): clean.
+- Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
