@@ -1,0 +1,8 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/plugins/services/plugin_runtime_dispatcher.dart	2247	1781	lib/plugins/services/plugin_runtime_event_delivery.dart	485	מסירת אירועים לתוספים: שידור לכל התוספים, אירוע ממוקד למופע אחד, ויסות אירועי הבחירה, בדיקת ההרשאה לקבל אירוע, קידוד התוכן, בחירת המופעים שיקבלו אותו, ומסירה לטאב מושהה. קובץ part (extension פרטי), כי הקוד משתמש במצב הפרטי של המחלקה	90c787ee3
+lib/plugins/services/plugin_runtime_dispatcher.dart	1781	1424	lib/plugins/services/plugin_runtime_foreground_lifecycle.dart	364	השהיה וחידוש של טאבי תוספים: מי צריך לרוץ לפי מה שמוצג, המנעולים של מחזור החיים, השהיה וחידוש של ה-WebView, התור של טאב מושהה, וזמן החסד לפני השהיה חוזרת. קובץ part	0bb5353e2
+lib/plugins/services/plugin_runtime_dispatcher.dart	1424	1340	lib/plugins/services/plugin_runtime_discard.dart	90	פינוי טאבים מושהים מהזיכרון: המגבלות לפי מערכת, מתי בודקים, ומה מונע פינוי של טאב (למשל שינויים שלא נשמרו). הפעולות הציבוריות checkDiscard ו-describeForegroundResources נשארו במחלקה. קובץ part	a6fbefbb3
+lib/tabs/bloc/tabs_bloc.dart	2272	2272	-	-	לא פוצל: PR #8616 (סגירת כרטיסיות של תוסף מושבת, #7883) נפתח בזמן העבודה ומשנה את הקובץ. הפיצול מוכן בענף wip/fix-split31b-tabs (3 קומיטים: איתור כרטיסיה שמציגה את המקום, עדכון כרטיסיה פתוחה, חלוניות), ואפשר להחזיר אותו אחרי המיזוג	-
+lib/find_ref/repository/find_ref_repository.dart	5648	5648	-	-	לא פוצל: הענף feat/find-ref-personal-pdf-outline-8237 משנה אותו, ובעל הפרויקט אישר לו PR	-
+lib/plugins/utils/fluent_icon_resolver.dart	29620	29620	-	-	לא פוצל: טבלת נתונים אחת של אייקונים, נושא אחד	-
+lib/update/signature/openpgp.dart	1655	1655	-	-	לא פוצל: אימות חתימת העדכון, נושא אחד; הקבועים הפרטיים משותפים לכל הקובץ, וקוד אבטחה לא נוגעים בו בלי צורך	-
