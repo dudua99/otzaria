@@ -14,3 +14,4 @@ update: 2026-12-31T21:00:04Z
 done so far: env ready (/opt/otzaria-probe-env.sh), library v44 in ~/.cache/otzaria-real-library; worktree /home/user/dev = upstream/dev b4d907044 + local [S35] prints (db_read_worker request/batched/trackTemporaryRead, recent_book_opens phase/finish) + integration_test/action_probe/speed35_test.dart
 running: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/speed35_test.dart --cpu normal --runs 1 --warm 1 (profile build ~15-25 min)
 next: push scenario+instrumentation to wip/fix-speed35, analyze log: phases + db requests between act and finish
+heartbeat: 2026-12-31T21:15:28Z (loop)
