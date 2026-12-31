@@ -19,3 +19,5 @@ wip: wip/fix-split31b3 0cb842477 (USE THIS; b and b2 are stale copies)
 done so far: 6 commits: dispatcher -> event_delivery / foreground_lifecycle / discard parts (2247->1340); tabs_bloc -> tab_matching / existing_tab_updates / panes parts (2272->1438). Each: analyze clean, related tests pass.
 skipped: find_ref_repository.dart (branch feat/find-ref-personal-pdf-outline-8237 changes it, PR allowed by the owner); fluent_icon_resolver.dart (one data table); *.g.dart (generated).
 next: maybe one more free file, then proofs (split_check.py, ref counts, flutter analyze, full suite branch vs dev, Xvfb app start), TABLE.tsv, prbody.
+
+progress 2026-12-31T13:08:16Z: running the full suite (long). branch = wip/fix-split31b3 head, dev = aa70ad07f in a worktree. Re-run: 'flutter test -j 4 --file-reporter json:<out>' on each side. Heartbeat loop active.
