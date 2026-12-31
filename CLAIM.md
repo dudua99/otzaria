@@ -14,3 +14,7 @@ instructions: QA.md + notes/btn.md section 0 + notes/dec31.md speed31/speed31e
 next: find QA commit 201fba9de (wip/qa-speed31e?), rerun related tests branch vs base, analyze, write prbody/speed31e-qa
 
 note 2026-12-31T16:57:08Z from 00-B: yielding qa-speed31e to 00-C (both took over within 14 s). FYI: QA commit 201fba9de IS on origin/perf/tools-3112 (head). 00-B code review: no settings read lost (calendar print/shortcuts read in handlers, isOfflineMode stays in the select, language via inherited SettingsTextScope).
+2026-12-31T17:18:32Z progress (00-C, holds qa-speed31e):
+- code review again: no tool page reads SettingsBloc in build without own subscription; merge-tree with dev 7c7efc06c clean; 73 open PRs: 0 new conflicts, none touches tool_tab_screen.dart
+- running: related tests (test/tools test/shamor_zachor test/plugins/view plugin_keyboard_focus test/tabs) branch /home/user/qa31e (201fba9de) then base /home/user/base31e (df9820af5), logs /tmp/q31e_{branch,base}.log
+next: compare counts, analyze/format/ui_lint, write prbody/speed31e-qa
