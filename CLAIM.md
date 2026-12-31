@@ -653,3 +653,14 @@ T1 29.12: ta7 files of dev 4cadac8d8 done (pdf_input_gestures_test skipped, #815
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12: test/book_common/view/commentator_links_preview_test.dart test/pdf_book/pdf_commentators_tab_restore_position_test.dart test/pdf_book/pdf_commentators_tab_screen_test.dart test/pdf_book/pdf_font_fallback_test.dart test/pdf_book/pdf_restored_fonts_test.dart test/pdf_book/support/pdf_reader_font_reload_scenario.dart test/printing/printing_screen_divine_names_test.dart test/printing/printing_screen_file_export_test.dart test/printing/printing_screen_mobile_export_test.dart test/printing/printing_screen_remembered_choices_test.dart — changed on dev since cfbd210aa, no open PR; auditing now. Changes → NEW group (ta7 is IN PROGRESS by T2; T3 uses test/audit-ta7b).
+test/book_common/view/commentator_links_preview_test.dart | kept | T3 31.12 diff read on dev aa70ad07f (#8054: onOpen gets the section's link; exact link lists asserted)
+test/pdf_book/pdf_commentators_tab_restore_position_test.dart | kept | T3 31.12 diff = expected lines +1 (Link.index1 numbering)
+test/pdf_book/pdf_commentators_tab_screen_test.dart | kept | T3 31.12 diff = same renumbering + 1 amud-range case
+test/pdf_book/pdf_font_fallback_test.dart | kept | T3 31.12 diff read (+5 cases: spread pages, missing font on opening page, only opening page decoded, collected refresh, font found during registration)
+test/pdf_book/pdf_restored_fonts_test.dart | kept | T3 31.12 diff read (flicker case: ink > 100 + ≤2 publications)
+test/pdf_book/support/pdf_reader_font_reload_scenario.dart | kept | T3 31.12 helper change
+test/printing/printing_screen_divine_names_test.dart | kept | T3 31.12 diff = upstream folded 4 cases into one table (no case lost)
+test/printing/printing_screen_file_export_test.dart | kept | T3 31.12 diff = reset PrintChoices in setUp (#8476)
+test/printing/printing_screen_mobile_export_test.dart | kept | T3 31.12 same
+test/printing/printing_screen_remembered_choices_test.dart | kept | T3 31.12 read fully (new, #8476, 7 cases)
+T3 31.12: no commits (all kept).
