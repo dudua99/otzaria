@@ -22,3 +22,4 @@ next: tests test/tzurat_hadaf branch vs base; then runs: --only 'open בראשי
 progress 2026-12-31T17:41:41Z: tests test/tzurat_hadaf + plugin_bridge_reader_fixed_page: branch 707/8 skip/0 fail, base aa70ad07f 706/8/0. count test fails on base (82 vs 6). format clean; merge-tree clean vs dev 7c7efc06c and no open PR touches the 2 files. v45 ready. both profile builds done.
 running: /root/measure_daf.sh (dev+fix, normal+weak, 3 runs, --only open+turn20) -> /root/mres
 next: compare_action_probe.py, flutter analyze, push results to wip, prbody/speeddaf31-fix
+heartbeat: 2026-12-31T17:59:15Z normal done (no measurable diff: turn20 ui_cpu 2034 vs 2098 ms warm median); weak running
