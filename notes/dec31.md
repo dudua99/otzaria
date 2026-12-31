@@ -227,3 +227,11 @@ The app is open and the user does nothing: 5 minutes with a book, with a PDF, wi
 
 ## func32 (31.12 16:15Z)
 The ten longest methods under lib that no open PR touches (count lines with the analyzer, not build() only). For each: can parts be named private methods without any change of order or behaviour? Do the three to five clearest, one commit per method, same proofs as the splits (names, references, tests of the file before / after). Nothing that only moves complexity around.
+
+## grip8467b (31.12 16:15Z)
+Nathaniel-260 on PR #8594 after the pictures: "בוצע בצורה לא יפה, זה צריך להיות צמוד יותר לשול, בהיר יותר, ורק שם הגרירה תעבוד אחרי החזקה של כמה מילי שניות בודדות". So:
+1. The six dots stand close to the outer (start) edge of the row, not inside the normal row padding; the icon and the name keep the place they had before the handle came, as far as there is room. Do it in ItemsListView (or by a parameter that does not collide with PR #8428, which changes CompactListRow).
+2. Lighter: a clearly weaker theme colour than onSurfaceVariant (use an existing token / AppSurfaces, no hard coded colour), somewhat stronger on hover. Check light, dark and the selected row.
+3. Dragging starts ONLY from the handle, for mouse and touch. The rest of the row does not drag any more: remove the row's own ReorderDraggable from this list (remove code, do not add a flag; keep ReorderDraggable if other screens use it). Touch: long press on the row does again what it did on dev, and swiping scrolls.
+4. The drag starts after a short hold of 50 ms on the handle (one named constant), for mouse and touch. A quick mouse drag that starts to move before the 50 ms must still become a drag and not get lost: test press + move at 0, 20, 60 ms. A click on the handle without moving still opens the workspace.
+Update the tests of the PR that expected dragging from the whole row. Real screenshots: list at rest light + dark, hover, dragging, the previous version next to the new one. Also give the new wording for the section "ידית גרירה" of the PR body (the full section, it replaces the old one) and a check that the older part of the body does not still say that the whole row can be dragged.
