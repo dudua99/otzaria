@@ -401,3 +401,17 @@ Green 90/90. T3 29.12: no commits (kept).
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12: test/helpers/pdf_non_embedded_hebrew_fixture.dart test/test_helpers/offline_report_script_runner.dart test/test_helpers/plugin_usage_harness.dart test/widgets/app_context_menu_long_submenu_test.dart test/widgets/commentary/commentary_content_loaded_test.dart test/widgets/controls/segmented_control_test.dart test/widgets/controls/status_chip_test.dart test/widgets/indexing_warning_test.dart test/widgets/misc/link_preview_layer_test.dart test/widgets/misc/link_preview_scroll_pixel_snap_test.dart test/widgets/misc/link_preview_scrollbar_edge_test.dart test/widgets/progressive_scrolling_test.dart test/widgets/smart_text/book_background_selection_visible_test.dart — changed on dev since cfbd210aa, no open PR; auditing now. Any change → NEW group test/audit-ta3f.
+test/helpers/pdf_non_embedded_hebrew_fixture.dart | kept | T3 31.12 helper (varied/rotated blank pages)
+test/test_helpers/offline_report_script_runner.dart | kept | T3 31.12 new shared helper (3 services tests)
+test/test_helpers/plugin_usage_harness.dart | kept | T3 31.12 new shared helper (11 test files)
+test/widgets/app_context_menu_long_submenu_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new)
+test/widgets/commentary/commentary_content_loaded_test.dart | kept | T3 31.12 diff read (issue #8412: exact index/linkSelectedLine 9200)
+test/widgets/controls/segmented_control_test.dart | kept | T3 31.12 diff read (PR #8506 cases; one case moved, none lost)
+test/widgets/controls/status_chip_test.dart | kept | T3 31.12 diff = expected colour
+test/widgets/indexing_warning_test.dart | kept | T3 31.12 diff = fake field
+test/widgets/misc/link_preview_layer_test.dart | kept | T3 31.12 read fully (new)
+test/widgets/misc/link_preview_scroll_pixel_snap_test.dart | kept | T3 31.12 read fully (new)
+test/widgets/misc/link_preview_scrollbar_edge_test.dart | kept | T3 31.12 diff = onOpen signature
+test/widgets/progressive_scrolling_test.dart | kept | T3 31.12 diff read (issue #8401 +2)
+test/widgets/smart_text/book_background_selection_visible_test.dart | kept | T3 31.12 read fully (new, #8484)
+T3 31.12: no commits (all kept). Goldens changed on dev not opened (rule). test/windows/ui_wait_chain_test.cpp (C++, no area) not audited.
