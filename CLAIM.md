@@ -23,3 +23,4 @@ heartbeat: 2026-12-31T08:59:03Z
 done: c analyze/format/ui_lint clean; BODY draft in container
 running: c suites (pdf tests slow)
 next: fill c counts, push prbody/winsem30-qa
+done: prbody/winsem30-qa 03fae80f7 (a @ 32de38c88 +QA test, b @ 97e5a0517, c @ 8b2f6d7ec)
