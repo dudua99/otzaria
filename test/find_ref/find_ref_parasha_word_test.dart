@@ -1,0 +1,115 @@
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/find_ref/repository/find_ref_db_isolate.dart';
+import 'package:otzaria/migration/database/daos/database.dart';
+import 'package:otzaria/migration/database/repository/seforim_repository.dart';
+import 'package:sqlite3/sqlite3.dart' as sqlite3;
+
+import '../helpers/seforim_fixture_db.dart';
+
+/// issue #8617: בספרייה, ערכי מבנה הפרשות (`alt_toc_structure.key = 'Parasha'`)
+/// הם שם הפרשה לבדו ("בשלח"), ולכן "פרשת בשלח" לא מצא דבר.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late Directory tempDir;
+  late MyDatabase database;
+  late SeforimRepository repo;
+
+  setUp(() async {
+    tempDir = await Directory.systemTemp.createTemp('otzaria_parasha');
+    final dbPath = SeforimFixtureDb.create(
+      tempDir,
+      SeforimFixtureVariant.full,
+    );
+    final db = sqlite3.sqlite3.open(dbPath);
+    try {
+      // כמו בספרייה: שם הפרשה לבדו, עליה מתחתיו, ומבנה אחר עם אותה מילה.
+      db.execute("UPDATE tocText SET text = 'כי תשא' WHERE id = 2");
+      db.execute(
+        "INSERT INTO tocText VALUES (3, 'שני'), (4, 'בשלח'), (5, 'פרשת נח')",
+      );
+      db.execute(
+        "INSERT INTO alt_toc_structure VALUES (2, 1, 'Topic', 'Topic', 'נושאים')",
+      );
+      db.execute(
+        'INSERT INTO alt_toc_entry (id, structureId, parentId, textId, level, '
+        'lineId) VALUES (2, 1, 1, 3, 2, 1), (3, 2, NULL, 4, 1, 1), '
+        '(4, 1, NULL, 5, 1, 1)',
+      );
+    } finally {
+      db.close();
+    }
+    database = MyDatabase.withPath(dbPath, readOnly: true);
+    repo = SeforimRepository(database);
+    await repo.ensureInitialized();
+  });
+
+  tearDown(() async {
+    database.close();
+    try {
+      await tempDir.delete(recursive: true);
+    } catch (_) {}
+  });
+
+  Future<List<String>> perBook(List<String> tokens) async => [
+    for (final row in await repo.getAltTocEntriesForReference(
+      SeforimFixtureIds.bereshitId,
+      SeforimFixtureIds.bereshitTitle,
+      queryTokens: tokens,
+    ))
+      row['reference'] as String,
+  ];
+
+  Future<AltTocFlatIndex> flatIndex() async {
+    final build = repo.beginAltTocFlatIndex();
+    while (!await build.step()) {}
+    return build.index;
+  }
+
+  List<String> global(
+    AltTocFlatIndex index,
+    List<String> tokens, {
+    int? maxRefTokens,
+  }) => [
+    for (final i in matchAltTocFlatIndex(
+      index,
+      tokens,
+      maxRefTokens: maxRefTokens,
+    ))
+      index.referenceOf(i),
+  ];
+
+  test('"פרשת כי תשא" מוצא את הפרשה בספר (מסלול הספר)', () async {
+    expect(await perBook(['פרשת', 'כי', 'תשא']), ['כי תשא']);
+    expect(await perBook(['פרשת', 'כי', 'תשא', 'שני']), ['כי תשא שני']);
+  });
+
+  test('"פרשת כי תשא" מוצא את הפרשה בחיפוש הגלובלי', () async {
+    final index = await flatIndex();
+    expect(global(index, ['פרשת', 'כי', 'תשא']), ['כי תשא']);
+    expect(global(index, ['פרשת', 'כי', 'תשא', 'שני']), ['כי תשא שני']);
+    // הכותרת המוצגת נשארת כפי שהיא בספרייה.
+    expect(index.flatRowOf(0)['reference'], 'כי תשא');
+  });
+
+  test('אותו טיפול כשהאינדקס הגלובלי משרת את מסלול הספר', () async {
+    repo.attachAltTocIndex(await flatIndex());
+    expect(await perBook(['פרשת', 'כי', 'תשא']), ['כי תשא']);
+  });
+
+  test('בלי "פרשת" — כמו קודם, גם במגבלת המילה הבודדת', () async {
+    final index = await flatIndex();
+    expect(global(index, ['תשא'], maxRefTokens: 2), ['כי תשא']);
+    expect(await perBook(['כי', 'תשא']), ['כי תשא']);
+  });
+
+  test('"פרשת" אינה נוספת לערך שאינו פרשה, ואינה כפולה', () async {
+    final index = await flatIndex();
+    expect(global(index, ['פרשת', 'בשלח']), isEmpty);
+    expect(await perBook(['פרשת', 'בשלח']), isEmpty);
+    expect(global(index, ['פרשת', 'נח']), ['פרשת נח']);
+    expect(global(index, ['נח'], maxRefTokens: 2), ['פרשת נח']);
+  });
+}
