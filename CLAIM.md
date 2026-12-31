@@ -708,3 +708,5 @@ test/data_providers/book_database_resolver_test.dart | kept | batch ta9-27 T1 31
 CLAIM T1 31.12 10:57Z: full read of test/migration/sync/file_sync_document_formats_test.dart — auditing now.
 test/migration/sync/file_sync_document_formats_test.dart | kept | batch ta9-25 T1 31.12 full read (16: per-format fileType, HTML sanitised, xml only if Word, stored path read, §90/§91 rescan, #2684 headings replaced not duplicated, refresh keeps headings, failures; corrupt-file case alone checks good files in the same run — vs external_book_import_paths_test:267)
 CLAIM T1 31.12 10:57Z: full read of test/migration/sync/file_sync_service_prune_test.dart — auditing now.
+test/migration/sync/file_sync_service_prune_test.dart | kept | batch ta9-25 T1 31.12 full read (20: prune after reopen, new root-level folder kept, stale snapshot, category_closure lag, verify order across sources, deep-tree source/path ownership, deletes off the reader isolate under writer lock; weak-looking matchers are preconditions / not-deleted guards)
+CLAIM T1 31.12 10:57Z: full read of test/empty_library/raw_library_import_test.dart — auditing now.
