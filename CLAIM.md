@@ -20,3 +20,4 @@ wip: wip/fix-speed32a 022bf1f9f (worktree /home/user/m32)
 done so far: env set up again (flutter 3.50.1 /opt/fl, probe env, pdfrx count hook applied to pub-cache pdfrx_engine 0.10.9, /tmp/sc/p300.pdf p1000.pdf from measure/make_pdf32.py)
 running: dev baseline: native deps + build + run_action_probe.sh --scenario integration_test/action_probe/pdf32_test.dart --cpu normal --data synthetic --runs 3 --out /root/ap/dev-normal.tsv (env PDF32_COUNT=1 ACTION_PROBE_QUIET_NO_LAG=1)
 next: weak runs dev, then look for renders nobody sees in [PDF32R] log lines
+heartbeat: 2026-12-31T17:16:51Z (loop)
