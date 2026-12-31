@@ -419,3 +419,6 @@ T3 31.12: no commits (all kept). Goldens changed on dev not opened (rule). test/
 ## T2 31.12 (helping) — upstream/dev aa70ad07f: test files on dev in no ledger
 test/widgets/smart_text/smart_text_highlight_display_additions_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
 test/widgets/smart_text/smart_text_highlight_whitespace_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+
+## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
+CLAIM T1 31.12 21:35Z: test/widgets/navigation/panel_open_handle_semantics_test.dart test/widgets/smart_text/heading_semantics_test.dart test/goldens/partial_book_mark/partial_book_mark_golden_test.dart test/test_helpers/error_log_flush.dart — new/changed on dev since 7c7efc06c; auditing now.
