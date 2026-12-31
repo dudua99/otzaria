@@ -28,3 +28,5 @@ next:
 2. Failing test first (commit 1): highLight / reader line for 'יין' on 'דהיינו' with partialWordMatch must highlight exactly what searchInContent lists (same line -> same ranges).
 3. Fix at the root, smallest: for partialWordMatch (simple literal search) the highlight should use the SAME literal pattern as the list (buildLiteralPattern(query, wholeWord:false).regExp, e.g. through the existing userRegex path of _CompiledHighlightPattern), so list and highlight cannot diverge; or, if maintainers prefer, drop the fold from the partial list pattern (decision: does 'יין' partial mean also 'יינ' mid-word?). Check twins: commentary_list_base/commentary_list_items/page_shape simple_text_viewer/combined_book_screen use literalPartialWordMatch too.
 4. FIX.md steps 4-8 (tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, real-app shots: reuse integration_test/hl8552_probe_test.dart on Windows with the walk of 'יין').
+
+takeover: 2026-12-31T07:43:04Z from 83fc48a (worker 00-G)
