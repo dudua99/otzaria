@@ -28,3 +28,26 @@ Order: 0.9.99 bugs, other bugs, the rest. Push TABLE.tsv after every 10 issues. 
 Part a: 8574 8565 8563 8561 8559 8558 8557 8554 8550 8542 8537 8532 8531 8530 8527 8526 8521 8508 8501 8490 8489 8487 8483 8479 8475 8474 8468 8467 8458 8455 8454 8450 8449 8442 8429 8422 8420 8418 8414 8413 8412 8410 8408 8404 8403 8401 8399 8398 8393 8389 8380 8377 8375 8374 8371 8370 8366
 Part b: 8365 8363 8360 8355 8353 8352 8351 8348 8341 8333 8331 8330 8329 8328 8327 8326 8291 8290 8289 8284 8280 8276 8275 8257 8237 8234 8231 8228 8210 8204 8201 8197 8188 8186 8184 8181 8179 8177 8176 8170 8168 8166 8159 8152 8137 8132 8085 8080 8077 8066 8060 8043 8041 8037 8016 8006 7979
 Part c: 7976 7975 7948 7947 7944 7942 7929 7891 7887 7881 7878 7876 7874 7870 7868 7867 7845 7835 7783 7695 7689 7679 7671 7625 7560 7494 7397 7390 7318 7261 7254 7209 7194 7096 7036 7033 6980 6974 6695 6433 6351 6272 6269 5994 5982 5595 5589 5565 5538 5498 5322 5303 5216 2877 2835 1478
+
+## eng6351
+prbody/eng99-fix proved that the engine of dev handles an alternative of several words as a phrase (seforim_search_engine_operations.dart, _multiWordAlternatives / alternativesAsPhrases), except in the sameSection scope and above 64 variants. advanced_search_controls.dart _addAlternative still refuses it with kMultiWordAlternativeMessage (our own #7444).
+Allow it where the engine supports it, keep the clear message only where it does not. Check on the real library v44: י"א with the alternative "אחד עשר" (books and personal books), highlight in the result, in a text book and in PDF, saved searches and restored tabs, history. The pinning test test/search/advanced_search_multiword_alternative_test.dart is changed to the new rule, not deleted. Closes #6351 only if every search place works; otherwise Refs + what is left.
+
+## abar8228
+Genesis 47:28 (Vayechi), Abarbanel: the popup of a commentator (hover in the right-click menu) and the commentators pane. Which of the two did the reporter mean (read the issue)? Find out where the text is cut: the link points to the first line only (library data), a height limit, or a loading limit. An honest sign that there is more, or the whole text, in the way the other popups of the app do it. No new setting. #8165 and #8169 are the same popup: merge-tree with their PRs.
+
+## sug31
+The owner, 31.12: "of course handle them too". For every suggestion, in this order:
+1. EXISTS: the app can do it already (check on the latest dev, in the code and by a test). Exact path in Hebrew for the user. Goes on the closing list with the commit that added it. Nobody closes anything now.
+2. DECIDED: a maintainer said yes in the thread, or it has milestone 0.9.99 and no maintainer objects, and it needs no new setting -> build it: tests first, smallest version that gives the wish, existing components and design rules (AGENTS.md, docs/agent_ui_reference.md), one branch per issue. Real screenshots are needed for anything visible.
+3. SMALL: no decision, but it needs no new setting, changes nothing for whoever does not use it, and is under ~120 lines -> build it as well and mark it NEEDS-OK in the table: the owner decides whether it is submitted.
+4. DESIGN: needs a new setting, changes the default, or two reasonable ways -> no code. Two or three options in one line each and our recommendation, in Hebrew, as a question that can be answered with a letter.
+A maintainer who said no = NO + the quote. Read the whole thread first, also older notes (git grep the number). Overlap with open PRs: check before building.
+TABLE.tsv: number, title, class, what was done / path / question, branch @ SHA. Push after every 3 issues.
+Part a: 8374 8152 (English UI, one answer for both) 8184 8177 8159 7390 7096 2835 6433 5595 8237
+Part b: 8581 8557 8410 8404 8398 8365 8326 8291 8290 8289 5322 7209
+7209: a maintainer answered, do not put it on the closing list.
+
+## audit31, added 07:15Z
+The 22 issues of sug31, #6351, #8228 and #8237 belong to those rows: skip them. #8181 #7835 #8420 #8393 are closed.
+Issues with a merged PR of ours that says Refs are the main part: 8537 8458 8429 8418 8412 8403 8401 8399 8389 8375 8333 7976 7948 7887 7878 7876 7625 7033 5994 5498. Write exactly which part of the report is still open. If that part can be done without a decision: do it. If nothing is left: FIXED, with the commit.
