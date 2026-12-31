@@ -16,3 +16,8 @@ done so far: dev 7c7efc06c; ten longest methods under lib that no open PR (73 fe
 212	lib/navigation/view/tab_context_menu.dart:240	buildTabContextMenuEntries
 212	lib/plugins/services/plugin_book_correction_service.dart:62	PluginBookCorrectionService.submit
 next: read candidates, extract 3-5 clearest into private methods on refactor/func-3112, one commit each
+heartbeat: 2026-12-31T16:53:19Z
+wip: wip/fix-func32 ab1acee2b8
+done so far: commit 1 CfbFile.parse (test/utils/file 1427 pass 42 skip). Chosen: CfbFile.parse, PluginPackager.packDirectory, PluginBookCorrectionService.submit. Not taken: paginateAllTokens (closures over mutable locals -> would need a class), initPluginHost (plugin bridge callbacks, risk per lesson 30.12)
+next: packDirectory, then submit; then full suite branch vs dev
+note: tests need apt-get install libgtk-3-dev (super_native_extensions build hook)
