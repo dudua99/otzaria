@@ -84,6 +84,7 @@ DONE(31.12 READY 2eb3210c2, QA: code fine, new test flaky -> close7883f) close78
 # 31.12 12:40Z, owner: NO MORE CRASHES OR HANGS. Do not take a new crash / hang issue. Only what was already started is finished.
 # 31.12 13:40Z, maintainer (Y-PLONI on #8597): STOP the accessibility PRs. No new accessibility issue, branch, PR or push. Existing ones stay as they are until the owner decides.
 note8605s shots (31.12 TOP #8605: only the real screenshots are missing. Read notes/dec31.md section note8605s. Result prbody/note8605s-fix. No PR, no comments.)
+grip8467 bug (31.12 TOP FIRST, a maintainer asked on PR #8594: a six-dots drag handle in the workspaces list + screenshots. Read notes/dec31.md section grip8467. Result prbody/grip8467-fix. No PR, no comments.)
 find8617 bug (31.12 TOP #8617: find-ref does not find "פרשת בשלח". Read notes/dec31.md section find8617, then FIX.md. Result prbody/find8617-fix. No PR, no comments.)
 twin8554m shots (31.12 TOP, a reviewer asked on PR #8593: screenshots with MIXED tabs. Read notes/dec31.md section twin8554m. Result prbody/twin8554m-fix. No PR, no comments.)
 split31c refactor (31.12 owner: split long files, round 2, next files. Read notes/dec31.md section split31c. Branch refactor/split31-c. Result prbody/split31c-fix with TABLE.tsv. No PR.)

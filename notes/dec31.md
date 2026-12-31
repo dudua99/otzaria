@@ -162,3 +162,11 @@ Same as split31c, the next files after the ones split31a-c took (read their clai
 
 ## speed31c (31.12 14:30Z)
 Same rules as speed31. Scope: list of full-text search results (first screen, scroll, expand a group), settings screen (open, change of tab), personal notes screen. Not touched by speed31 / speed31b. No crash or hang work.
+
+## grip8467 (31.12 14:35Z)
+PR #8594, branch feat/workspaces-drag-order-8467 @ a1a6b8b9e. Nathaniel-260 asks for six dots at the side of the row as a drag handle, with pictures. Work on branch wip/fix-grip8467 from that head (do NOT push to the PR branch; the main session does it after review).
+- Icon FluentIcons.re_order_dots_vertical_24_regular, same size and color as the existing handles (lib/tools/view/tools_launcher_panel.dart ~828, lib/settings/panels/tools_management_panel.dart ~1637). Look which side they stand on and do the same. Only in lists with onReorder and only while reordering is possible (no search text), tooltip from the existing strings if there is one. Cursor grab over the handle. History and bookmarks lists stay pixel-identical.
+- The whole row stays draggable as today. On touch, a drag that starts ON the handle begins at once (no long press); elsewhere on the row still long press. No accessibility work beyond what the shared widgets already do.
+- The name of the workspace must not be cut more than needed; the handle must not cover the row actions; with one workspace only: no handle.
+- Tests: handle is there / not there while searching / not in bookmarks; mouse drag from the handle; touch drag from the handle without waiting; touch scroll of the list elsewhere still works.
+- Real shots, Hebrew UI, before (a1a6b8b9e) next to after: list at rest, mouse over the handle, during a drag, narrow pane. Push to qa-shots/8467-grip-real, links with one Hebrew line each in BODY.md (only the part to add to the PR body).
