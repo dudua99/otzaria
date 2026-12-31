@@ -20,3 +20,4 @@ done so far: realistic baseline runs/dev2 (session with categoryId; titles-only 
 running: /root/probe/ab.sh A/B warm 5x2 (bundle-ev vs bundle-fix, xdg-utils installed).
 next: A/B numbers, merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT, prbody/start33-fix.
 heartbeat: 2026-12-31T18:00:28Z (loop)
+done: prbody/start33-fix 0660aae (app branch perf/start-3112 @ bf589c57d, wip/fix-start33 @ 2f0a12d) 2026-12-31T18:12:26Z
