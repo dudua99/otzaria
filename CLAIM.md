@@ -20,3 +20,4 @@ wip: wip/fix-hang8566 d228d5d25 (app branch fix/fuzzy-results-hang-8566: commit 
 - note: a Timer in the same isolate does NOT see the stall unless you wait after the await (queued tick)
 next: real index sample (1036 books, /root/idx41, running) counts; app tests related vs dev; BODY/VERDICT NOT READY + NEEDS LIBRARY MERGE: 2113379b
 heartbeat: 2026-12-31T08:42:32Z (loop)
+heartbeat: 2026-12-31T08:57:35Z (loop)
