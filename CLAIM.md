@@ -377,3 +377,10 @@ T1 29.12: no commits (kept).
 
 ## RUN T3 31.12 07:20Z — upstream/dev cfbd210aa → aa70ad07f (69 merges, incl. #8460 #8480 #8504 #8506 #8540 #8548 #8568). 40 open PRs (search API, heads fetched).
 CLAIM T3 31.12 07:40Z: test/app_report/app_report_service_test.dart test/app_report/view/app_report_capture_host_test.dart(new) test/personal_notes/personal_notes_preview_panel_test.dart(new) test/personal_notes/widgets/personal_note_link_dialog_ctrl_enter_test.dart(new) — changed on dev since cfbd210aa, not touched by an open PR; auditing now. Any change → NEW group test/audit-ta14b-style key (next free letter).
+test/app_report/app_report_service_test.dart | kept | T3 31.12 diff (issue #8134 group, 6 cases) read on dev aa70ad07f
+test/app_report/view/app_report_capture_host_test.dart | kept | T3 31.12 read fully (new, #8453; 4 list kinds + content tap)
+test/personal_notes/personal_notes_preview_panel_test.dart | kept | T3 31.12 read fully (new)
+test/personal_notes/widgets/personal_note_link_dialog_ctrl_enter_test.dart | kept | T3 31.12 read fully (new)
+Skipped (open PR): the other 31 changed personal_notes files and 4 new ones (#8337 / #3036), app_report_images_section_test (#8582), personal_notes_screen/search_manager (#8428), personal_notes_user_book_keys (#8322).
+T3 31.12: no commits (kept).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa except ta12d (new, T3's — needs another worker); ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). All 46 group branches merge-tree clean with upstream/dev aa70ad07f.
