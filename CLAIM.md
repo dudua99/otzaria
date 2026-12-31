@@ -33,3 +33,6 @@ heartbeat: 2026-12-31T16:57:42Z
 next: harness integration_test/shots_8608_test.dart (Shemot, cover layout, fit page, timeDilation for mid-turn shot), before=7c7efc06c after=61fb5d702
 heartbeat: 2026-12-31T17:05:11Z
 - real app (Linux, v45, Shemot, window 1600x1000) on dev 7c7efc06c: book view fit page / fit width, first page -> [ב,ג] and back: transform scale/dx/dy identical every frame (0.8372/124.2/0 and 1/0/0). So the zoom jump that the widget test models does NOT happen with Shemot here; measuring page rects per frame + "book view just chosen" path now.
+heartbeat: 2026-12-31T17:14:40Z
+- FOUND (real app, dev, frame sequence of a 16x slowed turn, numeric diffs only): forward turn from the first page: the new right page ב appears in the empty right slot ~5 frames BEFORE the leaf animation starts (left slot unchanged). Cause: ColoredBox(readerBackground) is outside DafBookTurn's RepaintBoundary, so the snapshot of a single first page is transparent in the empty slot and the live new spread shows through. Back turn is smooth. The old wip fix (_applyFit) is a no-op for Shemot (scale identical) -> dropping it.
+- candidate: ColoredBox inside DafBookTurn child, local branch fix/book-view-first-turn-flash-8608 (not pushed yet), real-app check running (phase cand-v)
