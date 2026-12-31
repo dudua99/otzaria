@@ -7,3 +7,4 @@ done so far:
 - scenario written: switch text->text/pdf/search/tool, close current, close others, open 21st, rest 10 s
 next: profile build of tabs20_test (running, ~20 min), then 3 runs normal + weak with --count-builds
 heartbeat: 2026-12-31T14:18:56Z
+heartbeat: 2026-12-31T14:36:37Z (loop)
