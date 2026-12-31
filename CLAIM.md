@@ -12,3 +12,7 @@ heartbeat: 2026-12-31T07:33:50Z
 done: Sefaria export 2026-12-29 (sha aa65fbeb) + v44 DB at /tmp/w (redownloadable). Facts: Arukh 8329 bold-big entries, 2568 consecutive repeats -> 5761 headings with #1942 dedupe; Hafla'ah ShebaArakhin (Sefaria book 5812) uses <b>headword</b>, Letter nodes 2059 bold openings, 340 consecutive repeats, skip 'נשלם…' lines and Introduction/Addenda nodes. Gradle builds with local workarounds (mirror in settings, Android off, Stable stub, JDK 25 /root/jdk25).
 next: implement rule in SefariaImportText.kt + reader (refPrefix ', Letter '), tests, real-export counts
 heartbeat: 2026-12-31T07:41:07Z
+done: SeforimLibrary branch fix/arukh-entry-headings-7988 (local /home/user/sl) on 75318fe9: test commit + entries fix + Tikkun parts. Real export counts: Arukh +5761 level-2, Hafla'ah +1613, Tikkun 5 part titles; refs identical, lines identical except 5 Tikkun heading lines.
+running: full :sefariasqlite:jvmTest branch + base
+next: push patch files to prbody/lib7988b-fix (no push access to SeforimLibrary fork assumed), BODY/VERDICT
+heartbeat: 2026-12-31T07:45:46Z
