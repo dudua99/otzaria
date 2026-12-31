@@ -397,3 +397,7 @@ T2 31.12 13:30Z: link_target_report_dialog_test still skipped (open PR #8570). P
 
 ## RUN T2 31.12 15:47Z — upstream/dev 7c7efc06c
 T2 31.12 16:05Z: link_target_report_dialog_test still skipped (open PR #8570). Port/QA/audit in ta10: nothing; ta10/ta10b/ta10c merge-tree with 7c7efc06c clean. Details: claim/ta7 run line 31.12 15:47Z. No commits.
+
+## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 → 7758b738e (#8599)
+test/tabs/reading_screen_background_resize_test.dart | kept | T1 31.12 21:35Z diff read on dev 7758b738e (+1, #8418: dialog + menu open/close rebuild no tab wrapper (ExcludeFocus ObjectKey / normal_tab_view) with 4 tabs — exact empty list, rebuild-count perf guard, kept by rule). Run on dev: green (17/0/0 with library_panel_mark_rebuild_test).
+T1 31.12: no commits (kept).
