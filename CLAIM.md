@@ -4,3 +4,7 @@ instructions: WORKER.md + notes/dec31.md speed31/speed32 + notes/round29.md perf
 wip: wip/fix-speed32a (none yet)
 done so far: claimed
 next: read rules, look at open PRs touching lib/pdf_book, set up flutter
+heartbeat: 2026-12-31T15:14:05Z
+wip: /home/user/m32 = upstream/dev 7c7efc06c + probe tooling from perf/action-probe-btn f1509e686 + measure31 quiet patch (not pushed yet)
+done so far: open PRs touching lib/pdf_book: 8606 8584 8583 8577 8391 8337 8156 8072 8046 7528 6220 3036 (mostly pdf_book_screen.dart). setup_linux_probe_env.sh running
+next: build profile, scenario with 300/1000 page PDFs (synthetic data)
