@@ -700,3 +700,5 @@ test/data_providers/line_content_split_test.dart | kept | batch ta9-27 T1 31.12 
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/book_text_reader_test.dart — auditing now.
 test/data_providers/book_text_reader_test.dart | kept | batch ta9-27 T1 31.12 full read (19: byte/text parity with the legacy per-line reader incl. BOM, buffer edges, NULL in UTF-8/16, foreign id → null, isolate routing, worker fallback, external-write suspension)
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/user_books_merge_scan_test.dart — auditing now.
+test/data_providers/user_books_merge_scan_test.dart | kept | batch ta9-27 T1 31.12 full read (5: TOC-failure case overlaps migration/sync/external_book_import_paths_test.dart:234 but alone checks the reference cache (getTocEntriesForReference) after retry; merge-mode tree placement; hidden folder hide/restore without rescan)
+CLAIM T1 31.12 10:56Z: full read of test/data_providers/library_provider_manager_prefer_user_books_test.dart — auditing now.
