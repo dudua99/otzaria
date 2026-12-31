@@ -12,3 +12,4 @@ next: SefariaPeriMegadimSplitTest base(a6d85ff) vs branch, full :sefariasqlite:j
 heartbeat: 2026-12-31T22:12:35Z
 done so far: build works locally (JDK25 apt, GCS maven mirror, no android plugin, LC_ALL=C.UTF-8; all local only). SefariaPeriMegadimSplitTest: base main file (75318fe) + branch tests 20/21 (new test fails), branch 21/21.
 next: full :sefariasqlite:jvmTest branch vs base, check later stages that rewrite h1/TOC root
+done: prbody/lib8642-qa b2553c5 (READY; QA commit bab0ae11 on dudua99/SeforimLibrary fix/split-book-names-8642) 2026-12-31T22:23:42Z
