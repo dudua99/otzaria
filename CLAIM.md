@@ -16,3 +16,4 @@ heartbeat: 2026-12-31T18:20:24Z
 heartbeat: 2026-12-31T18:28:09Z (building linux app for shots)
 - BEFORE shots done (dev: verse 2 -> 'פרק א · כ'; intro page טז keeps 'פרק א · יז' = title not sent for pages without book lines -> second fix commit fef5a18e1)
 heartbeat: 2026-12-31T18:37:28Z (AFTER shots running)
+done: prbody/ttl8633-fix 156be8f2b (branch fix/daf-title-introductions-8633 @ fef5a18e1, shots qa-shots/8633-real cf154d3e3, report prbody/ttl8633-shots) 2026-12-31T18:45:14Z
