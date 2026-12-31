@@ -1,0 +1,73 @@
+
+MISSING code: 10
+  x1 categoryPath: pdfCategoryName,
+  x1 pdfCategoryName: BookCategory(
+  x1 name: pdfCategoryName,
+  x1 Settings.getValue<String>(_trackedPdfBooksKey) ?? '[]',
+  x1 _logger.warning('Failed to load tracked PDF books list', e);
+  x1 final jsonString = Settings.getValue<String>(_trackedBooksKey);
+  x1 _logger.warning('Failed to load tracked books list', e);
+  x1 _trackedBooksKey,
+  x1 _trackedPdfBooksKey,
+  x1 _logger.warning('Failed to save tracked books list', e);
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 20
+  x1 categoryPath: ShamorZachorDataProvider.pdfCategoryName,
+  x1 ShamorZachorDataProvider.pdfCategoryName: BookCategory(
+  x1 name: ShamorZachorDataProvider.pdfCategoryName,
+  x3 e,
+  x1 Settings.getValue<String>(
+  x2 ShamorZachorDataProvider._trackedPdfBooksKey,
+  x1 ) ??
+  x1 '[]',
+  x3 ShamorZachorDataProvider._logger.warning(
+  x1 'Failed to load tracked PDF books list',
+  x1 final jsonString = Settings.getValue<String>(
+  x2 ShamorZachorDataProvider._trackedBooksKey,
+  x1 'Failed to load tracked books list',
+  x1 'Failed to save tracked books list',
+
+ADDED imports/parts/extensions/comments/brackets: 29
+  x2 part of 'semantic_search_results_screen.dart';
+  x1 /// פתיחת תוצאה בקורא, והתצוגה המקדימה: פתיחה, סגירה ועיגון הכרטיס שנבחר.
+  x1 extension _ResultOpeningAndPreview on _SemanticSearchResultsScreenState {
+  x4 );
+  x5 }
+  x1 /// גוף המסך: מצבי הטעינה והשגיאה, רשימת התוצאות והכרטיסים, "טען עוד", חלונית התצוגה המקדימה והבאנרים שמעל הרשימה.
+  x1 extension _ResultsBody on _SemanticSearchResultsScreenState {
+  x1 part 'semantic_search_result_opening.dart';
+  x1 part 'semantic_search_results_body.dart';
+  x3 part of 'shamor_zachor_data_provider.dart';
+  x1 /// בניית עץ הקטגוריות: מתוצאת ה-worker, מהמסד (כשה-worker נכשל) וקטגוריית ספרי ה-PDF שבמעקב.
+  x1 extension _CategoryTreeBuilding on ShamorZachorDataProvider {
+  x1 part 'shamor_zachor_category_tree.dart';
+  x1 part 'shamor_zachor_toc_sections.dart';
+  x1 part 'shamor_zachor_tracked_lists.dart';
+  x1 /// בניית פרקי הספר (BookSection) מרשימת השורות השטוחה של תוכן העניינים במסד.
+  x1 extension _TocSections on ShamorZachorDataProvider {
+  x1 /// רשימות המעקב: קריאה ושמירה בהגדרות, והתאמת קובץ PDF לרשומה שבמעקב.
+  x1 extension _TrackedLists on ShamorZachorDataProvider {
+
+RUNS
+  lib/semantic_search/view/semantic_search_result_opening.dart: 240 lines, 3 blocks
+  lib/semantic_search/view/semantic_search_results_body.dart: 409 lines, 2 blocks
+  lib/tools/shamor_zachor/providers/shamor_zachor_category_tree.dart: 270 lines, 8 blocks
+  lib/tools/shamor_zachor/providers/shamor_zachor_toc_sections.dart: 76 lines, 3 blocks
+  lib/tools/shamor_zachor/providers/shamor_zachor_tracked_lists.dart: 95 lines, 32 blocks
+
+NAMES top-level: 11 -> 11
+  gone: []
+  new: []
+
+SIZES
+  lib/semantic_search/view/semantic_search_result_opening.dart: 0 -> 240
+  lib/semantic_search/view/semantic_search_results_body.dart: 0 -> 409
+  lib/semantic_search/view/semantic_search_results_screen.dart: 1146 -> 508
+  lib/tools/shamor_zachor/providers/shamor_zachor_category_tree.dart: 0 -> 270
+  lib/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart: 1178 -> 767
+  lib/tools/shamor_zachor/providers/shamor_zachor_toc_sections.dart: 0 -> 76
+  lib/tools/shamor_zachor/providers/shamor_zachor_tracked_lists.dart: 0 -> 95
+
+RESULT: CHECK: something is missing

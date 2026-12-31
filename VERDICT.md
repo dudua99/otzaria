@@ -1,0 +1,11 @@
+READY
+QA עצמאי של prbody/split31e-fix. לקחתי את התביעה qa-split31e אחרי 98 דקות בלי פעימה, מ-00-A. אין קומיטים חדשים מה-QA.
+ענף: refactor/split31-e @ be469044a, חמישה commits מעל dev df9820af5. העברה בלבד.
+הוכחה 1: split_check df9820af5..HEAD זהה לזה של המחבר: names 11->11. MISSING code 10 = עשר שורות עם _logger, _trackedBooksKey, _trackedPdfBooksKey ו-pdfCategoryName, שעכשיו כתובות עם הקידומת ShamorZachorDataProvider. (חובה בתוך extension). ADDED = אותן שורות אחרי dart format, ועוד part, part of, כותרות extension וסוגריים. אין שינוי לוגיקה.
+סיכונים של extension שבדקתי: (א) tear-off: רק _closePreview, ב-3 מקומות. אצל BookPreviewPanel, AdaptiveSidePane ו-SearchResultsLayout הוא רק נקרא, לא מושווה, ולא משמש ב-add/removeListener. (ב) override: אין מחלקה ב-lib שיורשת מהן. בבדיקות יורשים מ-ShamorZachorDataProvider, אבל לא דורסים מתודות פרטיות, וזה גם לא אפשרי מספרייה אחרת. (ג) setState ו-context מתוך extension על ה-State: analyze נקי.
+הוכחה 3: dart analyze lib test נקי אחרי כל אחד מ-5 ה-commits לבד. dart format נקי על 7 הקבצים.
+הוכחה 4: קראתי בעצמי את יומני ה-CI, 52985514270 (ענף) מול 52985300324 (dev df9820af5). בכל רסיס אותם מספרים: 7438/56, 8319/35, 8256/22, 8064/68, 8442/14, Responsive 8504, Goldens 34, Windows 25/16, Keyed 13. ב-shard 0 של הענף הריצה הראשונה נתנה 7437 עוברות ואחת נכשלת: library_index_life_test "an update while the first build runs is built too" (seforim.db is held for an external write). בריצה החוזרת של אותו job היא עברה (46/46). היא לא נוגעת בקבצים שפוצלו, אבל היא כן לא יציבה ב-CI.
+מקומית: test/shamor_zachor, test/semantic_search וכל 39 קבצי הבדיקה שמזכירים את שני הקבצים (כולל אלה שיורשים מ-ShamorZachorDataProvider). בענף 2267 עברו, 13 דולגו ואחת נכשלה, וב-dev אותו דבר. זו אותה בדיקה בשני הצדדים (semantic_models_test, נכשלת רק כ-root).
+התנגשויות: dev לא שינה את הקבצים מאז df9820af5. merge-tree מול dev 7c7efc06c נקי. מול 74 ה-PR הפתוחים אין התנגשות חדשה. PR #8630 (ניקוי, שלנו) נוגע ב-shamor_zachor_data_provider.dart מחוץ לקוד שעבר. מיזוג ניסיון של שניהם נקי, ו-dart analyze עליו נקי. מול refactor/split31-a/b/c/d: נקי.
+הוכחה 5 (האפליקציה עולה): לא חזרתי עליה, היא נעשתה אצל המחבר.
+BODY.md: הגוף של המחבר, עם שתי שורות QA מתחת ל"בדיקות". TABLE.tsv ו-split_check.txt כמו אצל המחבר.
