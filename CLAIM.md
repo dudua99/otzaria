@@ -11,3 +11,7 @@ next: build profile, scenario with 300/1000 page PDFs (synthetic data)
 heartbeat: 2026-12-31T15:19:07Z
 wip: wip/fix-speed32a 022bf1f9f (tools only: probe f1509e686 + quiet patch + measure/make_pdf32.py + integration_test/action_probe/pdf32_test.dart + measure/pdfrx_count_hook.patch applied to pub-cache pdfrx_engine 0.10.9)
 running: build profile + runs: source /opt/otzaria-probe-env.sh; python3 -I measure/make_pdf32.py 300|1000 /tmp/sc/pN.pdf; tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/pdf32_test.dart --cpu normal --data synthetic --runs 3 --out /tmp/w/ap/dev-normal.tsv
+
+takeover: 2026-12-31T16:53:31Z from 7396a4a7c by worker 00-A (stale, no heartbeat 75+ min)
+instructions: notes/round29.md perf29 + notes/dec31.md speed31/speed32
+next: read history and continue
