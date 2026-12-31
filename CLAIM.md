@@ -6,3 +6,4 @@ done so far:
 - 7 own scenarios (single feedback, drop in place, mouse click opens, right click menu, selected colour, touch tap, row drag outside handle): all pass, no bug found
 next: related tests (22 files importing items_list_view/workspaces_view/history/bookmark/compact_list_row/reorder_draggable) branch vs a1a6b8b9e running; then analyze/format/ui_lint, merge-tree, prbody/grip8467-qa
 heartbeat: 2026-12-31T14:35:27Z
+done: prbody/grip8467-qa 78f5732da 2026-12-31T14:40:10Z
