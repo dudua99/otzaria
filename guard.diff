@@ -1,0 +1,22 @@
+diff --git a/lib/plugins/storage/plugin_system_database.dart b/lib/plugins/storage/plugin_system_database.dart
+index 857a4a341..b9b10ccd8 100644
+--- a/lib/plugins/storage/plugin_system_database.dart
++++ b/lib/plugins/storage/plugin_system_database.dart
+@@ -113,8 +113,16 @@ class PluginSystemDatabase {
+         rethrow;
+       }
+       if (_storageMoveReleased != null) continue;
++      if (!identical(_opening, opening)) {
++        if (identical(_database, opened)) return opened;
++        // DIAG
++        // ignore: avoid_print
++        print('DIAG stale open discarded');
++        opened.close();
++        continue;
++      }
+       _database = opened;
+-      if (identical(_opening, opening)) _opening = null;
++      _opening = null;
+       return opened;
+     }
+   }
