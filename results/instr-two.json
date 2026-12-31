@@ -1,0 +1,108 @@
+[
+ {
+  "phase": "launch",
+  "seconds": 60.0,
+  "cpu_ms_total": 12840,
+  "cpu_pct_of_core": 21.399,
+  "cpu_ms_by_thread": {
+   "llvmpipe-1": 2650,
+   "llvmpipe-0": 2590,
+   "llvmpipe-3": 2490,
+   "llvmpipe-2": 2470,
+   "otzaria": 1410,
+   "DartWorker": 750,
+   "io.flutter.rast": 410,
+   "io.flutter.io": 70
+  },
+  "wakeups_by_thread": {
+   "otzaria": 2472,
+   "DartWorker": 1539,
+   "llvmpipe-0": 1029,
+   "llvmpipe-2": 986,
+   "llvmpipe-1": 956,
+   "llvmpipe-3": 952,
+   "io.flutter.rast": 657,
+   "dart:io EventHa": 206,
+   "sentry-http": 61,
+   "tantivy-warm-gc": 57,
+   "io.flutter.io": 38,
+   "gdbus": 35,
+   "ReceiveQueue": 14,
+   "dart:io Process": 11,
+   "otzaria:disk$0": 10
+  },
+  "io": {
+   "rchar": 397130064,
+   "syscr": 30303,
+   "read_bytes": 208592896,
+   "wchar": 728679,
+   "syscw": 2284,
+   "write_bytes": 1163264
+  },
+  "rss_mb_end": 829
+ },
+ {
+  "phase": "idle",
+  "seconds": 300.0,
+  "cpu_ms_total": 890,
+  "cpu_pct_of_core": 0.297,
+  "cpu_ms_by_thread": {
+   "llvmpipe-1": 200,
+   "llvmpipe-3": 200,
+   "llvmpipe-0": 190,
+   "llvmpipe-2": 170,
+   "otzaria": 80,
+   "dart:io EventHa": 20,
+   "io.flutter.rast": 10,
+   "tantivy-warm-gc": 10,
+   "sentry-http": 10
+  },
+  "wakeups_by_thread": {
+   "otzaria": 370,
+   "tantivy-warm-gc": 300,
+   "sentry-http": 299,
+   "dart:io EventHa": 246,
+   "llvmpipe-0": 83,
+   "llvmpipe-1": 68,
+   "llvmpipe-2": 68,
+   "llvmpipe-3": 63,
+   "io.flutter.rast": 36
+  },
+  "io": {
+   "rchar": 62478,
+   "syscr": 450,
+   "read_bytes": 286720,
+   "wchar": 26161,
+   "syscw": 372,
+   "write_bytes": 86016
+  },
+  "rss_mb_end": 829
+ },
+ {
+  "phase": "hidden",
+  "seconds": 120.0,
+  "cpu_ms_total": 80,
+  "cpu_pct_of_core": 0.067,
+  "cpu_ms_by_thread": {
+   "otzaria": 50,
+   "dart:io EventHa": 10,
+   "tantivy-warm-gc": 10,
+   "sentry-http": 10
+  },
+  "wakeups_by_thread": {
+   "otzaria": 171,
+   "tantivy-warm-gc": 120,
+   "sentry-http": 120,
+   "dart:io EventHa": 109
+  },
+  "io": {
+   "rchar": 18165,
+   "syscr": 213,
+   "read_bytes": 0,
+   "wchar": 14291,
+   "syscw": 166,
+   "write_bytes": 32768
+  },
+  "rss_mb_end": 822
+ }
+]
