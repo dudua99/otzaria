@@ -16,3 +16,4 @@ next: branch test/settings rerun (/tmp/suite2.sh), base suite finishing, diagnos
 heartbeat: 2026-12-31T10:07:46Z (loop; suites running: /tmp/suite.sh <dir> <log> on qa head and upstream/dev; dirs test/plugins tools workspaces tabs core app_scope navigation settings)
 heartbeat: 2026-12-31T10:22:49Z (loop; suites running: /tmp/suite.sh <dir> <log> on qa head and upstream/dev; dirs test/plugins tools workspaces tabs core app_scope navigation settings)
 heartbeat: 2026-12-31T10:37:52Z (loop; suites running: /tmp/suite.sh <dir> <log> on qa head and upstream/dev; dirs test/plugins tools workspaces tabs core app_scope navigation settings)
+done: prbody/close7883e-qa 35bd5d4e4 (NOT READY: flaky plugin_disable_other_window_test; branch fix/close-disabled-plugin-tabs-7883-v5 @ 0f8cc07af) — 2026-12-31T10:39:32Z worker 00-E
