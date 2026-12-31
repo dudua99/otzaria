@@ -11,3 +11,4 @@ done so far:
 - env: apt deps, WPE 2.48.7 + lunar libs + libjpeg62 in /opt/wpe-sdk/lib; library v44-20261218123905 seforim-schema7 (sha verified) in ~/.local/share/otzaria/books
 - harness: adapted from prbody/taam8469-shots REPORT.md (local only, goes into REPORT.md)
 next: flutter pub get + build, run before/after, push qa-shots/8554-mixed-real + prbody/twin8554m-fix
+heartbeat: 2026-12-31T13:58:34Z (loop, building/running shots)
