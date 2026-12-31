@@ -1,0 +1,2 @@
+lead MZ {'no SA link on the line': 5848, 'lines with SA link': 3183, 'dev: right seif': 1060, 'fix: right seif': 2784, 'dev: other seif': 2045, 'fix: companion has no comment on this SA seif': 399, 'dev: no target': 78}
+lead AA {'no SA link on the line': 7794, 'lines with SA link': 6316, 'dev: right seif': 1060, 'fix: right seif': 4374, 'dev: other seif': 5066, 'fix: companion has no comment on this SA seif': 1942, 'dev: no target': 190}

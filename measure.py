@@ -81,3 +81,22 @@ for lead, other in ((MZ, AA), (AA, MZ)):
         if tgt: c['fix: right seif'] += 1
         else: c['fix: companion has no comment on this SA seif'] += 1
     print('lead', 'MZ' if lead == MZ else 'AA', dict(c))
+
+if len(sys.argv) > 2:
+    n = 0
+    for line in range(nlines[MZ]):
+        if line not in sa[MZ]: continue
+        p = idx[MZ].at(line)
+        if p is None or p[1] is None: continue
+        dev = idx[AA].lines.get(p)
+        if dev is None: continue
+        s = seif_of(AA, dev)
+        truth = sa[MZ][line]
+        if s and s & truth: continue
+        tgt = [first_on_sa[AA][x] for x in truth if x in first_on_sa[AA]]
+        if not tgt: continue
+        t = min(tgt)
+        sah = db.execute("select heRef from line where bookId=382 and lineIndex=?", (min(truth),)).fetchone()[0]
+        print(p, 'MZ line', line, '-> dev AA', dev, idx[AA].at(dev), '| SA', sah, '-> fix AA', t, idx[AA].at(t))
+        n += 1
+        if n >= 4: break
