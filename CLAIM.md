@@ -19,3 +19,4 @@ wip: wip/fix-hang8566 d228d5d25 (app branch fix/fuzzy-results-hang-8566: commit 
 - ENGINE fix pushed: dudua99/SeforimSearchEngine fix/plain-terms-linear-8566 @ 2113379b (on Otzaria master 75acf807): test commit 7a36783a (demo/test/index_highlight_many_terms_test.dart, 37.8 s on master -> fails) + fix (_plainTerms as a set, same order). goldens on v0.3.5 + fix: 61/61 (59/59 before).
 - note: a Timer in the same isolate does NOT see the stall unless you wait after the await (queued tick)
 next: real index sample (1036 books, /root/idx41, running) counts; app tests related vs dev; BODY/VERDICT NOT READY + NEEDS LIBRARY MERGE: 2113379b
+heartbeat: 2026-12-31T08:42:32Z (loop)
