@@ -1,0 +1,69 @@
+
+MISSING code: 9
+  x2 continue;
+  x1 ? parsedIndex
+  x1 : null;
+  x1 final page = (parsedIndex != null && parsedIndex >= 1)
+  x1 register: (_, item) =>
+  x1 _externalEditions.registerPayload(plugin, item),
+  x1 versionTitle:
+  x1 row.label ?? p.basenameWithoutExtension(row.version),
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 46
+  x1 Uri uri,
+  x6 ) {
+  x1 return _parseTab(segments, queryParameters);
+  x1 return _parseSingleSegment(firstLower, queryParameters, uri);
+  x1 return _parseBook(segments, queryParameters);
+  x1 return _parsePdf(segments, queryParameters);
+  x1 static ExternalUriAction? _parseTab(
+  x3 List<String> segments,
+  x4 Map<String, String> queryParameters,
+  x1 static ExternalUriAction? _parseSingleSegment(
+  x1 String firstLower,
+  x1 static ExternalUriAction? _parseBook(
+  x1 static ExternalUriAction? _parsePdf(
+  x1 final page = (parsedIndex != null && parsedIndex >= 1) ? parsedIndex : null;
+  x1 ) async {
+  x1 _applyRegistrations(plugin, startup, granted);
+  x1 _syncActivation(plugin, startup, granted);
+  x1 void _applyRegistrations(
+  x2 InstalledPlugin plugin,
+  x2 PluginStartupContributions startup,
+  x2 Set<String> granted,
+  x1 register: (_, item) => _externalEditions.registerPayload(plugin, item),
+  x1 void _syncActivation(
+  x2 return;
+  x1 UserContentRepository repo,
+  x1 File file,
+  x1 await _applyVersions(repo, file, name, content, errors);
+  x1 static Future<void> _applyVersions(
+  x1 String name,
+  x1 String content,
+  x1 List<String> errors,
+  x1 versionTitle: row.label ?? p.basenameWithoutExtension(row.version),
+
+ADDED imports/parts/extensions/comments/brackets: 14
+  x7 }
+  x1 /// `tab/<index>` או `tab?window=&key=`: מעבר ללשונית.
+  x1 /// כתובת של מקטע אחד: חיפוש, איתור, מסכים, כלים ודיאלוגים.
+  x1 /// `book/<id>`: פתיחת ספר טקסט, עם מיקום, חיפוש וסימון.
+  x1 /// `pdf/<id>`: פתיחת ספר PDF בעמוד.
+  x1 /// רישומי הקורא, החיפוש והספרייה של תוסף, כל אחד רק עם ההרשאה שלו.
+  x1 /// הדלקת המנוע ברקע (אירועים, app.startup) לפי ההרשאות שהוענקו.
+  x1 /// קובץ גרסאות: כל שורה מצמידה גרסה לספר הראשי שלה.
+
+RUNS
+
+NAMES top-level: 35 -> 35
+  gone: []
+  new: []
+
+SIZES
+  lib/core/external_uri_router.dart: 929 -> 960
+  lib/plugins/services/plugin_startup_contributions_service.dart: 641 -> 658
+  lib/user_content_import/services/user_sidecar_sync.dart: 607 -> 617
+
+RESULT: CHECK: something is missing
