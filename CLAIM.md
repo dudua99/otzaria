@@ -10,3 +10,4 @@ done so far:
 - branch related tests: 960 pass, 1 skip (test/workspaces test/widgets/lists test/settings/widgets/plugin_reorder_draggable_test.dart test/settings/panels/tools_management_panel_test.dart test/bookmarks test/history test/design_system/responsive/a11y_cross_cutting_test.dart test/design_system/responsive/personal_tools_responsive_test.dart)
 next: base run of same tests on upstream/dev worktree; analyze/format/ui_lint; merge-tree vs open PRs (#8407); real shots (notes/linuxshots/SHOTS.md); final branch feat/workspaces-drag-order-8467 (reorder commits: format, tests, lib)
 heartbeat: 2026-12-31T08:05:58Z (loop, real-app shots build running)
+done: prbody/drag8467-fix c4076c9916 (READY feat/workspaces-drag-order-8467 @ 320292a86; shots qa-shots/drag8467-real, prbody/drag8467-shots) at 2026-12-31T08:19:12Z
