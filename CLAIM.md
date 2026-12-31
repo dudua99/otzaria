@@ -712,3 +712,5 @@ test/migration/sync/file_sync_service_prune_test.dart | kept | batch ta9-25 T1 3
 CLAIM T1 31.12 10:57Z: full read of test/empty_library/raw_library_import_test.dart — auditing now.
 test/empty_library/raw_library_import_test.dart | kept | batch ta9-24 T1 31.12 full read (22: Android bundle scan/import with byte-exact targets and exact import report, split DB, SAF volumes, part problems by name, failure/cancel leave no staging, corrupt flag rules, raw folder links/empty dirs, isolate job)
 CLAIM T1 31.12 10:58Z: full read of test/empty_library/library_package_import_bloc_test.dart — auditing now.
+test/empty_library/library_package_import_bloc_test.dart | kept | batch ta9-24 T1 31.12 full read (20: ImportLibraryPackageRequested flow — index host swap/rollback, settings-failure matrix, commit/cleanup phases, part/cancel/space errors; distinct from raw_library_import_test's ImportLibraryFolderRequested flow)
+CLAIM T1 31.12 10:58Z: full read of test/attached_libraries/update/attached_library_update_service_test.dart — auditing now.
