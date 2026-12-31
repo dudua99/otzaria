@@ -71,7 +71,11 @@ class FakePluginRegistryRepository extends Mock
   @override
   Future<void> savePlugin(InstalledPlugin plugin) async {}
   @override
-  Future<void> detachDevelopmentPlugin(String pluginId) async {}
+  Future<void> detachDevelopmentPlugin(
+    String pluginId, {
+    bool reloadPluginList = true,
+    bool recordTabClosure = false,
+  }) async {}
 }
 
 class _RealHttpOverrides extends HttpOverrides {}
