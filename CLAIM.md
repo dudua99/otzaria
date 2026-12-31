@@ -15,3 +15,8 @@ progress 2026-12-31T12:51:22Z:
 - running: test/find_ref + 12 importers, branch then base (flutter test -j 1)
 next: real shots (WPE env + v44 lib being prepared), harness shots_8237_test.dart: personal folder with PDF 'סיכומי בדיקה' outline 'סימן קכח' p6
 heartbeat: 2026-12-31T13:04:41Z (loop)
+progress 2026-12-31T13:06:15Z:
+- KEY FINDING: real app on dev aa70ad07f already finds personal PDF bookmarks (folder scan writes outline to user_books tocEntry since 9bd9b2136, 14.1.2026), nested too. Fix premise wrong; branch only matters when DB toc rows are missing (old books: rescan skips existingBookId) and changes matching when DB toc doesn't match tail.
+- QA commit a230baf7a pushed (2 guard tests). suites: branch 1691/0/6, base 1687 pass + 2 fail(new test)/6
+- harness /tmp only; running BEFORE 3 (old book simulated by deleting its tocEntry), then AFTER in /home/user/shots worktree
+next: AFTER run, compare ROWS dev vs branch, verdict (likely NOT READY / rework), shots to qa-shots/8237-real
