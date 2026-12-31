@@ -680,3 +680,6 @@ CLAIM T1 31.12 10:45Z: full read of test/migration/sync/external_book_import_pat
 test/migration/sync/external_book_import_paths_test.dart | kept | batch ta9-25 T1 31.12 full read (5: add-folder vs sync-folder parity snapshots, update keeps id, TOC failure rollback, broken DOCX, PDF outline kept)
 test/migration/database/line_ref_candidates_query_test.dart | kept | batch ta9-25 T1 31.12 full read (16: exact SQL text / result parity with and without sqlite_stat1, query-plan guards, BUSY/LOCKED handling, schema-error caching; isNotNull = handle returned)
 CLAIM T1 31.12 10:46Z: full read of test/attached_libraries/update/attached_update_fetcher_test.dart test/attached_libraries/update/attached_update_end_to_end_test.dart — auditing now. Any change → test/audit-ta9f.
+test/attached_libraries/update/attached_update_fetcher_test.dart | kept | batch ta9-26 T1 31.12 full read (20: host policy, redirects, exact statuses, byte-exact multi-part download, Range resume exact header, sha mismatch keeps earlier part, timeouts, cancel)
+test/attached_libraries/update/attached_update_end_to_end_test.dart | kept | batch ta9-26 T1 31.12 full read (zstd bomb 'exceeds', full install, 2×2×2 delta matrix with exact served lists, final sha256 = manifest)
+CLAIM T1 31.12 10:46Z: full read of test/attached_libraries/attached_library_rich_content_test.dart — auditing now.
