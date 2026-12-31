@@ -12,3 +12,4 @@ next: find-ref lead: long query result arrives ~1.7 s after last letter (short ~
 heartbeat: 2026-12-31T13:57:52Z
 heartbeat: 2026-12-31T14:13:43Z (loop, build+probe running: /home/user/work/run1.sh)
 heartbeat: 2026-12-31T14:36:45Z
+done: prbody/speed31b-fix ec06d7f0fcbaf21618f59e0ce88c8993a8074854 (REPORT ONLY, no app branch; data wip/fix-speed31b @ fde96ba6a) 2026-12-31T15:03:15Z
