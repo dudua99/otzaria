@@ -24,3 +24,7 @@ heartbeat: 2026-12-30T23:36:57Z
 - probe run4 52864644450 on tmp/caret30-run4 (both variants, ASCII driver, notepad step). runs 1-3 cancelled/failed (gitignore, PS 5.1 encoding).
 next: read tmp/caret30-out-{after,before}-52864644450 caret.tsv; BODY/VERDICT; delete tmp/caret30-*
 heartbeat: 2026-12-30T23:45:58Z
+- run4 52864644450 after: driver never focused a text field (Ctrl+O focuses a button) -> inconclusive. run5 52867443551 on tmp/caret30-run5: clicks the MSAA 'editable text' node (settings search, find-ref, search).
+- BODY draft ready (Windows table pending).
+next: read tmp/caret30-out-{after,before}-52867443551 caret.tsv; finish BODY/VERDICT; delete tmp/caret30-*
+heartbeat: 2026-12-31T00:05:56Z
