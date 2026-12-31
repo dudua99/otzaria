@@ -19,3 +19,8 @@ next: run pdfrx selection test files before/after (drag, hit_testing, memory, co
 next: otzaria side (selection code in pdf_book unaffected, local pin), BODY/VERDICT with NEEDS LIBRARY MERGE
 heartbeat: 2026-12-31T16:39:10Z (loop)
 heartbeat: 2026-12-31T16:54:13Z (loop)
+2026-12-31T16:54:37Z progress:
+- pdfrx full suite: branch 732/0, pin 729/0. Otzaria test/pdf_book + 2 preview files with local override to 7df6fb9: 1326 pass 0 fail.
+- real pdfium probe via PdfViewer (test/zz_probe, not committed; copy in prbody later): pin bad 216/486 drags take next letter; fix 0/486; long-press word selection exact both.
+- running: same app tests + probe on pin -> /tmp/otz_pdf_base.log
+next: write prbody/pdf8332-fix (NOT READY, NEEDS LIBRARY MERGE dudua99/pdfrx fix/pdf-selection-caret-8332 @ 7df6fb9)
