@@ -341,3 +341,7 @@ test/plugins/repository/plugin_registry_repository_test.dart | kept | T3 31.12 d
 test/plugins/view/unused_plugins_dialog_test.dart | kept | T3 31.12 read fully (new, 9 cases incl. a11y guideline)
 T3 31.12: no commits (all kept).
 T3 31.12 check of test/audit-ta2e @ aa1d0c445 (T1 29.12, plugin_reference_resolver_wiring_test): mutation plugin_webview_host.dart:322 without `respectHidden: true,` → old assertion and test/plugins/view + test/plugins/bridge pass (the one bridge failure 'כשל באמצע הכתיבה אינו פוגע בקובץ הקיים' fails on clean dev too when run as root), new assertion fails. test/plugins/view base 1305517a6 722/0/4 = branch 722/0/4; analyze/format clean; merge-tree clean with aa70ad07f. No prbody/ta2e-g-fix yet.
+
+## T2 31.12 (helping) — upstream/dev aa70ad07f: test files on dev in no ledger
+test/plugins/bridge/plugin_bridge_notes_ownership_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/plugins/bridge/plugin_highlight_book_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
