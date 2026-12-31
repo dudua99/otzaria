@@ -1,0 +1,16 @@
+run2 w38 ZZ rows=5 "בראשית א": total=512 tiles=5 us=42070
+run2 w38 ZZ rows=5 "בראשית א ב": total=117 tiles=0 us=17544
+run2 w38 ZZ rows=15 "בראשית א": total=1342 tiles=15 us=75773
+run2 w38 ZZ rows=15 "בראשית א ב": total=157 tiles=0 us=18485
+run2 base38 ZZ rows=5 "בראשית א": total=512 tiles=5 us=43231
+run2 base38 ZZ rows=5 "בראשית א ב": total=532 tiles=5 us=42541
+run2 base38 ZZ rows=15 "בראשית א": total=1342 tiles=15 us=83649
+run2 base38 ZZ rows=15 "בראשית א ב": total=1402 tiles=15 us=78225
+run3 w38 ZZ rows=5 "בראשית א": total=512 tiles=5 us=46173
+run3 w38 ZZ rows=5 "בראשית א ב": total=117 tiles=0 us=19397
+run3 w38 ZZ rows=15 "בראשית א": total=1342 tiles=15 us=78014
+run3 w38 ZZ rows=15 "בראשית א ב": total=157 tiles=0 us=18804
+run3 base38 ZZ rows=5 "בראשית א": total=512 tiles=5 us=44440
+run3 base38 ZZ rows=5 "בראשית א ב": total=532 tiles=5 us=42000
+run3 base38 ZZ rows=15 "בראשית א": total=1342 tiles=15 us=74503
+run3 base38 ZZ rows=15 "בראשית א ב": total=1402 tiles=15 us=75501
