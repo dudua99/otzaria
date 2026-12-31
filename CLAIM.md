@@ -14,3 +14,8 @@ update: 2026-12-31T21:08:30Z
 branch: refactor/func35 @ 756c624e1c: 4c7e9a2a16 ExternalUriRouter._parseOpen, e477a92e1e UserSidecarSync._applyFile, 756c624e1c PluginStartupContributionsService._syncInternal. Related tests branch = dev (374, 60+286, 149).
 running: full suite branch (/home/user/f35) and dev (/home/user/base): tool/flutter_test_in_ram.sh -j 2 -r failures-only > /root/m/full-{branch,dev}.txt (re-run the same command if interrupted)
 next: split_check.py upstream/dev HEAD, TABLE.tsv, VERDICT, prbody/func35-fix
+
+update: 2026-12-31T21:13:26Z
+done so far: split_check (MISSING only continue->return x2 + 3 format rejoins; names 35->35), analyze whole project clean, merge-tree: only stale PRs #756 #2487 #3925 #5515 #6540 conflict (they conflict with dev too). TABLE.tsv drafted (/root/prb3).
+running: full suites both sides (~3,300/42,000 at 21:13Z, same 5 failures so far)
+next: compare failures, VERDICT/BODY, push prbody/func35-fix
