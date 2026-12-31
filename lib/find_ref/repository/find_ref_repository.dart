@@ -3026,9 +3026,10 @@ class FindRefRepository {
   ) {
     if (entry['partialMatch'] == true) return false;
     final section = _spelledOutSection(hit.bookId, _acronymSectionTokens(hit));
-    if (section.isEmpty) return false;
-    final words = _tokenize(_normalizeForMatch(entry['reference'] as String));
     final title = hit.titleTokens;
+    // "חזון איש יו"ד": החלק הוא כבר שם הספר ("חזון איש, יורה דעה").
+    if (section.isEmpty || section.every(title.contains)) return false;
+    final words = _tokenize(_normalizeForMatch(entry['reference'] as String));
     final location =
         words.length > title.length &&
             listEquals(words.sublist(0, title.length), title)

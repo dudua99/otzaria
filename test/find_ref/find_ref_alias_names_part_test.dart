@@ -64,6 +64,12 @@ const _radalPirkeiDeRabbiEliezer = (
   ],
 );
 
+const _chazonIshYorehDeah = (
+  id: 5852,
+  title: 'חזון איש, יורה דעה',
+  acronyms: ['חזו"א', 'חזו"א יו"ד', 'חזו"א יורה דעה', 'חזון איש יו"ד'],
+);
+
 void main() {
   tearDown(resetSeededLibrary);
 
@@ -158,6 +164,25 @@ void main() {
 
     expect(results.map((r) => (r.reference, r.segment)), [
       ('ביאור הרד"ל על פרקי דרבי אליעזר', 0),
+    ]);
+  });
+
+  test('"חזון איש יו"ד" — חלק שהוא כבר שם הספר מביא את הספר', () async {
+    seedLibrary(const [_chazonIshYorehDeah]);
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        5852: [
+          {
+            'reference': 'חזון איש, יורה דעה יורה דעה',
+            'segment': 2,
+            'level': 1,
+          },
+        ],
+      },
+    ).findRefs('חזון איש יו"ד');
+
+    expect(results.map((r) => (r.reference, r.segment)), [
+      ('חזון איש, יורה דעה', 0),
     ]);
   });
 }
