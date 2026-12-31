@@ -98,3 +98,23 @@ void probeTimeline(Map<String, Object?> json) {
     File('${_out!}.timeline.json').writeAsStringSync(jsonEncode(json));
   } catch (_) {}
 }
+
+final List<List<Object>> _events = [];
+
+/// Records one finished request [name] with wall start/end (epoch ms).
+void probeEvent(String name, int startEpochMs) {
+  if (!probeOn) return;
+  _events.add([name, startEpochMs, DateTime.now().millisecondsSinceEpoch]);
+  _row('_events')['n'] = _events.length;
+  _scheduleEvents();
+}
+
+Timer? _eventsFlush;
+void _scheduleEvents() {
+  _eventsFlush ??= Timer(const Duration(seconds: 1), () {
+    _eventsFlush = null;
+    try {
+      File('${_out!}.events.json').writeAsStringSync(jsonEncode(_events));
+    } catch (_) {}
+  });
+}

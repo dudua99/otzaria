@@ -1,0 +1,345 @@
+{
+ "_runDeferredCursorSetup": {
+  "sync_us": 24,
+  "callbacks": 3,
+  "max_us": 13,
+  "start_ms": 0,
+  "start_epoch_ms": 1798738079143,
+  "end_ms": 4519,
+  "end_epoch_ms": 1798738083662
+ },
+ "_initializeSentry": {
+  "sync_us": 36335,
+  "callbacks": 12,
+  "max_us": 35849,
+  "start_ms": 59,
+  "start_epoch_ms": 1798738079202,
+  "end_ms": 6579,
+  "end_epoch_ms": 1798738085722
+ },
+ "_runDeferredNotificationService": {
+  "sync_us": 13580,
+  "callbacks": 13,
+  "max_us": 13383,
+  "start_ms": 233,
+  "start_epoch_ms": 1798738079376,
+  "end_ms": 4533,
+  "end_epoch_ms": 1798738083676
+ },
+ "_runDeferredErrorReportFlush": {
+  "sync_us": 1319,
+  "callbacks": 23,
+  "max_us": 497,
+  "start_ms": 246,
+  "start_epoch_ms": 1798738079389,
+  "end_ms": 4523,
+  "end_epoch_ms": 1798738083666
+ },
+ "_runDeferredSqliteMemoryObserver": {
+  "sync_us": 12,
+  "callbacks": 2,
+  "max_us": 6,
+  "start_ms": 246,
+  "start_epoch_ms": 1798738079389,
+  "end_ms": 4519,
+  "end_epoch_ms": 1798738083662
+ },
+ "_runDeferredWebViewPrewarm": {
+  "sync_us": 2,
+  "callbacks": 2,
+  "max_us": 2,
+  "start_ms": 246,
+  "start_epoch_ms": 1798738079389,
+  "end_ms": 247,
+  "end_epoch_ms": 1798738079390
+ },
+ "_runDeferredInputFocusHistory": {
+  "sync_us": 12,
+  "callbacks": 2,
+  "max_us": 11,
+  "start_ms": 246,
+  "start_epoch_ms": 1798738079389,
+  "end_ms": 4519,
+  "end_epoch_ms": 1798738083662
+ },
+ "_runDeferredSessionContextSnapshot": {
+  "sync_us": 5199,
+  "callbacks": 41,
+  "max_us": 518,
+  "start_ms": 246,
+  "start_epoch_ms": 1798738079389,
+  "end_ms": 4608,
+  "end_epoch_ms": 1798738083751
+ },
+ "_runDeferredMemoryTrend": {
+  "sync_us": 3,
+  "callbacks": 2,
+  "max_us": 3,
+  "start_ms": 246,
+  "start_epoch_ms": 1798738079389,
+  "end_ms": 4519,
+  "end_epoch_ms": 1798738083662
+ },
+ "_runDeferredOsVersion": {
+  "sync_us": 474,
+  "callbacks": 20,
+  "max_us": 127,
+  "start_ms": 246,
+  "start_epoch_ms": 1798738079389,
+  "end_ms": 4611,
+  "end_epoch_ms": 1798738083754
+ },
+ "_runDeferredRecoveryVerification": {
+  "sync_us": 115,
+  "callbacks": 2,
+  "max_us": 113,
+  "start_ms": 335,
+  "start_epoch_ms": 1798738079478,
+  "end_ms": 335,
+  "end_epoch_ms": 1798738079478
+ },
+ "_runDeferredPdfrxCacheInit": {
+  "sync_us": 28,
+  "callbacks": 2,
+  "max_us": 16,
+  "start_ms": 335,
+  "start_epoch_ms": 1798738079478,
+  "end_ms": 335,
+  "end_epoch_ms": 1798738079478
+ },
+ "_runDeferredAutoBackup": {
+  "sync_us": 234,
+  "callbacks": 3,
+  "max_us": 199,
+  "start_ms": 338,
+  "start_epoch_ms": 1798738079481,
+  "end_ms": 4523,
+  "end_epoch_ms": 1798738083666
+ },
+ "_runDeferredStartupStability": {
+  "sync_us": 162,
+  "callbacks": 7,
+  "max_us": 78,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 24562,
+  "end_epoch_ms": 1798738103705
+ },
+ "_runDeferredRestoreWindows": {
+  "sync_us": 3,
+  "callbacks": 2,
+  "max_us": 2,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 339,
+  "end_epoch_ms": 1798738079482
+ },
+ "_runDeferredProtocolRegistration": {
+  "sync_us": 102813,
+  "callbacks": 96,
+  "max_us": 25189,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 7281,
+  "end_epoch_ms": 1798738086424
+ },
+ "_runDeferredSwapRecovery": {
+  "sync_us": 0,
+  "callbacks": 2,
+  "max_us": 0,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 339,
+  "end_epoch_ms": 1798738079482
+ },
+ "_logJobObjectContainmentFailure": {
+  "sync_us": 0,
+  "callbacks": 2,
+  "max_us": 0,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 339,
+  "end_epoch_ms": 1798738079482
+ },
+ "_runDeferredDataRootWritabilityWarning": {
+  "sync_us": 292,
+  "callbacks": 10,
+  "max_us": 153,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 4557,
+  "end_epoch_ms": 1798738083700
+ },
+ "_runDeferredPortableShortcut": {
+  "sync_us": 1,
+  "callbacks": 2,
+  "max_us": 1,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 339,
+  "end_epoch_ms": 1798738079482
+ },
+ "_runDeferredCrashCheck": {
+  "sync_us": 1308,
+  "callbacks": 46,
+  "max_us": 118,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 5128,
+  "end_epoch_ms": 1798738084271
+ },
+ "_runDeferredAnrCheck": {
+  "sync_us": 0,
+  "callbacks": 2,
+  "max_us": 0,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 339,
+  "end_epoch_ms": 1798738079482
+ },
+ "_runDeferredAndroidHangMonitor": {
+  "sync_us": 0,
+  "callbacks": 2,
+  "max_us": 0,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 339,
+  "end_epoch_ms": 1798738079482
+ },
+ "_runDeferredAttachedLibraries": {
+  "sync_us": 216,
+  "callbacks": 13,
+  "max_us": 54,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 4523,
+  "end_epoch_ms": 1798738083666
+ },
+ "_runDeferredLibraryChangesNotes": {
+  "sync_us": 851,
+  "callbacks": 6,
+  "max_us": 705,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482
+ },
+ "_runDeferredCapabilitiesWrite": {
+  "sync_us": 161,
+  "callbacks": 11,
+  "max_us": 49,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 4557,
+  "end_epoch_ms": 1798738083700
+ },
+ "_runDeferredCacheWarmups": {
+  "sync_us": 29,
+  "callbacks": 3,
+  "max_us": 23,
+  "start_ms": 339,
+  "start_epoch_ms": 1798738079482,
+  "end_ms": 4564,
+  "end_epoch_ms": 1798738083707
+ },
+ "FIRST_FRAME": {
+  "sync_us": 0,
+  "callbacks": 0,
+  "max_us": 0,
+  "at_ms": 4219,
+  "epoch_ms": 1798738083362
+ },
+ "REVEAL": {
+  "sync_us": 0,
+  "callbacks": 0,
+  "max_us": 0,
+  "at_ms": 4518,
+  "epoch_ms": 1798738083661
+ },
+ "warm.compactCacheDb": {
+  "sync_us": 435,
+  "callbacks": 10,
+  "max_us": 182,
+  "start_ms": 4519,
+  "start_epoch_ms": 1798738083662,
+  "end_ms": 4563,
+  "end_epoch_ms": 1798738083706
+ },
+ "_runDeferredAttachedLibraryUpdates": {
+  "sync_us": 1763,
+  "callbacks": 18,
+  "max_us": 1328,
+  "start_ms": 4523,
+  "start_epoch_ms": 1798738083666,
+  "end_ms": 4557,
+  "end_epoch_ms": 1798738083700
+ },
+ "warm.DictionaryLookupRepository": {
+  "sync_us": 11213,
+  "callbacks": 16,
+  "max_us": 10611,
+  "start_ms": 4563,
+  "start_epoch_ms": 1798738083706,
+  "end_ms": 5611,
+  "end_epoch_ms": 1798738084754
+ },
+ "warm.BooksCache": {
+  "sync_us": 1,
+  "callbacks": 1,
+  "max_us": 1,
+  "start_ms": 4564,
+  "start_epoch_ms": 1798738083707,
+  "end_ms": 4564,
+  "end_epoch_ms": 1798738083707
+ },
+ "warm.AcronymsCache": {
+  "sync_us": 3613,
+  "callbacks": 2,
+  "max_us": 3598,
+  "start_ms": 4564,
+  "start_epoch_ms": 1798738083707,
+  "end_ms": 6147,
+  "end_epoch_ms": 1798738085290
+ },
+ "warm.GenerationCache": {
+  "sync_us": 0,
+  "callbacks": 0,
+  "max_us": 0,
+  "start_ms": 4564,
+  "start_epoch_ms": 1798738083707,
+  "end_ms": 4604,
+  "end_epoch_ms": 1798738083747
+ },
+ "warm.AppFonts": {
+  "sync_us": 54,
+  "callbacks": 4,
+  "max_us": 23,
+  "start_ms": 4564,
+  "start_epoch_ms": 1798738083707,
+  "end_ms": 5468,
+  "end_epoch_ms": 1798738084611
+ },
+ "warm.ReferenceBooksCache": {
+  "sync_us": 422905,
+  "callbacks": 69,
+  "max_us": 36200,
+  "start_ms": 4564,
+  "start_epoch_ms": 1798738083707,
+  "end_ms": 7210,
+  "end_epoch_ms": 1798738086353
+ },
+ "warm.localHebrewBooks": {
+  "sync_us": 26,
+  "callbacks": 1,
+  "max_us": 26,
+  "start_ms": 4564,
+  "start_epoch_ms": 1798738083707,
+  "end_ms": 4564,
+  "end_epoch_ms": 1798738083707
+ },
+ "LOAD_LIBRARY": {
+  "sync_us": 0,
+  "callbacks": 0,
+  "max_us": 0,
+  "at_ms": 6719,
+  "epoch_ms": 1798738085862
+ }
+}
