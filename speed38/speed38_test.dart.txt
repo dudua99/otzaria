@@ -1,0 +1,144 @@
+import 'dart:io';
+
+import 'package:flutter/foundation.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/data/cache/acronyms_cache.dart';
+import 'package:otzaria/data/cache/books_cache.dart';
+import 'package:otzaria/find_ref/repository/alt_toc_flat_entry.dart';
+import 'package:otzaria/find_ref/repository/find_ref_db_isolate.dart';
+import 'package:otzaria/find_ref/repository/find_ref_factory.dart';
+import 'package:otzaria/find_ref/repository/reference_books_cache.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/utils/text/text_manipulation.dart';
+import 'package:sqlite3/sqlite3.dart' as sqlite3;
+
+import '../test_helpers/memory_cache_provider.dart';
+import 'package:otzaria/zz_probe.dart';
+import 'package:otzaria/find_ref/repository/db_reference_result.dart';
+
+/// Benchmark ידני של מסלול האיתור המלא (worker אמיתי) מול ספרייה אמיתית:
+/// `OTZARIA_BENCH_DB=/path/to/seforim.db flutter test <this file>`.
+/// מדפיס זמנים, מספר תוצאות וטביעת-אצבע שלהן — לא את תוכן הספרים.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final dbPath = Platform.environment['OTZARIA_BENCH_DB'];
+
+  test(
+    'speed38 harness',
+    () async {
+      await Settings.init(cacheProvider: MemoryCacheProvider());
+      await Settings.setValue<String>(
+        SettingsRepository.keyDbEffectivePath,
+        dbPath!,
+      );
+      final db = sqlite3.sqlite3.open(dbPath, mode: sqlite3.OpenMode.readOnly);
+      try {
+        final books = db.select(
+          'SELECT id, title, categoryId, orderIndex FROM book',
+        );
+        final categories = {
+          for (final row in db.select(
+            'SELECT id, parentId, title FROM category',
+          ))
+            row['id'] as int: (
+              parentId: row['parentId'] as int?,
+              title: row['title'] as String,
+            ),
+        };
+        String pathOf(int categoryId) {
+          final titles = <String>[];
+          for (
+            var c = categories[categoryId];
+            c != null && titles.length < 20;
+            c = c.parentId == null ? null : categories[c.parentId]
+          ) {
+            titles.insert(0, c.title);
+          }
+          return titles.join(', ');
+        }
+
+        final entries = <BookCacheEntry>[
+          for (final row in books)
+            BookCacheEntry(
+              id: row['id'] as int,
+              title: row['title'] as String,
+              filePath: '',
+              fileType: 'txt',
+              categoryId: row['categoryId'] as int,
+              orderIndex: (row['orderIndex'] as num).toDouble(),
+            ),
+        ];
+        BooksCache.instance.setBooksForTesting(entries);
+        final acronymsByBook = <int, List<String>>{};
+        for (final row in db.select('SELECT bookId, term FROM book_acronym')) {
+          acronymsByBook
+              .putIfAbsent(row['bookId'] as int, () => [])
+              .add(row['term'] as String);
+        }
+        AcronymsCache.instance.setAcronymsForTesting(acronymsByBook);
+        ReferenceBooksCache.instance
+          ..setFsPdfBooksForTesting(const [])
+          ..seedForTesting(
+            normalizedTitles: {
+              for (final b in entries) b.id: normalizeForFindRefMatch(b.title),
+            },
+            categoryPaths: {
+              for (final b in entries) b.id: pathOf(b.categoryId),
+            },
+          );
+      } finally {
+        db.close();
+      }
+
+      final repo = buildFindRefRepository(respectHiddenLibrary: false);
+      final worker = await FindRefDbIsolate.instance();
+      addTearDown(() {
+        repo.dispose();
+        worker.disposeForTesting();
+        BooksCache.instance.clear();
+        AcronymsCache.instance.clear();
+        ReferenceBooksCache.instance.clear();
+      });
+      await worker.prewarmAltTocFlat();
+      final env = Platform.environment;
+      final out = StringBuffer();
+      String fp(List<DbReferenceResult> res) => res
+          .map((r) => '${r.bookId}|${r.title}|${r.reference}|${r.segment}|${r.isPartialTocMatch}|${r.isAltToc}|${r.sourceLineId}')
+          .join('\n');
+      // warm-up: one pass over snapshot queries
+      final snap = File(env['Z_SNAP']!).readAsLinesSync().where((l) => l.trim().isNotEmpty).toList();
+      for (final q in snap) { await repo.findRefs(q); }
+      final snapOut = StringBuffer();
+      for (final q in snap) {
+        final res = await repo.findRefs(q);
+        snapOut.writeln('### $q\t${res.length}');
+        snapOut.writeln(fp(res));
+      }
+      File('${env['Z_OUT']}.snap').writeAsStringSync(snapOut.toString());
+      final typing = File(env['Z_TYPE']!).readAsLinesSync().where((l) => l.trim().isNotEmpty).toList();
+      final reps = int.parse(env['Z_REP'] ?? '3');
+      out.writeln('rep\tquery\tprefix\tms\tresults\tdetect_calls\tdetect_ms\tworker_req\tworker_ms\tmethods');
+      for (var rep = 0; rep < reps; rep++) {
+        for (final q in typing) {
+          for (var n = 2; n <= q.length; n++) {
+            final prefix = q.substring(0, n);
+            ZzProbe.clear();
+            final sw = Stopwatch()..start();
+            final res = await repo.findRefs(prefix);
+            final us = sw.elapsedMicroseconds;
+            var wReq = 0, wUs = 0;
+            final methods = <String>[];
+            ZzProbe.counts.forEach((k, v) {
+              if (k.startsWith('rt')) { wReq += v; wUs += ZzProbe.micros[k]!; methods.add('$k=$v'); }
+            });
+            out.writeln('$rep\t$q\t$prefix\t${(us / 1000).toStringAsFixed(1)}\t${res.length}\t${ZzProbe.counts['detectBooks'] ?? 0}\t${((ZzProbe.micros['detectBooks'] ?? 0) / 1000).toStringAsFixed(1)}\t$wReq\t${(wUs / 1000).toStringAsFixed(1)}\t${methods.join(',')}');
+          }
+        }
+      }
+      File(env['Z_OUT']!).writeAsStringSync(out.toString());
+    },
+    skip: dbPath == null || dbPath.isEmpty,
+    timeout: const Timeout(Duration(hours: 2)),
+  );
+}

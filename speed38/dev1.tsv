@@ -1,0 +1,370 @@
+rep	query	prefix	ms	results	detect_calls	detect_ms	worker_req	worker_ms	methods
+0	שולחן ערוך אורח חיים שטז יח	שו	14.9	29	1	6.2	1	3.1	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שול	10.0	30	1	4.7	1	1.9	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולח	12.2	34	1	4.5	1	3.4	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן	10.8	23	1	3.9	1	2.0	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן 	8.0	23	1	2.5	1	1.9	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ע	136.8	22	1	3.6	1	130.8	rt:tocBatch=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ער	14.9	33	1	6.6	1	4.3	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערו	14.6	33	1	5.1	1	4.6	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך	20.9	33	1	5.0	1	11.5	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך 	19.2	33	1	4.5	1	10.3	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך א	43.0	100	1	4.1	1	12.7	rt:tocBatch=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך או	12.9	17	1	4.5	1	5.3	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אור	10.9	21	1	4.8	1	3.0	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח	13.7	23	1	5.5	1	5.0	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח 	13.4	23	1	4.4	1	5.7	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח ח	14.6	100	1	4.9	1	4.9	rt:tocBatch=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חי	13.4	17	1	5.5	1	5.2	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיי	13.5	23	1	5.1	1	5.2	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים	15.9	24	1	8.3	1	4.4	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים 	13.6	24	1	5.9	1	4.5	rt:searchAltTocFlat=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים ש	12.0	9	1	5.1	1	5.5	rt:tocBatch=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שט	13.6	11	1	5.8	1	6.5	rt:tocBatch=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז	12.6	12	1	5.8	1	5.2	rt:tocBatch=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז 	12.5	12	1	4.7	1	6.3	rt:tocBatch=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז י	13.8	19	1	4.9	3	7.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז יח	12.2	15	1	5.4	3	5.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	ברכות דף ב ע"א	בר	9.9	30	1	3.6	1	1.9	rt:searchAltTocFlat=1
+0	ברכות דף ב ע"א	ברכ	9.8	30	1	3.6	1	1.8	rt:searchAltTocFlat=1
+0	ברכות דף ב ע"א	ברכו	10.5	23	1	4.8	1	2.0	rt:searchAltTocFlat=1
+0	ברכות דף ב ע"א	ברכות	10.4	23	1	3.1	1	2.8	rt:searchAltTocFlat=1
+0	ברכות דף ב ע"א	ברכות 	10.0	23	1	3.2	1	2.2	rt:searchAltTocFlat=1
+0	ברכות דף ב ע"א	ברכות ד	36.0	26	1	4.6	1	28.7	rt:tocBatch=1
+0	ברכות דף ב ע"א	ברכות דף	24.8	100	1	4.4	1	5.4	rt:tocBatch=1
+0	ברכות דף ב ע"א	ברכות דף 	22.4	100	1	4.3	1	4.9	rt:tocBatch=1
+0	ברכות דף ב ע"א	ברכות דף ב	15.3	20	1	4.6	3	7.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	ברכות דף ב ע"א	ברכות דף ב 	14.0	20	1	5.6	3	4.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	ברכות דף ב ע"א	ברכות דף ב ע	28.5	63	1	5.1	4	12.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	ברכות דף ב ע"א	ברכות דף ב ע"	30.1	63	1	6.0	4	12.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	ברכות דף ב ע"א	ברכות דף ב ע"א	16.3	20	1	7.0	3	5.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמ	18.8	30	1	10.7	1	3.1	rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב	22.1	30	1	14.4	1	2.5	rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"	19.1	30	1	11.9	1	2.4	rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם	19.7	30	1	12.0	1	2.2	rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם 	19.0	30	1	10.9	1	2.9	rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם ה	29.3	5	1	21.5	2	5.2	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הל	79.2	20	1	21.8	4	30.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכ	61.0	20	1	22.4	4	9.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכו	57.1	20	1	21.9	4	6.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות	69.4	20	1	22.1	4	11.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות 	67.7	20	1	22.4	4	10.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות ש	74.6	15	1	25.9	6	22.1	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שב	58.0	5	1	24.9	6	7.1	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת	29.7	1	1	24.3	1	2.9	rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת 	30.6	1	1	24.8	1	3.0	rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פ	30.5	0	1	25.4	2	2.5	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פר	32.3	0	1	26.0	2	3.6	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק	30.1	30	1	24.5	2	2.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק 	29.3	30	1	23.8	2	2.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב	35.5	1	1	26.9	4	5.7	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב 	31.7	1	1	23.4	4	5.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב ה	24.4	2	1	22.1	2	1.0	rt:tocBatch=1,rt:lineRefs=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הל	31.3	1	1	23.4	4	5.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכ	31.8	1	1	23.9	4	5.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה	31.7	1	1	22.9	4	6.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה 	30.0	1	1	22.3	4	5.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה ג	25.0	2	1	22.8	2	1.3	rt:tocBatch=1,rt:lineRefs=1
+0	בראשית פרק א פסוק א	בר	10.8	30	1	4.0	1	2.1	rt:searchAltTocFlat=1
+0	בראשית פרק א פסוק א	ברא	9.7	23	1	5.0	1	1.9	rt:searchAltTocFlat=1
+0	בראשית פרק א פסוק א	בראש	8.9	23	1	4.0	1	2.3	rt:searchAltTocFlat=1
+0	בראשית פרק א פסוק א	בראשי	8.8	22	1	3.7	1	2.1	rt:searchAltTocFlat=1
+0	בראשית פרק א פסוק א	בראשית	10.3	23	1	4.0	1	2.9	rt:searchAltTocFlat=1
+0	בראשית פרק א פסוק א	בראשית 	10.0	23	1	3.0	1	3.0	rt:searchAltTocFlat=1
+0	בראשית פרק א פסוק א	בראשית פ	11.7	11	1	3.7	3	6.7	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	בראשית פרק א פסוק א	בראשית פר	20.1	8	1	4.3	4	12.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	בראשית פרק א פסוק א	בראשית פרק	22.6	50	1	3.6	3	10.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	בראשית פרק א פסוק א	בראשית פרק 	23.6	50	1	3.8	3	9.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	בראשית פרק א פסוק א	בראשית פרק א	18.1	20	1	4.2	6	11.4	rt:tocBatch=1,rt:lineRefs=3,rt:partialLineRefs=2
+0	בראשית פרק א פסוק א	בראשית פרק א 	18.7	20	1	4.5	6	11.7	rt:tocBatch=1,rt:lineRefs=3,rt:partialLineRefs=2
+0	בראשית פרק א פסוק א	בראשית פרק א פ	19.1	20	1	5.1	5	11.7	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+0	בראשית פרק א פסוק א	בראשית פרק א פס	19.1	20	1	5.0	5	12.0	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+0	בראשית פרק א פסוק א	בראשית פרק א פסו	17.8	20	1	5.2	5	10.6	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+0	בראשית פרק א פסוק א	בראשית פרק א פסוק	20.6	100	1	5.0	5	11.6	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+0	בראשית פרק א פסוק א	בראשית פרק א פסוק 	20.8	100	1	6.0	5	10.9	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+0	בראשית פרק א פסוק א	בראשית פרק א פסוק א	18.8	22	1	5.7	5	10.4	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+0	משנה ברורה סימן א ס"ק ב	מש	13.7	24	1	6.2	1	1.8	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנ	15.6	30	1	7.1	1	3.9	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה	13.7	30	1	5.9	1	2.3	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה 	12.5	30	1	5.6	1	2.5	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ב	31.5	100	1	10.7	1	15.7	rt:tocBatch=1
+0	משנה ברורה סימן א ס"ק ב	משנה בר	17.0	13	1	10.0	1	4.3	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברו	18.3	1	1	11.8	1	4.3	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברור	20.9	1	1	9.7	1	9.0	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה	16.5	1	1	9.9	1	4.3	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה 	15.5	1	1	9.1	1	4.1	rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה ס	19.1	1	1	10.6	3	7.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סי	26.2	100	1	9.7	3	6.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימ	23.5	10	1	11.0	4	9.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן	23.2	100	1	11.0	1	1.9	rt:tocBatch=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן 	21.8	100	1	10.3	1	1.8	rt:tocBatch=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א	23.8	100	1	11.3	3	4.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א 	18.2	100	1	11.2	3	2.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס	19.3	2	1	11.6	4	5.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"	19.1	2	1	12.1	4	4.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק	17.7	1	1	11.2	4	3.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק 	20.1	1	1	12.4	4	5.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+0	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק ב	15.3	2	1	11.9	3	2.4	rt:tocBatch=1,rt:lineRefs=2
+0	רש"י על שמות פרק ג	רש	10.3	30	1	4.2	1	2.2	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"	9.8	30	1	3.8	1	2.1	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י	11.5	30	1	3.8	1	2.1	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י 	9.9	30	1	3.8	1	1.9	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י ע	73.5	20	1	5.1	2	64.8	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על	17.9	20	1	5.9	1	5.4	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על 	19.2	20	1	8.0	1	4.8	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על ש	20.9	7	1	7.0	2	10.9	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמ	12.9	3	1	6.0	1	3.5	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמו	13.4	3	1	7.0	1	4.1	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמות	13.0	1	1	7.3	1	3.2	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמות 	13.1	1	1	7.4	1	3.4	rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמות פ	14.6	0	1	9.6	2	2.6	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמות פר	11.7	0	1	6.7	2	2.8	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמות פרק	13.6	40	1	8.0	2	3.0	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמות פרק 	12.0	40	1	7.0	2	2.5	rt:tocBatch=1,rt:searchAltTocFlat=1
+0	רש"י על שמות פרק ג	רש"י על שמות פרק ג	17.8	1	1	8.8	4	6.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שו	12.3	29	1	4.3	1	3.1	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שול	10.9	30	1	3.8	1	1.9	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולח	11.4	34	1	3.4	1	3.5	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן	7.8	23	1	2.4	1	1.9	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן 	8.0	23	1	2.6	1	1.9	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ע	18.5	22	1	4.7	1	11.7	rt:tocBatch=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ער	12.7	33	1	3.5	1	4.1	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערו	13.3	33	1	3.7	1	4.4	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך	19.4	33	1	3.2	1	11.8	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך 	21.3	33	1	4.9	1	11.8	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך א	36.6	100	1	4.3	1	7.1	rt:tocBatch=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך או	13.8	17	1	5.4	1	5.5	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אור	10.7	21	1	4.3	1	3.2	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח	13.2	23	1	5.2	1	5.1	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח 	12.1	23	1	4.1	1	4.9	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח ח	14.9	100	1	6.1	1	4.0	rt:tocBatch=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חי	13.4	17	1	4.8	1	5.6	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיי	14.3	23	1	6.1	1	5.3	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים	13.8	24	1	5.1	1	5.6	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים 	13.4	24	1	5.3	1	4.7	rt:searchAltTocFlat=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים ש	13.2	9	1	6.0	1	5.8	rt:tocBatch=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שט	13.6	11	1	4.7	1	7.6	rt:tocBatch=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז	14.0	12	1	6.1	1	6.5	rt:tocBatch=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז 	12.9	12	1	5.9	1	5.6	rt:tocBatch=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז י	14.4	19	1	5.3	3	7.3	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז יח	12.5	15	1	5.1	3	5.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	ברכות דף ב ע"א	בר	10.9	30	1	3.8	1	1.9	rt:searchAltTocFlat=1
+1	ברכות דף ב ע"א	ברכ	9.8	30	1	3.2	1	2.0	rt:searchAltTocFlat=1
+1	ברכות דף ב ע"א	ברכו	8.7	23	1	3.3	1	1.9	rt:searchAltTocFlat=1
+1	ברכות דף ב ע"א	ברכות	11.3	23	1	4.5	1	2.3	rt:searchAltTocFlat=1
+1	ברכות דף ב ע"א	ברכות 	9.7	23	1	3.4	1	1.9	rt:searchAltTocFlat=1
+1	ברכות דף ב ע"א	ברכות ד	10.9	26	1	4.6	1	2.7	rt:tocBatch=1
+1	ברכות דף ב ע"א	ברכות דף	23.2	100	1	4.1	1	5.4	rt:tocBatch=1
+1	ברכות דף ב ע"א	ברכות דף 	22.5	100	1	4.2	1	4.8	rt:tocBatch=1
+1	ברכות דף ב ע"א	ברכות דף ב	15.3	20	1	5.1	3	6.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	ברכות דף ב ע"א	ברכות דף ב 	15.2	20	1	6.0	3	5.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	ברכות דף ב ע"א	ברכות דף ב ע	31.6	63	1	5.7	4	14.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	ברכות דף ב ע"א	ברכות דף ב ע"	29.7	63	1	5.6	4	11.3	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	ברכות דף ב ע"א	ברכות דף ב ע"א	16.9	20	1	7.0	3	5.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמ	17.9	30	1	10.2	1	3.0	rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב	21.0	30	1	13.1	1	2.7	rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"	21.6	30	1	13.2	1	2.7	rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם	20.2	30	1	12.9	1	2.0	rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם 	19.6	30	1	12.1	1	2.2	rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם ה	27.2	5	1	20.2	2	4.5	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הל	58.1	20	1	21.9	4	9.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכ	75.3	20	1	22.4	4	12.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכו	57.9	20	1	22.0	4	6.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות	66.8	20	1	22.1	4	8.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות 	72.0	20	1	23.9	4	9.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות ש	58.2	15	1	24.8	6	9.3	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שב	56.2	5	1	23.1	6	7.2	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת	28.4	1	1	23.0	1	3.0	rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת 	27.4	1	1	21.9	1	2.9	rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פ	27.9	0	1	22.7	2	2.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פר	28.7	0	1	22.7	2	3.5	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק	29.4	30	1	23.6	2	2.9	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק 	29.5	30	1	24.0	2	2.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב	33.6	1	1	24.0	4	6.5	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב 	33.3	1	1	24.4	4	5.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב ה	25.2	2	1	23.0	2	1.2	rt:tocBatch=1,rt:lineRefs=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הל	32.5	1	1	23.8	4	5.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכ	34.1	1	1	24.4	4	6.7	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה	30.3	1	1	22.8	4	5.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה 	32.3	1	1	23.7	4	5.7	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה ג	26.9	2	1	25.0	2	1.0	rt:tocBatch=1,rt:lineRefs=1
+1	בראשית פרק א פסוק א	בר	10.3	30	1	3.7	1	2.1	rt:searchAltTocFlat=1
+1	בראשית פרק א פסוק א	ברא	10.8	23	1	3.9	1	4.0	rt:searchAltTocFlat=1
+1	בראשית פרק א פסוק א	בראש	8.1	23	1	3.1	1	2.1	rt:searchAltTocFlat=1
+1	בראשית פרק א פסוק א	בראשי	8.7	22	1	2.9	1	3.1	rt:searchAltTocFlat=1
+1	בראשית פרק א פסוק א	בראשית	8.9	23	1	2.7	1	2.9	rt:searchAltTocFlat=1
+1	בראשית פרק א פסוק א	בראשית 	8.7	23	1	2.7	1	2.7	rt:searchAltTocFlat=1
+1	בראשית פרק א פסוק א	בראשית פ	11.6	11	1	3.9	3	6.3	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	בראשית פרק א פסוק א	בראשית פר	21.7	8	1	4.6	4	13.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	בראשית פרק א פסוק א	בראשית פרק	25.5	50	1	3.8	3	12.5	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	בראשית פרק א פסוק א	בראשית פרק 	25.1	50	1	5.1	3	10.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	בראשית פרק א פסוק א	בראשית פרק א	18.4	20	1	4.2	6	11.8	rt:tocBatch=1,rt:lineRefs=3,rt:partialLineRefs=2
+1	בראשית פרק א פסוק א	בראשית פרק א 	19.7	20	1	4.7	6	12.5	rt:tocBatch=1,rt:lineRefs=3,rt:partialLineRefs=2
+1	בראשית פרק א פסוק א	בראשית פרק א פ	17.2	20	1	4.8	5	10.1	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+1	בראשית פרק א פסוק א	בראשית פרק א פס	19.3	20	1	6.6	5	10.4	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+1	בראשית פרק א פסוק א	בראשית פרק א פסו	17.3	20	1	4.8	5	10.6	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+1	בראשית פרק א פסוק א	בראשית פרק א פסוק	19.6	100	1	4.9	5	10.9	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+1	בראשית פרק א פסוק א	בראשית פרק א פסוק 	19.9	100	1	6.1	5	9.9	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+1	בראשית פרק א פסוק א	בראשית פרק א פסוק א	22.2	22	1	6.0	5	13.9	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+1	משנה ברורה סימן א ס"ק ב	מש	12.7	24	1	6.2	1	1.9	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנ	14.3	30	1	6.1	1	3.5	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה	14.5	30	1	6.5	1	2.4	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה 	12.2	30	1	5.4	1	2.3	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ב	19.6	100	1	10.0	1	3.1	rt:tocBatch=1
+1	משנה ברורה סימן א ס"ק ב	משנה בר	15.9	13	1	9.0	1	4.2	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברו	17.6	1	1	9.4	1	5.9	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברור	21.1	1	1	8.8	1	10.0	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה	19.6	1	1	9.8	1	5.8	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה 	16.5	1	1	9.8	1	4.3	rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה ס	18.6	1	1	12.2	3	4.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סי	27.4	100	1	10.4	3	5.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימ	22.3	10	1	11.2	4	7.7	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן	22.0	100	1	11.0	1	2.0	rt:tocBatch=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן 	24.5	100	1	13.1	1	2.9	rt:tocBatch=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א	19.0	100	1	11.9	3	2.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א 	17.9	100	1	11.4	3	1.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס	19.7	2	1	12.6	4	4.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"	20.4	2	1	11.5	4	5.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק	17.8	1	1	11.7	4	3.5	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק 	19.9	1	1	12.1	4	5.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+1	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק ב	13.6	2	1	10.5	3	2.2	rt:tocBatch=1,rt:lineRefs=2
+1	רש"י על שמות פרק ג	רש	10.5	30	1	4.0	1	2.0	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"	9.4	30	1	3.7	1	2.0	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י	10.2	30	1	3.7	1	2.0	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י 	10.5	30	1	3.7	1	1.8	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י ע	15.6	20	1	5.0	2	7.3	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על	17.0	20	1	4.9	1	4.9	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על 	16.4	20	1	5.3	1	4.9	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על ש	17.4	7	1	6.3	2	8.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמ	12.1	3	1	6.2	1	3.5	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמו	12.2	3	1	6.1	1	3.8	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמות	12.5	1	1	6.1	1	3.0	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמות 	11.5	1	1	6.3	1	2.9	rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמות פ	12.9	0	1	8.0	2	2.6	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמות פר	11.8	0	1	6.7	2	2.8	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמות פרק	13.6	40	1	8.2	2	2.8	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמות פרק 	13.8	40	1	7.2	2	3.9	rt:tocBatch=1,rt:searchAltTocFlat=1
+1	רש"י על שמות פרק ג	רש"י על שמות פרק ג	15.0	1	1	7.4	4	5.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שו	13.0	29	1	4.1	1	4.2	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שול	8.3	30	1	3.5	1	1.7	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולח	10.2	34	1	3.0	1	3.1	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן	7.7	23	1	2.5	1	1.9	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן 	7.6	23	1	2.4	1	1.8	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ע	21.0	22	1	3.6	1	14.0	rt:tocBatch=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ער	13.2	33	1	4.9	1	4.4	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערו	12.2	33	1	3.5	1	4.5	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך	26.4	33	1	3.4	1	17.7	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך 	39.1	33	1	11.4	1	20.8	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך א	67.0	100	1	16.4	1	16.0	rt:tocBatch=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך או	13.3	17	1	4.3	1	5.8	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אור	12.5	21	1	4.5	1	3.2	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח	12.3	23	1	4.2	1	5.1	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח 	11.4	23	1	4.2	1	4.4	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח ח	14.0	100	1	5.2	1	4.1	rt:tocBatch=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חי	14.1	17	1	6.0	1	5.2	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיי	14.1	23	1	5.4	1	5.6	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים	13.5	24	1	6.0	1	4.4	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים 	12.6	24	1	5.2	1	4.3	rt:searchAltTocFlat=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים ש	12.5	9	1	6.2	1	5.0	rt:tocBatch=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שט	14.9	11	1	6.3	1	7.2	rt:tocBatch=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז	13.2	12	1	5.0	1	6.7	rt:tocBatch=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז 	13.2	12	1	5.3	1	6.5	rt:tocBatch=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז י	15.5	19	1	6.3	3	7.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	שולחן ערוך אורח חיים שטז יח	שולחן ערוך אורח חיים שטז יח	25.9	15	1	6.0	3	17.3	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	ברכות דף ב ע"א	בר	11.8	30	1	4.5	1	2.6	rt:searchAltTocFlat=1
+2	ברכות דף ב ע"א	ברכ	9.2	30	1	2.9	1	1.8	rt:searchAltTocFlat=1
+2	ברכות דף ב ע"א	ברכו	10.6	23	1	3.3	1	1.9	rt:searchAltTocFlat=1
+2	ברכות דף ב ע"א	ברכות	11.5	23	1	3.4	1	2.6	rt:searchAltTocFlat=1
+2	ברכות דף ב ע"א	ברכות 	9.7	23	1	3.1	1	2.3	rt:searchAltTocFlat=1
+2	ברכות דף ב ע"א	ברכות ד	9.4	26	1	4.2	1	2.8	rt:tocBatch=1
+2	ברכות דף ב ע"א	ברכות דף	23.8	100	1	4.1	1	7.7	rt:tocBatch=1
+2	ברכות דף ב ע"א	ברכות דף 	21.4	100	1	4.2	1	4.7	rt:tocBatch=1
+2	ברכות דף ב ע"א	ברכות דף ב	15.7	20	1	4.7	3	7.3	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	ברכות דף ב ע"א	ברכות דף ב 	15.3	20	1	5.1	3	5.5	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	ברכות דף ב ע"א	ברכות דף ב ע	30.7	63	1	5.6	4	12.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	ברכות דף ב ע"א	ברכות דף ב ע"	28.8	63	1	6.5	4	11.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	ברכות דף ב ע"א	ברכות דף ב ע"א	16.1	20	1	6.7	3	5.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמ	18.0	30	1	10.4	1	3.0	rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב	21.2	30	1	13.4	1	2.8	rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"	21.5	30	1	13.2	1	2.7	rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם	20.1	30	1	13.1	1	1.9	rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם 	19.1	30	1	11.6	1	2.1	rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם ה	28.0	5	1	20.5	2	4.8	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הל	58.5	20	1	21.7	4	7.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכ	60.9	20	1	21.9	4	9.1	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכו	62.2	20	1	22.9	4	6.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות	75.6	20	1	23.2	4	13.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות 	73.1	20	1	21.9	4	9.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות ש	57.3	15	1	24.5	6	8.8	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שב	55.0	5	1	22.0	6	7.3	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת	28.4	1	1	23.2	1	2.7	rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת 	27.3	1	1	22.1	1	2.8	rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פ	27.1	0	1	21.9	2	2.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פר	31.8	0	1	23.6	2	5.5	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק	31.2	30	1	26.0	2	2.6	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק 	28.7	30	1	23.6	2	2.6	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב	29.9	1	1	22.5	4	4.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב 	29.6	1	1	21.7	4	5.3	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב ה	26.0	2	1	24.1	2	1.1	rt:tocBatch=1,rt:lineRefs=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הל	29.9	1	1	21.9	4	5.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכ	31.7	1	1	23.2	4	6.0	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה	32.2	1	1	22.8	4	5.7	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה 	32.9	1	1	24.4	4	5.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	רמב"ם הלכות שבת פרק ב הלכה ג	רמב"ם הלכות שבת פרק ב הלכה ג	26.3	2	1	24.1	2	1.2	rt:tocBatch=1,rt:lineRefs=1
+2	בראשית פרק א פסוק א	בר	10.7	30	1	3.8	1	2.1	rt:searchAltTocFlat=1
+2	בראשית פרק א פסוק א	ברא	8.1	23	1	3.7	1	1.8	rt:searchAltTocFlat=1
+2	בראשית פרק א פסוק א	בראש	7.8	23	1	3.0	1	2.1	rt:searchAltTocFlat=1
+2	בראשית פרק א פסוק א	בראשי	8.1	22	1	2.6	1	3.2	rt:searchAltTocFlat=1
+2	בראשית פרק א פסוק א	בראשית	8.6	23	1	2.5	1	2.8	rt:searchAltTocFlat=1
+2	בראשית פרק א פסוק א	בראשית 	9.2	23	1	2.9	1	3.0	rt:searchAltTocFlat=1
+2	בראשית פרק א פסוק א	בראשית פ	13.2	11	1	4.3	3	7.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	בראשית פרק א פסוק א	בראשית פר	26.0	8	1	4.9	4	17.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	בראשית פרק א פסוק א	בראשית פרק	32.4	50	1	7.0	3	16.5	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	בראשית פרק א פסוק א	בראשית פרק 	24.0	50	1	4.7	3	9.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	בראשית פרק א פסוק א	בראשית פרק א	17.7	20	1	4.4	6	10.7	rt:tocBatch=1,rt:lineRefs=3,rt:partialLineRefs=2
+2	בראשית פרק א פסוק א	בראשית פרק א 	21.3	20	1	5.5	6	13.1	rt:tocBatch=1,rt:lineRefs=3,rt:partialLineRefs=2
+2	בראשית פרק א פסוק א	בראשית פרק א פ	19.1	20	1	5.3	5	11.7	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+2	בראשית פרק א פסוק א	בראשית פרק א פס	16.9	20	1	5.0	5	9.9	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+2	בראשית פרק א פסוק א	בראשית פרק א פסו	16.7	20	1	4.9	5	9.9	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+2	בראשית פרק א פסוק א	בראשית פרק א פסוק	20.1	100	1	4.9	5	11.3	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+2	בראשית פרק א פסוק א	בראשית פרק א פסוק 	21.2	100	1	6.1	5	11.2	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+2	בראשית פרק א פסוק א	בראשית פרק א פסוק א	19.1	22	1	5.7	5	11.2	rt:tocBatch=1,rt:lineRefs=2,rt:partialLineRefs=2
+2	משנה ברורה סימן א ס"ק ב	מש	12.0	24	1	6.1	1	1.8	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנ	12.4	30	1	5.6	1	3.0	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה	13.6	30	1	5.7	1	2.5	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה 	12.6	30	1	5.8	1	2.4	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ב	20.8	100	1	11.3	1	2.9	rt:tocBatch=1
+2	משנה ברורה סימן א ס"ק ב	משנה בר	16.1	13	1	9.4	1	4.1	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברו	16.3	1	1	8.8	1	5.4	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברור	20.4	1	1	9.0	1	9.1	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה	17.0	1	1	9.2	1	4.2	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה 	15.5	1	1	9.0	1	4.2	rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה ס	16.7	1	1	11.2	3	4.2	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סי	25.5	100	1	9.7	3	5.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימ	20.7	10	1	9.8	4	7.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן	21.1	100	1	10.8	1	2.1	rt:tocBatch=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן 	21.2	100	1	11.7	1	1.9	rt:tocBatch=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א	18.7	100	1	11.4	3	2.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א 	20.1	100	1	12.1	3	2.6	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס	22.4	2	1	12.9	4	6.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"	17.9	2	1	11.3	4	3.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק	18.0	1	1	11.5	4	3.9	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק 	18.3	1	1	11.7	4	3.8	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1
+2	משנה ברורה סימן א ס"ק ב	משנה ברורה סימן א ס"ק ב	13.6	2	1	10.4	3	2.3	rt:tocBatch=1,rt:lineRefs=2
+2	רש"י על שמות פרק ג	רש	10.6	30	1	4.7	1	2.2	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"	10.1	30	1	4.0	1	2.1	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י	13.2	30	1	3.8	1	2.1	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י 	12.6	30	1	4.0	1	2.0	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י ע	15.0	20	1	4.9	2	6.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על	17.1	20	1	5.2	1	4.7	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על 	15.6	20	1	5.0	1	4.7	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על ש	18.9	7	1	6.8	2	9.5	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמ	11.9	3	1	6.1	1	3.6	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמו	12.1	3	1	5.9	1	3.9	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמות	11.9	1	1	6.9	1	2.8	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמות 	11.4	1	1	6.1	1	3.1	rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמות פ	12.6	0	1	8.1	2	2.4	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמות פר	11.9	0	1	6.8	2	3.0	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמות פרק	12.3	40	1	7.4	2	2.7	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמות פרק 	13.1	40	1	6.8	2	2.8	rt:tocBatch=1,rt:searchAltTocFlat=1
+2	רש"י על שמות פרק ג	רש"י על שמות פרק ג	15.1	1	1	7.3	4	5.4	rt:tocBatch=1,rt:lineRefs=1,rt:partialLineRefs=1,rt:searchAltTocFlat=1

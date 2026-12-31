@@ -1,0 +1,10 @@
+// LOCAL PROBE, never committed.
+class ZzProbe {
+  static final Map<String, int> counts = {};
+  static final Map<String, int> micros = {};
+  static void add(String k, [int us = 0]) {
+    counts[k] = (counts[k] ?? 0) + 1;
+    micros[k] = (micros[k] ?? 0) + us;
+  }
+  static void clear() { counts.clear(); micros.clear(); }
+}

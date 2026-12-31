@@ -1,0 +1,40 @@
+diff --git a/lib/find_ref/repository/find_ref_db_isolate.dart b/lib/find_ref/repository/find_ref_db_isolate.dart
+index 1a4bc5e14..526946f19 100644
+--- a/lib/find_ref/repository/find_ref_db_isolate.dart
++++ b/lib/find_ref/repository/find_ref_db_isolate.dart
+@@ -1,4 +1,5 @@
+ import 'dart:async';
++import 'package:otzaria/zz_probe.dart';
+ import 'dart:isolate';
+ 
+ import 'package:flutter/foundation.dart';
+@@ -675,6 +676,8 @@ class FindRefDbIsolate {
+     if (!_readyCompleter.isCompleted) await _readyCompleter.future;
+     final id = _nextId++;
+     final completer = Completer<dynamic>();
++    final zzSw = Stopwatch()..start();
++    completer.future.then((_) => ZzProbe.add('rt:$method', zzSw.elapsedMicroseconds), onError: (_) => ZzProbe.add('rtErr:$method', zzSw.elapsedMicroseconds));
+     _pending[id] = completer;
+     _commandPort!.send({
+       'id': id,
+diff --git a/lib/find_ref/repository/find_ref_repository.dart b/lib/find_ref/repository/find_ref_repository.dart
+index 8818312c8..983d3f0b8 100644
+--- a/lib/find_ref/repository/find_ref_repository.dart
++++ b/lib/find_ref/repository/find_ref_repository.dart
+@@ -1,4 +1,5 @@
+ import 'dart:async';
++import 'package:otzaria/zz_probe.dart';
+ import 'dart:io';
+ import 'dart:isolate';
+ import 'dart:math' show Random, max, min;
+@@ -1949,6 +1950,10 @@ class FindRefRepository {
+ 
+   /// אילו ספרים השאילתה מזכירה, ובכמה מטוקני הראש השתמש שם הספר.
+   _BookDetection _detectBooks(_BookSearch books, List<String> queryTokens) {
++    final zzSw = Stopwatch()..start();
++    try { return _detectBooksZz(books, queryTokens); } finally { ZzProbe.add('detectBooks', zzSw.elapsedMicroseconds); }
++  }
++  _BookDetection _detectBooksZz(_BookSearch books, List<String> queryTokens) {
+     var bookQueryTokenCount = 1;
+     List<ReferenceBookHit> bookHits = const <ReferenceBookHit>[];
+ 
