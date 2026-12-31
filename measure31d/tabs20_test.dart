@@ -19,6 +19,7 @@ import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/tabs/models/tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/tabs/models/tool_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/workspaces/bloc/workspace_bloc.dart';
 import 'package:otzaria/workspaces/bloc/workspace_event.dart';
@@ -350,6 +351,34 @@ void main() => runActionProbe([
         'in B again',
       );
       await c.settle();
+    },
+  ),
+  // The side pane (TOC) of the text tab is open: switching away and back.
+  ProbeAction(
+    'switch text with side pane to pdf',
+    setup: (c) async {
+      await _ensure20(c);
+      final tab = c.tabs.state.tabs[_indexOfSlot(c, 0)] as TextBookTab;
+      final s = tab.bloc.state;
+      if (s is TextBookLoaded && !s.showLeftPane) {
+        tab.bloc.add(const ToggleLeftPane(true));
+        await c.waitFor(
+          () => (tab.bloc.state as TextBookLoaded).showLeftPane,
+          'side pane open',
+        );
+        await c.settle();
+        await Future<void>.delayed(const Duration(seconds: 1));
+      }
+      _target = _indexOfSlot(c, 14);
+    },
+    act: (c) async {
+      _watchBlocs(c);
+      c.tabs.add(SetCurrentTab(_target));
+    },
+    expect: (c) => c.tabs.state.currentTabIndex == _target ? _app : _never,
+    reset: (c) async {
+      await Future<void>.delayed(const Duration(milliseconds: 1500));
+      _reportBlocs('switch text with side pane to pdf');
     },
   ),
 ]);
