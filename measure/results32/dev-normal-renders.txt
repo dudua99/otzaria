@@ -1,0 +1,45 @@
+== /root/ap/dev-normal.work/run-1/app.log
+p300 open                      5r 56ms wasted 0r/0ms | 4r 101ms wasted 0r/0ms | 4r 75ms wasted 0r/0ms
+p300 scroll 40 steps           10r 246ms wasted 3r/78ms | 11r 279ms wasted 4r/95ms | 9r 251ms wasted 1r/54ms
+p300 zoom in                   2r 77ms wasted 0r/0ms | 2r 81ms wasted 0r/0ms | 2r 77ms wasted 0r/0ms
+p300 thumbnails open           4r 63ms wasted 0r/0ms | 4r 40ms wasted 0r/0ms | 4r 30ms wasted 0r/0ms
+p300 thumbnails scroll 40 steps 44r 389ms wasted 0r/0ms | 42r 429ms wasted 0r/0ms | 42r 373ms wasted 0r/0ms
+p300 search inside             0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p300 close                     0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 open                     4r 76ms wasted 0r/0ms | 4r 114ms wasted 0r/0ms | 4r 74ms wasted 0r/0ms
+p1000 scroll 40 steps          8r 240ms wasted 1r/42ms | 12r 347ms wasted 5r/128ms | 7r 192ms wasted 0r/0ms
+p1000 zoom in                  2r 54ms wasted 0r/0ms | 2r 46ms wasted 0r/0ms | 2r 81ms wasted 0r/0ms
+p1000 thumbnails open          9r 91ms wasted 0r/0ms | 4r 47ms wasted 0r/0ms | 4r 40ms wasted 0r/0ms
+p1000 thumbnails scroll 40 steps 41r 467ms wasted 0r/0ms | 43r 404ms wasted 0r/0ms | 45r 462ms wasted 0r/0ms
+p1000 search inside            0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 close                    0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+== /root/ap/dev-normal.work/run-2/app.log
+p300 open                      4r 96ms wasted 0r/0ms | 4r 97ms wasted 0r/0ms | 4r 80ms wasted 0r/0ms
+p300 scroll 40 steps           9r 265ms wasted 2r/55ms | 7r 205ms wasted 0r/0ms | 8r 212ms wasted 1r/29ms
+p300 zoom in                   2r 55ms wasted 0r/0ms | 2r 68ms wasted 0r/0ms | 2r 63ms wasted 0r/0ms
+p300 thumbnails open           4r 54ms wasted 0r/0ms | 4r 42ms wasted 0r/0ms | 4r 38ms wasted 0r/0ms
+p300 thumbnails scroll 40 steps 43r 397ms wasted 0r/0ms | 45r 439ms wasted 0r/0ms | 40r 367ms wasted 0r/0ms
+p300 search inside             0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p300 close                     0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 open                     4r 97ms wasted 0r/0ms | 4r 85ms wasted 0r/0ms | 4r 83ms wasted 0r/0ms
+p1000 scroll 40 steps          9r 240ms wasted 2r/45ms | 7r 185ms wasted 0r/0ms | 9r 310ms wasted 1r/118ms
+p1000 zoom in                  2r 86ms wasted 0r/0ms | 2r 92ms wasted 0r/0ms | 2r 68ms wasted 0r/0ms
+p1000 thumbnails open          9r 75ms wasted 0r/0ms | 4r 40ms wasted 0r/0ms | 4r 42ms wasted 0r/0ms
+p1000 thumbnails scroll 40 steps 39r 464ms wasted 0r/0ms | 42r 441ms wasted 0r/0ms | 45r 451ms wasted 0r/0ms
+p1000 search inside            0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 close                    0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+== /root/ap/dev-normal.work/run-3/app.log
+p300 open                      4r 82ms wasted 0r/9ms | 4r 94ms wasted 0r/0ms | 4r 93ms wasted 0r/0ms
+p300 scroll 40 steps           7r 187ms wasted 0r/0ms | 8r 235ms wasted 1r/32ms | 9r 240ms wasted 2r/74ms
+p300 zoom in                   2r 62ms wasted 0r/0ms | 2r 81ms wasted 0r/0ms | 2r 98ms wasted 0r/0ms
+p300 thumbnails open           4r 43ms wasted 0r/0ms | 4r 43ms wasted 0r/0ms | 4r 44ms wasted 0r/0ms
+p300 thumbnails scroll 40 steps 43r 523ms wasted 0r/17ms | 44r 486ms wasted 0r/0ms | 43r 326ms wasted 0r/0ms
+p300 search inside             0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p300 close                     0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 open                     5r 128ms wasted 0r/28ms | 4r 99ms wasted 0r/0ms | 4r 79ms wasted 0r/0ms
+p1000 scroll 40 steps          10r 315ms wasted 2r/131ms | 11r 305ms wasted 4r/95ms | 8r 228ms wasted 1r/34ms
+p1000 zoom in                  2r 54ms wasted 0r/0ms | 2r 60ms wasted 0r/0ms | 2r 61ms wasted 0r/0ms
+p1000 thumbnails open          9r 104ms wasted 0r/19ms | 4r 42ms wasted 0r/0ms | 4r 42ms wasted 0r/0ms
+p1000 thumbnails scroll 40 steps 39r 459ms wasted 0r/0ms | 42r 400ms wasted 0r/0ms | 43r 514ms wasted 0r/0ms
+p1000 search inside            0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 close                    0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
