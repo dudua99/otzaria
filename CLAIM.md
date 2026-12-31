@@ -11,3 +11,4 @@ done so far:
 - not changed (decision): hidden text tab list rebuild from cacheExtent TickerMode dependency (37e6429fa, memory) 
 next: after-build normal 3 runs (running, /root/logs/fix-normal.log), dev --only 'switch text with side pane to pdf', weak --only switch actions dev+fix, related tests, merge-tree, prbody
 heartbeat: 2026-12-31T15:27:39Z
+heartbeat: 2026-12-31T15:36:55Z (loop)
