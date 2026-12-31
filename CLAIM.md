@@ -24,3 +24,4 @@ done so far (2):
 next: finish base compare, WPE SDK setup per notes/linuxshots/SHOTS.md, Xvfb smoke (/root/m/it/split34_smoke_test.dart), prbody/split34-qa
 heartbeat: 2026-12-31T23:23:06Z (loop)
 heartbeat: 2026-12-31T23:38:09Z (loop)
+done: prbody/split34-qa 0ff77ffbe37acb0180ecf6ea85d1490afafd3029 (2026-12-31T23:38:41Z)
