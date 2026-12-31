@@ -344,3 +344,10 @@ Evidence in prbody/find8644-fix. The generator gives books that are not from Sef
 
 ## speed35
 Twenty books of different size (v44 or v45), three ways: from the library, from find-ref, from a search result; first and second opening. Time to the first line, reads of the database, builds, time of the UI isolate, one core. What runs before the first line and is not needed for it? speed36: the same for the side commentary while scrolling 200 lines: how many reads and builds for a line that was already shown.
+
+## hover8606
+wip/hover-8605-on8606 = #8620 moved from dev to the head of #8606 (8d19794b0a), diff unchanged. Check, base = 8d19794b0a:
+1. test/tzurat_hadaf, test/text_book/view/commentary_pane* and every test that imports talmud_daf_strategy.dart / daf_highlights.dart: branch against base, -j 1. flutter analyze of the whole project.
+2. Meaning, not only text: with the shared pane (CommentaryPaneController, ReaderCommentaryPane) does the hover preview still open and close right? Pane opened by a click on the note while the preview is up; pane closed; changing daf; the preview over the pane; dispose of the view. In the refactor, is there now a shared place where the hover belongs, so that our code can be shorter? Say it, with file and line.
+3. One real run (Xvfb, library v45, Bereshit) with two pictures: preview open with the pane closed, and with the pane open. qa-shots/8605-on8606.
+A fault: fix it on the branch in one commit of its own and say so. Write BODY.md only for what changed against the body of #8620.
