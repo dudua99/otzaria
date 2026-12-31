@@ -1,0 +1,85 @@
+﻿depth	role	name	state	value	description	defaultAction	help	location
+0	pane							48,41,953x671
+1	grouping		focusable,selectable					48,41,953x671
+2	grouping	מדידה בינונית	focusable,selectable					48,41,953x56
+3	push button	Show navigation	focusable,selectable					953,49,40x40
+3	push button	הדף/פרק הקודם	focusable,selectable					766,49,40x40
+3	push button	הקטע הקודם	focusable,selectable					722,49,40x40
+3	push button	הקטע הבא	focusable,selectable					330,49,40x40
+3	push button	הדף/פרק הבא	focusable,selectable					286,49,40x40
+3	push button	Choose View	focusable,selectable					234,49,40x40
+3	push button	חיפוש (CTRL + F)	focusable,selectable					190,49,40x40
+3	push button	הגדל את גודל הטקסט (CTRL + =‎)	focusable,selectable					146,49,40x40
+3	push button	הקטן את גודל הטקסט (CTRL + -‎)	focusable,selectable					102,49,40x40
+3	push button	More Actions	focusable,selectable					58,49,40x40
+2	grouping		focusable,selectable					48,97,953x615
+3	check box		focusable,selectable					48,97,953x610
+4	check box		focusable,selectable					48,97,941x610
+5	grouping		focusable,selectable					48,97,941x610
+6	editable text	שורה 15: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-818,897x5
+6	text	שורה 16: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-814,897x38
+6	text	שורה 17: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-777,897x38
+6	text	שורה 18: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-740,897x38
+6	check box	שורה 19: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-703,897x38
+6	check box	שורה 20: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	checked,focusable,selectable					76,-666,897x38
+6	check box	שורה 21: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-629,897x38
+6	check box	שורה 22: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-592,897x38
+6	check box	שורה 23: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-555,897x38
+6	check box	שורה 24: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	checked,focusable,selectable,readonly					76,-518,897x38
+6	editable text	שורה 25: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-481,897x38
+6	check box	שורה 26: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-444,897x38
+6	check box	שורה 27: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-407,897x38
+6	editable text	שורה 28: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-370,897x38
+6	check box	שורה 29: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-333,897x38
+6	check box	שורה 30: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-296,897x38
+6	check box	שורה 31: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-259,897x38
+6	check box	פרק מדידה 1	focusable,selectable					76,-222,897x89
+6	check box	שורה 33: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-134,897x38
+6	check box	שורה 34: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-97,897x38
+6	check box	שורה 35: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-60,897x38
+6	check box	שורה 36: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,-23,897x38
+6	check box	שורה 37: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,14,897x38
+6	check box	שורה 38: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,51,897x38
+6	text	שורה 39: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,97,897x29
+6	text	שורה 40: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,125,897x38
+6	editable text	שורה 41: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,162,897x38
+6	check box	שורה 42: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,199,897x38
+6	editable text	שורה 43: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,236,897x38
+6	check box	שורה 44: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,273,897x38
+6	check box	שורה 45: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,310,897x38
+6	editable text	שורה 46: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,347,897x38
+6	editable text	שורה 47: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,384,897x38
+6	check box	שורה 48: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,421,897x38
+6	editable text	שורה 49: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,458,897x38
+6	check box	שורה 50: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,495,897x38
+6	check box	שורה 51: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,532,897x38
+6	check box	שורה 52: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,569,897x38
+6	check box	שורה 53: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,606,897x38
+6	check box	שורה 54: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,643,897x38
+6	editable text	שורה 55: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,680,897x27
+6	editable text	שורה 56: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,717,897x38
+6	check box	שורה 57: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,754,897x38
+6	check box	שורה 58: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,791,897x38
+6	check box	שורה 59: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,828,897x38
+6	editable text	שורה 60: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,865,897x38
+6	check box	שורה 61: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,902,897x38
+6	editable text	שורה 62: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,939,897x38
+6	check box	שורה 63: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	checked,focusable,selectable,readonly					76,976,897x38
+6	check box	פרק מדידה 2	focusable,selectable					76,1013,897x89
+6	check box	שורה 65: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1101,897x38
+6	editable text	שורה 66: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1138,897x38
+6	text	שורה 67: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1175,897x38
+6	text	שורה 68: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1212,897x38
+6	text	שורה 69: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1249,897x38
+6	text	שורה 70: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1286,897x38
+6	text	שורה 71: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1323,897x38
+6	text	שורה 72: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1360,897x38
+6	text	שורה 73: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1397,897x38
+6	editable text	שורה 74: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1434,897x38
+6	editable text	שורה 75: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1471,897x38
+6	text	שורה 76: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1508,897x38
+6	check box	שורה 77: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1545,897x38
+6	text	שורה 78: בדיקה ירוקה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1582,897x38
+6	editable text	שורה 79: בדיקה כחולה של טקסט קבוע, גלילה וחיפוש עם מספרים 0123456789 ואותיות ABC.	focusable,selectable					76,1619,897x3
+3	push button	Show commentaries	focusable,selectable					48,158,20x80
+# nodes=83
