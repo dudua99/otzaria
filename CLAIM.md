@@ -18,3 +18,7 @@ progress (00-D 2026-12-31T17:37:37Z):
 - container measurements of 00-B were lost (only in /root/ap); redoing dev + fix normal 3 runs with measure31d/tabs20_test.dart
 next: build devm/fixm profile, run normal 3 runs each, weak --only switch actions, related tests, merge-tree, prbody
 heartbeat: 2026-12-31T18:04:46Z (loop 00-D)
+progress (00-D 2026-12-31T18:15:04Z):
+- envs: devm = upstream/dev 7c7efc06c + probe overlay (perf/action-probe-btn + measure31 quiet patch + measure31d runner/scenario); fixm = same overlay on wip/fix-speed31d-branch2 (rebased branch)
+- dev normal run 1 done (summary pushed to wip/fix-speed31d measure31d/data/), runs 2-3 running
+next: fix normal 3 runs, weak --only switch actions, related tests (113 files list in measure31d/data/related.txt), prbody
