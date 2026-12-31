@@ -207,18 +207,32 @@ void main() {
     expect(await check(files), PluginTrustMark.verified);
   });
 
-  test('קישור סימבולי בתיקיית ההתקנה → אין סימון', () async {
-    final outside = await Directory.systemTemp.createTemp('prover_outside_');
-    addTearDown(() => outside.delete(recursive: true));
-    final target = File(p.join(outside.path, 'app.js'))
-      ..writeAsStringSync('run()');
-    await Directory(p.join(root.path, 'js')).create();
-    await Link(p.join(root.path, 'js', 'app.js')).create(target.path);
-    expect(
-      await check({'manifest.json': files['manifest.json']!}),
-      PluginTrustMark.none,
-    );
-  }, skip: Platform.isWindows ? 'יצירת קישור דורשת הרשאה' : false);
+  group('קישור סימבולי בתיקיית ההתקנה → אין סימון', () {
+    // במקום קובץ: הקישור אינו נקרא כקובץ זהה. ליד הקבצים: אינו מדולג.
+    for (final (name, link, installed) in [
+      (
+        'במקום קובץ של הארכיון',
+        'app.js',
+        {
+          'manifest.json': files['manifest.json']!,
+        },
+      ),
+      ('ליד כל קובצי הארכיון', 'extra.js', files),
+    ]) {
+      test(name, () async {
+        final outside = await Directory.systemTemp.createTemp(
+          'prover_outside_',
+        );
+        addTearDown(() => outside.delete(recursive: true));
+        final target = File(p.join(outside.path, 'app.js'))
+          ..writeAsStringSync('run()');
+        await Directory(p.join(root.path, 'js')).create();
+        await Link(p.join(root.path, 'js', link)).create(target.path);
+        expect(await check(installed), PluginTrustMark.none);
+        expect(downloads, hasLength(1));
+      }, skip: Platform.isWindows ? 'יצירת קישור דורשת הרשאה' : false);
+    }
+  });
 
   test('מעבר למצב מנותק עוצר את שאר ההורדות', () async {
     final roots = {
