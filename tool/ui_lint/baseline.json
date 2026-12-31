@@ -109,8 +109,8 @@
         {"scope":"_SearchDialogState._buildDefaultsMenu","fp":"a5034eeb","n":1},
         {"scope":"_SearchDialogState._buildHistoryButton","fp":"a5034eeb","n":1}
       ],
-      "lib/widgets/text/rtl_text_field.dart": [
-        {"scope":"_RtlTextFieldState._showContextMenu","fp":"d8481033","n":1}
+      "lib/widgets/text/rtl_text_field_context_menu.dart": [
+        {"scope":"_RtlTextFieldContextMenu._showContextMenu","fp":"d8481033","n":1}
       ]
     },
     "UIL-016": {
@@ -476,8 +476,8 @@
       "lib/widgets/navigation/sidebar_nav_item.dart": [
         {"scope":"SidebarNavItem.build","fp":"a9c1e30c","n":1}
       ],
-      "lib/widgets/text/rtl_text_field.dart": [
-        {"scope":"_RtlTextFieldState._buildMenuItem","fp":"a9c1e30c","n":1}
+      "lib/widgets/text/rtl_text_field_context_menu.dart": [
+        {"scope":"_RtlTextFieldContextMenu._buildMenuItem","fp":"a9c1e30c","n":1}
       ]
     },
     "UIL-020": {
