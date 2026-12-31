@@ -18,3 +18,4 @@ done so far: analyze/format clean on 4 files; ui_lint 0 new; merge-tree vs 73 op
 running: related tests branch (log /root/m/rel-branch.txt), ~1200 tests done
 next: dev run of the same 149 files (git checkout upstream/dev -- the 4 changed files), compare, push prbody/speed37-fix
 heartbeat: 2026-12-31T21:56:28Z (dev related run in progress)
+done: prbody/speed37-fix 6b387ea480 (branch perf/pdf-3112 @ fff1fd503)
