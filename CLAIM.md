@@ -12,3 +12,4 @@ done so far:
 next: after-build normal 3 runs (running, /root/logs/fix-normal.log), dev --only 'switch text with side pane to pdf', weak --only switch actions dev+fix, related tests, merge-tree, prbody
 heartbeat: 2026-12-31T15:27:39Z
 heartbeat: 2026-12-31T15:36:55Z (loop)
+takeover: 2026-12-31T17:36:18Z from ecd03e6 (worker 00-D)
