@@ -11,3 +11,5 @@ next: find how 'פרשת' is handled in lib/find_ref
 update 2026-12-31T13:43:00Z: test a35c1cc6e on wip; index fix (implied 'פרשת' for root entries of key=Parasha structures, flat index + per-book cache) makes 'פרשת בשלח שני','פרשת בראשית' work but 'פרשת בשלח' still goes the multi-word path without global alt toc. next: _multiWordResults gating
 
 update 2026-12-31T13:47:04Z: + rows carry 'parasha' flag to main-side rechecks; + global alt toc not blocked when only 'פרשת' detected books. 'פרשת בשלח' -> שמות בשלח first. next: full 54-parasha measurement, regression suites
+
+update 2026-12-31T13:53:26Z: wip/fix-find8617 @ 5ddd59d91: bound key '\0פרשת X' (index + per-book + main rechecks) + query rewrite; 270-query measurement: 0 wrong new rows, top1 = Torah book, no lost rows below cap, same speed, same index build time. next: final branch fix/find-ref-parasha-8617 (2 commits), related tests branch vs base, analyze/format/ui_lint, merge-tree, prbody
