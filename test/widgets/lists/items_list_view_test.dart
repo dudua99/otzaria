@@ -48,6 +48,7 @@ void main() {
       onItemTap: onItemTap ?? (_, _, _) {},
       onReorder: onReorder,
       groupKeyBuilder: groupKeyBuilder,
+      groupTitleBuilder: groupKeyBuilder,
       hintText: 'חיפוש...',
       emptyText: 'ריק',
       notFoundText: 'לא נמצא',
