@@ -1,0 +1,137 @@
+diff --git a/lib/data/data_providers/library_provider_manager.dart b/lib/data/data_providers/library_provider_manager.dart
+index a5b40a39a..32d29bf7f 100644
+--- a/lib/data/data_providers/library_provider_manager.dart
++++ b/lib/data/data_providers/library_provider_manager.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/perf_counters_local.dart';
+ import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
+ import 'package:otzaria/data/data_providers/book_composite_key.dart';
+ import 'package:otzaria/data/data_providers/database_library_provider.dart';
+@@ -547,6 +548,7 @@ class LibraryProviderManager {
+     bool Function(T) isError,
+     T missing,
+   ) async {
++    perfCount('db.linkContent');
+     if (!_isInitialized) await initialize();
+ 
+     // הודעת הספק מסבירה את הכשל (למשל מסד פגום); "לא נמצא" רק כשאין כזו.
+diff --git a/lib/data/repository/text_book_repository.dart b/lib/data/repository/text_book_repository.dart
+index 6b05c7a75..882535c52 100644
+--- a/lib/data/repository/text_book_repository.dart
++++ b/lib/data/repository/text_book_repository.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/perf_counters_local.dart';
+ import 'package:flutter/foundation.dart' show visibleForTesting;
+ import 'package:otzaria/data/cache/books_cache.dart';
+ import 'package:otzaria/attached_libraries/repository/attached_library_registry.dart';
+@@ -250,6 +251,7 @@ class TextBookRepository {
+     required int endIndex,
+     Iterable<String>? targetBookTitles,
+   }) async {
++    perfCount('db.linksInRange'); perfCount('db.linksInRange.lines', endIndex - startIndex + 1);
+     final normalizedStart = startIndex < 0 ? 0 : startIndex;
+     final normalizedEnd = endIndex < normalizedStart
+         ? normalizedStart
+diff --git a/lib/models/links.dart b/lib/models/links.dart
+index 7a5cded3b..efb53d26c 100644
+--- a/lib/models/links.dart
++++ b/lib/models/links.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/perf_counters_local.dart';
+ /* represents links between two books in the library*/
+ 
+ import 'dart:collection';
+@@ -238,6 +239,8 @@ class Link {
+       _contentCache[key] = cached;
+       return cached;
+     }
++    perfCount('content.miss');
++    if (!_perfSeen.add('c$key')) perfCount('content.missSeen');
+ 
+     final future = contentLines.then(
+       (lines) => lines.map((line) => line.content).join('<br>'),
+@@ -271,6 +274,8 @@ class Link {
+       return cached;
+     }
+     final future = LibraryProviderManager.instance.getLinkContentLines(this);
++    perfCount('lines.miss');
++    if (!_perfSeen.add(key)) perfCount('lines.missSeen');
+     _lineContentCache[key] = future;
+     void evict() {
+       if (identical(_lineContentCache[key], future)) {
+@@ -293,6 +298,7 @@ class Link {
+   }
+ 
+   static final _lineContentCache = <String, Future<List<LinkContentLine>>>{};
++  static final _perfSeen = <String>{};
+   static final Map<String, List<LinkContentLine>> _loadedLines = {};
+ 
+   /// תוכן היעדים אינו תקף אחרי החלפה או רענון של מסד.
+diff --git a/lib/services/target_line_links_service.dart b/lib/services/target_line_links_service.dart
+index bd78a3e9c..9258ed425 100644
+--- a/lib/services/target_line_links_service.dart
++++ b/lib/services/target_line_links_service.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/perf_counters_local.dart';
+ import 'dart:async';
+ import 'dart:collection';
+ 
+@@ -156,6 +157,8 @@ class TargetLineLinksService {
+     if (!_hasLoadableTarget(link)) return;
+     final key = _cacheKey(link);
+     if (_cache.containsKey(key)) return;
++    perfCount('tll.miss');
++    if (!_perfSeen.add(key)) perfCount('tll.missSeen');
+     if (!_makeRoomForNewEntry()) return;
+     // ריחוף או לחיצה ימנית חדשים = ניסיון חוזר מפורש אחרי כשל.
+     _failed.remove(key);
+@@ -173,8 +176,11 @@ class TargetLineLinksService {
+ 
+   /// מפנה את הוותיק ביותר, ולעולם לא קטע שנמצא כרגע בטעינה — פינוי כזה היה
+   /// מבטל את אירוע הרענון שלו ומשאיר תת-תפריט פתוח תקוע ב"טוען…".
++  static final _perfSeen = <String>{};
++  int get perfCacheSize => _cache.length;
+   bool _makeRoomForNewEntry() {
+     if (_cache.length < _maxCacheEntries) return true;
++    perfCount('tll.evict');
+     for (final key in _cache.keys.toList()) {
+       if (_cache[key] != null) {
+         _cache.remove(key);
+diff --git a/lib/text_book/bloc/text_book_bloc.dart b/lib/text_book/bloc/text_book_bloc.dart
+index 76a3182ba..fdb038e67 100644
+--- a/lib/text_book/bloc/text_book_bloc.dart
++++ b/lib/text_book/bloc/text_book_bloc.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/perf_counters_local.dart';
+ import 'package:otzaria/text_book/repository/book_notes_repository.dart';
+ import 'package:otzaria/text_book/models/book_notes.dart';
+ import 'package:otzaria/text_book/view/page_shape/utils/page_shape_default_commentators.dart';
+@@ -3229,6 +3230,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+     required int endLine,
+   }) async {
+     final coreStart = max(0, firstVisible);
++    perfCount('db.contentWindow');
+     final core = await repository.getBookContentRange(
+       book,
+       startLine: coreStart,
+diff --git a/lib/text_book/view/commentary_list_base.dart b/lib/text_book/view/commentary_list_base.dart
+index af63480df..e80227804 100644
+--- a/lib/text_book/view/commentary_list_base.dart
++++ b/lib/text_book/view/commentary_list_base.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/perf_counters_local.dart';
+ import 'package:otzaria/book_common/view/commentators_tab_top_bar.dart';
+ import 'package:otzaria/text_book/view/reader_print_actions.dart';
+ import 'package:otzaria/widgets/navigation/search_result_navigator.dart';
+diff --git a/lib/text_book/view/commentary_list_items.dart b/lib/text_book/view/commentary_list_items.dart
+index 1344b303f..69923d949 100644
+--- a/lib/text_book/view/commentary_list_items.dart
++++ b/lib/text_book/view/commentary_list_items.dart
+@@ -243,6 +243,7 @@ class _CommentaryLinkItemState extends State<_CommentaryLinkItem> {
+ 
+   @override
+   Widget build(BuildContext context) {
++    perfCount('build.commentaryItem');
+     final link = widget.link;
+     final density = AppDensity.of(context);
+     final Widget itemContent = ValueListenableBuilder<String?>(
