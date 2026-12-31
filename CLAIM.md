@@ -21,3 +21,4 @@ next: suites b1/base running, then b2/b3 auto-start (/tmp/w/run.sh); write prbod
 progress 2026-12-31T09:17:17Z: QA tests pushed: branch1 308f3602c, branch2 fa640af6e (fail on dev, pass on branch). suites still running.
 heartbeat: 2026-12-31T09:19:15Z (loop)
 heartbeat: 2026-12-31T09:34:18Z (loop)
+done: prbody/a11y31-qa 2caac9c (READY; branch1 308f3602c, branch2 fa640af6e, branch3 37de6f392; REAL SHOTS NEEDED for branch 3) 2026-12-31T09:44:57Z
