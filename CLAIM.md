@@ -13,3 +13,9 @@ next: confirm count test fails on dev (worktree ../base), measure after, history
 
 takeover: 2026-12-31T16:59:19Z from af40d81e000998c85818ea8de3a504c4b9e33eff by worker 00-G
 next: continue from "next" above
+
+progress 2026-12-31T17:06:33Z (00-G):
+wip: wip/fix-speed32b c814340ee
+done so far:
+- count test fails on dev 7c7efc06c (Actual 3000, expected 0)
+next: branch passes count test; history/bookmarks/workspaces/backup tests branch vs base; measure after with personal_scale harness (rebuild if not in wip)
