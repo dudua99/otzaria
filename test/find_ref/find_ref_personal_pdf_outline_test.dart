@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/mockito.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/find_ref/repository/find_ref_db_isolate.dart';
 import 'package:otzaria/find_ref/repository/find_ref_repository.dart';
 import 'package:otzaria/utils/text/find_ref_text_matching.dart';
 
@@ -26,25 +29,31 @@ void main() {
 
   late List<String> outlineRequests;
 
-  FindRefRepository buildRepo({String fileType = 'pdf'}) => FindRefRepository(
+  FindRefRepository buildRepo({
+    String fileType = 'pdf',
+    int copies = 1,
+    Future<void> Function()? beforeOutline,
+  }) => FindRefRepository(
     dataRepository: _MockDataRepository(),
     isReferenceBooksCacheLoaded: () => true,
     warmUpReferenceBooksCache: () async {},
     searchReferenceBooks: (_, {limit = 50}) => const [],
     getTocEntriesForReference: (_, _, {queryTokens}) async => const [],
     getAllUserBooks: () async => [
-      (
-        id: pdfBook.id,
-        title: pdfBook.title,
-        filePath: pdfBook.filePath,
-        fileType: fileType,
-        orderIndex: pdfBook.orderIndex,
-        folderTitles: pdfBook.folderTitles,
-      ),
+      for (var i = 0; i < copies; i++)
+        (
+          id: pdfBook.id + i,
+          title: pdfBook.title,
+          filePath: i == 0 ? pdfBook.filePath : 'c:/books/copy_$i.pdf',
+          fileType: fileType,
+          orderIndex: pdfBook.orderIndex + i,
+          folderTitles: pdfBook.folderTitles,
+        ),
     ],
     getUserBookTocEntries: (_, _, {queryTokens}) async => const [],
     getPdfOutlineEntries: (path) async {
       outlineRequests.add(path);
+      await beforeOutline?.call();
       return outline;
     },
   );
@@ -90,5 +99,37 @@ void main() {
       includePersonalBooks: true,
     );
     expect(outlineRequests, isEmpty);
+  });
+
+  test('הרבה PDF אישיים באותו שם: מספר הקבצים שנקראים חסום', () async {
+    await buildRepo(copies: 200).findRefs(
+      'משנה ברורה סימן קכח',
+      includePersonalBooks: true,
+    );
+    expect(
+      outlineRequests.length,
+      lessThanOrEqualTo(FindRefRepository.maxSecondaryTocLookups),
+    );
+  });
+
+  test('שאילתה שבוטלה אינה קוראת קבצים נוספים', () async {
+    final entered = Completer<void>();
+    final gate = Completer<void>();
+    final repo = buildRepo(
+      copies: 20,
+      beforeOutline: () {
+        if (!entered.isCompleted) entered.complete();
+        return gate.future;
+      },
+    );
+    final old = expectLater(
+      repo.findRefs('משנה ברורה סימן קכח', includePersonalBooks: true),
+      throwsA(isA<FindRefQueryCancelled>()),
+    );
+    await entered.future;
+    repo.cancelPendingSearch();
+    gate.complete();
+    await old;
+    expect(outlineRequests, hasLength(1));
   });
 }
