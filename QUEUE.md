@@ -84,6 +84,9 @@ DONE(31.12 READY 2eb3210c2, QA: code fine, new test flaky -> close7883f) close78
 # 31.12 12:40Z, owner: NO MORE CRASHES OR HANGS. Do not take a new crash / hang issue. Only what was already started is finished.
 # 31.12 13:40Z, maintainer (Y-PLONI on #8597): STOP the accessibility PRs. No new accessibility issue, branch, PR or push. Existing ones stay as they are until the owner decides.
 note8605s shots (31.12 TOP #8605: only the real screenshots are missing. Read notes/dec31.md section note8605s. Result prbody/note8605s-fix. No PR, no comments.)
+twin8554m shots (31.12 TOP, a reviewer asked on PR #8593: screenshots with MIXED tabs. Read notes/dec31.md section twin8554m. Result prbody/twin8554m-fix. No PR, no comments.)
+split31c refactor (31.12 owner: split long files, round 2, next files. Read notes/dec31.md section split31c. Branch refactor/split31-c. Result prbody/split31c-fix with TABLE.tsv. No PR.)
+speed31b perf (31.12 owner: speed, library screen + find-ref + opening a book. Read notes/dec31.md sections speed31 and speed31b. Branch perf/open-3112. Result prbody/speed31b-fix with TABLE.tsv. No PR.)
 daf8608 bug (31.12 TOP #8608: jump when turning the first page in book view, fixed page shape. Read notes/dec31.md section daf8608, then FIX.md. Result prbody/daf8608-fix. No PR, no comments.)
 WAIT-MAINT(31.12 suggestion, needs a product decision, see #5511) 8609 suggestion (book error reports for attached libraries)
 DONE(31.12 READY bb4abae50 + QA READY; code reviewed; PR waits only for real shots -> note8605s) note8605 bug (31.12 TOP #8605: hovering a personal note in the tzurat hadaf page shows nothing. Read notes/dec31.md section note8605, then FIX.md. Result prbody/note8605-fix. No PR, no comments.)

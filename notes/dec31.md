@@ -143,3 +143,12 @@ If the page shape still does not open: say exactly why in VERDICT.md, do not fak
 #8608 (0.9.99+99900, library 45, Windows 11): in the new fixed page shape (lib/tzurat_hadaf), after choosing the book view (two pages), turning the FIRST page jumps. Book: Shemot. Needs library v45 (see note8605s).
 First look at PR #8577 (open): does it already fix this, or change the same code (#8571, #8572)? If it fixes it: verdict "COVERED BY 8577" with the test that proves it, no branch. If it touches the same lines: build on it only as a test branch and say WAIT 8577.
 Otherwise reproduce in a widget test: single first page -> spread: dx, scale and vertical offset before / during / after the page turn, in both directions, with fit width / fit page / custom zoom. Find the cause (_applyFit / constrain), smallest fix, permanent test, real shots. Fixes #8608.
+
+## twin8554m (31.12 13:50Z)
+PR #8593 (issue #8554, narrow twin tab keeps the start of the book name). Nathaniel-260 asked for pictures of mixed books: some tabs twin (two books in one tab), some regular, in one strip. Take the PR head as is, no code change. Real app, Hebrew UI, dev next to the PR head, 8 / 12 / 16 tabs, about half twin and half regular, mixed order, long and short names; also one pinned tab. Push to qa-shots/8554-mixed-real, write in BODY.md only the image links with one Hebrew line for each. If the result looks uneven (twin and regular tabs of different width or cut differently), say so plainly in VERDICT.md.
+
+## split31c (31.12 13:50Z)
+Same rules as split31. Take the next longest hand-written files under lib/ that no open PR touches (gh pr list --json files) and that split31a / split31b did not take (read claim/ and prbody/ of both). At most two files. One commit per move, only moves, TABLE.tsv with proof that every declaration is still there.
+
+## speed31b (31.12 13:50Z)
+Same rules as speed31 (measure first, one cause = one commit, no gain = no commit). Scope: library screen (open, back, filter while typing), find-ref while typing, opening a book until the first text frame, closing a tab. Not touched by speed31. No startup changes without a measurement in the real app.
