@@ -696,3 +696,5 @@ T1 31.12: test/data_providers base aa70ad07f 630/0/2 = branch 630/0/2; coverage 
 CLAIM T1 31.12 10:55Z: full read of test/data_providers/user_books_database_holder_test.dart — auditing now.
 test/data_providers/user_books_database_holder_test.dart | kept | batch ta9-27 T1 31.12 full read (22: close/read/delete races with exact flags, cached vs fresh instance, WAL checkpoint, replaced-file reopen, resolveDbPath exact paths, init recovery)
 CLAIM T1 31.12 10:55Z: full read of test/data_providers/line_content_split_test.dart — auditing now.
+test/data_providers/line_content_split_test.dart | kept | batch ta9-27 T1 31.12 full read (13 per shape ×3 + 5 BLOB rejects: exact merged/version/partial ranges, headings/markers maps, LineDao/full-text parity, image line positions)
+CLAIM T1 31.12 10:56Z: full read of test/data_providers/book_text_reader_test.dart — auditing now.
