@@ -8,3 +8,5 @@ next: setup worktree, read QA.md, reproduce
 update: 2026-12-31T19:32:34Z
 done so far: fail-on-base confirmed (new test fails on dev 7c7efc06c, passes on branch); own scenarios cover/talmud/intro+daf pass on branch; full tzurat_hadaf suites running (branch+base)
 next: counts, merge-tree vs open PRs, prbody/nav8632-qa
+
+done: prbody/nav8632-qa 9def54d (2026-12-31T19:39:47Z) READY; test-cover-8577.diff not pushed to the branch (auto mode blocked the commit)
