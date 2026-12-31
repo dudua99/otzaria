@@ -33,3 +33,9 @@ done so far:
 - found: worker path returned JSON copies of the tab snapshots -> state lost object identity + live Book (category). Fixed: mutateInWorker<R> returns (next, sources); bloc puts the original snapshot objects back. Test fakes use test/helpers/inline_worker_mutation.dart mixin; 9 assertions in 2 history tests compare toJson (a real store keeps no identity). test/history 196/196 pass.
 - re-measured 3x6: total 239-337ms, maxUiGap 10-26ms (dev 111-215ms)
 next: full related run (137 files) branch vs base; then final branch + prbody
+
+progress 2026-12-31T17:53:52Z (00-G):
+done so far:
+- final branch perf/personal-3112 @ 1b1d44af2 (535b8ed29 count test, eb4d90bcf format of a dev file, 1b1d44af2 fix); tree == wip 8d39396b1 minus test/zz_local
+- format clean, flutter analyze whole project clean, ui_lint exit 0, merge-tree clean vs 3 open PRs sharing a file (8595 8156 8046)
+next: full related run alone on branch (/tmp/w/branch2.log, running), then prbody/speed32b-fix (BODY, VERDICT, TABLE.tsv)
