@@ -4,3 +4,7 @@ instructions: QA.md + notes/dec31.md sections dead31/dead32
 wip: wip/qa-dead32 (not yet)
 done so far: none
 next: setup flutter, check out refactor/dead-3112b, review each commit
+--- 2026-12-31T15:56:59Z
+wip: wip/qa-dead32 c943ce8a8
+done so far: diff reviewed (6 items behavior-identical); merge-tree: no new conflict vs 127 unmerged upstream PRs >=7900; found textual conflict with refactor/split31-e in shamor_zachor_data_provider.dart -> fixed by moving isOfficialSeforimBook before the class (commit on wip)
+next: flutter pub get, analyze, format, ui_lint, related tests branch vs dev
