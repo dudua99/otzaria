@@ -351,3 +351,11 @@ wip/hover-8605-on8606 = #8620 moved from dev to the head of #8606 (8d19794b0a), 
 2. Meaning, not only text: with the shared pane (CommentaryPaneController, ReaderCommentaryPane) does the hover preview still open and close right? Pane opened by a click on the note while the preview is up; pane closed; changing daf; the preview over the pane; dispose of the view. In the refactor, is there now a shared place where the hover belongs, so that our code can be shorter? Say it, with file and line.
 3. One real run (Xvfb, library v45, Bereshit) with two pictures: preview open with the pane closed, and with the pane open. qa-shots/8605-on8606.
 A fault: fix it on the branch in one commit of its own and say so. Write BODY.md only for what changed against the body of #8620.
+
+## words8632
+Y-PLONI decided (#8632, 31.12 20:46Z): "only the words have to be replaced: scrolling always scrolls one page, like a real book". So in an edition without daf pages the outer arrows are called "העמוד הקודם" / "העמוד הבא" (bar and menu). The daf step itself stays as in 6188a666d.
+1. Run test/text_book/view/text_book_toolbar_overflow_test.dart, test/tzurat_hadaf, test/text_book/view/text_book_screen_actions_test.dart, test/design_system/responsive/fixed_page_reader_responsive_test.dart and every test that imports DafReaderCommands: branch against dev, -j 1. The new test in the overflow file must fail when hasDafPages is ignored.
+2. flutter analyze whole project, format, ui_lint.
+3. Is the name right from the first frame the reader is ready, after switching the view, in a split tab with two books, and does a Talmud tractate (stems like ב-א) keep "הדף הבא"? Can the pager move to another book with other stems without a new attachNavigation?
+4. One real picture (Xvfb, library v45, Bereshit in the page view): the tooltip of the outer arrow before / after. qa-shots/8632-words.
+A fault: fix on the branch in the same spirit, small. BODY.md = the full new body of #8661.
