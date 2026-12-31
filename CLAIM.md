@@ -9,3 +9,8 @@ heartbeat: 2026-12-31T19:08:07Z
 done so far: diff of the 3 methods read line by line: pure moves, same order/messages; types ok (snapshots promoted List, start/end dynamic->Object?)
 running: flutter test -j2 test/utils/file test/plugins on branch (/home/user/qa) and dev 7c7efc06c (/home/user/base), logs /home/user/logs
 next: analyze/format/ui_lint, merge-tree vs open PRs, own edge tests, prbody/func32-qa
+heartbeat: 2026-12-31T19:16:41Z
+- analyze/format clean, ui_lint exit 0; merge-tree vs dev clean; 81 open PRs: 0 new conflicts; none of our round's branches touch the 3 files
+- own differential test (not committed, /home/user/own/func32_diff_test.dart): 24 packager+correction paths + 4000 cfb cases: output identical dev vs branch (cfb fuzz weak, rerun with directory-targeted mutations)
+running: test/utils/file + test/plugins -j2 on branch and dev (needed apt libgtk-3-dev for native assets)
+next: stronger cfb fuzz, counts, prbody/func32-qa
