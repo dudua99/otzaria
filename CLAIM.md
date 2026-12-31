@@ -21,3 +21,4 @@ skipped: find_ref_repository.dart (branch feat/find-ref-personal-pdf-outline-823
 next: maybe one more free file, then proofs (split_check.py, ref counts, flutter analyze, full suite branch vs dev, Xvfb app start), TABLE.tsv, prbody.
 
 progress 2026-12-31T13:08:16Z: running the full suite (long). branch = wip/fix-split31b3 head, dev = aa70ad07f in a worktree. Re-run: 'flutter test -j 4 --file-reporter json:<out>' on each side. Heartbeat loop active.
+heartbeat: 2026-12-31T13:23:19Z (loop)
