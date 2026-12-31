@@ -394,3 +394,6 @@ T2 31.12: link_target_report_dialog_test diff cfbd210aa→aa70ad07f (+240, #8079
 
 ## RUN T2 31.12 12:47Z — upstream/dev aa70ad07f (unchanged)
 T2 31.12 13:30Z: link_target_report_dialog_test still skipped (open PR #8570). Port/QA/audit in ta10: nothing. Details: claim/ta7 run line 31.12 12:47Z. No commits.
+
+## RUN T2 31.12 15:47Z — upstream/dev 7c7efc06c
+T2 31.12 16:05Z: link_target_report_dialog_test still skipped (open PR #8570). Port/QA/audit in ta10: nothing; ta10/ta10b/ta10c merge-tree with 7c7efc06c clean. Details: claim/ta7 run line 31.12 15:47Z. No commits.
