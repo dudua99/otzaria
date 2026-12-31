@@ -18,3 +18,4 @@ done so far:
 running: /tmp/w/run_related.sh (related tests branch then base, logs /tmp/w/*.log) — re-run: flutter test -j 1 on the list in this script
 next: WPE SDK + linux build for real shots (SHOTS.md), merge-tree vs open PRs
 heartbeat: 2026-12-31T12:53:34Z
+heartbeat: 2026-12-31T13:08:27Z (loop)
