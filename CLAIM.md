@@ -8,3 +8,4 @@ done so far:
 - candidate: ToolTabScreen context.watch<SettingsBloc> -> select(hiddenBuiltInToolIds, isOfflineMode); measurement tab 1248 -> 1 elements rebuilt per unrelated settings change
 next: calendar count probe, related tests, TABLE.tsv
 heartbeat: 2026-12-31T14:35:40Z
+done: prbody/speed31e-fix b291fc833 (2026-12-31T15:10:27Z); branch perf/tools-3112 @ 037965104
