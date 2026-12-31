@@ -10,3 +10,4 @@ heartbeat: 2026-12-31T17:46:02Z
 running: test/tabs test/navigation test/core/windowing branch vs base (/home/user/work/rel.sh)
 next: own edge tests (split + reorder/expand/remove other), counts, prbody/mem31-qa
 heartbeat: 2026-12-31T17:56:57Z (related suites running, ~2280 tests in)
+done: prbody/mem31-qa 28c86fe23 (2026-12-31T18:04:45Z) READY, no new commits
