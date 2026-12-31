@@ -9,3 +9,4 @@ done so far:
 next: run tests of merged fixes (8333 8401 8403 8412 8429) on dev, write lists, push prbody/verify32b-fix (no branch: 8626 data needs a human reviewer in decisions.csv)
 issues: 8333 8351 8352 8353 8355 8366 8367 8370 8371 8377 8380 8401 8403 8412 8414 8429 8544 8558 8560 8575 8608 8626
 - dev 7c7efc06c reruns: 8353 matrix (wip/fix-8353) same: 0 handles after doubletap+drag / pen drag; 8371 roundtrip (wip/fix-8371) same: merge import 0 settings; 8351 FACTCHECK (prbody/8351-fix) same: pinch over commentary -> UpdateFontSize of main text; 8544 probes (wip/fix-width8544) 16/16, no jump; 8626 probe: findAcronymMatches('דס"ס') = only 'דספק ספיקא'
+done: prbody/verify32b-fix 7e5c2e8 (2026-12-31T15:29:49Z)
