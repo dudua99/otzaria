@@ -19,3 +19,6 @@ takeover: 2026-12-31T17:32:19Z from 7596b33 by worker 00-B (no heartbeat since 1
 next: fetch wip/fix-speeddaf31 + perf/daf-3112, set up v45 + probe, continue from 'next' above
 progress 2026-12-31T17:33:14Z: v45 fetch running (/root/fetch45.sh), probe overlay (action-probe f1509e686 + quiet.patch + measure_counters.patch + daf_test) applied in /root/app (branch 97e9b0d10) and /root/appdev (aa70ad07f); profile builds running. Machine differs (2.3GHz) -> dev re-measured here.
 next: tests test/tzurat_hadaf branch vs base; then runs: --only 'open בראשית fixed page,turn 20 pages' normal+weak x3 dev and branch (--no-build)
+progress 2026-12-31T17:41:41Z: tests test/tzurat_hadaf + plugin_bridge_reader_fixed_page: branch 707/8 skip/0 fail, base aa70ad07f 706/8/0. count test fails on base (82 vs 6). format clean; merge-tree clean vs dev 7c7efc06c and no open PR touches the 2 files. v45 ready. both profile builds done.
+running: /root/measure_daf.sh (dev+fix, normal+weak, 3 runs, --only open+turn20) -> /root/mres
+next: compare_action_probe.py, flutter analyze, push results to wip, prbody/speeddaf31-fix
