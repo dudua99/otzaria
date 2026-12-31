@@ -6,3 +6,7 @@ done so far: -
 next: read section, reproduce the two limits with a failing test
 heartbeat: 2026-12-31T22:38:00Z worktree /root/g branch feat/workspaces-drag-autoscroll-8467 = 6584a7626 + cherry-pick ed2439b21 (f3cf77dbe). Writing failing tests: items_list_view_test (autoscroll near edge, wheel while dragging, both directions) + workspaces_view_test (new Workspace instance mid-drag keeps mark; self drop sends nothing).
 plan: ReorderAutoScroll in _ItemsListViewState (EdgeDraggingAutoScroller on Scrollable.maybeOf(handle context), lives in list state so it survives the source row being disposed), wrapper Drag in _HeldDraggable recognizer re-sends a zero-delta update on every scroll so DragTarget re-hit-tests; compare rows by new itemKeyBuilder (workspaces: id).
+update: 2026-12-31T22:51:21Z
+wip: wip/fix-grip8467f 0d5a79818 (= feat/workspaces-drag-autoscroll-8467)
+done so far: 4 commits over f3cf77dbe (QA tests of strict-8594): test+fix autoscroll (own frame-callback jumpTo scroller, because EdgeDraggingAutoScroller animateTo makes the Scrollable ignore hits => line vanishes), retarget after scroll (also wheel); test+fix compare by id (itemKeyBuilder). Targeted tests 30/30 pass.
+next: verify each test fails without its fix (on 6584a7626 they fail: done for both), related tests branch vs 6584a7626 -j 1, workspaces 60 floating/docked check, shots (Xvfb) qa-shots/8467-autoscroll, BODY/VERDICT
