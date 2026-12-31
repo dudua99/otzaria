@@ -132,11 +132,13 @@ void main() {
     test('הפעלה מחדש פותחת תקופה חדשה ושומרת את השימוש האחרון', () {
       h.sync();
       h.tracker.recordUse('ext');
+      final usedOn = DateTime(h.now.year, h.now.month, h.now.day);
       h.useAppFor(40);
       expect(h.unused, ['ext']);
       h.tracker.restart('ext');
       expect(h.unused, isEmpty);
-      expect(h.tracker.lastUsedOf('ext'), isNotNull);
+      expect(h.tracker.lastUsedOf('ext'), usedOn);
+      expect(h.idleDaysOf('ext'), 0);
     });
 
     test('הרחבה שחסומה במצב מנותק אינה נספרת בו', () {
