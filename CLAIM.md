@@ -9,3 +9,4 @@ done so far:
 - twin scan: 89 files with temp data root + testWidgets, instrumented drain: only this test leaves a stuck drain
 - Windows probe run 52941537502 (30 copies -j 4): before 120/120 pass (no repro in 30), after 120/120 pass
 next: running test/navigation -j 1 branch vs base (cd ../base and repo; flutter test -j 1 test/navigation/), then prbody
+done: prbody/flaky31-fix 3d918f9d6 (branch test/flaky-3112 @ 15f5714f5) 2026-12-31T10:02:13Z
