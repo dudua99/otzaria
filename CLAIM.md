@@ -11,3 +11,5 @@ done so far:
 - env: flutter 3.50.1, apt deps, WPE SDK + lunar libs + libjpeg62, library v44 in ~/.local/share/otzaria (sha ok)
 next: real-app shots (harness from prbody/grip8467b-fix REPORT.md), 22 related test files branch vs 18e7b412a, analyze/format/ui_lint, merge-tree, prbody
 finding: ScrollablePositionedListScrollbar puts the rail at the START side by design (dev), outside the list, so on a long list the dots sit next to the rail (no overlap, tested)
+
+heartbeat 2026-12-31T17:46:31Z: shots pushed qa-shots/8467-grip-real3 @ 6d34267e9; related tests running (/work/rel.sh); next: move onReorder line in items_list_view_test to avoid #8407 conflict, prbody
