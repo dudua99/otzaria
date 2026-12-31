@@ -29,3 +29,4 @@ running: /tmp/w/run_abc.sh related suites branch vs base for a/b/c
 next: counts, analyze/format/ui_lint, merge-tree, push the 3 branches, prbody/winsem30-fix
 heartbeat: 2026-12-31T07:54:40Z
 heartbeat: 2026-12-31T08:11:50Z suites a done (branch 684 pass), b/c running
+done: prbody/winsem30-fix e597e922f (a af0a2448d, b 97e5a0517, c 8b2f6d7ec)
