@@ -20,3 +20,4 @@ progress 2026-12-31T13:06:15Z:
 - QA commit a230baf7a pushed (2 guard tests). suites: branch 1691/0/6, base 1687 pass + 2 fail(new test)/6
 - harness /tmp only; running BEFORE 3 (old book simulated by deleting its tocEntry), then AFTER in /home/user/shots worktree
 next: AFTER run, compare ROWS dev vs branch, verdict (likely NOT READY / rework), shots to qa-shots/8237-real
+done: prbody/find8237-qa a55fd05 (NOT READY / NEEDS REPORT; QA commit a230baf7a on feat branch; shots qa-shots/8237-real 7465400db) 2026-12-31T13:12:11Z
