@@ -1,0 +1,5 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.9	settings tab system	cold	0	160.5	160.5		55.5	6	6	6		3190.0	845.0	0	48	47646	14716		55.5	67.4	54.3	0.2	0.0	992.0	25.2	131.6	0
+normal	1	36.9	settings tab system	warm	1	238.6	238.6		111.3	5	5	5		2930.0	1040.8	0	0	47584	14660		111.3	133.0	72.9	34.1	0.0	971.2	15.9	200.9	1
+normal	1	36.9	settings tab system	warm	2	223.5	223.5		114.9	5	5	5		3050.0	1047.1	0	4	47794	14741		114.9	128.6	72.6	26.2	0.0	1053.1	16.2	193.4	1
+normal	1	36.9	settings tab system	warm	3	215.2	215.2		115.4	5	5	5		3080.0	1051.8	0	8	47357	14653		115.4	124.3	76.1	36.2	0.0	1084.1	16.8	190.5	1

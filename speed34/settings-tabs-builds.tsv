@@ -1,0 +1,10 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.8	settings tab library	cold	0	125.0	125.0	1277.8	28.6	7	7	7		2190.0	847.0	0	1696	4877	2287		28.6	46.4	28.0	0.0	0.0	161.1	21.9	98.4	0
+normal	1	36.8	settings tab library	warm	1	103.6	103.6	667.8	27.6	7	7	7		2080.0	863.7	0	0	2952	853		27.6	37.5	27.1	0.0	0.0	114.4	22.2	101.7	0
+normal	1	36.8	settings tab library	builds	2	107.5	107.5	980.2	84.9	7	7	7	4680	2100.0	868.1	0	0	3732	1080		84.9	590.2	7.3	5.2	0.0	132.6	26.6	89.4	0
+normal	1	36.8	settings tab shortcuts	cold	0	123.9	123.9	998.0	47.8	7	7	7		2080.0	871.1	0	0	3922	1149		47.8	69.8	44.3	0.4	0.0	134.5	30.2	94.4	0
+normal	1	36.8	settings tab shortcuts	warm	1	109.7	109.7	1284.0	40.6	7	7	7		2060.0	878.4	0	0	4877	1445		40.6	50.7	37.8	0.0	0.0	140.1	33.6	96.7	0
+normal	1	36.8	settings tab shortcuts	builds	2	119.4	119.4	1899.9	50.0	7	7	7	6008	2140.0	882.1	0	0	6810	2047		50.0	58.5	46.7	0.0	0.0	184.8	42.8	96.2	0
+normal	1	36.8	settings tab about	cold	0	162.6	162.6	665.9	45.9	6	6	6		1970.0	884.1	0	52	2882	857		45.9	105.6	3.3	15.5	0.0	117.6	29.8	134.3	0
+normal	1	36.8	settings tab about	warm	1	128.5	128.5	1293.9	32.4	7	7	7		2190.0	880.6	0	0	4871	1445		32.4	52.2	30.8	0.0	0.0	148.0	26.5	96.7	0
+normal	1	36.8	settings tab about	builds	2	121.6	121.6	1597.8	92.8	7	7	7	3296	2180.0	880.4	0	0	5705	1696		92.8	606.6	6.4	0.0	0.0	161.7	31.6	91.4	0
