@@ -9,3 +9,5 @@ next: BEFORE run on dev aa70ad07f, AFTER run on bb4abae50, push qa-shots/8605-re
 heartbeat: 2026-12-31T13:51:33.260207Z
 - v45 has fixed-page editions only for Mikraot Gedolot (Torah); Berakhot is not supported -> shots on Genesis 1:29 (fixed page), note over 3 rows
 - BEFORE run on dev aa70ad07f done (no popup); AFTER run on bb4abae50 running
+
+done: prbody/note8605s-fix cf6c0448adc7c898ee37a3d0969ed9f82298b5c0 (shots qa-shots/8605-real e26ef668b) 2026-12-31T13:54:40Z
