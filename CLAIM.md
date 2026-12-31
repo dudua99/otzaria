@@ -7,3 +7,4 @@ next: WPE SDK + lunar libs, flutter pub get, build+run BEFORE (dev aa70ad07f) th
 2026-12-31T09:29:06Z building+running BEFORE: bash /work/run.sh before (flutter test integration_test/shots_6351_test.dart -d linux, harness from the report); WPE+lunar libs ok
 heartbeat: 2026-12-31T09:44:09Z (loop)
 heartbeat: 2026-12-31T09:59:12Z (loop)
+done: prbody/eng6351s-fix b98f9adbcf11ce4bd9a77ab766c8925813703a98 (2026-12-31T10:05:18Z); shots qa-shots/eng6351-real @ e779f4b52
