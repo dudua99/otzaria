@@ -683,3 +683,5 @@ CLAIM T1 31.12 10:46Z: full read of test/attached_libraries/update/attached_upda
 test/attached_libraries/update/attached_update_fetcher_test.dart | kept | batch ta9-26 T1 31.12 full read (20: host policy, redirects, exact statuses, byte-exact multi-part download, Range resume exact header, sha mismatch keeps earlier part, timeouts, cancel)
 test/attached_libraries/update/attached_update_end_to_end_test.dart | kept | batch ta9-26 T1 31.12 full read (zstd bomb 'exceeds', full install, 2×2×2 delta matrix with exact served lists, final sha256 = manifest)
 CLAIM T1 31.12 10:46Z: full read of test/attached_libraries/attached_library_rich_content_test.dart — auditing now.
+test/attached_libraries/attached_library_rich_content_test.dart | kept | batch ta9-26 T1 31.12 full read (19: links/commentators/alt-toc/dibburim/editions/PDF path read from the attached DB with exact values; isolate write rejected; notes key per DB)
+CLAIM T1 31.12 10:46Z: full read of test/data_providers/books_cache_catalog_seed_test.dart — auditing now.
