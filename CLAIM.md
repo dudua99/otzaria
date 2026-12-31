@@ -10,3 +10,8 @@ done so far:
 - probe on synthetic seforim library works (see NOTES.md on wip); 2000x100: first result 6-10 ms, counts 12-30 ms
 - running: 15500 books x 300 lines (re-run: see NOTES.md)
 next: big numbers, then user documents (personal books) and Dart-side split
+
+heartbeat: 2026-12-31T08:20:04Z
+- 15500x300 library only: first 9-16 ms, counts <=507 ms, Dart part <=20 ms (wip run-15500x300.txt)
+- running: 15500x100 + 7319 user docs x 10 pages (P_USER=7319 P_PAGES=10)
+next: user-doc numbers, segments, then report
