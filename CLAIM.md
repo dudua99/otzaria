@@ -3,3 +3,7 @@ time: 2026-12-31T00:07:39Z
 instructions: FIX.md + notes/pal30.md section qa3012c + notes/resume-report8494b.md
 wip: wip/fix-report8494b 7b254b76a
 next: resume from notes/resume-report8494b.md next:
+heartbeat: 2026-12-31T00:12:10Z
+wip: wip/fix-report8494b-v2 2c4fd9374 (8 commits cherry-picked onto upstream/dev 2a6796c22, clean)
+done so far: rebase onto latest dev clean; flutter 3.50.1 pub get ok
+next: run new tests + related tests branch vs base, analyze/format/ui_lint, report-places table, merge-tree vs open PRs + feat/link-report-origin-8507, prbody
