@@ -14,3 +14,8 @@ heartbeat: 2026-12-31T18:41:32Z
 - fractional DPR offscreen check (own, not pushed): six dots equal at 1/1.25/1.5/2, outline contrast 3.3-3.9 light / 4.6-5.2 dark (seed theme)
 running: real-app AFTER x2 capture (bash /tmp/w/run_shots.sh after 2; harness integration_test/shots_8467d_test.dart local only), base suite of 22 files in worktree b539fbd6a
 next: AFTER x1, BEFORE x1 (round-3 x2 shots reused from qa-shots/8467-grip-real3), pixel measurement, crops, design agent, prbody
+heartbeat: 2026-12-31T18:53:40Z
+- real shots pushed: qa-shots/8467-grip-real4 @ 5bfdd63a4 (after x2/x1, before x1 = b539fbd6a; x2 before = round-3 qa-shots/8467-grip-real3)
+- finding: panel draws a 1px outlineVariant border at the list edge; round-3 outer dot column (outlineVariant too) touched it -> looked cut. Now ink 4.67 from edge (3.67 clear of the border), 4.67 to row bg; rest contrast 3.67:1 light / 4.56:1 dark at x2 (was 1.39 / 1.54)
+running: design review sub-agent, branch suite of 22 files
+next: DESIGN.md from the agent, analyze/format/ui_lint, merge-tree, final branch feat/workspaces-grip-spacing-8467 (squash fixups), prbody/grip8467d-fix
