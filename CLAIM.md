@@ -25,3 +25,9 @@ next: fix normal 3 runs, weak --only switch actions, related tests (113 files li
 heartbeat: 2026-12-31T18:19:49Z (loop 00-D)
 heartbeat: 2026-12-31T18:34:52Z (loop 00-D)
 heartbeat: 2026-12-31T18:49:55Z (loop 00-D)
+progress (00-D 2026-12-31T19:04:50Z):
+- measurements DONE and pushed to wip/fix-speed31d measure31d/data (dev/fix normal 3 runs, weak 3 runs of 3 actions)
+- normal: switch to tool built 7614->4341, build ms 30.4->13.7; close current tab 6339->3066, 20.4->12.8; others same
+- weak: same element drop, times dominated by cgroup throttling
+- related tests running (fix + dev)
+next: test counts, red-check of the two count tests, analyze/format/ui_lint, prbody
