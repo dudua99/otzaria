@@ -698,3 +698,5 @@ test/data_providers/user_books_database_holder_test.dart | kept | batch ta9-27 T
 CLAIM T1 31.12 10:55Z: full read of test/data_providers/line_content_split_test.dart — auditing now.
 test/data_providers/line_content_split_test.dart | kept | batch ta9-27 T1 31.12 full read (13 per shape ×3 + 5 BLOB rejects: exact merged/version/partial ranges, headings/markers maps, LineDao/full-text parity, image line positions)
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/book_text_reader_test.dart — auditing now.
+test/data_providers/book_text_reader_test.dart | kept | batch ta9-27 T1 31.12 full read (19: byte/text parity with the legacy per-line reader incl. BOM, buffer edges, NULL in UTF-8/16, foreign id → null, isolate routing, worker fallback, external-write suspension)
+CLAIM T1 31.12 10:56Z: full read of test/data_providers/user_books_merge_scan_test.dart — auditing now.
