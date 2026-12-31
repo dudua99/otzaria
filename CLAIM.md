@@ -8,3 +8,4 @@ progress 2026-12-31T14:11:59Z: env setup done (setup_linux_probe_env OK, flutter
 PR #8510 rewrites lib/tzurat_hadaf/view/talmud_daf_view.dart (split) and #8577 touches talmud_daf_strategy/view: do not touch those files.
 next: write integration_test/action_probe/daf_test.dart scenario (open Genesis fixed page, 20 page turns, zoom, scroll, commentary pane, hover), build profile, 3 runs normal+weak.
 heartbeat: 2026-12-31T14:29:22Z (loop)
+heartbeat: 2026-12-31T14:44:24Z (loop)
