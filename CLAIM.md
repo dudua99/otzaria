@@ -9,3 +9,6 @@ next: compare, analyze, write prbody/speed31e-qa
 takeover: 2026-12-31T16:56:06Z from 7d9f95c7a (worker 00-B; no heartbeat 94 min)
 instructions: QA.md + notes/dec31.md speed31/speed31e + notes/btn.md section 0
 next: refetch branch, redo QA test (201fba9de was never pushed), related tests branch vs base, prbody/speed31e-qa
+takeover: 2026-12-31T16:56:20Z from 3fe4a7bd80ea581e546ebdc0d3028798dc22f9f2 (worker 00-C; claim had no commit for 90+ min)
+instructions: QA.md + notes/btn.md section 0 + notes/dec31.md speed31/speed31e
+next: find QA commit 201fba9de (wip/qa-speed31e?), rerun related tests branch vs base, analyze, write prbody/speed31e-qa
