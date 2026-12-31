@@ -17,3 +17,7 @@ heartbeat: 2026-12-31T08:11:49Z (loop, 00-A)
 progress 2026-12-31T08:16:11Z (00-A): wip 0e38aa7
 done: both engines built; finding: orphans accumulate only across PROCESS restarts (one process per round, rounds.sh); in one process each round cleans the previous ones. Row-1 folder being made: /tmp/w/r2 by rounds.sh 25 (log mk2.log in wip)
 next: copy r2 x3, rows108 merge/writer/search with 6ff native; clean index (6ff, mk108 1 round clean) + query comparison
+progress 2026-12-31T08:26:25Z (00-A): wip 371c750
+done (Linux, all logs in wip): row1 v0.3.5 25 process rounds -> 1,218,762,790 B, 29 orphan segments 1,116,201,406 B (store 29, fast 29); row4 search/sharedReadOnly: nothing deleted; row3 writer: 47,995,213 B, 0 orphans; row2 merge: same; queries+lines identical to a clean index; 10 s rule shown.
+running: Windows run on branch tmp/engcheck108-win1 (workflow tmp_engcheck108.yml) -> results to tmp/engcheck108-out-<run id>
+next: read Windows out branch, write BODY/VERDICT/TABLE.tsv, push prbody/engcheck108-fix, delete tmp branches
