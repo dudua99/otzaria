@@ -464,3 +464,8 @@ T1 31.12 12:40Z: nothing to port (3a done; ta1/ta2/ta4/ta5 merged). QA: only ta2
 
 ## RUN T1 31.12 18:21Z — upstream/dev 7c7efc06c (unchanged since 14:40Z)
 T1 31.12 18:45Z: port — nothing (3a done). QA — no READY -g-fix without -g-qa that is not T1's own (ta4e NOT READY waits #6319; ta7 IN PROGRESS). Audit: ta1/ta2/ta4/ta5 unchanged on dev; finished the T1 15:45Z claim in ta12 (plugin_installed_archive_prover_test strengthened at cae83f2c7, re-verified by mutation; plugin_trust_store_test kept) → test/audit-ta12e + prbody/ta12e-g-fix READY (needs QA qa-ta12e-g, not T1). Skipped files of ta2/ta4/ta5 still edited by open #6319 #8337 #3036 (77 open PRs, heads fetched 18:33Z). Every *_test.dart on dev is in a ledger. No other commits.
+
+## RUN T1 31.12 21:21Z — upstream/dev 7c7efc06c → b4d907044
+test/tool/validate_personal_db_test.dart | kept | T1 31.12 diff read (+book_partial table in the fixture → exact hasPartialBooks isTrue + in the full capabilities map)
+test/support/partial_books_harness.dart | kept | T1 31.12 new helper (seedPartialBooks) used by test/book_common/partial_book_mark_places_test + test/find_ref/find_ref_result_title_test
+T1 31.12: no commits (kept). ta1/ta5: no test file changed in this range. T1 31.12 run on dev b4d907044: green.
