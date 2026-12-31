@@ -405,3 +405,8 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta12d-g-qa 10:15Z, ta1f-g-qa 10:03Z by others); ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
 - No PR closed since 07:00Z (search API). Blockers of skipped files still open: #8337 #3036 #8582 #8428 #8322 #6319 #8224 #6283 #8156 #8046 #6220 #8342; #8114/#8079 already handled (claim/ta7 656, claim/ta10 391).
 - Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
+
+## RUN T3 31.12 13:20Z–13:40Z — nothing to do. upstream/dev aa70ad07f unchanged (0 new commits since 07:20Z).
+- Port: nothing. QA: the two READY results without -g-qa (ta2e, ta9f) were both claimed by T2 at 12:49Z (claim/qa-ta2e-g, claim/qa-ta9f-g) — left to T2. ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
+- No upstream PR closed since 07:00Z (search API) → no skipped file freed. 68 open PRs; 28 new since 07:00Z (#8586–#8616): 4 touch a file of a group branch — #8588 test/services/target_line_links_service_test.dart (ta10), #8600 test/search/search_panel_surface_test.dart (ta6b), #8606 test/tzurat_hadaf/talmud_daf_view_test.dart (ta7), #8616 test/navigation/tab_context_menu_test.dart (ta8c) — git merge-tree of each group branch with the PR head: clean (no conflict).
+- Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
