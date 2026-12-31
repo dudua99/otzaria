@@ -1,0 +1,115 @@
+diff --git a/lib/search/seforim/seforim_search_engine_operations.dart b/lib/search/seforim/seforim_search_engine_operations.dart
+index b3437c562..9768c81a3 100644
+--- a/lib/search/seforim/seforim_search_engine_operations.dart
++++ b/lib/search/seforim/seforim_search_engine_operations.dart
+@@ -414,6 +414,8 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
+   }
+ 
+   Future<List<SearchResult>> _resultsOf(List<sdb.SearchHit> hits) async {
++    final __t = Stopwatch()..start();
++    try {
+     final references = await userReferences({
+       for (final h in hits) ...{
+         h.lineId: ?h.userSource,
+@@ -437,7 +439,11 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
+         notedLines[h.nextLineId],
+       ),
+     };
+-    return [for (final h in hits) await _result(h, references, noted(h))];
++    final __n = Stopwatch()..start();
++    final __r = [for (final h in hits) await _result(h, references, noted(h))];
++    probeLog.add('resultsOf.results ${__n.elapsedMicroseconds}');
++    return __r;
++    } finally { probeLog.add('resultsOf ${__t.elapsedMicroseconds} n=${hits.length}'); }
+   }
+ 
+   Future<SearchResult> _result(
+@@ -470,11 +476,13 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
+   }
+ 
+   Map<String, int> _bookCounts(se.HitCounts c) {
++    final __t = Stopwatch()..start();
+     final out = <String, int>{};
+     for (final e in c.byBook.entries) {
+       final key = _catalog.of(e.key)?.key ?? 'id:${e.key}';
+       out[key] = (out[key] ?? 0) + e.value;
+     }
++    probeLog.add('bookCounts ${__t.elapsedMicroseconds} n=${c.byBook.length}');
+     return out;
+   }
+ 
+@@ -598,7 +606,10 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
+           await pending;
+         }
+       }
++      final __s = Stopwatch()..start();
+       final o = _scoped(r, forceExact: forceExact, smart: smart);
++      probeLog.add('scoped ${__s.elapsedMicroseconds} books=${o.books?.length}');
++      final __q = Stopwatch()..start();
+       final regex = o.lineRegex != null || tr.isRegexSearch(o);
+       if (r.grouping == ResultGrouping.identicalText && !regex) {
+         await for (final update in _identicalText(r, o, size, token)) {
+@@ -618,9 +629,12 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
+             grouping: grouped ? sdb.Grouping.sameSection : null,
+           )) {
+             // a group grows until the search ends
++            probeLog.add('list@${__q.elapsedMicroseconds} len=${list.length} counts=${list.counts != null}');
+             final ready = grouped && !list.complete ? 0 : min(end, list.length);
+             while (next < ready) {
++              final __w = Stopwatch()..start();
+               final hits = await _lib.rows(list, next, min(size, ready - next));
++              probeLog.add('rows ${__w.elapsedMicroseconds}');
+               next += hits.length;
+               yield (
+                 SearchStreamUpdate(
+@@ -1108,3 +1122,5 @@ class SeforimSearchEngineOperations extends SearchEngineOperations
+     required String facetPrefix,
+   }) => _facets(request, facetPrefix);
+ }
++
++final probeLog = <String>[];
+diff --git a/lib/search/seforim/user_headings.dart b/lib/search/seforim/user_headings.dart
+index 72c1a5515..2831970c7 100644
+--- a/lib/search/seforim/user_headings.dart
++++ b/lib/search/seforim/user_headings.dart
+@@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
+ import 'package:otzaria_search/seforim_db.dart';
+ 
+ import 'noted_line.dart' show pageText, personalLineOf;
++import 'seforim_search_engine_operations.dart' show probeLog;
+ 
+ /// [doc] with each line's locator = the line of the heading above it (0 before
+ /// the first one): a section's lines share it, and the headings can be listed.
+@@ -141,7 +142,12 @@ class UserHeadings {
+   Future<void> _load(Map<int, bool> books) async {
+     final wanted = <int, List<int>>{};
+     final stamps = <int, String>{};
+-    for (final doc in await _lib.documents()) {
++    final __d = Stopwatch()..start();
++    final __docs = await _lib.documents();
++    final __dms = __d.elapsedMicroseconds;
++    final __h = Stopwatch();
++    var __calls = 0;
++    for (final doc in __docs) {
+       final isPdf = books[doc.bookId];
+       if (isPdf == null || _cache[doc.bookId]?.$1 == doc.stamp) continue;
+       stamps[doc.bookId] = doc.stamp;
+@@ -149,8 +155,17 @@ class UserHeadings {
+           ? const []
+           : isPdf
+           ? [_lineId(doc.bookId, 0)]
+-          : await _headingLines(doc);
++          : await (() async {
++              __h.start();
++              final r = await _headingLines(doc);
++              __h.stop();
++              __calls += doc.lines;
++              return r;
++            })();
+     }
++    probeLog.add(
++      'headings.load documents()=${__dms}us(${__docs.length}) headingWalk=${__h.elapsedMicroseconds}us newBooks=${wanted.length}',
++    );
+     if (wanted.isEmpty) return;
+     final ids = [for (final lines in wanted.values) ...lines];
+     final texts = {

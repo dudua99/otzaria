@@ -1,0 +1,22 @@
+DB books=15500 lines=100 11229ms
+INDEX 98024ms
+USERDIR /tmp/small_seforimGWSOIJ/index/user segments(.idx)=9
+USER docs=7319 pages=10 54741ms attached=7319
+RUN exact #0 q=תורה first=178.687ms counts=755.941ms end=758.174ms total=1115433 books=22819 maxStallUI=82.26ms byPath=7.361ms facets=29.329ms(22821)
+RUN exact #1 q=שבת first=53.835ms counts=274.647ms end=274.969ms total=321290 books=22818 maxStallUI=34.313ms byPath=5.127ms facets=30.572ms(22820)
+RUN exact #2 q=משה first=62.759ms counts=215.972ms end=216.241ms total=228883 books=22797 maxStallUI=36.137ms byPath=4.086ms facets=18.018ms(22799)
+RUN exact #3 q=ישראל first=52.984ms counts=172.865ms end=173.17ms total=183476 books=22733 maxStallUI=29.072ms byPath=4.373ms facets=16.878ms(22735)
+RUN exact #4 q=אמר first=71.225ms counts=194.463ms end=194.727ms total=154835 books=22597 maxStallUI=51.902ms byPath=4.495ms facets=16.734ms(22599)
+RUN exact #5 q=כהן first=58.683ms counts=181.787ms end=182.038ms total=135537 books=22446 maxStallUI=41.216ms byPath=4.551ms facets=19.141ms(22448)
+RUN exact-grammar #0 q=תורה first=51.708ms counts=732.904ms end=733.196ms total=1263935 books=22819 maxStallUI=29.199ms byPath=7.653ms facets=22.69ms(22821)
+RUN exact-grammar #1 q=שבת first=96.69ms counts=395.005ms end=395.297ms total=403392 books=22819 maxStallUI=59.17ms byPath=19.891ms facets=18.946ms(22821)
+RUN exact-grammar #2 q=משה first=81.007ms counts=304.055ms end=304.317ms total=264395 books=22810 maxStallUI=46.653ms byPath=4.162ms facets=20.524ms(22812)
+RUN exact-grammar #3 q=ישראל first=66.392ms counts=243.575ms end=243.829ms total=231266 books=22787 maxStallUI=39.946ms byPath=4.17ms facets=13.139ms(22789)
+RUN exact-grammar #4 q=אמר first=64.748ms counts=226.817ms end=227.136ms total=195848 books=22746 maxStallUI=37.064ms byPath=6.568ms facets=31.813ms(22748)
+RUN exact-grammar #5 q=כהן first=55.439ms counts=205.398ms end=205.647ms total=157532 books=22608 maxStallUI=35.978ms byPath=4.718ms facets=17.98ms(22610)
+RUN exact-2words-grammar #0 q=תורה ישראל first=96.998ms counts=294.966ms end=295.208ms total=8017 books=6519 maxStallUI=41.248ms byPath=4.071ms facets=4.863ms(6521)
+RUN exact-2words-grammar #1 q=שבת אמר first=138.64ms counts=254.051ms end=254.303ms total=1877 books=1778 maxStallUI=35.869ms byPath=8.356ms facets=1.419ms(1780)
+RUN exact-2words-grammar #2 q=משה כהן first=139.369ms counts=194.117ms end=194.33ms total=973 books=948 maxStallUI=29.813ms byPath=4.258ms facets=0.719ms(950)
+RUN exact-2words-grammar #3 q=ישראל מלך first=138.548ms counts=207.453ms end=207.668ms total=767 books=746 maxStallUI=25.092ms byPath=4.005ms facets=0.595ms(748)
+RUN exact-2words-grammar #4 q=אמר עולם first=137.424ms counts=182.626ms end=182.852ms total=613 books=601 maxStallUI=23.879ms byPath=10.004ms facets=0.592ms(603)
+RUN exact-2words-grammar #5 q=כהן תורה first=58.994ms counts=248.364ms end=248.779ms total=5417 books=4726 maxStallUI=29.355ms byPath=10.535ms facets=7.334ms(4728)

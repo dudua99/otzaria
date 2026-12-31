@@ -11,6 +11,8 @@ import 'package:otzaria/models/books.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/seforim/seforim_backend.dart';
 import 'package:otzaria/search/seforim/seforim_index_writer.dart';
+import 'package:otzaria/search/seforim/user_headings.dart';
+import 'package:otzaria/search/seforim/seforim_search_engine_operations.dart';
 import 'package:otzaria/search/utils/facet_helper.dart';
 import 'package:otzaria_search/seforim_db.dart' as sdb;
 import 'package:otzaria/search/models/search_engine_types.dart';
@@ -24,6 +26,7 @@ final _books = int.parse(Platform.environment['P_BOOKS'] ?? '500');
 final _lines = int.parse(Platform.environment['P_LINES'] ?? '200');
 final _userDocs = int.parse(Platform.environment['P_USER'] ?? '0');
 final _userPages = int.parse(Platform.environment['P_PAGES'] ?? '20');
+final _textDocs = int.parse(Platform.environment['P_TEXT'] ?? '0');
 final _runs = int.parse(Platform.environment['P_RUNS'] ?? '5');
 
 const _letters = 'אבגדהוזחטיכלמנסעפצקרשת';
@@ -73,13 +76,22 @@ void main() {
         ),
       );
     }
+    for (var i = 0; i < _textDocs; i++) {
+      lib.personal.add(
+        (shelf) => TextBook(
+          title: 'טקסט $i',
+          category: shelf,
+          filePath: '/personal/t$i.txt',
+        ),
+      );
+    }
     await lib.loadLibrary();
     print('DB books=$_books lines=$_lines ${sw.elapsedMilliseconds}ms');
     sw.reset();
     await lib.buildIndex();
     print('INDEX ${sw.elapsedMilliseconds}ms');
     Future<void> addUserDocs() async {
-      if (_userDocs == 0) return;
+      if (_userDocs == 0 && _textDocs == 0) return;
       final u = Stopwatch()..start();
       final (slib, catalog) = await SeforimBackend.instance.library();
       var batch = <sdb.UserDocument>[];
@@ -108,6 +120,32 @@ void main() {
           await slib.updateUserDocuments(put: batch, merge: false, threads: 1);
           batch = [];
           bytes = 0;
+        }
+      }
+      await slib.updateUserDocuments(put: batch, merge: false, threads: 1);
+      batch = [];
+      final library = await DataRepository.instance.library;
+      for (final book in library.getIndexableBooks().whereType<TextBook>()) {
+        if (!book.title.startsWith('טקסט ')) continue;
+        // a text book of 400 lines with a heading every 10 lines
+        final text = [
+          for (var l = 0; l < 400; l++)
+            l % 10 == 0
+                ? '<h2>פרק ${l ~/ 10}</h2>'
+                : [for (var k = 0; k < 12; k++) word()].join(' '),
+        ].join('\n');
+        batch.add(
+          withHeadingLocators(
+            sdb.UserDocuments.fromText(
+              storedUserKey(BookIdentity.indexedFilePath(book)),
+              text,
+              stamp: 'otz1;m=1;s=2;t=3',
+            ),
+          ),
+        );
+        if (batch.length >= 300) {
+          await slib.updateUserDocuments(put: batch, merge: false, threads: 1);
+          batch = [];
         }
       }
       await slib.updateUserDocuments(put: batch, merge: false, threads: 1);
@@ -140,13 +178,17 @@ void main() {
                 if (name.contains('2words')) '${w2}_1': grammar,
               };
         // the UI isolate's longest stop while the search runs
+        final t = Stopwatch()..start();
         var lastTick = Stopwatch()..start();
         var maxGap = 0;
+        final gaps = <String>[];
+        probeLog.clear();
         final ticker = Timer.periodic(const Duration(milliseconds: 1), (_) {
-          maxGap = max(maxGap, lastTick.elapsedMicroseconds);
+          final g = lastTick.elapsedMicroseconds;
+          if (g > 10000) gaps.add('${g ~/ 1000}ms@${t.elapsedMilliseconds}');
+          maxGap = max(maxGap, g);
           lastTick = Stopwatch()..start();
         });
-        final t = Stopwatch()..start();
         Map<String, int>? bookCounts;
         int? first, counts, end;
         var n = 0;
@@ -189,6 +231,8 @@ void main() {
           byPath,
         );
         final facetMs = f.elapsedMicroseconds / 1000;
+        print('  LOG ${probeLog.join(' | ')}');
+        print('  GAPS ${gaps.join(' ')}');
         print(
           'RUN $name #$run q=$query first=${(first ?? -1) / 1000}ms counts=${(counts ?? -1) / 1000}ms end=${end / 1000}ms results=$n total=$total books=${bookCounts?.length} maxStallUI=${maxGap / 1000}ms byPath=${pathMs}ms facets=${facetMs}ms(${facets.length})',
         );
