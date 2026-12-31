@@ -694,3 +694,5 @@ CLAIM T1 31.12 10:47Z: full read of test/data_providers/link_visibility_sql_test
 test/data_providers/link_visibility_sql_test.dart | changed | batch ta9-27 → test/audit-ta9f 62231beab (T1 31.12 full read, 17): strengthened 'בסכמה 2 נשמרת ההתנהגות הישנה ללא זרוע הפוכה' (absence-only → exact 7 forward rows; mutation database_library_provider.dart:1072 schema-2-only self-link filter → old + all test/data_providers pass, new fails). Other 16 kept.
 T1 31.12: test/data_providers base aa70ad07f 630/0/2 = branch 630/0/2; coverage 10565 = 10565, 0 lost. prbody/ta9f-g-fix updated READY 35e4c8ca7 (test/audit-ta9f @ 62231beab, 5 commits). 11 ta9 files still scan-level only.
 CLAIM T1 31.12 10:55Z: full read of test/data_providers/user_books_database_holder_test.dart — auditing now.
+test/data_providers/user_books_database_holder_test.dart | kept | batch ta9-27 T1 31.12 full read (22: close/read/delete races with exact flags, cached vs fresh instance, WAL checkpoint, replaced-file reopen, resolveDbPath exact paths, init recovery)
+CLAIM T1 31.12 10:55Z: full read of test/data_providers/line_content_split_test.dart — auditing now.
