@@ -16,3 +16,5 @@ progress 2026-12-31T14:12:33Z:
 done: flutter analyze whole repo clean; app start (Linux Xvfb, lib v45) branch f9768896c5 vs dev aa70ad07f identical logs, errors=0 (Shamor Zachor screen + its RtlTextField: type, arrows, context menu). TABLE.tsv drafted.
 running: CI run 52978245491 (branch) vs 52972018728 (dev).
 next: compare CI job results + test counts, push refactor/split31-d + prbody/split31d-fix, delete tmp/split31d-probe
+
+done: prbody/split31d-fix 315ac4144486e25dc408d5957c90e7449ccf32a7, branch refactor/split31-d f9768896c5 (2026-12-31T14:30:43Z). Note: tmp/split31d-probe (= f9768896c5, CI probe) could not be deleted from here (push --delete refused 403); the coordinator may delete it.
