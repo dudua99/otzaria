@@ -13,3 +13,4 @@ heartbeat: 0.000000Theartbeat: 2026-12-31T23:25:01Z
 wip: wip/fix-func37 cb3a70e2a
 done so far: 54bed3828 UpdatePackageManifest.fromJson (update tests 127+1 = dev, needs apt zstd); 8dafca881 Gematria _performSearch (552 pass); 29d8a1830 format-only; cb3a70e2a createAndProcessBook -> _updateExistingBook
 next: related tests branch vs dev (update+release+gematria+migration), split_check, analyze whole project, ui_lint, merge-tree vs 73 open PRs, TABLE/VERDICT
+done: prbody/func37-fix b50b437fc (2026-12-31T23:35:04Z) READY refactor/func37 @ cb3a70e2a
