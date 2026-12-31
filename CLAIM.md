@@ -445,3 +445,6 @@ test/find_ref/helpers/find_ref_format_harness.dart | kept | T3 31.12 diff = pump
 test/semantic_search/semantic_drive_files_test.dart | kept | T3 31.12 diff = FIFO-based blocking-read case (#8460 flaky fix)
 Took over T1's 29.12 10:40Z claim (no result for 2 days): test/semantic_search/engine/keyed_semantic_backend_test.dart (diff: _FixtureDrive.open + env-gated isolate install/cancel case) kept; test/semantic_search/engine/keyed_vectors_download_isolate_test.dart (new, 5 cases, fake updates in the isolate; not a dup of the env-gated real case) kept; test/semantic_search/semantic_keyed_update_test.dart (diff = client! only) kept. find_ref_visibility_test still skipped (#6283 open).
 T3 31.12: no commits (all kept). All changed ta11–ta14 kept files run on dev: 288 pass / 13 skip / 0 fail.
+test/semantic_search/engine/keyed_vectors_download_isolate_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new, 5; took over T1's 29.12 claim)
+test/semantic_search/engine/keyed_semantic_backend_test.dart | kept | T3 31.12 diff read (env-gated isolate install/cancel case)
+test/semantic_search/semantic_keyed_update_test.dart | kept | T3 31.12 diff = client! only
