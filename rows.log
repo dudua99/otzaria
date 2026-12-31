@@ -1,0 +1,13 @@
+## row4 search
+BEFORE search bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+lines=349905
+AFTER search bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+## row4b searchShared
+BEFORE searchShared bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+AFTER searchShared bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+## row3 writer
+BEFORE writer bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+AFTER writer bytes=47995213 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+## row2 merge
+BEFORE merge bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+AFTER merge bytes=47995213 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0

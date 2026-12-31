@@ -1,0 +1,7 @@
+fast 29 28975967
+fieldnorm 20 6972020
+idx 20 206297393
+pos 20 66131480
+store 29 757623421
+term 20 50201125
+docs(lines) 349905 deleted 0

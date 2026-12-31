@@ -47,7 +47,8 @@ Future<void> main(List<String> a) async {
       for (final q in queries) {
         final c = i.count(SearchOptions(terms: [WordSpec(q)]));
         final byBook = (c.byBook.entries.toList()..sort((x, y) => x.key.compareTo(y.key))).map((e) => '${e.key}:${e.value}').join(',');
-        stdout.writeln('Q $q total=${c.total} exact=${c.exact} books=${c.byBook.length} hash=${byBook.hashCode}');
+        final vals = (c.byBook.values.toList()..sort()).join(',');
+        stdout.writeln('Q $q total=${c.total} exact=${c.exact} books=${c.byBook.length} counts=$vals hash=${byBook.hashCode}');
       }
       i.closeAndWait();
   }
