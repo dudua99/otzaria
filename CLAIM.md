@@ -640,3 +640,23 @@ test/attached_libraries/attached_libraries_repository_test.dart | kept | T3 31.1
 test/data/repository/text_book_repository_links_identity_test.dart | kept | T3 31.12 diff read (#8364 hidden commentator filtered before LIMIT; summary / detailed / visible commentators)
 T3 31.12: no commits (kept). Green on dev aa70ad07f.
 CLAIM T3 31.12: test/attached_libraries/attached_commentators_off_ui_test.dart test/attached_libraries/attached_library_registry_test.dart test/data/data_providers/hebrew_books_local_mapping_test.dart test/data/repository/book_search_shelf_priority_test.dart test/data_providers/empty_user_book_line_test.dart test/empty_library/download_verify_progress_test.dart test/library/models/library_tree_rows_test.dart test/library/view/book_hover_preview_test.dart test/library/view/library_drawer_motion_test.dart test/library/view/library_panel_harness.dart test/library/view/library_panel_test.dart test/library/view/library_results_rebuild_test.dart test/library/view/library_scroll_hints_test.dart test/library/view/library_search_results_test.dart test/library/view/library_settings_sheet_test.dart test/library/view/library_sticky_headers_test.dart test/library/view/library_tree_probe.dart test/library_update/library_runtime_refresh_service_test.dart test/migration/seforim_repository_toc_cache_test.dart — changed on dev since cfbd210aa, no open PR; auditing now. Any change → NEW group test/audit-ta9f.
+test/attached_libraries/attached_commentators_off_ui_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new; isNotEmpty is a fixture precondition before the exact list)
+test/attached_libraries/attached_library_registry_test.dart | kept | T3 31.12 diff read (+2: release waits for a background read, close/closeAll)
+test/data/data_providers/hebrew_books_local_mapping_test.dart | kept | T3 31.12 diff read (+2 incl. issue #8429)
+test/data/repository/book_search_shelf_priority_test.dart | kept | T3 31.12 read fully (new, 3 unit cases; library_search_results_test #8277 cases use the same words through the panel ordering — different layer, kept both)
+test/data_providers/empty_user_book_line_test.dart | kept | T3 31.12 read fully (new)
+test/empty_library/download_verify_progress_test.dart | kept | T3 31.12 read fully (new, #8508)
+test/library/models/library_tree_rows_test.dart | kept | T3 31.12 diff read (+2 branch flags)
+test/library/view/book_hover_preview_test.dart | kept | T3 31.12 diff read (+1)
+test/library/view/library_drawer_motion_test.dart | kept | T3 31.12 read fully (new, 2)
+test/library/view/library_panel_harness.dart | kept | T3 31.12 helper
+test/library/view/library_panel_test.dart | kept | T3 31.12 diff read (+3)
+test/library/view/library_results_rebuild_test.dart | kept | T3 31.12 read fully (new)
+test/library/view/library_scroll_hints_test.dart | kept | T3 31.12 read fully (new)
+test/library/view/library_search_results_test.dart | kept | T3 31.12 diff read (issue #8277 +3)
+test/library/view/library_settings_sheet_test.dart | kept | T3 31.12 read fully (new, 7)
+test/library/view/library_sticky_headers_test.dart | kept | T3 31.12 read fully (new, 10)
+test/library/view/library_tree_probe.dart | kept | T3 31.12 helper (new)
+test/library_update/library_runtime_refresh_service_test.dart | kept | T3 31.12 diff = responsaUnitAlias field
+test/migration/seforim_repository_toc_cache_test.dart | kept | T3 31.12 diff read (#8486 group at the SQL/toc layer; find_ref_toc_batch_test #8486 covers the batch/cap layer — different code)
+T3 31.12: no commits (all kept).
