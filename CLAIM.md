@@ -632,3 +632,6 @@ test/data_providers/link_range_queries_regression_test.dart | QA T1 29.12 READY 
 
 ## RUN T1 29.12 (helping) — upstream/dev cfbd210aa → 1305517a6 (#8349 #8364)
 CLAIM T1 29.12 10:40Z: test/attached_libraries/attached_libraries_panel_test.dart test/attached_libraries/attached_libraries_repository_test.dart (#8349) test/data/repository/text_book_repository_links_identity_test.dart (#8364) — auditing now. Any change → NEW group test/audit-ta9f. test/attached_libraries/attached_external_links_test.dart (changed, #8364) — skipped: open PR #8346 edits it.
+
+## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
+CLAIM T3 31.12 07:55Z: taking over T1's 29.12 10:40Z claim (no result for 2 days): test/attached_libraries/attached_libraries_panel_test.dart test/attached_libraries/attached_libraries_repository_test.dart test/data/repository/text_book_repository_links_identity_test.dart — auditing now on dev aa70ad07f.
