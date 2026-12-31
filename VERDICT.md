@@ -1,4 +1,6 @@
-READY
+NOT READY
+WAIT 8625: ה-PR שלנו #8625 (‏#8617, ‏find8617) נפתח ב-15:00Z, אחרי שהענף נבנה, ומשנה את seforim_repository.dart בחלק של AltToc (שורות 3724-3924 ו-4036-4093 ב-dev, כלומר מה שעובר ל-alt_toc_lookup.dart ול-toc_cache_entries.dart). ‏merge-tree של refactor/split31-a מול #8625: קונפליקט בקובץ, ומול dev אין. לפי כללי split29, קובץ שקיבל PR פתוח בינתיים מדלגים עליו. הפיצול עצמו נכון: כל ההוכחות למטה תקפות לבסיס aa70ad07f. אחרי המיזוג של #8625 צריך לבנות את שני הקומיטים האלה מחדש (או את כל הפיצול) על dev החדש, ולהריץ שוב split_check.
+(הבדיקה המקורית, 15:30Z, למטה)
 QA בלתי תלוי של split31a. ענף refactor/split31-a @ ddc7a7977, ללא קומיטים חדשים מה-QA. אין PR.
 כותרת: פיצול seforim_repository.dart לפי נושא (העברה בלבד)
 הוכחה 1, ‏split_check aa70ad07f..ddc7a7977: ‏MISSING code 0, ‏ADDED code 0, שמות ברמה העליונה 17→17, ‏gone 0, ‏RESULT OK. קראתי כל שורה שנוספה: רק part / part of, שלוש כותרות extension עם שורת /// לכל אחת, ושלושה סוגרים.
