@@ -13,3 +13,4 @@ heartbeat: 2026-12-31T19:38:07Z
 - QA commits local (not pushed yet): a2d6dfe1f test (passes on dev 7c7efc06c, fails on 024412873: 1 vs 2), 092c52337 fix (listener kept after first show, re-show of a plugin tab -> _requestUpdateCheck, no rebuild)
 running: 127 related test files -j1 on /home/user/qa2 (branch+QA) and /home/user/base (dev), logs /home/user/logs/rel_*.log
 next: push to perf/tabs-3112, merge-tree vs open PRs, prbody/speed31d-qa
+done: prbody/speed31d-qa 9b21e8f20e0023c60a56d86a596b45b144a450fe (READY; QA commits a2d6dfe1f + 092c52337 pushed to perf/tabs-3112) 2026-12-31T20:03:30Z
