@@ -15,3 +15,4 @@ heartbeat: 2026-12-31T19:41:39Z
 running: same 225 files on dev worktree /home/user/base -> /tmp/pdf_base.log
 next: compare failures, verdict + BODY
 heartbeat: 2026-12-31T19:52:06Z (dev run at ~1987)
+heartbeat: 2026-12-31T20:11:24Z (dev run at ~4443)
