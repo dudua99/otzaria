@@ -11,3 +11,4 @@ done so far:
 - test 7abc0be34 fails on 673f4d925 (book 20 px at width 20), passes after fix
 - fix: book width = min(bookPart, max(min(24, w/2), w - suffix)) in buildFadedTabTitle
 next: related tests branch vs base (test/navigation, tabs), analyze, ui_lint, merge-tree, then real shots per twin8554m (notes/linuxshots/SHOTS.md, 8/12/16 mixed tabs, dev above, new head below)
+heartbeat: 2026-12-31T15:32:03Z (loop, real shots build running)
