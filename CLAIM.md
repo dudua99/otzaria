@@ -15,3 +15,4 @@ wip: wip/fix-split31e be469044a (5 commits on upstream/dev df9820af5; = tmp/spli
 done so far: data provider 1178->767 (3 parts), semantic results screen 1146->508 (2 parts). split_check: MISSING 10 = static prefixes only, names 11->11; ref counts equal (+13 ShamorZachorDataProvider = 3 ext headers + 10 prefixes, +2 _SemanticSearchResultsScreenState headers); flutter analyze whole clean; ui_lint 0 new, baseline unchanged; related tests branch = dev 1590/13/1 (same root-only failure semantic_models_test).
 running: fork Actions Flutter Tests 52985514270 on tmp/split31e-probe; dev baseline = run 52985300324 (tmp/dead31-dev = df9820af5)
 next: Xvfb app start (shamor zachor + semantic screen), compare CI, TABLE/BODY/VERDICT, final branch refactor/split31-e, delete tmp/split31e-probe
+heartbeat: 2026-12-31T15:25:26Z (loop)
