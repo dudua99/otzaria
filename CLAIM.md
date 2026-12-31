@@ -13,3 +13,7 @@ next: native pdfium probe (Hebrew PDF, release points at word end / gap 25-75% /
 - PROVEN: pdfrx free drag = nearest char inclusive. Native pdfium probe (test/zz_probe in otzaria checkout, not committed): generated spaces are clamped to the preceding word, so 2.3pt of a 7pt gap sit next to the next letter -> selects it; 1pt into the next letter -> selects it.
 - library branch pushed: dudua99/pdfrx fix/pdf-selection-caret-8332 @ b74f046 (test 197b606 fails on pin b6f53307: 'שלום ע' instead of 'שלום '; after fix 3/3 pass)
 next: run pdfrx selection test files before/after (drag, hit_testing, memory, context_menu, text_selection_index), analyze; then otzaria side check (app selection code unaffected; local pin test), BODY/VERDICT NEEDS LIBRARY MERGE
+2026-12-31T16:24:07Z progress:
+- dudua99/pdfrx fix/pdf-selection-caret-8332 @ 7df6fb9 (tie on exact middle includes the char; 7 selection test files: branch 74/74, pin 71/71)
+- running: full pdfrx package suite branch vs pin: (cd packages/pdfrx && flutter test -j 1) logs /tmp/pdfrx_full_{branch,base}.log
+next: otzaria side (selection code in pdf_book unaffected, local pin), BODY/VERDICT with NEEDS LIBRARY MERGE
