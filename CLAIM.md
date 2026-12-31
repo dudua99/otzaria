@@ -11,3 +11,8 @@ done so far:
 - third commit: isOfficialSeforimBook once (shamor_zachor_data_provider top-level), removed from reader mixin + dialog
 - duplicate finder /tmp/d32/dups.py (body hash); open-PR file list excluded
 next: more candidates (constant params, unreachable), then flutter analyze whole, related tests branch vs dev, TABLE.tsv
+progress 2026-12-31T15:28:41Z:
+wip: wip/fix-dead32 d85ebecaa (6 commits on df9820af5, -61/+32)
+- flutter analyze whole clean, ui_lint 0 new, format clean; merge-tree: 74 open PRs same conflict set as dev; clean vs dead-3112, split31-a..d, perf/results-3112
+running: /tmp/d32/run.sh related tests (96 files) branch then base df9820af5
+next: counts, TABLE.tsv, BODY/VERDICT, final branch refactor/dead-3112b, prbody/dead32-fix
