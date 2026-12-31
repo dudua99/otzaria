@@ -374,3 +374,6 @@ T1 29.12: no commits (kept).
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta9e-g-qa 06:34Z, ta13c-g-qa 06:56Z); ta3e/ta4e NOT READY (as before); ta7 IN PROGRESS (T2, blockers #8224 #3036 #8114 open). No QUEUE CLOSE line.
 - Blockers of ta11–ta14 skipped files: #6319 #8224 #8114 #6283 #8156 #8046 #3036 #8079 #6220 #8342 all still open (search API 07:25Z); PRs closed since 04:00Z (#8317 #8318 #8319 #8323 #8324 #8336) block none of them.
 - Audit: no unaudited unblocked file in ta11–ta14. No commits on group branches.
+
+## RUN T3 31.12 07:20Z — upstream/dev cfbd210aa → aa70ad07f (69 merges, incl. #8460 #8480 #8504 #8506 #8540 #8548 #8568). 40 open PRs (search API, heads fetched).
+CLAIM T3 31.12 07:40Z: test/app_report/app_report_service_test.dart test/app_report/view/app_report_capture_host_test.dart(new) test/personal_notes/personal_notes_preview_panel_test.dart(new) test/personal_notes/widgets/personal_note_link_dialog_ctrl_enter_test.dart(new) — changed on dev since cfbd210aa, not touched by an open PR; auditing now. Any change → NEW group test/audit-ta14b-style key (next free letter).
