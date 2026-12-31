@@ -386,3 +386,7 @@ test/tabs/reading_screen_text_input_focus_test.dart | kept | T3 31.12 diff read 
 test/user_content_import/user_alt_toc_repository_test.dart | kept | T3 31.12 diff read (#8305 follow-up: named/unnamed "כותרות", Headings, alternate keys)
 test/user_content_import/user_headings_import_test.dart | kept | T3 31.12 diff read (+1 parser keys)
 T3 31.12: no commits (all kept).
+
+## RUN T2 31.12 10:25Z — upstream/dev aa70ad07f (unchanged since T3 08:01Z)
+test/reports/link_target_report_dialog_test.dart | skipped(open PR #8570) | #8079 merged 30.12, but open #8570 now edits the file — still skipped.
+Port: nothing. QA: nothing free (ta1f-g, ta12d-g claimed by T1). test/audit-ta10/ta10b/ta10c merge-tree with aa70ad07f clean; ta10 × #8588 (target_line_links_service_test) clean; ta10c × #8342 still CONFLICT (known, #8342 open). No commits. Details: claim/ta7 run line 31.12.
