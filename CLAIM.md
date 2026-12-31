@@ -4,3 +4,10 @@ instructions: WORKER.md + FIX.md + notes/dec31.md section grip8467b (and grip846
 wip: wip/grip8467b (from 2084ecc6f)
 done so far: -
 next: setup flutter, read branch feat/workspaces-drag-order-8467 @ 2084ecc6f
+
+update 2026-12-31T16:30:55Z:
+wip: wip/grip8467b a39282cc4 (messy split, do not use); clean branch feat/workspaces-grip-edge-8467 @ 18e7b412a (test commit + fix commit on 2084ecc6f). Ignore feat/workspaces-drag-handle-8467b (stale, delete refused).
+done so far:
+- lib/widgets/lists/reorder_handle.dart (ReorderHandleRow hit-all stack, ReorderHandle, 50 ms held drag); row ReorderDraggable removed; plugin_reorder_draggable back to dev
+- test/workspaces/workspaces_view_test.dart: 40/40 pass on branch; 4 new tests fail on 2084ecc6f
+next: related suites branch vs 2084ecc6f, analyze/format/ui_lint, merge-tree, real shots (notes/linuxshots/SHOTS.md) -> qa-shots/8467-grip-real2, prbody
