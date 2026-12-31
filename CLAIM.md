@@ -1,4 +1,7 @@
-claim: note8605s by worker 00-B at 2026-12-31T13:22:47Z
-instructions: notes/dec31.md section note8605s + QA.md (shots) + notes/linuxshots/SHOTS.md
-done so far: -
-next: set up flutter + library v45, real shots Berakhot 2a dev vs fix/daf-note-hover-8605 @ bb4abae50
+claim: note8605s by worker 00-B (started 13:22Z)
+instructions: notes/dec31.md section note8605s + notes/linuxshots/SHOTS.md + QA.md
+heartbeat: 2026-12-31T13:29:07Z
+done so far:
+- env ready: Flutter 3.50.1, WPE SDK + lunar libs, library v45-20261229144852 (asset seforim-schema8.db.zst.part-000/001) -> ~/.local/share/otzaria/books/seforim.db (has fixed_page_* tables)
+- harness integration_test/shots_8605_test.dart (local only; will be in REPORT.md)
+next: BEFORE run on dev aa70ad07f, AFTER run on bb4abae50, push qa-shots/8605-real + prbody/note8605s-fix
