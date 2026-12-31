@@ -21,3 +21,9 @@ branch: perf/screens-3112 @ 044009073 (999d59a3d count test fails on dev, 044009
 done so far: library open 8 s quiet = RtlTextField designed blink (not a target). Expand large folder rebuilt LibraryPanel twice incl. ~30 rows each; arrow key in tree rebuilt every visible row. Fix: _cachedTreeRow (key + inputs record). Test test/library/view/library_tree_rows_rebuild_test.dart.
 running: weak run on dev binary (/root/m/weak-dev.tsv)
 next: test/library suite branch vs dev; rebuild app with fix, probe 'library expand large/top/collapse' normal x5 before/after count-builds; TABLE.tsv
+
+update: 2026-12-31T20:21:27Z
+branch: perf/screens-3112 @ c301c78bd (test 999d59a3d, fix 044009073, comment c301c78bd). test/library 491 pass on branch; 34 other panel test files 756 pass 2 skipped.
+weak dev numbers in wip speed34/weak-dev.tsv. after-run builds: expand top 3,823->1,643, expand large 12,950->6,593, collapse 8,131->3,225.
+running: after-normal (5 launches) /root/m/after-normal.tsv
+next: before-normal with dev library_panel.dart (git show 7c7efc06c:lib/library/view/library_panel.dart > file, rebuild), compare; then profile System tab 55 ms UI run (vm_profile_actions.py from wip/fix-speed31 measure31); TABLE.tsv, BODY, VERDICT
