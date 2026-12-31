@@ -9,3 +9,8 @@ heartbeat: 2026-12-31T19:08:45Z
 running: flutter test -j 1 on 225 files (test files with getCompanion*/PdfBook( ) branch: /tmp/pdf_branch.log; then base
 next: merge-tree vs PR heads, own scenarios, verdict
 heartbeat: 2026-12-31T19:25:34Z (branch suite at ~2040, 2 helper files w/o main fail to load = not tests)
+heartbeat: 2026-12-31T19:41:39Z
+- branch: 225 files -> +4657 ~1 -6 (3 helper files w/o main, plugin_bridge_adapter write-failure, 2x library_index_life = env/root?)
+- merge-tree: dev clean, 86 unmerged PR heads no new conflict, no open PR touches library.dart
+running: same 225 files on dev worktree /home/user/base -> /tmp/pdf_base.log
+next: compare failures, verdict + BODY
