@@ -21,3 +21,4 @@ progress 2026-12-31T08:26:25Z (00-A): wip 371c750
 done (Linux, all logs in wip): row1 v0.3.5 25 process rounds -> 1,218,762,790 B, 29 orphan segments 1,116,201,406 B (store 29, fast 29); row4 search/sharedReadOnly: nothing deleted; row3 writer: 47,995,213 B, 0 orphans; row2 merge: same; queries+lines identical to a clean index; 10 s rule shown.
 running: Windows run on branch tmp/engcheck108-win1 (workflow tmp_engcheck108.yml) -> results to tmp/engcheck108-out-<run id>
 next: read Windows out branch, write BODY/VERDICT/TABLE.tsv, push prbody/engcheck108-fix, delete tmp branches
+heartbeat: 2026-12-31T08:26:52Z (loop, 00-A)
