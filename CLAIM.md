@@ -8,3 +8,4 @@ done so far:
 - switch text->pdf rebuilds the HIDDEN text tab's whole visible list (~54 items, ~3000 widgets): cause TickerMode.valuesOf in combined_book_screen.dart:2891 (cacheExtent 0 for hidden tab, 37e6429fa) + reading_extent_estimation.dart:77 dependency.
 next: finish 3 normal + 3 weak runs on dev; experiment build without the TickerMode dependency to size it (builds, ui_cpu, rss)
 heartbeat: 2026-12-31T14:44:36Z
+heartbeat: 2026-12-31T14:51:42Z (loop)
