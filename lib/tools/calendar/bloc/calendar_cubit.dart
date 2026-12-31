@@ -1761,6 +1761,7 @@ class CalendarCubit extends Cubit<CalendarState> {
     TimeOfDay? endTime,
     int? colorIndex,
     int? notificationMinutes,
+    bool notificationOff = false,
     int? leapAdarMonth,
   }) async {
     final baseJewish = JewishDate.fromDateTime(baseGregorianDate);
@@ -1799,6 +1800,7 @@ class CalendarCubit extends Cubit<CalendarState> {
       colorIndex: colorIndex,
       googleColorId: CalendarEventColors.googleColorIdForIndex(colorIndex),
       notificationMinutes: notificationMinutes,
+      notificationOff: notificationOff,
       leapAdarMonth: leapAdarMonth,
     );
     final updated = List<CustomEvent>.from(state.events)..add(newEvent);

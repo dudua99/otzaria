@@ -66,7 +66,7 @@ abstract final class CalendarAlertPlanner {
     final plan = <PlannedAlert>[];
 
     void add(CustomEvent event, int id, DateTime eventDateTime) {
-      if (!eventDateTime.isAfter(now)) return;
+      if (event.notificationOff || !eventDateTime.isAfter(now)) return;
       final reminderMinutes = event.notificationMinutes ?? defaultMinutes;
       if (NotificationService.resolveScheduleTime(
             eventDate: eventDateTime,

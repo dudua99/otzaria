@@ -30,6 +30,7 @@ import 'package:otzaria/widgets/dialogs/app_dialog_frame.dart';
 // ═══════════════════════════════════════════════════════════════════════════
 
 const int _kCustomSentinel = -1;
+const int _kNoNotificationSentinel = -2;
 
 // (דקות, תווית) — אפשרויות הבסיס
 const List<(int, String)> _kBaseNotifOptions = [
@@ -84,6 +85,9 @@ class CalendarEventDialogResult {
   final TimeOfDay? eventTime;
   final TimeOfDay? endTime;
   final int notificationMinutes;
+
+  /// [CustomEvent.notificationOff].
+  final bool notificationOff;
   final DateTime? endGregorianDate;
   final int? colorIndex;
   final bool colorChanged;
@@ -101,6 +105,7 @@ class CalendarEventDialogResult {
     required this.eventTime,
     required this.endTime,
     required this.notificationMinutes,
+    this.notificationOff = false,
     required this.endGregorianDate,
     required this.colorIndex,
     required this.colorChanged,
@@ -152,6 +157,7 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
   TimeOfDay? _selectedTime;
   TimeOfDay? _selectedEndTime;
   late int _notificationMinutes;
+  late bool _notificationOff;
   // מונע דריסת ברירת מחדל חכמה כשהמשתמש בחר ידנית
   bool _userOverrodeNotification = false;
   DateTime? _selectedEndDate;
@@ -202,6 +208,7 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
 
     _notificationMinutes =
         ev?.notificationMinutes ?? _smartDefaultNotification();
+    _notificationOff = ev?.notificationOff ?? false;
     _userOverrodeNotification = ev?.notificationMinutes != null;
     _initialValues = _currentValues();
   }
@@ -216,6 +223,7 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
     _selectedTime,
     _selectedEndTime,
     _notificationMinutes,
+    _notificationOff,
     _selectedEndDate,
     _selectedColorIndex,
     _leapAdarMonth,
@@ -307,7 +315,7 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
     }
 
     // תמיד כלול את הערך הנוכחי גם אם סונן
-    if (!currentValueIncluded) {
+    if (!currentValueIncluded && !_notificationOff) {
       final baseLabel = _kBaseNotifOptions
           .where((o) => o.$1 == _notificationMinutes)
           .map((o) => o.$2)
@@ -320,9 +328,20 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
       );
     }
 
-    entries.add(
-      const AppMenuEntry<int>(value: _kCustomSentinel, label: 'התאמה אישית...'),
-    );
+    entries
+      ..insert(
+        0,
+        const AppMenuEntry<int>(
+          value: _kNoNotificationSentinel,
+          label: 'ללא התראה',
+        ),
+      )
+      ..add(
+        const AppMenuEntry<int>(
+          value: _kCustomSentinel,
+          label: 'התאמה אישית...',
+        ),
+      );
     return entries;
   }
 
@@ -622,6 +641,7 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
 
     setState(() {
       _notificationMinutes = rawMinutes;
+      _notificationOff = false;
       _userOverrodeNotification = true;
     });
   }
@@ -708,6 +728,7 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
         eventTime: _selectedTime,
         endTime: _selectedEndTime,
         notificationMinutes: _notificationMinutes,
+        notificationOff: _notificationOff,
         endGregorianDate: endDate,
         colorIndex: _selectedColorIndex,
         colorChanged: _colorChanged,
@@ -1291,8 +1312,12 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
               SettingsDropdownTile<int>(
                 icon: FluentIcons.alert_24_regular,
                 title: 'מועד ההתראה',
-                subtitle: _notificationSubtitle(_notificationMinutes),
-                value: _notificationMinutes,
+                subtitle: _notificationOff
+                    ? 'לא תופיע התראה לאירוע הזה'
+                    : _notificationSubtitle(_notificationMinutes),
+                value: _notificationOff
+                    ? _kNoNotificationSentinel
+                    : _notificationMinutes,
                 entries: _buildNotificationEntries(),
                 onSelected: (value) {
                   if (value == null) return;
@@ -1301,7 +1326,8 @@ class _CalendarEventDialogState extends State<CalendarEventDialog> {
                     return;
                   }
                   setState(() {
-                    _notificationMinutes = value;
+                    _notificationOff = value == _kNoNotificationSentinel;
+                    if (!_notificationOff) _notificationMinutes = value;
                     _userOverrodeNotification = true;
                   });
                 },

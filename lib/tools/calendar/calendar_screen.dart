@@ -814,6 +814,7 @@ class CalendarWidgetState extends State<CalendarWidget> {
                   )
                 : null,
             notificationMinutes: result.notificationMinutes,
+            notificationOff: result.notificationOff,
             leapAdarMonth: () => result.leapAdarMonth,
           ),
         );
@@ -830,6 +831,7 @@ class CalendarWidgetState extends State<CalendarWidget> {
           endGregorianDate: result.endGregorianDate,
           colorIndex: result.colorIndex,
           notificationMinutes: result.notificationMinutes,
+          notificationOff: result.notificationOff,
           leapAdarMonth: result.leapAdarMonth,
         );
       }

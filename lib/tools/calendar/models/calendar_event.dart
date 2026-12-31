@@ -111,6 +111,10 @@ class CustomEvent extends Equatable {
   // דקות לפני האירוע להצגת ההתראה. null = השתמש בהגדרה הגלובלית.
   final int? notificationMinutes;
 
+  /// "ללא התראה" (#8669). שדה נפרד ולא ערך של [notificationMinutes]: גרסה
+  /// ישנה מתעלמת ממנו וקוראת את הדקות כמו קודם.
+  final bool notificationOff;
+
   /// מזהה מנוי ה-ICS שממנו יובא האירוע; null = אירוע רגיל / ייבוא מקובץ.
   final String? icsSourceId;
 
@@ -287,6 +291,7 @@ class CustomEvent extends Equatable {
     this.inheritedColorIndex,
     this.colorIndex,
     this.notificationMinutes,
+    this.notificationOff = false,
     this.icsSourceId,
     this.leapAdarMonth,
   });
@@ -315,6 +320,7 @@ class CustomEvent extends Equatable {
     // עטוף ב-ValueGetter כדי לאפשר איפוס מפורש ל-null (הסרת צבע)
     ValueGetter<int?>? colorIndex,
     int? notificationMinutes,
+    bool? notificationOff,
     String? icsSourceId,
     ValueGetter<int?>? leapAdarMonth,
   }) {
@@ -350,6 +356,7 @@ class CustomEvent extends Equatable {
           : this.inheritedColorIndex,
       colorIndex: colorIndex != null ? colorIndex() : this.colorIndex,
       notificationMinutes: notificationMinutes ?? this.notificationMinutes,
+      notificationOff: notificationOff ?? this.notificationOff,
       icsSourceId: icsSourceId ?? this.icsSourceId,
       leapAdarMonth: leapAdarMonth != null
           ? leapAdarMonth()
@@ -384,6 +391,7 @@ class CustomEvent extends Equatable {
       'inheritedColorIndex': inheritedColorIndex,
       'colorIndex': colorIndex,
       'notificationMinutes': notificationMinutes,
+      if (notificationOff) 'notificationOff': true,
       'icsSourceId': icsSourceId,
       if (leapAdarMonth != null) 'leapAdarMonth': leapAdarMonth,
     };
@@ -482,6 +490,7 @@ class CustomEvent extends Equatable {
       inheritedColorIndex: json['inheritedColorIndex'] as int?,
       colorIndex: json['colorIndex'] as int?,
       notificationMinutes: json['notificationMinutes'] as int?,
+      notificationOff: json['notificationOff'] == true,
       icsSourceId: json['icsSourceId'] as String?,
       leapAdarMonth: switch (json['leapAdarMonth']) {
         final int month when month == 12 || month == 13 => month,
@@ -513,6 +522,7 @@ class CustomEvent extends Equatable {
     inheritedColorIndex,
     colorIndex,
     notificationMinutes,
+    notificationOff,
     icsSourceId,
     leapAdarMonth,
   ];
