@@ -716,3 +716,6 @@ test/empty_library/library_package_import_bloc_test.dart | kept | batch ta9-24 T
 CLAIM T1 31.12 10:58Z: full read of test/attached_libraries/update/attached_library_update_service_test.dart — auditing now.
 test/attached_libraries/update/attached_library_update_service_test.dart | kept | batch ta9-26 T1 31.12 full read (~60: scheduled/manual check gates with exact fetch counts, replaced-DB status isolation, signature/library_id/version rejects keep old file, space/cancel/drive-gone, swap crash recovery, delta fallbacks; isA<> on sealed statuses always with exact fields/counters)
 T1 31.12 10:58Z: all 29 ta9 files that had only 'kept (scan: ...)' lines are now read in full (DEPTH RULE done for ta9). Changes: 5 files → test/audit-ta9f @ 62231beab; the other 24 kept. prbody/ta9f-g-fix READY — needs QA qa-ta9f-g (not T1).
+
+## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
+CLAIM T1 31.12 21:35Z: test/data_providers/books_cache_catalog_seed_test.dart test/migration/database/book_dao_partial_test.dart test/migration/database/isolate_row_queries_test.dart — new/changed on dev since 7c7efc06c; auditing now.
