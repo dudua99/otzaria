@@ -38,6 +38,9 @@ public static class C {
       SendInput(2, a, Marshal.SizeOf(typeof(INPUT)));
     }
   }
+  [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
+  [DllImport("user32.dll")] public static extern void mouse_event(uint f, uint dx, uint dy, uint d, UIntPtr x);
+  public static void Click(int x, int y) { SetCursorPos(x, y); Thread.Sleep(150); mouse_event(2, 0, 0, 0, UIntPtr.Zero); mouse_event(4, 0, 0, 0, UIntPtr.Zero); }
   public static void Key(byte vk) { keybd_event(vk, 0, 0, UIntPtr.Zero); keybd_event(vk, 0, 2, UIntPtr.Zero); }
   public static void Combo(byte[] mods, byte vk) {
     foreach (var m in mods) keybd_event(m, 0, 0, UIntPtr.Zero);
@@ -92,8 +95,8 @@ $proc = Start-Process -FilePath $exe -PassThru
 $hwnd = [IntPtr]::Zero
 for ($i = 0; $i -lt 180 -and $hwnd -eq [IntPtr]::Zero; $i++) {
   Start-Sleep 1
-  $proc.Refresh()
-  if ($proc.MainWindowHandle -ne [IntPtr]::Zero) { $hwnd = $proc.MainWindowHandle }
+  $h = [C]::FindWindow('FLUTTER_RUNNER_WIN32_WINDOW', $null)
+  if ($h -ne [IntPtr]::Zero) { $pp = 0; [void][C]::GetWindowThreadProcessId($h, [ref]$pp); if ($pp -eq $proc.Id) { $hwnd = $h } }
 }
 "window after ${i}s hwnd=$hwnd" | Out-File -Append "$io\driver.log"
 Start-Sleep 20
@@ -110,24 +113,38 @@ function Snap($name) {
 }
 $global:e0 = 0; $global:s0 = 0
 $CTRL = [byte]0x11; $SHIFT = [byte]0x10
+function ClickEditable($label) {
+  $w = ''; try { $w = [M]::Walk($hwnd, 8000) } catch { $global:log.Add("walk ERR $_"); return $false }
+  [IO.File]::WriteAllText("$io\msaa-$label.tsv", $w, [Text.Encoding]::UTF8)
+  foreach ($line in ($w -split "`n")) {
+    $c = $line.TrimEnd("`r") -split "`t"
+    if ($c.Length -ge 9 -and $c[1] -eq 'editable text' -and $c[8] -match '^(-?\d+),(-?\d+),(\d+)x(\d+)$') {
+      $x = [int]$matches[1] + [int]([int]$matches[3] / 2); $y = [int]$matches[2] + [int]([int]$matches[4] / 2)
+      Fg; [C]::Click($x, $y); $global:log.Add("click editable '$($c[2])' at $x,$y rect=$($c[8])"); return $true
+    }
+  }
+  $global:log.Add("no editable text in $label"); return $false
+}
 Fg; Snap 'start'
-Fg; [C]::Combo(@($CTRL), 0x4F); Start-Sleep 2; Snap 'ctrl+o findref'
-foreach ($ch in 'a','b','c') { Fg; [C]::Unicode($ch); Snap "type $ch" }
-Fg; [C]::Unicode(' '); [C]::Unicode((-join [char[]](0x05D1,0x05E8,0x05D0,0x05E9,0x05D9,0x05EA))); Snap 'type hebrew'
-Fg; [C]::Key(0x24); Snap 'home'
-Fg; [C]::Key(0x23); Snap 'end'
-Fg; [C]::Key(0x25); [C]::Key(0x25); Snap 'left x2'
-Start-Sleep 3; Snap 'idle 3s'
-$np = Start-Process notepad.exe -PassThru; Start-Sleep 3; Snap 'notepad in front'
-Fg; Start-Sleep 1; Snap 'back to otzaria'
-Stop-Process -Id $np.Id -Force -ErrorAction SilentlyContinue
-Fg; [C]::Key(0x1B); Start-Sleep 1; Snap 'escape'
-Start-Sleep 2; Snap 'idle after escape'
+Fg; [C]::Combo(@($CTRL), 0xBC); Start-Sleep 3; Snap 'ctrl+comma settings'
+if (ClickEditable 'settings') {
+  Snap 'clicked settings field'
+  foreach ($ch in 'a','b','c') { Fg; [C]::Unicode($ch); Snap "type $ch" }
+  Fg; [C]::Unicode(' '); [C]::Unicode((-join [char[]](0x05D1,0x05E8,0x05D0,0x05E9,0x05D9,0x05EA))); Snap 'type hebrew'
+  Fg; [C]::Key(0x24); Snap 'home'
+  Fg; [C]::Key(0x23); Snap 'end'
+  Fg; [C]::Key(0x25); [C]::Key(0x25); Snap 'left x2'
+  Start-Sleep 3; Snap 'idle 3s'
+  $np = Start-Process notepad.exe -PassThru; Start-Sleep 3; Snap 'notepad in front'
+  Fg; Start-Sleep 1; Snap 'back to otzaria'
+  Stop-Process -Id $np.Id -Force -ErrorAction SilentlyContinue
+  Fg; [C]::Key(0x09); Start-Sleep 1; Snap 'tab out of field'
+  Start-Sleep 2; Snap 'idle after tab'
+}
+Fg; [C]::Key(0x1B); Start-Sleep 1
+Fg; [C]::Combo(@($CTRL), 0x4F); Start-Sleep 3; Snap 'ctrl+o findref'
+if (ClickEditable 'findref') { Snap 'clicked findref field'; Fg; [C]::Unicode('xyz'); Snap 'type xyz'; Fg; [C]::Key(0x1B); Start-Sleep 1; Snap 'escape' }
 Fg; [C]::Combo(@($CTRL, $SHIFT), 0x46); Start-Sleep 3; Snap 'ctrl+shift+f search'
-Fg; [C]::Unicode((-join [char[]](0x05D1,0x05D3,0x05D9,0x05E7,0x05D4))); Snap 'type search'
-Fg; [C]::Key(0x1B); Start-Sleep 1; Snap 'escape 2'
-Fg; [C]::Combo(@($CTRL), 0x4F); Start-Sleep 2; Snap 'ctrl+o again'
-Fg; [C]::Unicode('xyz'); Snap 'type xyz'
-Fg; [C]::Key(0x1B); Start-Sleep 1; Snap 'escape 3'
+if (ClickEditable 'search') { Snap 'clicked search field'; Fg; [C]::Unicode((-join [char[]](0x05D1,0x05D3,0x05D9,0x05E7,0x05D4))); Snap 'type search' }
 Stop-Process -Id $proc.Id -Force
 "ended $(Get-Date -Format o)" | Out-File -Append "$io\driver.log"
