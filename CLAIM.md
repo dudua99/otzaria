@@ -18,3 +18,4 @@ done: G2 fix commit a562e13a6 pushed wip/fix-a11y31 (earlier push had only the t
 done: G3 = wip/fix-a11y31-g3 d956adb56 (AppContextMenuRegion Semantics customSemanticsActions 'תפריט הקשר' -> showMenu; arb + catalog). analyze/format/ui_lint clean on all 3.
 running: G1 suite (80 files) on ../g1, G3 suite (110 files) on ../g3, base union 189 files -> /tmp/g1-branch.log /tmp/g3-branch.log /tmp/g13-base.log (local)
 next: merge-tree vs open PRs, G3 cost measurement, BODY/VERDICT/TABLE/MANUAL
+heartbeat: 2026-12-31T08:29:56Z suites still running (no failures yet); TABLE/MANUAL drafted in scratch
