@@ -23,3 +23,6 @@ next: build total + progress event rate; decide candidates (progress events per 
 progress 2026-12-31T17:39:54Z: branch perf/indexing-3112 @ 3de7069c6 (also wip/fix-speed32c): 8924cbeab count test (LibraryIndexJob.progressInterval=1h -> 2 progress msgs; dev: 6 / does not compile), 3de7069c6 throttle progress to first/last/<=1 per 100ms, flush held on pause. Full build probe (runHere, dev code): 463 s, 8372 progress events, median 20/s, max 503/s, 1176 if 1/100ms. Rejected: codec output copy (view+utf8 slower: 967 vs 935 ms/222k frames). Tests seforim+indexing: branch +722 ~1 -2, dev +721 ~1 -2 (same 2 failures).
 running: real isolate job full v44 dev vs branch (/root/work/job_*.log) -> counts
 next: analyze/format/ui_lint, merge-tree, prbody with TABLE.tsv
+progress 2026-12-31T17:52:47Z: real isolate job full v44: dev 8372 progress msgs, branch 1298, build 544 vs 546 s. Final clean branch perf/indexing-3112-b @ ca3764bd4 (perf/indexing-3112 has an analyze warning in commit 2 -> not to use). measure32c/ on wip/fix-speed32c @ 1fae60814.
+running: 2 more branch runs + one-core (taskset) run -> /root/work/job_branch{2,3,_weak}.log
+next: prbody/speed32c-fix (BODY, VERDICT, TABLE.tsv)
