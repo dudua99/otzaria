@@ -9,6 +9,12 @@ import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/plugins/models/plugin_manifest.dart';
 import 'package:otzaria/plugins/view/plugin_actions.dart';
 import 'package:otzaria/plugins/view/plugin_settings_screen.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/models/tab.dart';
+import 'package:otzaria/tabs/tabs_repository.dart';
+
+import '../../test_helpers/memory_cache_provider.dart';
 
 class _RecordingPluginSystemBloc
     extends Bloc<PluginSystemEvent, PluginSystemState>
@@ -21,6 +27,21 @@ class _RecordingPluginSystemBloc
 
   @override
   dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeTabsRepository implements TabsRepository {
+  @override
+  dynamic noSuchMethod(Invocation invocation) {
+    if (invocation.isMethod) {
+      final name = invocation.memberName.toString();
+      if (name.contains('save') || name.contains('flush')) {
+        return Future<void>.value();
+      }
+      if (name.contains('loadTabs')) return <OpenedTab>[];
+      if (name.contains('loadCurrentTabIndex')) return 0;
+    }
+    return null;
+  }
 }
 
 InstalledPlugin _plugin() => InstalledPlugin(
@@ -51,8 +72,14 @@ Future<void> _pumpAction(
     locale: const Locale('he', 'IL'),
     supportedLocales: const [Locale('he', 'IL')],
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
-    home: BlocProvider<PluginSystemBloc>.value(
-      value: bloc,
+    home: MultiBlocProvider(
+      providers: [
+        BlocProvider<PluginSystemBloc>.value(value: bloc),
+        // כל חלון מספק TabsBloc; השבתה סוגרת דרכו את הכרטיסיות (#7883).
+        BlocProvider<TabsBloc>(
+          create: (_) => TabsBloc(repository: _FakeTabsRepository()),
+        ),
+      ],
       child: Scaffold(
         body: Builder(
           builder: (context) => TextButton(
@@ -66,6 +93,10 @@ Future<void> _pumpAction(
 );
 
 void main() {
+  setUpAll(() async {
+    await Settings.init(cacheProvider: MemoryCacheProvider());
+  });
+
   for (final confirmed in [true, false]) {
     testWidgets(
       confirmed
