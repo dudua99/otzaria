@@ -5,3 +5,4 @@ instructions: WORKER.md + notes/dec31.md section eng6351s + notes/linuxshots/SHO
 done so far: 2026-12-31T09:26:09Z library v44 DB (sha ok) + v44 prebuilt index installed in ~/.local/share/otzaria; apt deps, Flutter 3.50.1 installed; harness written (shots_6351_test.dart, will be in the report)
 next: WPE SDK + lunar libs, flutter pub get, build+run BEFORE (dev aa70ad07f) then AFTER (fix/multiword-alternative-6351 @ fe4b7b46b, directly on dev)
 2026-12-31T09:29:06Z building+running BEFORE: bash /work/run.sh before (flutter test integration_test/shots_6351_test.dart -d linux, harness from the report); WPE+lunar libs ok
+heartbeat: 2026-12-31T09:44:09Z (loop)
