@@ -30,3 +30,9 @@ next:
 4. FIX.md steps 4-8 (tests branch vs base, analyze/format/ui_lint, merge-tree vs open PRs, real-app shots: reuse integration_test/hl8552_probe_test.dart on Windows with the walk of 'יין').
 
 takeover: 2026-12-31T07:43:04Z from 83fc48a (worker 00-G)
+heartbeat: 2026-12-31T07:47:53Z (00-G)
+wip: wip/fix-hl8552-b 10e5b4d4a (new branch from dev aa70ad07f: fix/in-book-partial-highlight-final-letter-8552)
+done so far (00-G):
+- reproduced on dev aa70ad07f with the unit probe; root cause a6626a878 (#1546, fold added only to buildLiteralPattern)
+- commit 1 test (literal_search_pattern_test '8552') fails on dev; commit 2 fix: literalPartialRegularLetter shared rule + _withPartialRegularLetter alternative in _resolveHighlightPattern for partial (3 sites). literal_search_pattern_test 32/32.
+next: related tests branch vs base, analyze/ui_lint, merge-tree, BODY/VERDICT -> prbody/hl8552-fix
