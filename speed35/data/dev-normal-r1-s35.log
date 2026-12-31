@@ -1,0 +1,1888 @@
+[action-probe] 21:05:15.559 app up in 637 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu; calibration 49.3 ms, library /home/user/m/dev-normal-r1.work/run-1/home/.local/share/otzaria/books
+[action-probe] 21:05:27.615 semantics enabled: true
+[action-probe] 21:05:27.615 idle 2 s: 0 frames; builds: 
+[action-probe] 21:05:27.617 lib|משנה טבול יום: setup
+[action-probe] 21:05:30.896 lib|משנה טבול יום: act
+[S35] act lib|משנה טבול יום 1798751130927965
+[S35] db batch breadcrumb  1798751130952119
+[S35] db req batch 1798751130981500
+[S35] phase content 107 1798751130982118
+[S35] db req textRange 1798751130982153
+[S35] db req textRange 1798751131006418
+[S35] phase toc 26636 1798751131008647
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751131022134
+[S35] db req batch 1798751131022169
+[S35] phase bookInfo 44793 1798751131026804
+[S35] db req linksRange 1798751131031903
+[S35] phase hiddenCommentators 50184 1798751131032195
+[S35] phase protection 50195 1798751131032205
+[S35] phase bookNotes 50202 1798751131032212
+[S35] phase anchorLines 50208 1798751131032218
+[S35] phase emit 65177 1798751131047187
+[S35] finish loaded 65283 1798751131047293
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751131048087
+[S35] db req batch 1798751131048104
+[S35] db batch commentatorsByBook  1798751131050942
+[S35] db req batch 1798751131050960
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751131054473
+[S35] db req batch 1798751131054494
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751131067287
+[S35] db req batch 1798751131067310
+[S35] db req linksRange 1798751131092495
+[S35] db req inlineSectionMarks 1798751131208247
+[action-probe] 21:05:46.376 lib|משנה טבול יום cold#0 reaction=246.893 content=534.147 quiet=null block=87.993 cpu=3560.0 lag=87.993@334.038 run=59.647 wait=11.159 throttled=0.0 ui_cpu=1247.714 build=33.922 raster=203.721 
+[action-probe] 21:05:46.377 lib|משנה טבול יום: setup
+[action-probe] 21:05:48.389 lib|משנה טבול יום: act
+[S35] act lib|משנה טבול יום 1798751148396374
+[S35] db batch breadcrumb  1798751148407687
+[S35] db req batch 1798751148426602
+[S35] phase content 28 1798751148426824
+[S35] db req textRange 1798751148426879
+[S35] db req textRange 1798751148440451
+[S35] phase toc 16315 1798751148443111
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751148449949
+[S35] db req batch 1798751148449974
+[S35] phase bookInfo 27294 1798751148454090
+[S35] db req linksRange 1798751148454247
+[S35] phase hiddenCommentators 27510 1798751148454306
+[S35] phase protection 27518 1798751148454314
+[S35] phase bookNotes 27521 1798751148454317
+[S35] phase anchorLines 27524 1798751148454320
+[S35] phase emit 43621 1798751148470417
+[S35] finish loaded 43749 1798751148470545
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751148471179
+[S35] db req batch 1798751148471197
+[S35] db batch commentatorsByBook  1798751148474048
+[S35] db req batch 1798751148474060
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751148478106
+[S35] db req batch 1798751148478122
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751148487956
+[S35] db req batch 1798751148487975
+[S35] db req linksRange 1798751148494203
+[S35] db req inlineSectionMarks 1798751148530895
+[action-probe] 21:06:03.674 lib|משנה טבול יום warm#1 reaction=103.26 content=301.399 quiet=null block=27.907 cpu=3230.0 lag=27.907@257.465 run=25.054 wait=0.016 throttled=0.0 ui_cpu=1154.297 build=14.475 raster=101.299 
+[action-probe] 21:06:03.676 lib|מצודת ציון על יונה: setup
+[action-probe] 21:06:06.582 lib|מצודת ציון על יונה: act
+[S35] act lib|מצודת ציון על יונה 1798751166595985
+[S35] db batch breadcrumb  1798751166610297
+[S35] db req batch 1798751166622010
+[S35] phase content 44 1798751166622631
+[S35] db req textRange 1798751166622655
+[S35] db req textRange 1798751166627070
+[S35] phase toc 30015 1798751166652603
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751166667961
+[S35] db req batch 1798751166667989
+[S35] phase bookInfo 52415 1798751166675003
+[S35] db req linksRange 1798751166675189
+[S35] phase hiddenCommentators 52648 1798751166675235
+[S35] phase protection 52654 1798751166675241
+[S35] phase bookNotes 52657 1798751166675244
+[S35] phase anchorLines 52660 1798751166675247
+[S35] phase emit 62346 1798751166684934
+[S35] finish loaded 62457 1798751166685044
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751166685701
+[S35] db req batch 1798751166685716
+[S35] db batch commentatorsByBook  1798751166687384
+[S35] db req batch 1798751166687400
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751166689751
+[S35] db req batch 1798751166689763
+[S35] db req linksRange 1798751166702173
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751166702318
+[S35] db req batch 1798751166702328
+[S35] db req inlineSectionMarks 1798751166733426
+[action-probe] 21:06:21.864 lib|מצודת ציון על יונה cold#0 reaction=114.232 content=288.81 quiet=null block=36.483 cpu=3210.0 lag=36.483@170.357 run=36.062 wait=0.37 throttled=0.0 ui_cpu=1097.32 build=28.946 raster=91.92 
+[action-probe] 21:06:21.866 lib|מצודת ציון על יונה: setup
+[action-probe] 21:06:23.744 lib|מצודת ציון על יונה: act
+[S35] act lib|מצודת ציון על יונה 1798751183749277
+[S35] db batch breadcrumb  1798751183760330
+[S35] db req batch 1798751183775798
+[S35] phase content 27 1798751183775975
+[S35] db req textRange 1798751183776001
+[S35] db req textRange 1798751183784225
+[S35] phase toc 12955 1798751183788903
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751183792989
+[S35] db req batch 1798751183793007
+[S35] phase bookInfo 21104 1798751183797053
+[S35] db req linksRange 1798751183797211
+[S35] phase hiddenCommentators 21317 1798751183797266
+[S35] phase protection 21325 1798751183797273
+[S35] phase bookNotes 21328 1798751183797276
+[S35] phase anchorLines 21331 1798751183797279
+[S35] phase emit 23526 1798751183799475
+[S35] finish loaded 23602 1798751183799551
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751183800168
+[S35] db req batch 1798751183800188
+[S35] db batch commentatorsByBook  1798751183804172
+[S35] db req batch 1798751183804195
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751183807551
+[S35] db req batch 1798751183807568
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751183820177
+[S35] db req batch 1798751183820190
+[S35] db req linksRange 1798751183821476
+[S35] db req inlineSectionMarks 1798751183876758
+[action-probe] 21:06:39.030 lib|מצודת ציון על יונה warm#1 reaction=100.29 content=306.591 quiet=null block=56.856 cpu=3120.0 lag=56.856@180.668 run=24.336 wait=23.952 throttled=0.0 ui_cpu=1109.458 build=39.68 raster=113.372 
+[action-probe] 21:06:39.031 lib|דקדוקי הטעמים: setup
+[action-probe] 21:06:41.879 lib|דקדוקי הטעמים: act
+[S35] act lib|דקדוקי הטעמים 1798751201886754
+[S35] db batch breadcrumb  1798751201907349
+[S35] db req batch 1798751201918663
+[S35] phase content 42 1798751201918927
+[S35] db req textRange 1798751201918955
+[S35] db req textRange 1798751201936883
+[S35] phase toc 27197 1798751201946082
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751201947972
+[S35] db req batch 1798751201947995
+[S35] phase bookInfo 33814 1798751201952700
+[S35] db req linksRange 1798751201952906
+[S35] phase hiddenCommentators 34547 1798751201953433
+[S35] phase protection 34561 1798751201953446
+[S35] phase bookNotes 34565 1798751201953450
+[S35] phase anchorLines 34569 1798751201953454
+[S35] phase emit 43863 1798751201962748
+[S35] finish loaded 44291 1798751201963176
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751201963923
+[S35] db req batch 1798751201963939
+[S35] db batch commentatorsByBook  1798751201966958
+[S35] db req batch 1798751201966974
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751201974720
+[S35] db req batch 1798751201974736
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751201979975
+[S35] db req batch 1798751201979990
+[S35] db req linksRange 1798751201988497
+[S35] db req inlineSectionMarks 1798751202037121
+[S35] db req textRange 1798751202287995
+[action-probe] 21:06:57.170 lib|דקדוקי הטעמים cold#0 reaction=106.843 content=276.889 quiet=null block=51.966 cpu=4020.0 lag=51.966@182.283 run=22.737 wait=26.947 throttled=0.0 ui_cpu=1118.653 build=35.75 raster=87.151 
+[action-probe] 21:06:57.171 lib|דקדוקי הטעמים: setup
+[action-probe] 21:06:59.052 lib|דקדוקי הטעמים: act
+[S35] act lib|דקדוקי הטעמים 1798751219056393
+[S35] db batch breadcrumb  1798751219075325
+[S35] db req batch 1798751219093205
+[S35] phase content 27 1798751219093403
+[S35] db req textRange 1798751219093429
+[S35] db req textRange 1798751219108101
+[S35] phase toc 20702 1798751219114078
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751219119969
+[S35] db req batch 1798751219119988
+[S35] phase bookInfo 35280 1798751219128656
+[S35] db req linksRange 1798751219128810
+[S35] phase hiddenCommentators 35495 1798751219128871
+[S35] phase protection 35507 1798751219128883
+[S35] phase bookNotes 35511 1798751219128887
+[S35] phase anchorLines 35514 1798751219128890
+[S35] phase emit 37716 1798751219131092
+[S35] finish loaded 38078 1798751219131454
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751219132132
+[S35] db req batch 1798751219132160
+[S35] db batch commentatorsByBook  1798751219134080
+[S35] db req batch 1798751219134089
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751219136760
+[S35] db req batch 1798751219136774
+[S35] db req linksRange 1798751219146415
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751219146502
+[S35] db req batch 1798751219146511
+[S35] db req inlineSectionMarks 1798751219191311
+[S35] db req textRange 1798751219453997
+[action-probe] 21:07:14.338 lib|דקדוקי הטעמים warm#1 reaction=104.4 content=280.674 quiet=null block=45.557 cpu=3980.0 lag=45.557@173.482 run=23.005 wait=22.326 throttled=0.0 ui_cpu=1112.212 build=32.182 raster=90.168 
+[action-probe] 21:07:14.339 lib|מסילת ישרים: setup
+[action-probe] 21:07:17.130 lib|מסילת ישרים: act
+[S35] act lib|מסילת ישרים 1798751237139305
+[S35] db batch breadcrumb  1798751237641706
+[S35] db batch linkContent  1798751237641835
+[S35] db req batch 1798751237652376
+[action-probe] 21:08:02.259 lib|מסילת ישרים cold#0 reaction=152.258 content=null quiet=null block=146.11 cpu=11800.0 lag=146.11@744.687 run=119.751 wait=15.226 throttled=0.0 ui_cpu=2845.391 build=123.56 raster=109.773 content not found
+[action-probe] 21:08:02.261 lib|מסילת ישרים: setup
+[S35] db batch breadcrumb  1798751283160746
+[S35] db batch linkContent  1798751283160864
+[S35] db req batch 1798751283163410
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751283202591
+[S35] db req batch 1798751283202620
+[action-probe] 21:08:04.463 lib|מסילת ישרים: act
+[S35] act lib|מסילת ישרים 1798751284469690
+[action-probe] 21:08:49.602 lib|מסילת ישרים warm#1 reaction=133.018 content=null quiet=null block=68.549 cpu=11990.0 lag=68.549@571.959 run=63.79 wait=0.085 throttled=0.0 ui_cpu=3008.889 build=51.081 raster=116.089 content not found
+[action-probe] 21:08:49.604 lib|סוד ישרים: setup
+[S35] db batch breadcrumb  1798751330423103
+[S35] db batch linkContent  1798751330423236
+[S35] db req batch 1798751330425589
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751330566907
+[S35] db req batch 1798751330566944
+[action-probe] 21:08:51.343 lib|סוד ישרים: act
+[S35] act lib|סוד ישרים 1798751331348115
+[S35] db batch breadcrumb  1798751331790583
+[S35] db batch linkContent  1798751331790708
+[S35] db req batch 1798751331795552
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751331861954
+[S35] db req batch 1798751331861989
+[action-probe] 21:09:36.477 lib|סוד ישרים cold#0 reaction=99.337 content=null quiet=null block=46.3 cpu=12090.0 lag=46.3@504.201 run=31.774 wait=14.663 throttled=0.0 ui_cpu=3041.069 build=41.69 raster=106.291 content not found
+[action-probe] 21:09:36.478 lib|סוד ישרים: setup
+[action-probe] 21:09:38.583 lib|סוד ישרים: act
+[S35] act lib|סוד ישרים 1798751378587796
+[action-probe] 21:10:23.706 lib|סוד ישרים warm#1 reaction=104.503 content=null quiet=null block=36.646 cpu=12000.0 lag=36.646@509.749 run=18.039 wait=15.958 throttled=0.0 ui_cpu=2988.224 build=28.455 raster=106.655 content not found
+[action-probe] 21:10:23.708 lib|ברכות: setup
+[S35] db batch breadcrumb  1798751424572719
+[S35] db batch linkContent  1798751424572846
+[S35] db req batch 1798751424575636
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751424587617
+[S35] db req batch 1798751424587657
+[action-probe] 21:10:25.879 lib|ברכות: act
+[S35] act lib|ברכות 1798751425884225
+[S35] db batch breadcrumb  1798751425907353
+[S35] db req batch 1798751425943102
+[S35] phase content 38 1798751425943492
+[S35] db req textRange 1798751425943514
+[S35] db req textRange 1798751426013495
+[S35] phase toc 89462 1798751426032917
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751426061985
+[S35] db req batch 1798751426062004
+[S35] phase bookInfo 122673 1798751426066128
+[S35] db req linksRange 1798751426066287
+[S35] phase hiddenCommentators 122879 1798751426066333
+[S35] phase protection 122886 1798751426066340
+[S35] phase bookNotes 122889 1798751426066343
+[S35] phase anchorLines 122893 1798751426066347
+[S35] phase emit 146856 1798751426090310
+[S35] finish loaded 147156 1798751426090610
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751426095512
+[S35] db req batch 1798751426095535
+[S35] db batch commentatorsByBook  1798751426098648
+[S35] db req batch 1798751426098665
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751426114050
+[S35] db req batch 1798751426114082
+[S35] db req inlineSectionMarks 1798751426156990
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751426215094
+[S35] db req batch 1798751426215126
+[S35] db req linksRange 1798751426324722
+[S35] db req textRange 1798751426460091
+[S35] db req textRange 1798751426598872
+[S35] db req textRange 1798751426624399
+[S35] db req textRange 1798751426718836
+[S35] db req textRange 1798751426778626
+[action-probe] 21:10:41.350 lib|ברכות cold#0 reaction=117.789 content=398.366 quiet=null block=67.913 cpu=5890.0 lag=67.913@129.428 run=3.853 wait=0.183 throttled=0.0 ui_cpu=1342.86 build=33.115 raster=96.896 
+[action-probe] 21:10:41.351 lib|ברכות: setup
+[action-probe] 21:10:43.684 lib|ברכות: act
+[S35] act lib|ברכות 1798751443691792
+[S35] db batch breadcrumb  1798751443708439
+[S35] db req batch 1798751443732166
+[S35] phase content 41 1798751443732450
+[S35] db req textRange 1798751443732480
+[S35] db req textRange 1798751443734560
+[S35] phase toc 18741 1798751443751151
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751443762949
+[S35] db req batch 1798751443762972
+[S35] phase bookInfo 38726 1798751443771135
+[S35] db req linksRange 1798751443771297
+[S35] phase hiddenCommentators 38944 1798751443771353
+[S35] phase protection 38952 1798751443771361
+[S35] phase bookNotes 38955 1798751443771365
+[S35] phase anchorLines 38958 1798751443771368
+[S35] phase emit 42565 1798751443774974
+[S35] finish loaded 42837 1798751443775247
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751443775906
+[S35] db req batch 1798751443775934
+[S35] db batch commentatorsByBook  1798751443780356
+[S35] db req batch 1798751443780367
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751443792944
+[S35] db req batch 1798751443792965
+[S35] db req inlineSectionMarks 1798751443833185
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751443884830
+[S35] db req batch 1798751443884861
+[S35] db req linksRange 1798751443897455
+[S35] db req textRange 1798751444152741
+[S35] db req textRange 1798751444175452
+[S35] db req textRange 1798751444244334
+[S35] db req textRange 1798751444313509
+[S35] db req textRange 1798751444373522
+[action-probe] 21:10:58.981 lib|ברכות warm#1 reaction=109.117 content=321.139 quiet=null block=63.917 cpu=5200.0 lag=63.917@460.853 run=7.658 wait=0.014 throttled=0.0 ui_cpu=1254.067 build=18.871 raster=113.071 
+[action-probe] 21:10:58.983 lib|בן איש חי: setup
+[action-probe] 21:11:01.898 lib|בן איש חי: act
+[S35] act lib|בן איש חי 1798751461905323
+[S35] db batch breadcrumb  1798751461924759
+[S35] db req batch 1798751461938687
+[S35] phase content 114 1798751461939064
+[S35] db req textRange 1798751461939095
+[S35] db req textRange 1798751461954839
+[S35] phase toc 29243 1798751461968193
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751461970960
+[S35] db req batch 1798751461970979
+[S35] phase bookInfo 62485 1798751462001436
+[S35] db req linksRange 1798751462001635
+[S35] phase hiddenCommentators 62736 1798751462001686
+[S35] phase protection 62743 1798751462001692
+[S35] phase bookNotes 62746 1798751462001695
+[S35] phase anchorLines 62749 1798751462001699
+[S35] phase emit 68169 1798751462007119
+[S35] finish loaded 69095 1798751462008045
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751462008712
+[S35] db req batch 1798751462008733
+[S35] db batch commentatorsByBook  1798751462011208
+[S35] db req batch 1798751462011227
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751462052234
+[S35] db req batch 1798751462052269
+[S35] db req inlineSectionMarks 1798751462066628
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751462158959
+[S35] db req batch 1798751462158995
+[S35] db req linksRange 1798751462162132
+[S35] db req textRange 1798751462330976
+[S35] db req textRange 1798751462408533
+[S35] db req textRange 1798751462468693
+[S35] db req textRange 1798751462547057
+[S35] db req textRange 1798751462621535
+[S35] db req textRange 1798751462680425
+[S35] db req textRange 1798751462758052
+[S35] db req textRange 1798751462809592
+[S35] db req textRange 1798751462914387
+[action-probe] 21:11:17.292 lib|בן איש חי cold#0 reaction=114.742 content=292.861 quiet=null block=108.31 cpu=6380.0 lag=108.31@1196.633 run=43.078 wait=34.357 throttled=0.0 ui_cpu=1321.124 build=48.152 raster=93.017 
+[action-probe] 21:11:17.294 lib|בן איש חי: setup
+[action-probe] 21:11:19.203 lib|בן איש חי: act
+[S35] act lib|בן איש חי 1798751479211389
+[S35] db batch breadcrumb  1798751479224859
+[S35] db req batch 1798751479242522
+[S35] phase content 34 1798751479242756
+[S35] db req textRange 1798751479242783
+[S35] db req textRange 1798751479244750
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751479268978
+[S35] db req batch 1798751479269005
+[S35] phase toc 26449 1798751479269171
+[S35] phase bookInfo 61990 1798751479304714
+[S35] db req linksRange 1798751479304912
+[S35] phase hiddenCommentators 62262 1798751479304985
+[S35] phase protection 62272 1798751479304994
+[S35] phase bookNotes 62275 1798751479304998
+[S35] phase anchorLines 62278 1798751479305001
+[S35] phase emit 68274 1798751479310996
+[S35] finish loaded 69134 1798751479311857
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751479312717
+[S35] db req batch 1798751479312745
+[S35] db batch commentatorsByBook  1798751479314505
+[S35] db req batch 1798751479314515
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751479348612
+[S35] db req batch 1798751479348648
+[S35] db req inlineSectionMarks 1798751479367291
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751479409068
+[S35] db req batch 1798751479409112
+[S35] db req linksRange 1798751479480572
+[S35] db req textRange 1798751479641056
+[S35] db req textRange 1798751479753924
+[S35] db req textRange 1798751479829884
+[S35] db req textRange 1798751479900548
+[S35] db req textRange 1798751479964782
+[S35] db req textRange 1798751480007444
+[S35] db req textRange 1798751480113956
+[S35] db req textRange 1798751480211726
+[S35] db req textRange 1798751480325108
+[action-probe] 21:11:34.566 lib|בן איש חי warm#1 reaction=112.423 content=309.165 quiet=null block=85.919 cpu=6640.0 lag=85.919@1156.6 run=33.748 wait=23.501 throttled=0.0 ui_cpu=1331.577 build=40.865 raster=106.352 
+[action-probe] 21:11:34.568 lib|מחזור ליום כיפור - אשכנז: setup
+[action-probe] 21:11:36.859 lib|מחזור ליום כיפור - אשכנז: act
+[S35] act lib|מחזור ליום כיפור - אשכנז 1798751496866714
+[S35] db batch breadcrumb  1798751496879440
+[S35] db req batch 1798751496891567
+[S35] phase content 35 1798751496891795
+[S35] db req textRange 1798751496891821
+[S35] db req textRange 1798751496911691
+[S35] phase toc 22561 1798751496914321
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751496919955
+[S35] db req batch 1798751496919972
+[S35] phase bookInfo 34395 1798751496926156
+[S35] db req linksRange 1798751496926309
+[S35] phase hiddenCommentators 34584 1798751496926345
+[S35] phase protection 34591 1798751496926351
+[S35] phase bookNotes 34594 1798751496926354
+[S35] phase anchorLines 39313 1798751496931073
+[S35] phase emit 39326 1798751496931086
+[S35] finish loaded 39766 1798751496931526
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751496932308
+[S35] db req batch 1798751496932325
+[S35] db batch commentatorsByBook  1798751496943073
+[S35] db req batch 1798751496943089
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751496944987
+[S35] db req batch 1798751496945007
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751496956295
+[S35] db req batch 1798751496956319
+[S35] db req linksRange 1798751496960503
+[S35] db req inlineSectionMarks 1798751496998590
+[S35] db req textRange 1798751497268087
+[S35] db req textRange 1798751497310599
+[S35] db req textRange 1798751497374521
+[S35] db req textRange 1798751497427358
+[S35] db req textRange 1798751497505588
+[S35] db req textRange 1798751497562536
+[S35] db req textRange 1798751497591664
+[S35] db req textRange 1798751497721433
+[S35] db req textRange 1798751497797531
+[S35] db req textRange 1798751497841499
+[S35] db req textRange 1798751497899540
+[S35] db req textRange 1798751497962507
+[S35] db req textRange 1798751498027419
+[S35] db req textRange 1798751498086648
+[S35] db req textRange 1798751498154516
+[S35] db req textRange 1798751498200519
+[S35] db req textRange 1798751498299913
+[S35] db req textRange 1798751498390754
+[S35] db req textRange 1798751498452727
+[S35] db req textRange 1798751498522462
+[S35] db req textRange 1798751498562516
+[S35] db req textRange 1798751498628383
+[S35] db req textRange 1798751498680642
+[S35] db req textRange 1798751498748819
+[S35] db req textRange 1798751498856300
+[S35] db req textRange 1798751498891287
+[S35] db req textRange 1798751498947690
+[S35] db req textRange 1798751498994450
+[action-probe] 21:11:52.216 lib|מחזור ליום כיפור - אשכנז cold#0 reaction=103.952 content=277.14 quiet=null block=73.529 cpu=10320.0 lag=73.529@201.595 run=39.031 wait=33.17 throttled=0.0 ui_cpu=1336.127 build=48.752 raster=89.262 
+[action-probe] 21:11:52.218 lib|מחזור ליום כיפור - אשכנז: setup
+[action-probe] 21:11:54.443 lib|מחזור ליום כיפור - אשכנז: act
+[S35] act lib|מחזור ליום כיפור - אשכנז 1798751514450869
+[S35] db batch breadcrumb  1798751514461606
+[S35] db req batch 1798751514473632
+[S35] phase content 32 1798751514473853
+[S35] db req textRange 1798751514473878
+[S35] db req textRange 1798751514486591
+[S35] phase toc 17478 1798751514491299
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751514499969
+[S35] db req batch 1798751514499990
+[S35] phase bookInfo 30318 1798751514504139
+[S35] db req linksRange 1798751514504307
+[S35] phase hiddenCommentators 30522 1798751514504344
+[S35] phase protection 30529 1798751514504350
+[S35] phase bookNotes 30532 1798751514504353
+[S35] phase anchorLines 30534 1798751514504355
+[S35] phase emit 32569 1798751514506390
+[S35] finish loaded 32993 1798751514506814
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751514508148
+[S35] db req batch 1798751514508180
+[S35] db batch commentatorsByBook  1798751514515008
+[S35] db req batch 1798751514515040
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751514516766
+[S35] db req batch 1798751514516784
+[S35] db req linksRange 1798751514526446
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751514527737
+[S35] db req batch 1798751514527751
+[S35] db req inlineSectionMarks 1798751514577573
+[S35] db req textRange 1798751514838476
+[S35] db req textRange 1798751514894480
+[S35] db req textRange 1798751514950463
+[S35] db req textRange 1798751515014669
+[S35] db req textRange 1798751515077627
+[S35] db req textRange 1798751515128402
+[S35] db req textRange 1798751515206495
+[S35] db req textRange 1798751515300750
+[S35] db req textRange 1798751515376267
+[S35] db req textRange 1798751515429448
+[S35] db req textRange 1798751515482818
+[S35] db req textRange 1798751515545209
+[S35] db req textRange 1798751515593597
+[S35] db req textRange 1798751515655488
+[S35] db req textRange 1798751515704293
+[S35] db req textRange 1798751515774476
+[S35] db req textRange 1798751515853842
+[S35] db req textRange 1798751515891358
+[S35] db req textRange 1798751515953853
+[S35] db req textRange 1798751516008338
+[S35] db req textRange 1798751516078477
+[S35] db req textRange 1798751516134480
+[S35] db req textRange 1798751516194459
+[S35] db req textRange 1798751516255366
+[S35] db req textRange 1798751516340062
+[S35] db req textRange 1798751516379190
+[S35] db req textRange 1798751516436633
+[S35] db req textRange 1798751516501351
+[action-probe] 21:12:09.754 lib|מחזור ליום כיפור - אשכנז warm#1 reaction=98.527 content=290.033 quiet=null block=52.406 cpu=9940.0 lag=52.406@1408.706 run=18.072 wait=20.697 throttled=0.0 ui_cpu=1340.712 build=20.559 raster=98.705 
+[action-probe] 21:12:09.756 ref|בראשית: setup
+[action-probe] 21:12:13.073 ref|בראשית: act
+[S35] act ref|בראשית 1798751533078334
+[S35] db batch breadcrumb  1798751533095541
+[S35] db req batch 1798751533117209
+[S35] phase content 36 1798751533117469
+[S35] db req textRange 1798751533117492
+[S35] db req textRange 1798751533123128
+[S35] db req textRange 1798751533129920
+[S35] phase toc 15777 1798751533133211
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751533139978
+[S35] db req batch 1798751533139998
+[S35] phase bookInfo 26625 1798751533144058
+[S35] db req linksRange 1798751533144201
+[S35] phase hiddenCommentators 26811 1798751533144244
+[S35] phase protection 26819 1798751533144252
+[S35] phase bookNotes 26822 1798751533144255
+[S35] phase anchorLines 26826 1798751533144259
+[S35] phase emit 152558 1798751533269996
+[S35] finish loaded 152882 1798751533270315
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751533289391
+[S35] db req batch 1798751533289421
+[S35] db req inlineSectionMarks 1798751533316271
+[S35] db batch commentatorsByBook  1798751533349980
+[S35] db req batch 1798751533350009
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751533360281
+[S35] db req batch 1798751533360312
+[S35] db req textRange 1798751533601995
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751533637451
+[S35] db req batch 1798751533637484
+[S35] db req linksRange 1798751533652615
+[S35] db req textRange 1798751533689201
+[S35] db req textRange 1798751534148764
+[action-probe] 21:12:28.515 ref|בראשית cold#0 reaction=111.485 content=393.033 quiet=null block=63.172 cpu=5840.0 lag=63.172@276.125 run=45.184 wait=8.098 throttled=0.0 ui_cpu=1350.587 build=28.154 raster=101.597 
+[action-probe] 21:12:28.516 ref|בראשית: setup
+[action-probe] 21:12:30.818 ref|בראשית: act
+[S35] act ref|בראשית 1798751550823289
+[S35] db batch breadcrumb  1798751550842326
+[S35] db req batch 1798751550854341
+[S35] phase content 28 1798751550854564
+[S35] db req textRange 1798751550854596
+[S35] db req textRange 1798751550861387
+[S35] db req textRange 1798751550871810
+[S35] phase toc 23281 1798751550877817
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751550884966
+[S35] db req batch 1798751550884986
+[S35] phase bookInfo 34562 1798751550889098
+[S35] db req linksRange 1798751550889254
+[S35] phase hiddenCommentators 34751 1798751550889287
+[S35] phase protection 34758 1798751550889294
+[S35] phase bookNotes 34761 1798751550889297
+[S35] phase anchorLines 34764 1798751550889300
+[S35] phase emit 117298 1798751550971835
+[S35] finish loaded 120558 1798751550975094
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751550978090
+[S35] db req batch 1798751550978121
+[S35] db batch commentatorsByBook  1798751550981045
+[S35] db req batch 1798751550981063
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751550992948
+[S35] db req batch 1798751550992971
+[S35] db req inlineSectionMarks 1798751551066681
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751551104219
+[S35] db req batch 1798751551104254
+[S35] db req linksRange 1798751551121424
+[S35] db req textRange 1798751551461124
+[S35] db req textRange 1798751551573515
+[S35] db req textRange 1798751551623483
+[action-probe] 21:12:46.238 ref|בראשית warm#1 reaction=111.641 content=412.292 quiet=null block=66.403 cpu=5700.0 lag=66.403@411.37 run=25.596 wait=26.916 throttled=0.0 ui_cpu=1298.831 build=43.355 raster=117.899 
+[action-probe] 21:12:46.240 ref|שבת: setup
+[action-probe] 21:12:49.291 ref|שבת: act
+[S35] act ref|שבת 1798751569296375
+[S35] db batch breadcrumb  1798751569325331
+[S35] db req batch 1798751569336691
+[S35] phase content 36 1798751569336897
+[S35] db req textRange 1798751569336919
+[S35] db req textRange 1798751569343126
+[S35] db req textRange 1798751569349278
+[S35] phase toc 17535 1798751569354397
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751569360070
+[S35] db req batch 1798751569360093
+[S35] phase bookInfo 32756 1798751569369618
+[S35] db req linksRange 1798751569369791
+[S35] phase hiddenCommentators 32968 1798751569369829
+[S35] phase protection 32975 1798751569369836
+[S35] phase bookNotes 32978 1798751569369839
+[S35] phase anchorLines 32982 1798751569369843
+[S35] phase emit 55546 1798751569392408
+[S35] finish loaded 55910 1798751569392772
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751569396866
+[S35] db req batch 1798751569396886
+[S35] db batch commentatorsByBook  1798751569399446
+[S35] db req batch 1798751569399458
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751569424033
+[S35] db req batch 1798751569424066
+[S35] db req inlineSectionMarks 1798751569478674
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751569521104
+[S35] db req batch 1798751569521135
+[S35] db req linksRange 1798751569570670
+[S35] db req textRange 1798751569729139
+[S35] db req textRange 1798751569823634
+[S35] db req textRange 1798751569868611
+[S35] db req textRange 1798751569926591
+[S35] db req textRange 1798751569990492
+[S35] db req textRange 1798751570043078
+[action-probe] 21:13:04.630 ref|שבת cold#0 reaction=128.753 content=337.15 quiet=null block=75.115 cpu=5530.0 lag=75.115@934.776 run=32.998 wait=30.227 throttled=0.0 ui_cpu=1283.212 build=42.573 raster=104.461 
+[action-probe] 21:13:04.631 ref|שבת: setup
+[action-probe] 21:13:06.443 ref|שבת: act
+[S35] act ref|שבת 1798751586450248
+[S35] db batch breadcrumb  1798751586475656
+[S35] db req batch 1798751586488553
+[S35] phase content 34 1798751586488789
+[S35] db req textRange 1798751586488817
+[S35] db req textRange 1798751586491115
+[S35] db req textRange 1798751586497742
+[S35] phase toc 13493 1798751586502248
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751586512168
+[S35] db req batch 1798751586512191
+[S35] phase bookInfo 28537 1798751586517291
+[S35] db req linksRange 1798751586517452
+[S35] phase hiddenCommentators 28733 1798751586517488
+[S35] phase protection 28739 1798751586517494
+[S35] phase bookNotes 28742 1798751586517497
+[S35] phase anchorLines 28745 1798751586517499
+[S35] phase emit 47535 1798751586536290
+[S35] finish loaded 47865 1798751586536619
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751586542978
+[S35] db req batch 1798751586542999
+[S35] db batch commentatorsByBook  1798751586548522
+[S35] db req batch 1798751586548546
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751586555983
+[S35] db req batch 1798751586556002
+[S35] db req inlineSectionMarks 1798751586613663
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751586672484
+[S35] db req batch 1798751586672515
+[S35] db req linksRange 1798751586740743
+[S35] db req textRange 1798751586891981
+[S35] db req textRange 1798751586958509
+[S35] db req textRange 1798751587008407
+[S35] db req textRange 1798751587124515
+[S35] db req textRange 1798751587190957
+[S35] db req textRange 1798751587270571
+[action-probe] 21:13:21.799 ref|שבת warm#1 reaction=138.02 content=336.88 quiet=null block=50.005 cpu=5640.0 lag=50.005@610.255 run=5.858 wait=9.242 throttled=0.0 ui_cpu=1298.72 build=22.973 raster=106.21 
+[action-probe] 21:13:21.801 ref|משנה ברורה: setup
+[action-probe] 21:13:25.273 ref|משנה ברורה: act
+[S35] act ref|משנה ברורה 1798751605279385
+[S35] phase content 37 1798751605322119
+[S35] db req textRange 1798751605322154
+[S35] phase content 48 1798751605322232
+[S35] db req textRange 1798751605322242
+[S35] db req textRange 1798751605327325
+[S35] db req textRange 1798751605327414
+[S35] db req textRange 1798751605344757
+[S35] phase toc 25047 1798751605347232
+[S35] phase toc 27133 1798751605349215
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605355070
+[S35] db req batch 1798751605355094
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605355145
+[S35] db req batch 1798751605355152
+[S35] phase bookInfo 39883 1798751605361965
+[S35] db req linksRange 1798751605362145
+[S35] phase hiddenCommentators 40118 1798751605362200
+[S35] phase protection 40126 1798751605362207
+[S35] phase bookNotes 40129 1798751605362210
+[S35] phase anchorLines 40133 1798751605362214
+[S35] phase bookInfo 50102 1798751605372287
+[S35] db req linksRange 1798751605372415
+[S35] phase hiddenCommentators 50287 1798751605372471
+[S35] phase protection 50293 1798751605372478
+[S35] phase bookNotes 50297 1798751605372481
+[S35] phase anchorLines 50300 1798751605372485
+[S35] phase emit 50496 1798751605372578
+[S35] finish loaded 51197 1798751605373278
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605376990
+[S35] db req batch 1798751605377030
+[S35] db batch commentatorsByBook  1798751605380412
+[S35] db req batch 1798751605380438
+[S35] phase emit 58433 1798751605380617
+[S35] finish loaded 58981 1798751605381165
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605388086
+[S35] db req batch 1798751605388106
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605394995
+[S35] db req batch 1798751605395034
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605395068
+[S35] db req batch 1798751605395078
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751605412154
+[S35] db req batch 1798751605412179
+[S35] db batch commentatorsByBook  1798751605421843
+[S35] db req batch 1798751605421865
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751605436130
+[S35] db req batch 1798751605436144
+[S35] db req linksRange 1798751605438501
+[S35] db req linksRange 1798751605453605
+[S35] db req inlineSectionMarks 1798751605545414
+[S35] db req inlineSectionMarks 1798751605553854
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605767084
+[S35] db req batch 1798751605767112
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751605768973
+[S35] db req batch 1798751605768994
+[S35] db batch siblingCommentaryRows  1798751605770965
+[S35] db req batch 1798751605770982
+[action-probe] 21:14:10.400 ref|משנה ברורה cold#0 reaction=232.494 content=null quiet=null block=56.405 cpu=7630.0 lag=56.405@310.927 run=49.812 wait=0.946 throttled=0.0 ui_cpu=2738.89 build=42.2 raster=196.076 content not found
+[action-probe] 21:14:10.402 ref|משנה ברורה: setup
+[action-probe] 21:14:12.644 ref|משנה ברורה: act
+[S35] act ref|משנה ברורה 1798751652648800
+[S35] phase content 32 1798751652688767
+[S35] db req textRange 1798751652688811
+[S35] phase content 7 1798751652688848
+[S35] db req textRange 1798751652688857
+[S35] db req textRange 1798751652690927
+[S35] db req textRange 1798751652706057
+[S35] db req textRange 1798751652706132
+[S35] phase toc 23626 1798751652712467
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751652717953
+[S35] db req batch 1798751652717972
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751652718021
+[S35] db req batch 1798751652718028
+[S35] phase toc 29483 1798751652718218
+[S35] phase bookInfo 36416 1798751652725151
+[S35] db req linksRange 1798751652725334
+[S35] phase hiddenCommentators 36672 1798751652725406
+[S35] phase protection 36683 1798751652725417
+[S35] phase bookNotes 36687 1798751652725422
+[S35] phase anchorLines 36691 1798751652725425
+[S35] phase bookInfo 52250 1798751652741092
+[S35] db req linksRange 1798751652741269
+[S35] phase hiddenCommentators 52492 1798751652741333
+[S35] phase protection 52500 1798751652741341
+[S35] phase bookNotes 52503 1798751652741344
+[S35] phase anchorLines 52506 1798751652741347
+[S35] phase emit 52690 1798751652741424
+[S35] finish loaded 53399 1798751652742133
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751652748289
+[S35] db req batch 1798751652748310
+[S35] phase emit 59516 1798751652748357
+[S35] finish loaded 60003 1798751652748844
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751652755157
+[S35] db req batch 1798751652755178
+[S35] db batch commentatorsByBook  1798751652755297
+[S35] db req batch 1798751652755304
+[S35] db batch commentatorsByBook  1798751652758967
+[S35] db req batch 1798751652758985
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751652765976
+[S35] db req batch 1798751652766017
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751652766051
+[S35] db req batch 1798751652766056
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751652796770
+[S35] db req batch 1798751652796799
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751652799981
+[S35] db req batch 1798751652799996
+[S35] db req inlineSectionMarks 1798751652853358
+[S35] db req inlineSectionMarks 1798751652868191
+[S35] db req linksRange 1798751652933302
+[S35] db req linksRange 1798751652933981
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751653296190
+[S35] db req batch 1798751653296225
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751653300477
+[S35] db req batch 1798751653300506
+[S35] db batch siblingCommentaryRows  1798751653301994
+[S35] db req batch 1798751653302027
+[action-probe] 21:14:57.807 ref|משנה ברורה warm#1 reaction=162.179 content=null quiet=null block=84.649 cpu=8920.0 lag=84.649@277.754 run=41.108 wait=42.886 throttled=0.0 ui_cpu=3141.111 build=37.912 raster=128.676 content not found
+[action-probe] 21:14:57.808 ref|ספר החינוך: setup
+[action-probe] 21:15:01.273 ref|ספר החינוך: act
+[S35] act ref|ספר החינוך 1798751701284456
+[S35] db batch breadcrumb  1798751701312172
+[S35] db req batch 1798751701334026
+[S35] phase content 36 1798751701334265
+[S35] db req textRange 1798751701334290
+[S35] db req textRange 1798751701337500
+[S35] phase toc 18387 1798751701352616
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751701357962
+[S35] db req batch 1798751701357985
+[S35] phase bookInfo 33385 1798751701367614
+[S35] db req linksRange 1798751701367777
+[S35] phase hiddenCommentators 34089 1798751701368318
+[S35] phase protection 34105 1798751701368333
+[S35] phase bookNotes 34108 1798751701368337
+[S35] phase anchorLines 34112 1798751701368341
+[S35] phase emit 88159 1798751701422388
+[S35] finish loaded 88860 1798751701423089
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751701432976
+[S35] db req batch 1798751701433035
+[S35] db batch commentatorsByBook  1798751701436887
+[S35] db req batch 1798751701436905
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751701445979
+[S35] db req batch 1798751701446013
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751701452542
+[S35] db req batch 1798751701452558
+[S35] db req linksRange 1798751701465256
+[S35] db req inlineSectionMarks 1798751701510681
+[S35] db req textRange 1798751701785982
+[S35] db req textRange 1798751701846483
+[S35] db req textRange 1798751701914447
+[S35] db req textRange 1798751701982727
+[S35] db req textRange 1798751702036446
+[action-probe] 21:15:16.707 ref|ספר החינוך cold#0 reaction=184.73 content=373.098 quiet=null block=62.047 cpu=5880.0 lag=62.047@280.676 run=30.945 wait=30.603 throttled=0.0 ui_cpu=1352.944 build=37.904 raster=101.859 
+[action-probe] 21:15:16.708 ref|ספר החינוך: setup
+[action-probe] 21:15:19.080 ref|ספר החינוך: act
+[S35] act ref|ספר החינוך 1798751719088263
+[S35] db batch breadcrumb  1798751719107499
+[S35] db req batch 1798751719120363
+[S35] phase content 34 1798751719120565
+[S35] db req textRange 1798751719120592
+[S35] db req textRange 1798751719131065
+[S35] phase toc 18776 1798751719139307
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751719140503
+[S35] db req batch 1798751719140529
+[S35] phase bookInfo 36795 1798751719157326
+[S35] db req linksRange 1798751719157494
+[S35] phase hiddenCommentators 37015 1798751719157546
+[S35] phase protection 37023 1798751719157554
+[S35] phase bookNotes 37026 1798751719157557
+[S35] phase anchorLines 37029 1798751719157560
+[S35] phase emit 45918 1798751719166449
+[S35] finish loaded 46589 1798751719167120
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751719170978
+[S35] db req batch 1798751719171010
+[S35] db batch commentatorsByBook  1798751719174452
+[S35] db req batch 1798751719174463
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751719181275
+[S35] db req batch 1798751719181302
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751719185971
+[S35] db req batch 1798751719185986
+[S35] db req linksRange 1798751719195097
+[S35] db req inlineSectionMarks 1798751719239656
+[S35] db req textRange 1798751719497066
+[S35] db req textRange 1798751719586615
+[S35] db req textRange 1798751719673639
+[S35] db req textRange 1798751719745816
+[S35] db req textRange 1798751719810935
+[action-probe] 21:15:34.506 ref|ספר החינוך warm#1 reaction=118.383 content=315.55 quiet=null block=70.727 cpu=6040.0 lag=70.727@190.134 run=19.264 wait=15.815 throttled=0.0 ui_cpu=1441.901 build=15.853 raster=104.019 
+[action-probe] 21:15:34.508 ref|שלמי כהן קידושין: setup
+[action-probe] 21:15:37.631 ref|שלמי כהן קידושין: act
+[S35] act ref|שלמי כהן קידושין 1798751737637283
+[S35] db batch breadcrumb  1798751737658386
+[S35] db req batch 1798751737670811
+[S35] phase content 44 1798751737671153
+[S35] db req textRange 1798751737671187
+[S35] db req textRange 1798751737688807
+[S35] phase toc 25183 1798751737696293
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751737704981
+[S35] db req batch 1798751737705024
+[S35] phase bookInfo 58310 1798751737729420
+[S35] db req linksRange 1798751737729602
+[S35] phase hiddenCommentators 58533 1798751737729641
+[S35] phase protection 58539 1798751737729648
+[S35] phase bookNotes 58542 1798751737729651
+[S35] phase anchorLines 134050 1798751737805160
+[S35] phase emit 134080 1798751737805189
+[S35] finish loaded 134162 1798751737805270
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751737811123
+[S35] db req batch 1798751737811148
+[S35] db batch commentatorsByBook  1798751737817007
+[S35] db req batch 1798751737817028
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751737826166
+[S35] db req batch 1798751737826189
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751737829043
+[S35] db req batch 1798751737829063
+[S35] db req linksRange 1798751737837120
+[S35] db req inlineSectionMarks 1798751737912749
+[S35] db req textRange 1798751738160209
+[S35] db req textRange 1798751738223661
+[S35] db req textRange 1798751738327540
+[S35] db req textRange 1798751738392578
+[S35] db req textRange 1798751738453723
+[S35] db req textRange 1798751738537883
+[S35] db req textRange 1798751738593588
+[S35] db req textRange 1798751738665460
+[S35] db req textRange 1798751738778080
+[S35] db req textRange 1798751738850755
+[S35] db req textRange 1798751738911464
+[S35] db req textRange 1798751739011680
+[action-probe] 21:15:53.184 ref|שלמי כהן קידושין cold#0 reaction=123.998 content=414.998 quiet=null block=116.158 cpu=7710.0 lag=116.158@351.898 run=55.18 wait=44.962 throttled=0.0 ui_cpu=1379.818 build=74.754 raster=110.58 
+[action-probe] 21:15:53.186 ref|שלמי כהן קידושין: setup
+[action-probe] 21:15:55.443 ref|שלמי כהן קידושין: act
+[S35] act ref|שלמי כהן קידושין 1798751755448076
+[S35] db batch breadcrumb  1798751755463809
+[S35] db req batch 1798751755482162
+[S35] phase content 31 1798751755482343
+[S35] db req textRange 1798751755482369
+[S35] db req textRange 1798751755495261
+[S35] phase toc 17869 1798751755500182
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751755502086
+[S35] db req batch 1798751755502105
+[S35] phase bookInfo 28132 1798751755510445
+[S35] db req linksRange 1798751755510620
+[S35] phase hiddenCommentators 28362 1798751755510674
+[S35] phase protection 28369 1798751755510682
+[S35] phase bookNotes 28372 1798751755510685
+[S35] phase anchorLines 28375 1798751755510688
+[S35] phase emit 35700 1798751755518013
+[S35] finish loaded 35780 1798751755518093
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751755522147
+[S35] db req batch 1798751755522172
+[S35] db batch commentatorsByBook  1798751755524438
+[S35] db req batch 1798751755524461
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751755530519
+[S35] db req batch 1798751755530541
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751755536517
+[S35] db req batch 1798751755536571
+[S35] db req linksRange 1798751755546149
+[S35] db req inlineSectionMarks 1798751755614192
+[S35] db req textRange 1798751755858064
+[S35] db req textRange 1798751755886428
+[S35] db req textRange 1798751755950455
+[S35] db req textRange 1798751756008912
+[S35] db req textRange 1798751756078411
+[S35] db req textRange 1798751756132465
+[S35] db req textRange 1798751756205393
+[S35] db req textRange 1798751756278450
+[S35] db req textRange 1798751756378757
+[S35] db req textRange 1798751756429545
+[S35] db req textRange 1798751756490273
+[S35] db req textRange 1798751756550503
+[action-probe] 21:16:10.792 ref|שלמי כהן קידושין warm#1 reaction=131.786 content=318.106 quiet=null block=61.849 cpu=7030.0 lag=61.849@217.976 run=29.054 wait=27.874 throttled=0.0 ui_cpu=1318.809 build=42.273 raster=109.661 
+[action-probe] 21:16:10.793 ref|צפנת פענח על התורה: setup
+[action-probe] 21:16:14.098 ref|צפנת פענח על התורה: act
+[S35] act ref|צפנת פענח על התורה 1798751774105669
+[S35] db batch breadcrumb  1798751774132634
+[S35] db req batch 1798751774164503
+[S35] phase content 42 1798751774164748
+[S35] db req textRange 1798751774164784
+[S35] db req textRange 1798751774187331
+[S35] phase toc 30350 1798751774195056
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751774203010
+[S35] db req batch 1798751774203036
+[S35] phase bookInfo 58116 1798751774222822
+[S35] db req linksRange 1798751774223089
+[S35] phase hiddenCommentators 58453 1798751774223159
+[S35] phase protection 58469 1798751774223175
+[S35] phase bookNotes 58473 1798751774223179
+[S35] phase anchorLines 58478 1798751774223184
+[S35] phase emit 71462 1798751774236168
+[S35] finish loaded 71805 1798751774236511
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751774240327
+[S35] db req batch 1798751774240349
+[S35] db req inlineSectionMarks 1798751774270752
+[S35] db batch commentatorsByBook  1798751774331293
+[S35] db req batch 1798751774331323
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751774337056
+[S35] db req batch 1798751774337084
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751774371891
+[S35] db req batch 1798751774371926
+[S35] db req linksRange 1798751774377350
+[S35] db req textRange 1798751774558986
+[S35] db req textRange 1798751774601740
+[S35] db req textRange 1798751774677427
+[S35] db req textRange 1798751774769629
+[action-probe] 21:16:29.508 ref|צפנת פענח על התורה cold#0 reaction=136.668 content=324.622 quiet=null block=75.039 cpu=5650.0 lag=75.039@211.765 run=30.31 wait=27.796 throttled=0.0 ui_cpu=1416.492 build=29.497 raster=102.957 
+[action-probe] 21:16:29.509 ref|צפנת פענח על התורה: setup
+[action-probe] 21:16:32.035 ref|צפנת פענח על התורה: act
+[S35] act ref|צפנת פענח על התורה 1798751792042489
+[S35] db batch breadcrumb  1798751792069950
+[S35] db req batch 1798751792084717
+[S35] phase content 41 1798751792085514
+[S35] db req textRange 1798751792085556
+[S35] db req textRange 1798751792088345
+[S35] phase toc 12962 1798751792098435
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751792109960
+[S35] db req batch 1798751792109979
+[S35] phase bookInfo 46335 1798751792131808
+[S35] db req linksRange 1798751792132072
+[S35] phase hiddenCommentators 48818 1798751792134291
+[S35] phase protection 48837 1798751792134310
+[S35] phase bookNotes 48850 1798751792134323
+[S35] phase anchorLines 48855 1798751792134328
+[S35] phase emit 53559 1798751792139032
+[S35] finish loaded 53973 1798751792139446
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751792145561
+[S35] db req batch 1798751792145586
+[S35] db batch commentatorsByBook  1798751792152744
+[S35] db req batch 1798751792152770
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751792156834
+[S35] db req batch 1798751792156882
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751792168075
+[S35] db req batch 1798751792168091
+[S35] db req linksRange 1798751792170512
+[S35] db req inlineSectionMarks 1798751792213117
+[S35] db req textRange 1798751792642159
+[S35] db req textRange 1798751792659569
+[S35] db req textRange 1798751792674743
+[S35] db req textRange 1798751792790641
+[action-probe] 21:16:47.419 ref|צפנת פענח על התורה warm#1 reaction=142.492 content=351.145 quiet=null block=62.032 cpu=5730.0 lag=62.032@941.582 run=37.285 wait=23.966 throttled=0.0 ui_cpu=1331.03 build=30.614 raster=118.571 
+[action-probe] 21:16:47.421 search|הגהות הב"ח על רי"ף מגילה: setup
+[action-probe] 21:16:47.604 search|הגהות הב"ח על רי"ף מגילה: act
+[S35] act search|הגהות הב"ח על רי"ף מגילה 1798751807613043
+[S35] db batch breadcrumb  1798751807625205
+[S35] db req batch 1798751807633392
+[S35] phase content 42 1798751807633617
+[S35] db req textRange 1798751807633638
+[S35] db req textRange 1798751807636496
+[S35] db req textRange 1798751807646977
+[S35] phase toc 25362 1798751807658937
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751807665948
+[S35] db req batch 1798751807665968
+[S35] phase bookInfo 36473 1798751807670047
+[S35] db req linksRange 1798751807670220
+[S35] phase hiddenCommentators 36686 1798751807670261
+[S35] phase protection 36693 1798751807670268
+[S35] phase bookNotes 36697 1798751807670271
+[S35] phase anchorLines 36701 1798751807670275
+[S35] phase emit 46738 1798751807680312
+[S35] finish loaded 46825 1798751807680400
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751807685292
+[S35] db req batch 1798751807685312
+[S35] db batch commentatorsByBook  1798751807692139
+[S35] db req batch 1798751807692159
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751807694034
+[S35] db req batch 1798751807694058
+[S35] db req linksRange 1798751807706181
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751807706304
+[S35] db req batch 1798751807706316
+[S35] db req inlineSectionMarks 1798751807757749
+[action-probe] 21:17:02.954 search|הגהות הב"ח על רי"ף מגילה cold#0 reaction=98.32 content=273.257 quiet=null block=76.782 cpu=3830.0 lag=76.782@210.298 run=53.502 wait=15.777 throttled=0.0 ui_cpu=1150.376 build=64.302 raster=82.077 
+[action-probe] 21:17:02.955 search|הגהות הב"ח על רי"ף מגילה: setup
+[action-probe] 21:17:03.116 search|הגהות הב"ח על רי"ף מגילה: act
+[S35] act search|הגהות הב"ח על רי"ף מגילה 1798751823128698
+[S35] db batch breadcrumb  1798751823141971
+[S35] db req batch 1798751823165223
+[S35] phase content 36 1798751823165514
+[S35] db req textRange 1798751823165546
+[S35] db req textRange 1798751823175297
+[S35] db req textRange 1798751823191645
+[S35] phase toc 29207 1798751823194684
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751823204017
+[S35] db req batch 1798751823204046
+[S35] phase bookInfo 41813 1798751823207291
+[S35] db req linksRange 1798751823207479
+[S35] phase hiddenCommentators 42045 1798751823207523
+[S35] phase protection 42056 1798751823207534
+[S35] phase bookNotes 42060 1798751823207537
+[S35] phase anchorLines 42062 1798751823207540
+[S35] phase emit 50825 1798751823216303
+[S35] finish loaded 50907 1798751823216385
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751823221332
+[S35] db req batch 1798751823221355
+[S35] db batch commentatorsByBook  1798751823224426
+[S35] db req batch 1798751823224449
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751823228154
+[S35] db req batch 1798751823228174
+[S35] db req inlineSectionMarks 1798751823282884
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751823359363
+[S35] db req batch 1798751823359398
+[S35] db req linksRange 1798751823373966
+[action-probe] 21:17:18.468 search|הגהות הב"ח על רי"ף מגילה warm#1 reaction=106.644 content=261.119 quiet=null block=53.986 cpu=4180.0 lag=53.986@196.215 run=38.895 wait=13.994 throttled=0.0 ui_cpu=1279.34 build=41.626 raster=85.202 
+[action-probe] 21:17:18.469 search|ערוגת הבושם על יוד - א: setup
+[action-probe] 21:17:18.642 search|ערוגת הבושם על יוד - א: act
+[S35] act search|ערוגת הבושם על יוד - א 1798751838655819
+[S35] db batch breadcrumb  1798751838675225
+[S35] db req batch 1798751838686135
+[S35] phase content 41 1798751838686354
+[S35] db req textRange 1798751838686426
+[S35] db req textRange 1798751838690121
+[S35] db req textRange 1798751838700190
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751838710794
+[S35] db req batch 1798751838710819
+[S35] phase toc 24855 1798751838711168
+[S35] phase bookInfo 30050 1798751838716363
+[S35] db req linksRange 1798751838716526
+[S35] phase hiddenCommentators 30269 1798751838716582
+[S35] phase protection 30277 1798751838716590
+[S35] phase bookNotes 30280 1798751838716593
+[S35] phase anchorLines 30284 1798751838716596
+[S35] phase emit 39691 1798751838726004
+[S35] finish loaded 40856 1798751838727169
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751838738045
+[S35] db req batch 1798751838738067
+[S35] db batch commentatorsByBook  1798751838740100
+[S35] db req batch 1798751838740117
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751838742315
+[S35] db req batch 1798751838742331
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751838782680
+[S35] db req batch 1798751838782727
+[S35] db req inlineSectionMarks 1798751838803741
+[S35] db req linksRange 1798751838877436
+[S35] db req textRange 1798751838909859
+[S35] db req textRange 1798751839023373
+[action-probe] 21:17:34.027 search|ערוגת הבושם על יוד - א cold#0 reaction=97.451 content=269.132 quiet=null block=83.296 cpu=4380.0 lag=83.296@213.763 run=52.775 wait=16.553 throttled=0.0 ui_cpu=1278.68 build=53.319 raster=95.223 
+[action-probe] 21:17:34.029 search|ערוגת הבושם על יוד - א: setup
+[action-probe] 21:17:34.188 search|ערוגת הבושם על יוד - א: act
+[S35] act search|ערוגת הבושם על יוד - א 1798751854201741
+[S35] db batch breadcrumb  1798751854208885
+[S35] db req batch 1798751854221867
+[S35] phase content 32 1798751854222123
+[S35] db req textRange 1798751854222157
+[S35] db req textRange 1798751854232887
+[S35] db req textRange 1798751854244369
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751854253957
+[S35] db req batch 1798751854253977
+[S35] phase toc 36434 1798751854258526
+[S35] phase bookInfo 42684 1798751854264775
+[S35] db req linksRange 1798751854265017
+[S35] phase hiddenCommentators 44231 1798751854266322
+[S35] phase protection 44243 1798751854266334
+[S35] phase bookNotes 44247 1798751854266338
+[S35] phase anchorLines 44250 1798751854266341
+[S35] phase emit 48867 1798751854270958
+[S35] finish loaded 50071 1798751854272162
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751854279065
+[S35] db req batch 1798751854279087
+[S35] db batch commentatorsByBook  1798751854282390
+[S35] db req batch 1798751854282407
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751854284232
+[S35] db req batch 1798751854284250
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751854315683
+[S35] db req batch 1798751854315720
+[S35] db req inlineSectionMarks 1798751854331947
+[S35] db req linksRange 1798751854357161
+[S35] db req textRange 1798751854434005
+[S35] db req textRange 1798751854506178
+[action-probe] 21:17:49.546 search|ערוגת הבושם על יוד - א warm#1 reaction=93.976 content=271.017 quiet=null block=58.705 cpu=4710.0 lag=58.705@176.056 run=44.11 wait=0.892 throttled=0.0 ui_cpu=1428.599 build=38.669 raster=117.223 
+[action-probe] 21:17:49.548 search|ציונים והערות מכות: setup
+[action-probe] 21:17:49.714 search|ציונים והערות מכות: act
+[S35] act search|ציונים והערות מכות 1798751869735958
+[S35] db batch breadcrumb  1798751869774804
+[S35] db req batch 1798751869785095
+[S35] phase content 44 1798751869785347
+[S35] db req textRange 1798751869785370
+[S35] db req textRange 1798751869807008
+[S35] db req textRange 1798751869811077
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751869815022
+[S35] db req batch 1798751869815053
+[S35] phase toc 35342 1798751869820645
+[S35] phase bookInfo 42331 1798751869827634
+[S35] db req linksRange 1798751869827864
+[S35] phase hiddenCommentators 42657 1798751869827960
+[S35] phase protection 42666 1798751869827969
+[S35] phase bookNotes 42670 1798751869827973
+[S35] phase anchorLines 42675 1798751869827977
+[S35] phase emit 48412 1798751869833715
+[S35] finish loaded 48497 1798751869833800
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751869837286
+[S35] db req batch 1798751869837306
+[S35] db batch commentatorsByBook  1798751869839625
+[S35] db req batch 1798751869839648
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751869847150
+[S35] db req batch 1798751869847174
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751869855021
+[S35] db req batch 1798751869855043
+[S35] db req linksRange 1798751869863146
+[S35] db req inlineSectionMarks 1798751869913800
+[S35] db req textRange 1798751870019831
+[S35] db req textRange 1798751870063751
+[action-probe] 21:18:05.147 search|ציונים והערות מכות cold#0 reaction=139.068 content=333.905 quiet=null block=139.858 cpu=3910.0 lag=139.858@280.671 run=99.759 wait=17.764 throttled=0.0 ui_cpu=1266.125 build=88.293 raster=91.511 
+[action-probe] 21:18:05.148 search|ציונים והערות מכות: setup
+[action-probe] 21:18:05.307 search|ציונים והערות מכות: act
+[S35] act search|ציונים והערות מכות 1798751885318130
+[S35] db batch breadcrumb  1798751885325124
+[S35] db req batch 1798751885342719
+[S35] phase content 38 1798751885346981
+[S35] db req textRange 1798751885347032
+[S35] db req textRange 1798751885355066
+[S35] db req textRange 1798751885356749
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751885360997
+[S35] db req batch 1798751885361017
+[S35] phase toc 18189 1798751885365132
+[S35] phase bookInfo 20875 1798751885367818
+[S35] db req linksRange 1798751885367968
+[S35] phase hiddenCommentators 21087 1798751885368030
+[S35] phase protection 21094 1798751885368037
+[S35] phase bookNotes 21097 1798751885368040
+[S35] phase anchorLines 21100 1798751885368043
+[S35] phase emit 28037 1798751885374992
+[S35] finish loaded 28121 1798751885375064
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751885380372
+[S35] db req batch 1798751885380394
+[S35] db batch commentatorsByBook  1798751885384775
+[S35] db req batch 1798751885384838
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751885386656
+[S35] db req batch 1798751885386673
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751885390999
+[S35] db req batch 1798751885391022
+[S35] db req linksRange 1798751885397412
+[S35] db req inlineSectionMarks 1798751885453913
+[S35] db req textRange 1798751885571911
+[S35] db req textRange 1798751885616066
+[action-probe] 21:18:20.640 search|ציונים והערות מכות warm#1 reaction=101.444 content=254.728 quiet=null block=89.938 cpu=3780.0 lag=89.938@215.383 run=61.091 wait=24.045 throttled=0.0 ui_cpu=1147.216 build=63.207 raster=87.585 
+[action-probe] 21:18:20.641 search|חפץ חיים על ספרא: setup
+[action-probe] 21:18:20.807 search|חפץ חיים על ספרא: act
+[S35] act search|חפץ חיים על ספרא 1798751900819205
+[S35] db batch breadcrumb  1798751900845295
+[S35] db req batch 1798751900855344
+[S35] phase content 36 1798751900855552
+[S35] db req textRange 1798751900855573
+[S35] db req textRange 1798751900860533
+[S35] db req textRange 1798751900871174
+[S35] phase toc 18841 1798751900874357
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751900880027
+[S35] db req batch 1798751900880051
+[S35] phase bookInfo 48314 1798751900903831
+[S35] db req linksRange 1798751900904065
+[S35] phase hiddenCommentators 48597 1798751900904113
+[S35] phase protection 48604 1798751900904120
+[S35] phase bookNotes 48607 1798751900904123
+[S35] phase anchorLines 48611 1798751900904127
+[S35] phase emit 59696 1798751900915212
+[S35] finish loaded 59774 1798751900915290
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751900919117
+[S35] db req batch 1798751900919139
+[S35] db batch commentatorsByBook  1798751900922837
+[S35] db req batch 1798751900922894
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751900964115
+[S35] db req batch 1798751900964145
+[S35] db req inlineSectionMarks 1798751900970698
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751901042612
+[S35] db req batch 1798751901042639
+[S35] db req linksRange 1798751901050187
+[S35] db req textRange 1798751901076122
+[S35] db req textRange 1798751901171341
+[S35] db req textRange 1798751901238389
+[S35] db req textRange 1798751901309183
+[S35] db req textRange 1798751901524044
+[S35] db req textRange 1798751901540500
+[S35] db req textRange 1798751901574432
+[S35] db req textRange 1798751901645846
+[S35] db req textRange 1798751901729125
+[S35] db req textRange 1798751901776738
+[S35] db req textRange 1798751901831691
+[S35] db req textRange 1798751901898471
+[S35] db req textRange 1798751901952348
+[S35] db req textRange 1798751902010462
+[S35] db req textRange 1798751902078471
+[S35] db req textRange 1798751902141415
+[S35] db req textRange 1798751902259207
+[S35] db req textRange 1798751902306810
+[S35] db req textRange 1798751902341586
+[action-probe] 21:18:36.199 search|חפץ חיים על ספרא cold#0 reaction=112.222 content=257.717 quiet=null block=84.694 cpu=8110.0 lag=84.694@1442.064 run=36.752 wait=31.792 throttled=0.0 ui_cpu=1310.233 build=41.074 raster=79.247 
+[action-probe] 21:18:36.201 search|חפץ חיים על ספרא: setup
+[action-probe] 21:18:36.698 search|חפץ חיים על ספרא: act
+[S35] act search|חפץ חיים על ספרא 1798751916708139
+[S35] db batch breadcrumb  1798751916724471
+[S35] db req batch 1798751916732708
+[S35] phase content 36 1798751916732924
+[S35] db req textRange 1798751916732950
+[S35] db req textRange 1798751916739124
+[S35] db req textRange 1798751916755165
+[S35] phase toc 26323 1798751916759211
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751916768972
+[S35] db req batch 1798751916769010
+[S35] phase bookInfo 78289 1798751916811178
+[S35] db req linksRange 1798751916811433
+[S35] phase hiddenCommentators 78592 1798751916811481
+[S35] phase protection 78599 1798751916811488
+[S35] phase bookNotes 78602 1798751916811491
+[S35] phase anchorLines 78605 1798751916811494
+[S35] phase emit 117315 1798751916850205
+[S35] finish loaded 117410 1798751916850298
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751916859212
+[S35] db req batch 1798751916859237
+[S35] db batch commentatorsByBook  1798751916865065
+[S35] db req batch 1798751916865087
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751916869113
+[S35] db req batch 1798751916869140
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751916878973
+[S35] db req batch 1798751916879020
+[S35] db req linksRange 1798751916905304
+[S35] db req inlineSectionMarks 1798751916948444
+[S35] db req textRange 1798751917020282
+[S35] db req textRange 1798751917077477
+[S35] db req textRange 1798751917139501
+[S35] db req textRange 1798751917211445
+[S35] db req textRange 1798751917276233
+[S35] db req textRange 1798751917503033
+[S35] db req textRange 1798751917523486
+[S35] db req textRange 1798751917541361
+[S35] db req textRange 1798751917641512
+[S35] db req textRange 1798751917688167
+[S35] db req textRange 1798751917759687
+[S35] db req textRange 1798751917813553
+[S35] db req textRange 1798751917885616
+[S35] db req textRange 1798751917945901
+[S35] db req textRange 1798751918001548
+[S35] db req textRange 1798751918069602
+[S35] db req textRange 1798751918170447
+[S35] db req textRange 1798751918196191
+[S35] db req textRange 1798751918259044
+[action-probe] 21:18:52.161 search|חפץ חיים על ספרא warm#1 reaction=100.264 content=349.604 quiet=null block=78.508 cpu=8250.0 lag=78.508@278.652 run=29.528 wait=23.602 throttled=0.0 ui_cpu=1280.521 build=27.373 raster=98.404 
+[action-probe] 21:18:52.163 search|איזהו מקומן על חולין: setup
+[action-probe] 21:18:52.323 search|איזהו מקומן על חולין: act
+[S35] act search|איזהו מקומן על חולין 1798751932331941
+[S35] db batch breadcrumb  1798751932340270
+[S35] db req batch 1798751932356624
+[S35] phase content 59 1798751932361547
+[S35] db req textRange 1798751932361628
+[S35] db req textRange 1798751932365157
+[S35] db req textRange 1798751932389033
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751932395363
+[S35] db req batch 1798751932395382
+[S35] phase toc 40067 1798751932401554
+[S35] phase bookInfo 63903 1798751932425392
+[S35] db req linksRange 1798751932425670
+[S35] phase hiddenCommentators 64245 1798751932425733
+[S35] phase protection 64253 1798751932425740
+[S35] phase bookNotes 64256 1798751932425744
+[S35] phase anchorLines 64261 1798751932425748
+[S35] phase emit 72724 1798751932434211
+[S35] finish loaded 73609 1798751932435096
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751932472260
+[S35] db req batch 1798751932472290
+[S35] db req inlineSectionMarks 1798751932479683
+[S35] db batch commentatorsByBook  1798751932556081
+[S35] db req batch 1798751932556117
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751932573807
+[S35] db req batch 1798751932573836
+[S35] db req textRange 1798751932600317
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751932607462
+[S35] db req batch 1798751932607490
+[S35] db req linksRange 1798751932611873
+[S35] db req textRange 1798751932689006
+[S35] db req textRange 1798751932779504
+[S35] db req textRange 1798751932865458
+[S35] db req textRange 1798751933111068
+[S35] db req textRange 1798751933123516
+[S35] db req textRange 1798751933141422
+[S35] db req textRange 1798751933213741
+[S35] db req textRange 1798751933281547
+[S35] db req textRange 1798751933365929
+[S35] db req textRange 1798751933418411
+[S35] db req textRange 1798751933477414
+[S35] db req textRange 1798751933537625
+[S35] db req textRange 1798751933609593
+[S35] db req textRange 1798751933677504
+[S35] db req textRange 1798751933737437
+[S35] db req textRange 1798751933858309
+[S35] db req textRange 1798751933894246
+[S35] db req textRange 1798751933926914
+[S35] db req textRange 1798751934001506
+[S35] db req textRange 1798751934055446
+[S35] db req textRange 1798751934139328
+[S35] db req textRange 1798751934178428
+[S35] db req textRange 1798751934245577
+[S35] db req textRange 1798751934328684
+[S35] db req textRange 1798751934370103
+[S35] db req textRange 1798751934458030
+[S35] db req textRange 1798751934501476
+[S35] db req textRange 1798751934557823
+[S35] db req textRange 1798751934633668
+[S35] db req textRange 1798751934705523
+[S35] db req textRange 1798751934777592
+[S35] db req textRange 1798751934847945
+[S35] db req textRange 1798751934923417
+[S35] db req textRange 1798751934973639
+[S35] db req textRange 1798751935060613
+[S35] db req textRange 1798751935138173
+[S35] db req textRange 1798751935197601
+[S35] db req textRange 1798751935281488
+[S35] db req textRange 1798751935333696
+[S35] db req textRange 1798751935432236
+[action-probe] 21:19:07.782 search|איזהו מקומן על חולין cold#0 reaction=103.459 content=238.701 quiet=null block=81.77 cpu=13450.0 lag=81.77@224.813 run=44.682 wait=12.437 throttled=0.0 ui_cpu=1459.002 build=33.622 raster=93.777 
+[action-probe] 21:19:07.784 search|איזהו מקומן על חולין: setup
+[action-probe] 21:19:07.952 search|איזהו מקומן על חולין: act
+[S35] act search|איזהו מקומן על חולין 1798751947962096
+[S35] db batch breadcrumb  1798751947976558
+[S35] db req batch 1798751947995810
+[S35] phase content 37 1798751947996063
+[S35] db req textRange 1798751947996090
+[S35] db req textRange 1798751948007108
+[S35] db req textRange 1798751948012815
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751948015901
+[S35] db req batch 1798751948015923
+[S35] phase toc 20493 1798751948016519
+[S35] phase bookInfo 43046 1798751948039072
+[S35] db req linksRange 1798751948039247
+[S35] phase hiddenCommentators 43264 1798751948039290
+[S35] phase protection 43271 1798751948039296
+[S35] phase bookNotes 43274 1798751948039300
+[S35] phase anchorLines 43277 1798751948039303
+[S35] phase emit 47746 1798751948043773
+[S35] finish loaded 48582 1798751948044608
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751948049806
+[S35] db req batch 1798751948049827
+[S35] db batch commentatorsByBook  1798751948052639
+[S35] db req batch 1798751948052658
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751948084268
+[S35] db req batch 1798751948084303
+[S35] db req inlineSectionMarks 1798751948095114
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751948193197
+[S35] db req batch 1798751948193229
+[S35] db req textRange 1798751948214061
+[S35] db req linksRange 1798751948222505
+[S35] db req textRange 1798751948289237
+[S35] db req textRange 1798751948352226
+[S35] db req textRange 1798751948428343
+[S35] db req textRange 1798751948679717
+[S35] db req textRange 1798751948691817
+[S35] db req textRange 1798751948707397
+[S35] db req textRange 1798751948791823
+[S35] db req textRange 1798751948891226
+[S35] db req textRange 1798751948955815
+[S35] db req textRange 1798751949011034
+[S35] db req textRange 1798751949074048
+[S35] db req textRange 1798751949157270
+[S35] db req textRange 1798751949214022
+[S35] db req textRange 1798751949305762
+[S35] db req textRange 1798751949373596
+[S35] db req textRange 1798751949494793
+[S35] db req textRange 1798751949524230
+[S35] db req textRange 1798751949586643
+[S35] db req textRange 1798751949653460
+[S35] db req textRange 1798751949707867
+[S35] db req textRange 1798751949781624
+[S35] db req textRange 1798751949845558
+[S35] db req textRange 1798751949913677
+[S35] db req textRange 1798751950009828
+[S35] db req textRange 1798751950042458
+[S35] db req textRange 1798751950110810
+[S35] db req textRange 1798751950159175
+[S35] db req textRange 1798751950245479
+[S35] db req textRange 1798751950337658
+[S35] db req textRange 1798751950401535
+[S35] db req textRange 1798751950467329
+[S35] db req textRange 1798751950558319
+[S35] db req textRange 1798751950620235
+[S35] db req textRange 1798751950675455
+[S35] db req textRange 1798751950752460
+[S35] db req textRange 1798751950810066
+[S35] db req textRange 1798751950885561
+[S35] db req textRange 1798751950949679
+[S35] db req textRange 1798751951017720
+[S35] db req textRange 1798751951134086
+[action-probe] 21:19:23.449 search|איזהו מקומן על חולין warm#1 reaction=93.694 content=231.602 quiet=null block=86.073 cpu=14180.0 lag=86.073@3206.635 run=37.992 wait=22.795 throttled=0.0 ui_cpu=1536.758 build=37.54 raster=98.477 
+[action-probe] 21:19:23.451 search|אספקלריה אותיות א - מ: setup
+[action-probe] 21:19:23.613 search|אספקלריה אותיות א - מ: act
+[S35] act search|אספקלריה אותיות א - מ 1798751963624334
+[S35] db batch breadcrumb  1798751963642699
+[S35] db req batch 1798751963658093
+[S35] phase content 98 1798751963658424
+[S35] db req textRange 1798751963658458
+[S35] db req textRange 1798751963662892
+[S35] db req textRange 1798751963675240
+[S35] phase toc 25779 1798751963684106
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751963689030
+[S35] db req batch 1798751963689065
+[S35] phase bookInfo 379895 1798751964038222
+[S35] db req linksRange 1798751964038455
+[S35] phase hiddenCommentators 380211 1798751964038537
+[S35] phase protection 380220 1798751964038546
+[S35] phase bookNotes 380226 1798751964038551
+[S35] phase anchorLines 380232 1798751964038558
+[S35] phase emit 404727 1798751964063053
+[S35] finish loaded 407647 1798751964065973
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751964081017
+[S35] db req batch 1798751964081044
+[S35] db batch commentatorsByBook  1798751964084037
+[S35] db req batch 1798751964084054
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751964092956
+[S35] db req batch 1798751964092988
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751964118401
+[S35] db req batch 1798751964118430
+[S35] db req inlineSectionMarks 1798751964162374
+[S35] db req textRange 1798751964241893
+[S35] db req linksRange 1798751964306511
+[S35] db req textRange 1798751964320509
+[S35] db req textRange 1798751964404428
+[S35] db req textRange 1798751964433327
+[S35] db req textRange 1798751964502684
+[S35] db req textRange 1798751964741197
+[S35] db req textRange 1798751964757787
+[S35] db req textRange 1798751964801619
+[S35] db req textRange 1798751964930242
+[S35] db req textRange 1798751965019034
+[S35] db req textRange 1798751965046296
+[S35] db req textRange 1798751965116554
+[S35] db req textRange 1798751965189660
+[S35] db req textRange 1798751965261842
+[S35] db req textRange 1798751965341651
+[S35] db req textRange 1798751965401609
+[S35] db req textRange 1798751965550691
+[S35] db req textRange 1798751965607541
+[S35] db req textRange 1798751965675183
+[S35] db req textRange 1798751965814615
+[S35] db req textRange 1798751965862405
+[S35] db req textRange 1798751965945780
+[S35] db req textRange 1798751966015491
+[S35] db req textRange 1798751966076344
+[S35] db req textRange 1798751966215684
+[S35] db req textRange 1798751966274512
+[S35] db req textRange 1798751966326723
+[S35] db req textRange 1798751966397563
+[S35] db req textRange 1798751966461637
+[S35] db req textRange 1798751966529522
+[S35] db req textRange 1798751966587411
+[S35] db req textRange 1798751966657615
+[S35] db req textRange 1798751966763315
+[S35] db req textRange 1798751966808180
+[S35] db req textRange 1798751966878178
+[S35] db req textRange 1798751966928552
+[S35] db req textRange 1798751967017866
+[S35] db req textRange 1798751967104503
+[S35] db req textRange 1798751967183688
+[S35] db req textRange 1798751967251732
+[S35] db req textRange 1798751967387394
+[S35] db req textRange 1798751967436385
+[S35] db req textRange 1798751967497908
+[S35] db req textRange 1798751967561514
+[S35] db req textRange 1798751967613490
+[S35] db req textRange 1798751967697909
+[S35] db req textRange 1798751967763787
+[S35] db req textRange 1798751967849611
+[S35] db req textRange 1798751967970048
+[S35] db req textRange 1798751968012613
+[S35] db req textRange 1798751968082487
+[S35] db req textRange 1798751968160357
+[S35] db req textRange 1798751968238548
+[S35] db req textRange 1798751968299667
+[S35] db req textRange 1798751968341494
+[S35] db req textRange 1798751968445835
+[S35] db req textRange 1798751968635638
+[S35] db req textRange 1798751968676974
+[S35] db req textRange 1798751968738009
+[S35] db req textRange 1798751968816671
+[S35] db req textRange 1798751968889731
+[S35] db req textRange 1798751968949524
+[S35] db req textRange 1798751969020557
+[S35] db req textRange 1798751969097217
+[S35] db req textRange 1798751969223444
+[S35] db req textRange 1798751969304668
+[S35] db req textRange 1798751969350915
+[S35] db req textRange 1798751969460553
+[S35] db req textRange 1798751969525472
+[S35] db req textRange 1798751969606518
+[S35] db req textRange 1798751969665661
+[S35] db req textRange 1798751969736530
+[S35] db req textRange 1798751969860239
+[S35] db req textRange 1798751969891420
+[S35] db req textRange 1798751969946906
+[S35] db req textRange 1798751970030819
+[S35] db req textRange 1798751970089914
+[S35] db req textRange 1798751970165735
+[S35] db req textRange 1798751970248844
+[S35] db req textRange 1798751970307430
+[S35] db req textRange 1798751970417458
+[S35] db req textRange 1798751970457387
+[S35] db req textRange 1798751970504157
+[S35] db req textRange 1798751970569882
+[S35] db req textRange 1798751970633493
+[S35] db req textRange 1798751970697554
+[S35] db req textRange 1798751970761642
+[S35] db req textRange 1798751970833489
+[S35] db req textRange 1798751970982654
+[S35] db req textRange 1798751971023410
+[S35] db req textRange 1798751971089342
+[S35] db req textRange 1798751971146947
+[S35] db req textRange 1798751971215474
+[S35] db req textRange 1798751971275381
+[S35] db req textRange 1798751971352105
+[S35] db req textRange 1798751971419449
+[S35] db req textRange 1798751971520903
+[S35] db req textRange 1798751971561338
+[S35] db req textRange 1798751971626561
+[S35] db req textRange 1798751971683739
+[S35] db req textRange 1798751971761624
+[S35] db req textRange 1798751971814242
+[S35] db req textRange 1798751971873891
+[S35] db req textRange 1798751971940205
+[S35] db req textRange 1798751972054020
+[S35] db req textRange 1798751972078955
+[S35] db req textRange 1798751972143928
+[S35] db req textRange 1798751972205471
+[S35] db req textRange 1798751972269599
+[S35] db req textRange 1798751972337646
+[S35] db req textRange 1798751972405331
+[S35] db req textRange 1798751972473517
+[S35] db req textRange 1798751972594475
+[S35] db req textRange 1798751972692629
+[S35] db req textRange 1798751972716251
+[S35] db req textRange 1798751972818249
+[S35] db req textRange 1798751972893889
+[S35] db req textRange 1798751972954230
+[S35] db req textRange 1798751973023391
+[S35] db req textRange 1798751973081891
+[S35] db req textRange 1798751973210637
+[S35] db req textRange 1798751973341280
+[S35] db req textRange 1798751973481674
+[S35] db req textRange 1798751973557299
+[S35] db req textRange 1798751973621412
+[S35] db req textRange 1798751973693541
+[S35] db req textRange 1798751973769525
+[S35] db req textRange 1798751973825848
+[S35] db req textRange 1798751973948637
+[S35] db req textRange 1798751973995546
+[S35] db req textRange 1798751974045507
+[S35] db req textRange 1798751974141241
+[S35] db req textRange 1798751974236640
+[S35] db req textRange 1798751974303456
+[S35] db req textRange 1798751974372649
+[S35] db req textRange 1798751974440732
+[S35] db req textRange 1798751974583350
+[S35] db req textRange 1798751974630121
+[S35] db req textRange 1798751974682474
+[S35] db req textRange 1798751974752819
+[S35] db req textRange 1798751974824519
+[S35] db req textRange 1798751974888497
+[S35] db req textRange 1798751974957003
+[S35] db req textRange 1798751975016635
+[S35] db req textRange 1798751975126808
+[S35] db req textRange 1798751975162233
+[S35] db req textRange 1798751975233055
+[S35] db req textRange 1798751975289295
+[S35] db req textRange 1798751975356664
+[S35] db req textRange 1798751975420501
+[S35] db req textRange 1798751975488684
+[S35] db req textRange 1798751975554892
+[S35] db req textRange 1798751975700491
+[S35] db req textRange 1798751975726552
+[S35] db req textRange 1798751975790500
+[S35] db req textRange 1798751975849080
+[S35] db req textRange 1798751975909545
+[S35] db req textRange 1798751975984533
+[S35] db req textRange 1798751976036350
+[S35] db req textRange 1798751976106164
+[S35] db req textRange 1798751976234220
+[S35] db req textRange 1798751976272359
+[S35] db req textRange 1798751976325328
+[S35] db req textRange 1798751976426161
+[S35] db req textRange 1798751976524747
+[S35] db req textRange 1798751976592930
+[S35] db req textRange 1798751976668662
+[S35] db req textRange 1798751976732532
+[S35] db req textRange 1798751976880335
+[S35] db req textRange 1798751976955457
+[S35] db req textRange 1798751977013033
+[S35] db req textRange 1798751977093226
+[S35] db req textRange 1798751977148514
+[S35] db req textRange 1798751977223426
+[S35] db req textRange 1798751977288546
+[S35] db req textRange 1798751977360517
+[S35] db req textRange 1798751977484530
+[S35] db req textRange 1798751977523708
+[S35] db req textRange 1798751977592929
+[S35] db req textRange 1798751977656599
+[S35] db req textRange 1798751977720478
+[S35] db req textRange 1798751977776448
+[S35] db req textRange 1798751977852488
+[S35] db req textRange 1798751977915098
+[S35] db req textRange 1798751978046455
+[S35] db req textRange 1798751978097124
+[S35] db req textRange 1798751978163734
+[S35] db req textRange 1798751978260874
+[S35] db req textRange 1798751978340545
+[S35] db req textRange 1798751978388282
+[S35] db req textRange 1798751978487243
+[S35] db req textRange 1798751978584778
+[S35] db req textRange 1798751978719304
+[S35] db req textRange 1798751978774563
+[S35] db req textRange 1798751978837407
+[S35] db req textRange 1798751978912601
+[S35] db req textRange 1798751978987204
+[S35] db req textRange 1798751979052160
+[S35] db req textRange 1798751979117176
+[S35] db req textRange 1798751979186170
+[S35] db req textRange 1798751979332495
+[action-probe] 21:19:39.396 search|אספקלריה אותיות א - מ cold#0 reaction=156.891 content=646.441 quiet=null block=151.516 cpu=55840.0 lag=151.516@9682.612 run=45.045 wait=22.44 throttled=0.0 ui_cpu=3243.85 build=72.813 raster=126.458 
+[action-probe] 21:19:39.397 search|אספקלריה אותיות א - מ: setup
+[S35] db req textRange 1798751979431221
+[S35] db req textRange 1798751979504303
+[S35] db req textRange 1798751979563319
+[S35] db req textRange 1798751979609542
+[S35] db req textRange 1798751979676399
+[S35] db req textRange 1798751979744951
+[action-probe] 21:19:40.303 search|אספקלריה אותיות א - מ: act
+[S35] act search|אספקלריה אותיות א - מ 1798751980311091
+[S35] db batch breadcrumb  1798751980324341
+[S35] db req batch 1798751980332339
+[S35] phase content 33 1798751980332540
+[S35] db req textRange 1798751980332568
+[S35] db req textRange 1798751980335155
+[S35] db req textRange 1798751980338266
+[S35] phase toc 20677 1798751980353184
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751980360952
+[S35] db req batch 1798751980360986
+[S35] phase bookInfo 234812 1798751980567319
+[S35] db req linksRange 1798751980567580
+[S35] phase hiddenCommentators 235131 1798751980567638
+[S35] phase protection 235138 1798751980567644
+[S35] phase bookNotes 235141 1798751980567647
+[S35] phase anchorLines 235144 1798751980567651
+[S35] phase emit 257323 1798751980589830
+[S35] finish loaded 264629 1798751980597135
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751980606092
+[S35] db req batch 1798751980606118
+[S35] db batch commentatorsByBook  1798751980609688
+[S35] db req batch 1798751980609709
+[S35] db req inlineSectionMarks 1798751980655643
+[S35] db batch bookRead BookReadOperation.defaultCommentators 1798751980739033
+[S35] db req batch 1798751980739071
+[S35] db req textRange 1798751980769200
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory 1798751980774264
+[S35] db req batch 1798751980774297
+[S35] db req textRange 1798751980812229
+[S35] db req linksRange 1798751980819964
+[S35] db req textRange 1798751980906914
+[S35] db req textRange 1798751980930476
+[S35] db req textRange 1798751981033803
+[S35] db req textRange 1798751981275660
+[S35] db req textRange 1798751981307450
+[S35] db req textRange 1798751981323487
+[S35] db req textRange 1798751981464805
+[S35] db req textRange 1798751981534178
+[S35] db req textRange 1798751981629596
+[S35] db req textRange 1798751981708477
+[S35] db req textRange 1798751981773932
+[S35] db req textRange 1798751981829694
+[S35] db req textRange 1798751981897468
+[S35] db req textRange 1798751981957559
+[S35] db req textRange 1798751982098332
+[S35] db req textRange 1798751982150366
+[S35] db req textRange 1798751982202816
+[S35] db req textRange 1798751982277950
+[S35] db req textRange 1798751982333509
+[S35] db req textRange 1798751982388847
+[S35] db req textRange 1798751982461457
+[S35] db req textRange 1798751982521513
+[S35] db req textRange 1798751982642320
+[S35] db req textRange 1798751982692255
+[S35] db req textRange 1798751982753232
+[S35] db req textRange 1798751982839793
+[S35] db req textRange 1798751982920489
+[S35] db req textRange 1798751982992406
+[S35] db req textRange 1798751983045546
+[S35] db req textRange 1798751983112381
+[S35] db req textRange 1798751983237890
+[S35] db req textRange 1798751983292385
+[S35] db req textRange 1798751983336400
+[S35] db req textRange 1798751983413735
+[S35] db req textRange 1798751983493516
+[S35] db req textRange 1798751983582449
+[S35] db req textRange 1798751983645914
+[S35] db req textRange 1798751983721642
+[S35] db req textRange 1798751983818500
+[S35] db req textRange 1798751983876519
+[S35] db req textRange 1798751983963206
+[S35] db req textRange 1798751984049535
+[S35] db req textRange 1798751984149767
+[S35] db req textRange 1798751984212650
+[S35] db req textRange 1798751984289790
+[S35] db req textRange 1798751984356493
+[S35] db req textRange 1798751984460721
+[S35] db req textRange 1798751984496822
+[S35] db req textRange 1798751984564090
+[S35] db req textRange 1798751984626872
+[S35] db req textRange 1798751984691915
+[S35] db req textRange 1798751984757521
+[S35] db req textRange 1798751984829456
+[S35] db req textRange 1798751984887597
+[S35] db req textRange 1798751985033659
+[S35] db req textRange 1798751985092266
+[S35] db req textRange 1798751985125895
+[S35] db req textRange 1798751985209594
+[S35] db req textRange 1798751985317545
+[S35] db req textRange 1798751985400361
+[S35] db req textRange 1798751985465603
+[S35] db req textRange 1798751985529508
+[S35] db req textRange 1798751985650637
+[S35] db req textRange 1798751985726780
+[S35] db req textRange 1798751985761214
+[S35] db req textRange 1798751985851416
+[S35] db req textRange 1798751985910573
+[S35] db req textRange 1798751985988880
+[S35] db req textRange 1798751986052571
+[S35] db req textRange 1798751986129697
+[S35] db req textRange 1798751986279139
+[S35] db req textRange 1798751986322400
+[S35] db req textRange 1798751986393813
+[S35] db req textRange 1798751986452482
+[S35] db req textRange 1798751986520388
+[S35] db req textRange 1798751986576451
+[S35] db req textRange 1798751986644556
+[S35] db req textRange 1798751986697438
+[S35] db req textRange 1798751986815565
+[S35] db req textRange 1798751986860332
+[S35] db req textRange 1798751986929226
+[S35] db req textRange 1798751987016732
+[S35] db req textRange 1798751987092436
+[S35] db req textRange 1798751987168557
+[S35] db req textRange 1798751987228526
+[S35] db req textRange 1798751987282775
+[S35] db req textRange 1798751987418768
+[S35] db req textRange 1798751987456233
+[S35] db req textRange 1798751987515070
+[S35] db req textRange 1798751987610112
+[S35] db req textRange 1798751987689115
+[S35] db req textRange 1798751987744492
+[S35] db req textRange 1798751987810718
+[S35] db req textRange 1798751987873607
+[S35] db req textRange 1798751987977589
+[S35] db req textRange 1798751988025607
+[S35] db req textRange 1798751988081758
+[S35] db req textRange 1798751988147373
+[S35] db req textRange 1798751988201043
+[S35] db req textRange 1798751988271810
+[S35] db req textRange 1798751988344488
+[S35] db req textRange 1798751988408725
+[S35] db req textRange 1798751988560332
+[S35] db req textRange 1798751988589453
+[S35] db req textRange 1798751988621554
+[S35] db req textRange 1798751988685785
+[S35] db req textRange 1798751988753165
+[S35] db req textRange 1798751988812494
+[S35] db req textRange 1798751988880498
+[S35] db req textRange 1798751988936896
+[S35] db req textRange 1798751989038503
+[S35] db req textRange 1798751989096412
+[S35] db req textRange 1798751989148784
+[S35] db req textRange 1798751989212593
+[S35] db req textRange 1798751989275641
+[S35] db req textRange 1798751989344384
+[S35] db req textRange 1798751989404537
+[S35] db req textRange 1798751989465584
+[S35] db req textRange 1798751989562822
+[S35] db req textRange 1798751989604243
+[S35] db req textRange 1798751989663707
+[S35] db req textRange 1798751989736566
+[S35] db req textRange 1798751989788657
+[S35] db req textRange 1798751989847688
+[S35] db req textRange 1798751989929139
+[S35] db req textRange 1798751989995647
+[S35] db req textRange 1798751990148763
+[S35] db req textRange 1798751990205469
+[S35] db req textRange 1798751990255233
+[S35] db req textRange 1798751990344229
+[S35] db req textRange 1798751990426229
+[S35] db req textRange 1798751990493136
+[S35] db req textRange 1798751990564588
+[S35] db req textRange 1798751990614227
+[S35] db req textRange 1798751990743595
+[S35] db req textRange 1798751990790320
+[S35] db req textRange 1798751990859458
+[S35] db req textRange 1798751990976586
+[S35] db req textRange 1798751991035278
+[S35] db req textRange 1798751991102079
+[S35] db req textRange 1798751991176709
+[S35] db req textRange 1798751991247737
+[S35] db req textRange 1798751991361246
+[S35] db req textRange 1798751991433915
+[S35] db req textRange 1798751991473237
+[S35] db req textRange 1798751991560885
+[S35] db req textRange 1798751991646785
+[S35] db req textRange 1798751991694257
+[S35] db req textRange 1798751991760875
+[S35] db req textRange 1798751991823435
+[S35] db req textRange 1798751991933799
+[S35] db req textRange 1798751991980278
+[S35] db req textRange 1798751992035868
+[S35] db req textRange 1798751992096544
+[S35] db req textRange 1798751992164471
+[S35] db req textRange 1798751992232415
+[S35] db req textRange 1798751992284493
+[S35] db req textRange 1798751992349402
+[S35] db req textRange 1798751992452382
+[S35] db req textRange 1798751992492249
+[S35] db req textRange 1798751992565937
+[S35] db req textRange 1798751992628574
+[S35] db req textRange 1798751992704637
+[S35] db req textRange 1798751992759405
+[S35] db req textRange 1798751992817552
+[S35] db req textRange 1798751992878189
+[S35] db req textRange 1798751993001489
+[S35] db req textRange 1798751993039417
+[S35] db req textRange 1798751993090431
+[S35] db req textRange 1798751993152944
+[S35] db req textRange 1798751993224914
+[S35] db req textRange 1798751993304872
+[S35] db req textRange 1798751993384255
+[S35] db req textRange 1798751993460639
+[S35] db req textRange 1798751993569629
+[S35] db req textRange 1798751993622273
+[S35] db req textRange 1798751993679628
+[S35] db req textRange 1798751993781687
+[S35] db req textRange 1798751993864892
+[S35] db req textRange 1798751993930246
+[S35] db req textRange 1798751993990262
+[S35] db req textRange 1798751994053928
+[S35] db req textRange 1798751994162001
+[S35] db req textRange 1798751994218734
+[S35] db req textRange 1798751994285946
+[S35] db req textRange 1798751994336273
+[S35] db req textRange 1798751994390700
+[S35] db req textRange 1798751994502998
+[S35] db req textRange 1798751994580564
+[S35] db req textRange 1798751994647649
+[S35] db req textRange 1798751994753478
+[S35] db req textRange 1798751994808233
+[S35] db req textRange 1798751994856860
+[S35] db req textRange 1798751994928816
+[S35] db req textRange 1798751994984403
+[S35] db req textRange 1798751995056408
+[S35] db req textRange 1798751995115612
+[S35] db req textRange 1798751995174512
+[S35] db req textRange 1798751995301523
+[S35] db req textRange 1798751995339459
+[S35] db req textRange 1798751995409404
+[S35] db req textRange 1798751995500260
+[S35] db req textRange 1798751995567050
+[S35] db req textRange 1798751995632262
+[S35] db req textRange 1798751995700555
+[S35] db req textRange 1798751995753514
+[S35] db req textRange 1798751995876506
+[action-probe] 21:19:55.884 search|אספקלריה אותיות א - מ warm#1 reaction=82.263 content=468.62 quiet=null block=98.142 cpu=56130.0 lag=98.142@1818.379 run=53.01 wait=26.941 throttled=0.0 ui_cpu=3230.709 build=68.521 raster=116.585 
+[S35] db req textRange 1798751995911174
+[action-probe] 21:19:55.911 done

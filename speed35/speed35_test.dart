@@ -8,6 +8,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/find_ref/view/find_ref_panel.dart';
 import 'package:otzaria/library/view/library_panel.dart';
 import 'package:otzaria/library/view/library_rows.dart';
+import 'package:otzaria/models/books.dart';
 import 'package:otzaria/navigation/view/reading_tab_strip.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
@@ -24,7 +25,7 @@ Finder nav(String label) => find.descendant(
 );
 
 Finder bookRow(String title) => find.byWidgetPredicate(
-  (w) => w is LibraryBookRow && w.book.title == title,
+  (w) => w is LibraryBookRow && w.book is TextBook && w.book.title == title,
 );
 
 final Finder _never = find.byKey(const ValueKey('never'));
@@ -82,9 +83,8 @@ Future<void> _toFindRef(ProbeContext c) async {
   await c.waitFor(() => _findRefField().evaluate().isNotEmpty, 'find-ref');
 }
 
-Finder _opened(ProbeContext c, String title) => _loaded(c, title)
-    ? find.byType(ReadingTabStrip).hitTestable()
-    : _never;
+Finder _opened(ProbeContext c, String title) =>
+    _loaded(c, title) ? find.byType(ReadingTabStrip) : _never;
 
 ProbeAction _fromLibrary(String title) => ProbeAction(
   'lib|$title',

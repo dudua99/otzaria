@@ -21,7 +21,7 @@ index b83c8b4fd..9c350c4da 100644
      _finalOutcome = outcome;
      _finishedElapsed = _monotonicElapsed();
 diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
-index 70942a974..88b791c7e 100644
+index 70942a974..257975f67 100644
 --- a/lib/data/data_providers/db_read_worker.dart
 +++ b/lib/data/data_providers/db_read_worker.dart
 @@ -535,6 +535,8 @@ class DbReadWorker {
@@ -29,11 +29,22 @@ index 70942a974..88b791c7e 100644
      Map<String, Object?> args,
    ) async {
 +    // ignore: avoid_print
-+    print('[S35] db req $method ${DateTime.now().microsecondsSinceEpoch}');
++    print('[S35] db req $method @ ${_s35Where()} ${DateTime.now().microsecondsSinceEpoch}');
      final generation = _generation;
      // קודם ההשהיה: worker תקוע היה שולח את הקורא לפתוח את הקובץ באמצע כתיבה.
      if (_suspendedForExternalWrite || _closedUntilReopen) {
-@@ -728,6 +730,13 @@ class DbReadWorker {
+@@ -552,7 +554,10 @@ class DbReadWorker {
+     final reservation = _ReadReservation(bytes);
+     slot.reads.add(reservation);
+     slot.pendingBytes += bytes;
++    final s35 = Stopwatch()..start();
+     final run = _requestOnSlot(slot, method, args, generation).whenComplete(() {
++      // ignore: avoid_print
++      print('[S35] db done $method ${s35.elapsedMicroseconds} ${DateTime.now().microsecondsSinceEpoch}');
+       slot.reads.remove(reservation);
+       slot.pendingBytes -= bytes;
+       if (slot.reads.isEmpty && slot.instance == null) slot.stalled = false;
+@@ -728,6 +733,13 @@ class DbReadWorker {
  
    /// רישום קריאה זמנית כפוף לאותו admission, לפני הפעלת הקורא.
    static Future<T> trackTemporaryRead<T>(Future<T> Function() read) =>
@@ -47,12 +58,50 @@ index 70942a974..88b791c7e 100644
        trackFallbackRead(read);
  
    /// הגבלת קריאות חיות: timeout אינו עוצר I/O ולכן אינו מפנה מקום.
-@@ -844,6 +853,8 @@ class DbReadWorker {
+@@ -844,6 +856,8 @@ class DbReadWorker {
    /// כמו [request], אבל בקשות שנשלחות באותו סבב סינכרוני (למשל כל המפרשים
    /// שנבנו באותו פריים) יוצאות ל-worker כבקשה אחת.
    static Future<Object?> batched(String method, Map<String, Object?> args) {
 +    // ignore: avoid_print
-+    print('[S35] db batch $method ${args['operation'] ?? ''} ${DateTime.now().microsecondsSinceEpoch}');
++    print('[S35] db batch $method ${args['operation'] ?? ''} @ ${_s35Where()} ${DateTime.now().microsecondsSinceEpoch}');
      if (_suspendedForExternalWrite || _closedUntilReopen) {
        return Future.error(const DbReadWorkerSuspended());
      }
+@@ -1686,3 +1700,11 @@ void _workerMain(_Bootstrap bootstrap) {
+     drain();
+   });
+ }
++
++String _s35Where() => StackTrace.current
++    .toString()
++    .split('\n')
++    .where((l) => l.contains('package:otzaria/') && !l.contains('db_read_worker.dart') && !l.contains('/migration/database/') && !l.contains('repository/text_book_repository'))
++    .take(3)
++    .map((l) => l.replaceAll(RegExp(r'^#\d+\s+'), '').replaceAll(RegExp(r'\s+'), ' ').replaceAll('package:otzaria/', ''))
++    .join(' < ');
+diff --git a/lib/data/data_providers/sqlite_data_provider.dart b/lib/data/data_providers/sqlite_data_provider.dart
+index 99847a059..51f3763ad 100644
+--- a/lib/data/data_providers/sqlite_data_provider.dart
++++ b/lib/data/data_providers/sqlite_data_provider.dart
+@@ -738,10 +738,12 @@ class SqliteDataProvider {
+ Future<List<TocEntry>> readBookTocTree(
+   ResolvedDbBookRecord resolvedBook,
+ ) async {
++  final s35 = Stopwatch()..start();
+   final migrationTocEntries = await readBookTocEntries(
+     resolvedBook.repository,
+     resolvedBook.book.id,
+   );
++  final s35Read = s35.elapsedMicroseconds;
+ 
+   final Map<int, TocEntry> idToEntry = {};
+   final List<TocEntry> rootEntries = [];
+@@ -761,6 +763,8 @@ Future<List<TocEntry>> readBookTocTree(
+       rootEntries.add(otzariaToc);
+     }
+   }
++  // ignore: avoid_print
++  print('[S35] toc n=${migrationTocEntries.length} read=$s35Read tree=${s35.elapsedMicroseconds - s35Read} ${DateTime.now().microsecondsSinceEpoch}');
+ 
+   return rootEntries;
+ }
