@@ -31,3 +31,5 @@ next: real shots (SHOTS.md) before/after, then prbody/daf8608-fix
 heartbeat: 2026-12-31T16:57:42Z
 - env ready at /home/user/work (flutter 3.50.1, WPE, v45 library seforim-schema8 sha ok), worktree /home/user/app @ 61fb5d702
 next: harness integration_test/shots_8608_test.dart (Shemot, cover layout, fit page, timeDilation for mid-turn shot), before=7c7efc06c after=61fb5d702
+heartbeat: 2026-12-31T17:05:11Z
+- real app (Linux, v45, Shemot, window 1600x1000) on dev 7c7efc06c: book view fit page / fit width, first page -> [ב,ג] and back: transform scale/dx/dy identical every frame (0.8372/124.2/0 and 1/0/0). So the zoom jump that the widget test models does NOT happen with Shemot here; measuring page rects per frame + "book view just chosen" path now.
