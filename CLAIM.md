@@ -12,3 +12,4 @@ heartbeat: 2026-12-31T19:25:53Z
 wip: wip/fix-sync8643-code @ 2129e05cb (test 68a06bb03 + fix)
 done so far: failing test (Expected 8 Actual 3 on dev); fix: pair -> _kCompanionsWithAlternateBaseLinks, syncsByHeadings only Torat HaBayit, fallsBackToSiman + sameSimanLine(simanOnly); companion tests 80/0; real-DB sibling check v45: 3748 ok, 1 diff (SA 1215 -> MZ 2579 stored as COMMENTARY, valid)
 next: related tests branch vs dev, flutter analyze, ui_lint, merge-tree, prbody
+done: prbody/sync8643-fix ebf6271 (READY, fix/companion-peri-megadim-8643 @ 2129e05cb)
