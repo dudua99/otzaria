@@ -10,3 +10,6 @@ done so far:
 - harness (real isolates, temp user-state db): history 5000 rows: load 169 ms, one write 290 ms total, of it 88 ms sync on UI isolate (decode+fromJson+toJson of all rows); bookmarks 2000 delete 104 ms
 - win A: HistoryBloc._updateAndSaveHistory -> new mutateInWorker (whole decode/apply/encode in write isolate, snapshots sent as JSON text). count test test/history/history_write_in_worker_test.dart (entriesOnUiIsolate 3000 -> 0)
 next: confirm count test fails on dev (worktree ../base), measure after, history/bookmarks/workspaces tests branch vs base, then notes (5000) + workspaces (30) screens
+
+takeover: 2026-12-31T16:59:19Z from af40d81e000998c85818ea8de3a504c4b9e33eff by worker 00-G
+next: continue from "next" above
