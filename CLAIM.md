@@ -679,3 +679,4 @@ test/empty_library/library_package_test.dart | kept | batch ta9-24 T1 31.12 full
 CLAIM T1 31.12 10:45Z: full read of test/migration/sync/external_book_import_paths_test.dart test/migration/database/line_ref_candidates_query_test.dart — auditing now. Any change → test/audit-ta9f.
 test/migration/sync/external_book_import_paths_test.dart | kept | batch ta9-25 T1 31.12 full read (5: add-folder vs sync-folder parity snapshots, update keeps id, TOC failure rollback, broken DOCX, PDF outline kept)
 test/migration/database/line_ref_candidates_query_test.dart | kept | batch ta9-25 T1 31.12 full read (16: exact SQL text / result parity with and without sqlite_stat1, query-plan guards, BUSY/LOCKED handling, schema-error caching; isNotNull = handle returned)
+CLAIM T1 31.12 10:46Z: full read of test/attached_libraries/update/attached_update_fetcher_test.dart test/attached_libraries/update/attached_update_end_to_end_test.dart — auditing now. Any change → test/audit-ta9f.
