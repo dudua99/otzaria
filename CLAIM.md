@@ -13,3 +13,5 @@ next: real-app shots (harness from prbody/grip8467b-fix REPORT.md), 22 related t
 finding: ScrollablePositionedListScrollbar puts the rail at the START side by design (dev), outside the list, so on a long list the dots sit next to the rail (no overlap, tested)
 
 heartbeat 2026-12-31T17:46:31Z: shots pushed qa-shots/8467-grip-real3 @ 6d34267e9; related tests running (/work/rel.sh); next: move onReorder line in items_list_view_test to avoid #8407 conflict, prbody
+
+done: prbody/grip8467c-fix dc5e48d65c81eeef8981ee4272749747849c93a3 (branch feat/workspaces-grip-gutter-8467 @ b539fbd6a, shots qa-shots/8467-grip-real3) 2026-12-31T17:53:09Z
