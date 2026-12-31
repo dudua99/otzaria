@@ -6,3 +6,5 @@ what: independent QA of fix/close-disabled-plugin-tabs-7883-v5 @ 2eb3210c2
 next: setup flutter, read fix result + notes, fail-on-base, review diff
 2026-12-31T08:51:53Z done so far: flutter 3.50.1 + pub get; read BODY/VERDICT + notes/pal30.md close7883e; reviewed storage/bloc/closures diff (only user paths record)
 next: per-item fail-before-fix runs, related suites branch vs dev, Y-PLONI questions, merge-tree
+2026-12-31T09:16:23Z done so far: mutation checks: items 1-5 + read-failure each caught by the author's tests; GAP found: delete dialog + duplicate dialog re-check had no test -> my test commit 0f8cc07af (wip/qa-close7883e), fails with the re-check removed, passes on branch
+next: suites (running), merge-tree vs dev + open PRs, BODY/VERDICT
