@@ -1666,6 +1666,20 @@ class _CombinedViewState extends State<CombinedView> {
       paragraphIndex,
       endIndex: section?.end,
     );
+    // "דווח על יעד הקישור" בהצצות תתי-התפריטים (#8494). המקור הוא הספר
+    // הפתוח, או [host] כשהקישור יוצא מקטע אחר (מפרשים נוספים על המקור).
+    VoidCallback? reportLink(Link link, [Link? host]) => host == null
+        ? ContextMenuUtils.linkTargetReportAction(
+            context: context,
+            linkContext: linkTargetReportContextForText(state, link),
+            fontSize: widget.textSize,
+          )
+        : ContextMenuUtils.hostedLinkTargetReportAction(
+            context: context,
+            host: host,
+            link: link,
+            fontSize: widget.textSize,
+          );
     Link? displayedSourceLink;
     final sourceEntries = _siblingController.buildSourceEntries(
       linksByLine: state.linksByLine,
@@ -1690,6 +1704,7 @@ class _CombinedViewState extends State<CombinedView> {
         commentators: [state.book.title, ...commentators],
       ),
       onSourceResolved: (link) => displayedSourceLink = link,
+      reportActionForLink: reportLink,
     );
 
     final isCommentatorsTabActive =
@@ -1757,6 +1772,7 @@ class _CombinedViewState extends State<CombinedView> {
         notesProtection: state.protection,
         displayProfile: state.commentaryDisplayProfile,
         maxFontSize: widget.textSize,
+        reportActionForLink: reportLink,
         linksLoading: state.linksLoading || isLoading,
         showAllLabel: section == null
             ? 'הצג את כל המפרשים על פסקה זו'
@@ -1865,6 +1881,7 @@ class _CombinedViewState extends State<CombinedView> {
             ? buildOpenLinksPaneEntry(onTap: openLinksPane)
             : null,
         onOpenLink: (link) => openLinkTarget(link, _openTab),
+        reportActionForLink: reportLink,
       );
     }
 
