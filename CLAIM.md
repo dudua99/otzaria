@@ -12,3 +12,4 @@ wip: dudua99/SeforimLibrary wip/fix-lib8642 92b3d5c (test a6d85ff + fix 92b3d5c 
 v45 count done: 50 roots level0 != title; 48 = Maharsha author-prefix display titles (other mechanism, heading keeps heTitle on purpose), 2 = Peri Megadim split (3875 old root = the bug; 8576 root "אשל אברהם" fine). Only 1 split record in schema_meta.
 local-only build hacks to run tests here (never commit): android plugin removed from build/core/dao kts, compose runtime stub in core; JDK25 at /root/jdk25; dl.google.com blocked.
 next: test results base vs fix, then prbody/lib8642-fix
+done: prbody/lib8642-fix 0fe9c3f6bd93f556ae6ce4a1d01af3bcb48ec5fd (2026-12-31T21:40:31Z); library branch dudua99/SeforimLibrary fix/split-book-names-8642 @ 92b3d5c
