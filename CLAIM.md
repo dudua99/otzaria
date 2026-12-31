@@ -12,3 +12,7 @@ next: flutter 3.50.1 setup, pub get, analyze union, full suite -j 2 union and de
 heartbeat: 2026-12-31T23:18:19Z
 done so far: flutter analyze on union e57065cf0: No issues found (110s)
 running: full suite on union: cd union33 && flutter test -j 2 --file-reporter json:/tmp/u33/union.json (log /tmp/u33/union.log); then failing files on dev 0cb9cc1b4
+heartbeat: 2026-12-31T23:24:45Z
+done so far: union suite first attempt failed on native build (needs libgtk-3-dev: apt-get install libgtk-3-dev pkg-config clang cmake ninja-build); restarted 23:27Z.
+finding: #8640 merged to dev 4d24c00e3 at ~23:15Z -> #8510 now CONFLICTS with dev (talmud_daf_view.dart); resolution = 8640 hunk applied to talmud_daf_pager.dart (same tree as union). all other PRs clean vs new dev.
+next: when suite ends: list failing files, rerun them on dev worktree /home/user/dev33 (dev 0cb9cc1b4), write BODY/VERDICT + diffs -> prbody/union33-qa
