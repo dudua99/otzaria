@@ -22,3 +22,6 @@ update: 2026-12-31T21:55:41Z
 done: flutter build linux --debug OK; bundle started under Xvfb 60s (he_IL), no FLUTTER ERROR, only 'no library' messages (no library in this container)
 running: full suites still (/root/m/full-*.txt); BODY/TABLE drafts in /tmp/r35
 next: compare failures branch vs dev (rerun differing files alone), push prbody/split35-fix
+update: 2026-12-31T22:03:56Z
+branch pushed: refactor/split35 @ 50889c9ab7
+running: fork CI run 53045505860 (Flutter Tests, workflow_dispatch on refactor/split35); local full suites too
