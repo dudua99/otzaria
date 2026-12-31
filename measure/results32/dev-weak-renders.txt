@@ -1,0 +1,21 @@
+== /root/ap/dev-weak.work/run-1/app.log
+p300 open                      5r 181ms wasted 0r/0ms | 4r 150ms wasted 0r/0ms | 4r 96ms wasted 0r/0ms
+p300 scroll 40 steps           12r 502ms wasted 4r/221ms | 8r 265ms wasted 1r/27ms | 8r 164ms wasted 1r/27ms
+p300 zoom in                   2r 52ms wasted 0r/0ms | 2r 41ms wasted 0r/0ms | 2r 58ms wasted 0r/0ms
+p300 close                     0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 open                     5r 240ms wasted 0r/32ms | 4r 126ms wasted 0r/0ms | 5r 164ms wasted 1r/21ms
+p1000 scroll 40 steps          7r 158ms wasted 0r/0ms | 10r 302ms wasted 3r/117ms | 7r 206ms wasted 0r/0ms
+== /root/ap/dev-weak.work/run-2/app.log
+p300 open                      5r 203ms wasted 0r/0ms | 4r 82ms wasted 0r/0ms | 4r 120ms wasted 0r/0ms
+p300 scroll 40 steps           7r 117ms wasted 0r/0ms | 7r 176ms wasted 0r/0ms | 7r 149ms wasted 0r/0ms
+p300 zoom in                   2r 174ms wasted 0r/0ms | 2r 97ms wasted 0r/0ms | 2r 111ms wasted 0r/0ms
+p300 close                     0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 open                     4r 235ms wasted 0r/0ms | 5r 293ms wasted 0r/21ms | 5r 79ms wasted 0r/20ms
+p1000 scroll 40 steps          7r 131ms wasted 0r/0ms | 9r 331ms wasted 1r/126ms | 7r 206ms wasted 0r/0ms
+== /root/ap/dev-weak.work/run-3/app.log
+p300 open                      5r 78ms wasted 0r/8ms | 5r 228ms wasted 1r/64ms | 4r 84ms wasted 0r/0ms
+p300 scroll 40 steps           7r 131ms wasted 0r/0ms | 7r 131ms wasted 0r/0ms | 7r 227ms wasted 0r/0ms
+p300 zoom in                   2r 45ms wasted 0r/0ms | 2r 54ms wasted 0r/0ms | 2r 54ms wasted 0r/0ms
+p300 close                     0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms | 0r 0ms wasted 0r/0ms
+p1000 open                     4r 198ms wasted 0r/0ms | 5r 273ms wasted 0r/37ms | 4r 86ms wasted 0r/0ms
+p1000 scroll 40 steps          7r 119ms wasted 0r/0ms | 7r 124ms wasted 0r/0ms | 7r 132ms wasted 0r/0ms
