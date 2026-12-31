@@ -38,3 +38,8 @@ next: fix 5 (drag in flight), then clean branch
 takeover: 2026-12-31T07:16:24Z from 686668372 (worker 00-B)
 instructions: FIX.md + notes/pal30.md section close7883e + NOTES-close7883e.md on wip/fix-close7883e-r2
 next: fix 5 (drag in flight) per NOTES, then clean branch
+heartbeat: 2026-12-31T07:20:46Z
+wip: wip/fix-close7883e-r3 d36463cac (= r2 2365c0e78 rebased cleanly on upstream/dev aa70ad07f; USE THIS)
+done (00-B): flutter analyze on r2 showed 2 compile errors (test fakes of WindowSessionStore.save lacked pluginClosureSeq after fix 4) -> fixed d36463cac
+fix 5 design: tab torn out to a NEW window = copies in ViewWindowEntry until its TabsBloc is built; watcher baseline = latestSeq at build -> closure between copy and build is missed. Carry PluginTabClosures.latestSeq taken at openWindow call into the entry; WindowScopeProviders marks the new TabsBloc watermark with it before AddTab/ReplaceAllTabs; watcher._setBaseline prunes the rest. Existing-window transfer (sendTabToWindow) is synchronous copy+insert: no in-flight state.
+next: failing test for fix 5, implement, then clean branch
