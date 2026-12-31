@@ -241,3 +241,15 @@ Release build, one core, cold and warm, 5 starts each: time to the first frame, 
 
 ## dead33 (31.12 17:05Z)
 PR #8630 holds dead31 + dead32; do not touch their files. Unused: assets that no code or pubspec path loads (prove per file, plugins and installers too), Hebrew strings in settings_en.arb that no code asks for, and test fakes copied into 5 or more files (one shared fake in test/support; the same tests pass). At most 6 commits.
+
+## grip8467c (31.12 17:15Z)
+Nathaniel-260 on PR #8594 after the second round: "לא כל כך צמוד. חפש איך עושים את זה במקומות אחרים בעיצוב עולמי ולפי זה תבנה".
+Why it still looks far: the list has 8 px padding around the rows (`ScrollablePositionedList` padding `AppTokens.spaceSM` in items_list_view.dart), and the dots are centred 6 px INSIDE the row, so they are about 14 px from the edge of the list.
+Reference (read by the coordinator): Atlassian, Pragmatic drag and drop, design guidelines (https://atlassian.design/components/pragmatic-drag-and-drop/design-guidelines): a variant with the handle "placed out of bounds" of the row, and it must stay part of the hit area of the row; compact handle 16x16; always visible where possible. Do not claim what other products do unless you read it on their own page.
+Build:
+1. The dots sit in the 8 px gutter OUTSIDE the background of the row, at the start side (right in Hebrew, left in English), as close to the edge of the list as they fit without being cut. Hover / selected background, icon and name stay exactly where they are on dev.
+2. Hit area: from the edge of the list to 12 px inside the row (20 px wide), full height of the row. It must not cover the icon. A widget outside the bounds of its list item gets no hits: for a reorderable list only, move the start padding from the list into the items (headers too). Lists without onReorder (history, bookmarks) must stay pixel identical.
+3. Keep: colours, 16 px, always visible, 50 ms hold, only the handle drags, click/right click on it reach the row, row stays hovered while the mouse is on the handle, no handle in search or with one workspace.
+4. Check that the scroll bar is not on the same side (Hebrew AND English, long list), that nothing is cut at the edge of the panel (floating menu and docked panel), and the insert line.
+Tests: distance of the dots from the edge of the list (fails on 18e7b412a), name/icon position equal to a row without a handle, drag that starts in the gutter, LTR and RTL, history list unchanged. Run the same 22 related files as in round two.
+Screenshots (real app, Xvfb, Hebrew, x2): list at rest light + dark, hover, dragging, each beside round two; measure in pixels the distance dots-to-list-edge before and after and write it. BODY.md = full replacement of the section "ידית גרירה (שש נקודות)" of the PR body.
