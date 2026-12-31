@@ -8,3 +8,4 @@ measuring: local-only counters patch (db.linksInRange, db.linkContent, db.conten
 next: numbers on dev; count test (bloc, fake repo) failing; fix (track covered range = union clipped to retain range); numbers after; TABLE/BODY/VERDICT
 heartbeat: 2026-12-31T21:19:16Z (loop)
 heartbeat: 2026-12-31T21:34:20Z (loop)
+heartbeat: 2026-12-31T21:49:22Z (loop)
