@@ -10,3 +10,5 @@ heartbeat: 2026-12-31T08:45:23Z
 done: real Chromium (Playwright, CDP trusted keys, incl. Hebrew layout key 'ד' code KeyS, autoRepeat): dev fires new-search/close-tab/restore on s/w/Shift+T in input/textarea/contenteditable/search/number/open shadow; branch none; all other 120 rows identical (Ctrl/F11/Ctrl+Tab still forward; closed shadow + iframe unchanged)
 next: related suites running: flutter test -j 1 $(cat /home/user/files.txt) in /home/user/otzaria (qa) and /home/user/base (dev)
 heartbeat: 2026-12-31T08:46:50Z
+done: prbody/key8555-qa b08e2580e (READY, no extra commits; branch fix/plugin-typing-shortcuts-8555 @ 1663860d5)
+heartbeat: 2026-12-31T08:51:57Z
