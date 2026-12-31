@@ -17,3 +17,5 @@ heartbeat: 2026-12-31T12:49:57Z
 next: real shots (SHOTS.md + 7686a recipe: v41 DB, qa491 model+vectors, catalog harness) — setup running in /tmp/sh; if blocked by ~14:45Z push prbody/7948-shots FAILED and finish
 heartbeat: 2026-12-31T12:51:35Z
 - shots env: WPE SDK + lunar libs installed, v41 index extracted, DB re-downloading, model/vectors downloading; harness integration_test/shots_7948_test.dart (local); flutter build linux --debug (before = dev aa70ad07f) running
+heartbeat: 2026-12-31T13:00:02Z
+- dev now uses the keyed (engine) vector path + bundled catalog daas-p256: qa491/v41 staging is ignored. Staging instead: vectors-daas-p256-keyed-v44-20261218123905 (manifest otzaria-vectors-bda2b58a-v44-base, ivf parts, keys.olk/oka, gates/validation), model-daas-p256-e4l8-v2 into semantic-import/meivin-qa491-onnx, library DB v44-20261218123905 (script /tmp/sh/data44.sh, downloading)
