@@ -107,7 +107,7 @@ final class AltTocFlatIndex {
     return null;
   }
 
-  /// טקסטים של כותרות פרשה שטוקניהם כוללים "פרשת" ([withParashaWord]).
+  /// טקסטים של כותרות שורש במבנה הפרשות ([withParashaKeys]).
   final Set<int> _parashaTexts;
 
   /// הנתיב עובר בכותרת פרשה — הטוקנים שלו כוללים "פרשת" שאינה בכותרת.
@@ -552,11 +552,10 @@ class AltTocFlatIndexBuild {
         _tokens.tokensOf(_texts[slot]),
         _chapterOfSlot[slot],
       );
-      if (_parashaSlots.contains(slot)) {
-        final keyed = withParashaWord(tokens);
-        if (identical(keyed, tokens)) _parashaSlots.remove(slot);
-        tokens = keyed;
-      }
+      tokens = withParashaKeys(
+        tokens,
+        parashaRoot: _parashaSlots.contains(slot),
+      );
       _textTokens.add(tokens);
       _textMasks[slot] = altTocTokenMask(tokens);
       final dafAt = tokens.lastIndexOf(_dafToken);
@@ -735,12 +734,10 @@ class AltTocFlatIndexBuild {
       if (parent >= 0) resolve(parent);
       final text = _textOf[i];
       masks[i] = (parent < 0 ? 0 : masks[parent]) | _textMasks[text];
-      // מפתח הפרק ו"פרשת" אינם נספרים במגבלת הטוקנים של החיפוש הגלובלי.
+      // המפתחות הפנימיים אינם נספרים במגבלת הטוקנים של החיפוש הגלובלי.
       counts[i] =
           (parent < 0 ? 0 : counts[parent]) +
-          _textTokens[text].length -
-          (_chapterOfSlot.containsKey(text) ? 2 : 0) -
-          (_parashaSlots.contains(text) ? 1 : 0);
+          literalTokenCount(_textTokens[text]);
       final own = _textDaf[text];
       final inherited = parent < 0 ? _noDafNumber : dafNumbers[parent];
       dafNumbers[i] = own != _noDafNumber

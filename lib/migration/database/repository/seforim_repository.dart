@@ -3724,6 +3724,7 @@ extension BookAcronymRepository on SeforimRepository {
     int Function(T)? refMaskOf,
     List<String> Function(T)? rootOwnTokensOf,
   }) {
+    tokens = altTocParashaQueryTokens(tokens);
     Iterable<T> search(List<String> query) => _searchAltTocTokens(
       entries,
       query,
@@ -3923,7 +3924,10 @@ extension BookAcronymRepository on SeforimRepository {
         segment: lineId == null ? 0 : (lineIndexes[lineId] ?? 0),
         level: row['level'] as int,
         dbLineId: lineId ?? 0,
-        ownTokens: row['parasha'] == 1 ? withParashaWord(ownTokens) : ownTokens,
+        ownTokens: withParashaKeys(
+          ownTokens,
+          parashaRoot: row['parasha'] == 1,
+        ),
         chapter: row['number'] as int?,
         parasha: row['parasha'] == 1,
       );
@@ -4068,7 +4072,7 @@ final class AltTocIndexEntry implements _TocSpan {
 
   int? get _pathChapter => chapter ?? parent?._pathChapter;
 
-  /// כותרת פרשה ש-[ownTokens] שלה כוללים "פרשת" ([withParashaWord]).
+  /// כותרת שורש במבנה הפרשות ([withParashaKeys]).
   final bool parasha;
 
   bool get _pathParasha => parasha || (parent?._pathParasha ?? false);

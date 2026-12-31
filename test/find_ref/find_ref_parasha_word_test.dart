@@ -113,4 +113,12 @@ void main() {
     expect(global(index, ['פרשת', 'נח']), ['פרשת נח']);
     expect(global(index, ['נח'], maxRefTokens: 2), ['פרשת נח']);
   });
+
+  test('"פרשת" נקשרת למילה שאחריה, לא לשם הספר', () async {
+    final index = await flatIndex();
+    // "בראשית" הוא שם הספר, ו"כי תשא" אינה פרשת בראשית.
+    expect(global(index, ['פרשת', 'בראשית']), isEmpty);
+    expect(global(index, ['פרשת', 'תשא']), isEmpty);
+    expect(await perBook(['פרשת', 'שני']), isEmpty);
+  });
 }
