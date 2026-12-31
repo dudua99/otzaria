@@ -22,3 +22,5 @@ done (Linux, all logs in wip): row1 v0.3.5 25 process rounds -> 1,218,762,790 B,
 running: Windows run on branch tmp/engcheck108-win1 (workflow tmp_engcheck108.yml) -> results to tmp/engcheck108-out-<run id>
 next: read Windows out branch, write BODY/VERDICT/TABLE.tsv, push prbody/engcheck108-fix, delete tmp branches
 heartbeat: 2026-12-31T08:26:52Z (loop, 00-A)
+correction: the earlier note "in one process each round cleans the previous ones" was a script bug (create: true wiped the folder); not a finding.
+done: prbody/engcheck108-fix da88aaf (2026-12-31T08:41:43Z, 00-A)
