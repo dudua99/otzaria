@@ -15,3 +15,7 @@ heartbeat: 2026-12-31T08:01:53Z
 done: branch suite test/navigation+test/design_system/responsive: +2810 -1 (navigation_repository_test unreadable-db as root); merge-tree vs 42 open PRs: no new conflict
 running: base suite in ../base; real-app BEFORE build+shots (bash /tmp/shots/run.sh before, harness integration_test/shots_8554_test.dart in worktree /home/user/shotwt on upstream/dev aa70ad07f)
 next: AFTER shots (cherry-pick 7c52385e5 a11d27b5c), push qa-shots/8554-real, prbody/twin8554-fix
+heartbeat: 2026-12-31T08:13:56Z
+done: real shots qa-shots/twin8554-real @ b084ca4c3 (before/after 8/12/16 tabs); BODY drafted in container
+running: base suite (to compare counts)
+next: push prbody/twin8554-fix
