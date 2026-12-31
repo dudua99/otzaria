@@ -1,9 +1,9 @@
-## test/library_update/, test/data/
+## test/library_update/, test/data/, test/data_providers/
 
 ### מה השתנה
-ארבעה קבצים, רק תחת test/: 2 בדיקות חוזקו, 3 הוסרו ככפילות, 4 בדיקות אוחדו ל-2. לא שונה קוד ב-lib/.
+חמישה קבצים, רק תחת test/: 3 בדיקות חוזקו, 3 הוסרו ככפילות, 4 בדיקות אוחדו ל-2. לא שונה קוד ב-lib/.
 
-נקראו במלואם 7 קבצים: `library_changes_notes_test` (13), `library_mirror_http_client_test` (31), `book_search_request_order_test` (13), `attached_library_caches_test` (17), `scan_external_books_test` (12), `book_search_fuzzy_match_test` (69), `book_preview_scroll_rebuild_test` (5) — והושוו לבדיקות האחרות שמשתמשות באותו קוד. שלושה קבצים נשארו כמו שהם.
+נקראו במלואם 18 קבצים והושוו לבדיקות האחרות שמשתמשות באותו קוד: `library_changes_notes_test`, `library_mirror_http_client_test`, `book_search_request_order_test`, `attached_library_caches_test`, `scan_external_books_test`, `book_search_fuzzy_match_test`, `book_preview_scroll_rebuild_test`, `empty_library_access_gate_test`, `library_package_test`, `external_book_import_paths_test`, `line_ref_candidates_query_test`, `attached_update_fetcher_test`, `attached_update_end_to_end_test`, `attached_library_rich_content_test`, `books_cache_catalog_seed_test`, `file_system_data_provider_test`, `file_system_library_provider_test`, `link_visibility_sql_test`. שלושה-עשר קבצים נשארו כמו שהם.
 
 | # | קומיט | בדיקה (קובץ:שורה ב-dev, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה) |
 |---|---|---|---|---|---|---|
@@ -14,14 +14,16 @@
 | 5 | 45c4c6a85 | `test/data/repository/book_search_fuzzy_match_test.dart:145` «שאילתה בשם התיקייה מוצאת את הקובץ שבתוכה» + `:149` «התאמה בכותרת מדורגת לפני התאמה דרך הנתיב» | `PreparedBookSearchIndex` / `filterBookSearchEntries` (`lib/data/repository/data_repository.dart`) — חיפוש הספרים בספרייה (`book_search_worker.dart`) וחיפוש המפרשים (`commentator_search_index.dart`) | אותה שאילתה על אותן רשומות; בדיקת הדירוג נכשלת גם כשהקובץ חסר (`indexOf` מחזיר ‎-1), כך ש-`contains(0)` לא הוסיף דבר | — | אוחדו לבדיקה אחת עם התוצאה המדויקת `[1, 0]`. מוטציה: `:707` בלי מילות הנתיב — הבדיקה המאוחדת נכשלת |
 | 6 | 45c4c6a85 | `book_search_fuzzy_match_test.dart:203` «שאילתה שתואמת רק כינוי מוצאת את הספר» + `:216` «התאמה מדויקת בכותרת מדורגת לפני התאמה בכינוי» | כמו בשורה 5 | אותה שאילתה ('מסכת קידושין'); בדיקת הדירוג כבר מכילה את ההתאמה דרך הכינוי | — | אוחדו לבדיקה אחת: `[0]` ברשומות המקוריות ו-`[3, 0]` עם הכותרת התואמת. מוטציה: `:704` בלי מילות הכינויים — הבדיקה המאוחדת נכשלת |
 | 7 | af239f4f9 | `book_search_fuzzy_match_test.dart:579` «ספר בלי נושאים נופל מכל סינון נושאים» | סינון הנושאים ב-`_searchPreparedEntries` (`data_repository.dart:764`) | אותה שאילתה ואותו נושא ('בבלי') על אותן רשומות כמו הבדיקה שבודקת את התוצאה המדויקת `[0]` — ולכן גם שהרשומה בלי נושאים אינה בה | `book_search_fuzzy_match_test.dart:566` (‏`:561` בענף) «נושא בודד משאיר רק את הספרים שנושאיהם מכילים אותו»; גם `:106` «סינון נושאים משמיט רשומה בלי נושאים» (issue #956) | הוסרה — כפילות. מוטציה: `:764` רשומה בלי נושאים עוברת כל סינון — נכשלות 4 בדיקות שנשארו |
+| 8 | 62231beab | `test/data_providers/link_visibility_sql_test.dart:255` «בסכמה 2 נשמרת ההתנהגות הישנה ללא זרוע הפוכה» | שאילתת הקישורים של ספר (`_loadBookLinksRowsInIsolate`, `lib/data/data_providers/database_library_provider.dart:1007`) — קישורי הספר בכל פתיחת ספר, במסד בלי `link_suppressed_side` | נבדק רק מה שאסור שיופיע (`2:0:OTHER`, `2:1:SOURCE`). אם השאילתה בסכמה הישנה לא מחזירה שום קישור בתוך אותו ספר — הבדיקה עוברת, אף שהשם מבטיח שההתנהגות הישנה נשמרת | אין (בדיקות הסכמה הישנה האחרות בקובץ משתמשות בקישורים בין שני ספרים) | חוזקה: נבדקת הרשימה המדויקת של 7 שורות הזרוע הקדמית (כולל שורת ה-coverage); מה שאסור נשאר מחוץ לה. מוטציה: `:1072` ‏`WHERE 1=1` → בסכמה הישנה מסננים קישורים בתוך אותו ספר — הבדיקה הישנה וכל `test/data_providers` עוברות, החדשה נכשלת |
 
 נשארה בכוונה: `scan_external_books_test.dart:383` «11. busyCount עולה בהוספה ויורד עם סיום» — רק היא בודקת ש-`isBusy` נכון כשיש פעולה אחת בתור (מוטציה `isBusy => busyCount.value > 1` נתפסת רק בה).
 
 ### בדיקות
 - `test/library_update` (כל הקבצים), בסיס upstream/dev aa70ad07f מול הענף: עברו 797 / דולגו 4 / נכשלו 4 = עברו 797 / דולגו 4 / נכשלו 4 (אותו מספר — רק חוזקו בדיקות). 4 הכישלונות זהים בשני הצדדים: בדיקות הרשאת תיקייה ב-`library_update_repository_test` שנכשלות כשמריצים כ-root.
 - `test/data` (כל הקבצים): עברו 295 / דולגה 1 / 0 נכשלו → עברו 290 / דולגה 1 / 0 נכשלו; ההפרש (5) הוא 3 הבדיקות שהוסרו ו-2 האיחודים (4 → 2).
-- כיסוי (`--coverage` על אותן תיקיות): test/library_update ‏10268 = 10268 שורות, test/data ‏7475 = 7475 שורות; אף שורה לא אבדה (`personal_books_operation_queue.dart` ‏7 = 7, `data_repository.dart` ‏427 = 427).
-- `dart analyze` ו-`dart format --set-exit-if-changed` על ארבעת הקבצים: נקי.
-- רק test/ השתנה (‎+20 −83); אף PR פתוח לא נוגע בקבצים; לא הוסרו שורות עם תג issue.
+- `test/data_providers` (כל הקבצים): עברו 630 / דולגו 2 / 0 נכשלו = עברו 630 / דולגו 2 / 0 נכשלו (רק חוזקה בדיקה).
+- כיסוי (`--coverage` על אותן תיקיות): test/library_update ‏10268 = 10268 שורות, test/data ‏7475 = 7475, test/data_providers ‏10565 = 10565; אף שורה לא אבדה (`personal_books_operation_queue.dart` ‏7 = 7, `data_repository.dart` ‏427 = 427, `database_library_provider.dart` ‏1546 = 1546).
+- `dart analyze` ו-`dart format --set-exit-if-changed` על חמשת הקבצים: נקי.
+- רק test/ השתנה (‎+34 −85); אף PR פתוח לא נוגע בקבצים; לא הוסרו שורות עם תג issue.
 
 <!-- SUITE -->
