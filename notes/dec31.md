@@ -314,3 +314,6 @@ Rebase copies: wip/rebase-8144 and wip/rebase-7417 on the newest dev, no force p
 
 ## speed34
 Open the library (large category), open each settings page, switch between them: builds, database reads, time of the UI isolate, one core. What is built or read twice, or read while nobody sees it? Older TABLE.tsv files first.
+
+## pdf8565b
+The question put in #8565 named f3c51645d and its test, and offered exactly option A (a text book offers a PDF only from its own shelf, or an attached Bavli tractate; a personal PDF is joined by the existing csv of versions; PDF -> text stays). shishkoM answered yes (31.12 17:57Z). So the tests of f3c51645d (#8565 direction only) and of 66c64b6b0 turn over in the direction text -> PDF; say in the body which, and why. Keep PDF -> text as it is, with tests that prove it. Without a DB the attached Bavli PDFs sit on the shelf "Talmud Bavli": they must still be offered for the tractate; recognise them by their attached folder, not by name alone. Smallest possible change, removal preferred. Take wip/fix-pdf8565 @ f0cb961d7 for the failing test.
