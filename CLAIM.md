@@ -17,3 +17,6 @@ wip: wip/qa-segall8506 575d87442
 found: cache key of _fitOf lacked letterSpacing/wordSpacing/lineHeight/bold/locale -> maintainer test 'הריווח הצר נמדד גם עם ריווח אותיות מנגישות' failed in suite order. Fixed (450062aea test, 8ccee9a72 fix). Maintainer test 'תווית מקטע קטועה בשל ריווח נגישות ניתנת לקריאה בריחוף' adapted (575d87442): 2-option label that fits alone in a row is now whole (intended rule), cut+tooltip kept for a label too long even alone.
 running: /root/segtests.sh (related 23 files branch vs dev)
 next: compare suites, QA checklist (keyboard/semantics/flicker), Windows shots of VERDICT places, BODY correction (Refs #8493, continues #8506)
+
+update 2026-12-31T00:34:23Z: suites 23 files: branch 300 pass/2 skip, dev 296/2. merge-tree dev clean; no open PR 84xx-85xx touches segmented_control/overflow_tooltip_text. Windows probe run 52871323981 (tmp/seg8506-run2): 9 sites x widths 200-480 x scale 1.0/1.3, before=dev aa70ad07f after=575d87442, out branches tmp/seg8506-out-*-52871323981.
+next: read table-before/after.tsv, write BODY (Refs #8493, continues #8506) + VERDICT, push prbody/segall8506-qa; push branch fix/segmented-labels-all-controls
