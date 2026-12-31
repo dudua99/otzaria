@@ -12,3 +12,7 @@ wip: wip/fix-split31d f9768896c5 (5 commits: rtl_text_field -> hard_break_contro
 done so far: split_check MISSING only 2 static-prefix lines (_logger -> ShamorZachorProgressProvider._logger), names 7->7; ref counts equal (only +4 ShamorZachorProgressProvider = 2 extension headers + 2 prefixes); ui_lint --check 0 (2 baseline entries moved to rtl_text_field_context_menu.dart, total same).
 running: fork Actions Flutter Tests run 52978245491 on tmp/split31d-probe (= f9768896c5); dev baseline = run 52972018728 (tmp/split31b-dev = aa70ad07f, same dev). flutter analyze full running locally.
 next: compare CI runs, app start under Xvfb (rtl field + shamor zachor screen), TABLE.tsv, prbody/split31d-fix, delete tmp/split31d-probe
+progress 2026-12-31T14:12:33Z:
+done: flutter analyze whole repo clean; app start (Linux Xvfb, lib v45) branch f9768896c5 vs dev aa70ad07f identical logs, errors=0 (Shamor Zachor screen + its RtlTextField: type, arrows, context menu). TABLE.tsv drafted.
+running: CI run 52978245491 (branch) vs 52972018728 (dev).
+next: compare CI job results + test counts, push refactor/split31-d + prbody/split31d-fix, delete tmp/split31d-probe
