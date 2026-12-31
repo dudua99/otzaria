@@ -24,3 +24,7 @@ heartbeat: 2026-12-31T15:24:01Z
 - branch fix/book-view-first-turn-jump-8608 @ 61fb5d702 pushed (2 commits over dev 7c7efc06c)
 - tests: test/tzurat_hadaf branch 677 pass 8 skip 0 fail, dev 674/8/0; text_book_bloc + fixed_page_reader_responsive 71/71 both. ui_lint rc 0.
 next: real shots (Shemot v45, book view, fit page, turn from first page): shot test at /home/user/shots/shots_8608_test.dart (local); then prbody/daf8608-fix
+
+takeover: 2026-12-31T16:53:13Z from 01e11d76b by worker 00-F (stale, no heartbeat 75 min)
+instructions: FIX.md + notes/dec31.md section daf8608
+next: real shots (SHOTS.md) before/after, then prbody/daf8608-fix
