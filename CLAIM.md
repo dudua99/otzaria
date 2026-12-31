@@ -384,3 +384,10 @@ test/personal_notes/widgets/personal_note_link_dialog_ctrl_enter_test.dart | kep
 Skipped (open PR): the other 31 changed personal_notes files and 4 new ones (#8337 / #3036), app_report_images_section_test (#8582), personal_notes_screen/search_manager (#8428), personal_notes_user_book_keys (#8322).
 T3 31.12: no commits (kept).
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa except ta12d (new, T3's — needs another worker); ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). All 46 group branches merge-tree clean with upstream/dev aa70ad07f.
+
+## RUN T3 31.12 07:20Z–08:25Z summary — upstream/dev cfbd210aa → aa70ad07f (69 merges). 40 open PRs (search API, heads fetched).
+- ta11–ta14: 23 changed files + T1's 3 stale semantic_search claims read; 1 strengthened → NEW group test/audit-ta12d @ 7cecc0fd3, prbody/ta12d-g-fix READY (needs qa-ta12d-g, not T3). Everything else kept.
+- Helping (all other areas, every changed unblocked file on dev read; ledgers ta1 ta2 ta3 ta4 ta6 ta7 ta8 ta9 ta10 updated): 1 duplicate removed → NEW group test/audit-ta1f @ 3bb6c3c27, prbody/ta1f-g-fix READY (needs qa-ta1f-g, not T3). All others kept.
+- test/audit-ta2e (T1 29.12, 1 commit aa1d0c445) still has no prbody result; T3 re-ran its mutation (holds) — see claim/ta2.
+- Port: nothing. QA: no READY -g-fix without -g-qa except T3's own ta12d/ta1f. All 46 group branches merge-tree clean with aa70ad07f.
+- Completeness: every *_test.dart on dev (except goldens) is in some claim/ta* ledger or touched by an open PR.
