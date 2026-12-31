@@ -10,3 +10,4 @@ done so far:
 - shared fakes go to test/test_helpers (repo convention 843a0fd61), not test/support
 next: proofs: flutter analyze, touched tests branch vs base (worktree ../base), merge-tree vs open PRs, prbody/dead33-fix with TABLE.tsv
 heartbeat: 2026-12-31T17:52:44Z commits 3-6 done (EmptyTabsRepository 30, StubTextBookBloc 10, format, NoLinksTextBookRepository 17)
+done: prbody/dead33-fix 65e6a21be (branch refactor/dead-3112c @ b15425c52, READY) 2026-12-31T18:12:21Z
