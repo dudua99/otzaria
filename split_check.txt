@@ -1,0 +1,55 @@
+
+MISSING code: 5
+  x1 child: _PageIndicator(state: state),
+  x1 class _PageIndicator extends StatefulWidget {
+  x1 const _PageIndicator({required this.state});
+  x1 State<_PageIndicator> createState() => _PageIndicatorState();
+  x1 class _PageIndicatorState extends State<_PageIndicator> {
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 5
+  x1 child: TikkunPageIndicator(state: state),
+  x1 class TikkunPageIndicator extends StatefulWidget {
+  x1 const TikkunPageIndicator({super.key, required this.state});
+  x1 State<TikkunPageIndicator> createState() => _PageIndicatorState();
+  x1 class _PageIndicatorState extends State<TikkunPageIndicator> {
+
+ADDED imports/parts/extensions/comments/brackets: 20
+  x1 /// ציוני המפרשים בתוך ספר הבסיס: הקומה, הסוגריים, הגופן וההדגשה של כל מפרש,
+  x1 /// ומפרשים שאינם מסומנים על בסיס מסוים. הועבר מ-link_anchor_markers.dart.
+  x2 library;
+  x1 import 'package:otzaria/book_common/utils/link_anchor_variants.dart';
+  x1 import 'package:otzaria/models/links.dart';
+  x1 }
+  x1 export 'package:otzaria/book_common/utils/link_anchor_commentator_styles.dart';
+  x1 import 'package:otzaria/book_common/utils/link_anchor_commentator_styles.dart';
+  x1 import 'package:flutter/material.dart';
+  x1 import 'package:flutter/services.dart';
+  x1 import 'package:flutter_bloc/flutter_bloc.dart';
+  x1 import 'package:otzaria/tools/tikkun_korim/bloc/tikkun_korim_bloc.dart';
+  x1 import 'package:otzaria/tools/tikkun_korim/view/widgets/tikkun_page_indicator.dart';
+  x1 part 'tikkun_korim_selectors.dart';
+  x1 // בוררי הפרשה, העלייה, הספר, הפרק וההפטרה בסרגל של תיקון קוראים.
+  x1 // הועבר מ-tikkun_korim_screen.dart.
+  x1 part of 'tikkun_korim_screen.dart';
+  x1 extension _TikkunKorimSelectors on _TikkunKorimViewState {
+  x1 /// מחוון העמוד בסרגל של "תיקון קוראים". הועבר מ-tikkun_korim_screen.dart.
+
+RUNS
+  lib/book_common/utils/link_anchor_commentator_styles.dart: 206 lines, 3 blocks
+  lib/tools/tikkun_korim/view/tikkun_korim_selectors.dart: 167 lines, 4 blocks
+  lib/tools/tikkun_korim/view/widgets/tikkun_page_indicator.dart: 111 lines, 10 blocks
+
+NAMES top-level: 43 -> 43
+  gone: ['_PageIndicator']
+  new: ['TikkunPageIndicator']
+
+SIZES
+  lib/book_common/utils/link_anchor_commentator_styles.dart: 0 -> 206
+  lib/book_common/utils/link_anchor_markers.dart: 1080 -> 883
+  lib/tools/tikkun_korim/view/tikkun_korim_screen.dart: 1087 -> 824
+  lib/tools/tikkun_korim/view/tikkun_korim_selectors.dart: 0 -> 167
+  lib/tools/tikkun_korim/view/widgets/tikkun_page_indicator.dart: 0 -> 111
+
+RESULT: CHECK: something is missing
