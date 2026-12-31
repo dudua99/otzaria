@@ -45,7 +45,6 @@ class CompactListRow extends StatefulWidget {
     this.actions = const [],
     this.isSelected = false,
     this.isMarked = false,
-    this.dragHandle,
   });
 
   /// בדרך כלל [Text]; הסגנון ושורה אחת נקבעים כאן.
@@ -65,9 +64,6 @@ class CompactListRow extends StatefulWidget {
 
   /// סמן המקלדת של הרשימה, כשהפוקוס עצמו בשדה החיפוש.
   final bool isMarked;
-
-  /// ידית גרירה בצד ההתחלה של השורה, ברשימה שאפשר לסדר.
-  final Widget? dragHandle;
 
   static const double minHeight = 44;
 
@@ -123,16 +119,6 @@ class _CompactListRowState extends State<CompactListRow> {
               ),
               child: Row(
                 children: [
-                  if (widget.dragHandle case final handle?) ...[
-                    IconTheme.merge(
-                      data: IconThemeData(
-                        size: AppTokens.iconLG,
-                        color: selected ? foreground : cs.onSurfaceVariant,
-                      ),
-                      child: handle,
-                    ),
-                    const SizedBox(width: AppTokens.spaceXS),
-                  ],
                   if (widget.icon case final icon?) ...[
                     IconTheme.merge(
                       data: IconThemeData(

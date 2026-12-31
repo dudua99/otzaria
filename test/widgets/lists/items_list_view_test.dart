@@ -63,22 +63,6 @@ void main() {
       tester.getTopLeft(find.text(text)).dy;
 
   group('ItemsListView', () {
-    testWidgets('בלי onReorder (היסטוריה, סימניות) אין ידית גרירה', (
-      tester,
-    ) async {
-      await tester.binding.setSurfaceSize(const Size(800, 600));
-      addTearDown(() => tester.binding.setSurfaceSize(null));
-
-      await tester.pumpWidget(buildWidget());
-      await tester.pump();
-
-      expect(find.byType(CompactListRow), findsNWidgets(3));
-      expect(
-        find.byIcon(FluentIcons.re_order_dots_vertical_24_regular),
-        findsNothing,
-      );
-    });
-
     testWidgets('מציג את כל הפריטים כשאין additionalFilter', (tester) async {
       await tester.binding.setSurfaceSize(const Size(800, 600));
       addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -925,6 +909,24 @@ void main() {
       expect(
         y(tester, 'רמבם על המשנה'),
         lessThan(y(tester, 'משנה תורה הלכות שבת')),
+      );
+    });
+  });
+
+  group('סידור ידני', () {
+    testWidgets('בלי onReorder (היסטוריה, סימניות) אין ידית גרירה', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(800, 600));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+
+      await tester.pumpWidget(buildWidget());
+      await tester.pump();
+
+      expect(find.byType(CompactListRow), findsNWidgets(3));
+      expect(
+        find.byIcon(FluentIcons.re_order_dots_vertical_24_regular),
+        findsNothing,
       );
     });
   });

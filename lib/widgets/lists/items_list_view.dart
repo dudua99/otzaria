@@ -244,7 +244,6 @@ class _ItemsListViewState extends State<ItemsListView> {
     final title = titleSpan != null
         ? Text.rich(titleSpan)
         : Text(widget.titleBuilder?.call(item) ?? item.book.title as String);
-    final icon = widget.leadingIconBuilder?.call(item);
     final subtitle = widget.subtitleBuilder?.call(item);
     final subtitleTooltip = widget.subtitleTooltipBuilder?.call(item);
     final trailingText = widget.trailingTextBuilder?.call(item);
@@ -254,6 +253,23 @@ class _ItemsListViewState extends State<ItemsListView> {
     final onReorder = _canReorder ? widget.onReorder : null;
     final dragData = _ReorderDrag(this, item);
     final feedback = _ReorderFeedback(title: title);
+    final itemIcon = widget.leadingIconBuilder?.call(item);
+    final icon = onReorder == null || widget.items.length < 2
+        ? itemIcon
+        : Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              _ReorderHandle(
+                data: dragData,
+                feedback: feedback,
+                isSelected: isSelected,
+              ),
+              if (itemIcon != null) ...[
+                const SizedBox(width: AppTokens.spaceXS),
+                itemIcon,
+              ],
+            ],
+          );
     final row = ValueListenableBuilder<int>(
       valueListenable: _focusedOriginalIndex,
       builder: (context, marked, _) => CompactListRow(
@@ -269,9 +285,6 @@ class _ItemsListViewState extends State<ItemsListView> {
         onOpenInBackground: onOpenInBackground == null
             ? null
             : () => onOpenInBackground(context, item, entry.key),
-        dragHandle: onReorder == null || widget.items.length < 2
-            ? null
-            : _ReorderHandle(data: dragData, feedback: feedback),
       ),
     );
     if (actions.isEmpty && onReorder == null) return row;
@@ -733,14 +746,21 @@ class _ReorderDrag {
 }
 
 /// שש נקודות בצד השורה: גרירה מכאן מתחילה מיד, גם במגע (בלי לחיצה ארוכה).
+/// בצד ההתחלה של השורה, לפני האייקון, בגודל ובצבע של ידית הסידור בהגדרות.
 class _ReorderHandle extends StatelessWidget {
   final _ReorderDrag data;
   final Widget feedback;
+  final bool isSelected;
 
-  const _ReorderHandle({required this.data, required this.feedback});
+  const _ReorderHandle({
+    required this.data,
+    required this.feedback,
+    required this.isSelected,
+  });
 
   @override
   Widget build(BuildContext context) {
+    final cs = Theme.of(context).colorScheme;
     return Draggable<_ReorderDrag>(
       data: data,
       feedback: feedback,
@@ -748,9 +768,15 @@ class _ReorderHandle extends StatelessWidget {
       maxSimultaneousDrags: 1,
       child: Tooltip(
         message: context.settingsText('גרור ושחרר לשינוי סדר'),
-        child: const MouseRegion(
+        child: MouseRegion(
           cursor: SystemMouseCursors.grab,
-          child: Icon(FluentIcons.re_order_dots_vertical_24_regular),
+          child: Icon(
+            FluentIcons.re_order_dots_vertical_24_regular,
+            size: AppTokens.iconLG,
+            color: isSelected
+                ? AppSurfaces.onSelectedRow(cs)
+                : cs.onSurfaceVariant,
+          ),
         ),
       ),
     );
