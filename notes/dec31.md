@@ -188,3 +188,21 @@ Memory after: start, 10 books, close all 10, 5 searches, PDF of 300 pages open +
 
 ## dead31 (31.12 15:10Z)
 Unused public declarations, files imported by nobody, parameters always passed with the same value, the same helper written twice. Proof for each: search in lib, test, integration_test, tool, packages, plugins API docs and strings (reflection / plugin bridge names!). One commit per item, no behaviour change, public plugin API untouched, no file an open PR changes. TABLE.tsv in plain Hebrew: what, where, why it is safe, lines removed.
+
+## twin8554n (31.12 15:20Z)
+prbody/twin8554m-fix (REPORT.md) measured the real strip: the book name of a twin tab always gets 24 px, so the ACTIVE twin (its close button takes room) shows 2.6 px of the location with 12 tabs and 0 px with 16 tabs, and looks the same as its twin. dev showed the location there. In buildFadedTabTitle (lib/navigation/view/tab_visuals.dart), the branch where not everything fits: the book part must never take more than half of the width, so both parts stay visible at every width; check also a location shorter than its half (give the rest to the book). Test first (fails on 673f4d925): widths 20, 26, 49, 102 px, the tail of the location is visible at each. Then the same real screenshots of twin8554m again (8 / 12 / 16 mixed tabs, dev above, PR below) from the new head. If at 23 px neither is readable, say so and show what a reader sees.
+
+## verify32 (31.12 15:20Z)
+Take the open issues of Otzaria/otzaria that no open PR mentions (search open PRs for the number, titles and bodies) and that are not in QUEUE.md as WAIT-*, sorted by number: 32a the lower half, 32b the upper half. No crash / hang reports, no accessibility, no linker, no 1.1.0 milestone, no plain wishes. For each: does it happen on dev now? Prove it (test or real app). Three lists: (1) still happens, with file:line, root cause and the size of a fix; (2) already fixed: by which commit, with the proof; (3) cannot be reproduced, what is missing from the reporter. One line of simple Hebrew each. If one of list 1 is a small sure fix, prepare it as its own branch fix/<name>-<issue> with a failing test first, one issue per branch, at most two branches.
+
+## speed32 (31.12 15:20Z)
+Before / after in numbers, 3 runs, normal and weak PC (one core). Only what is real for a user; nothing found = say so.
+- a: PDF: open a 300 and a 1000 page file, first page, quick scroll, zoom, thumbnails, search inside, close. Pages rendered that nobody sees? Look at open PRs touching lib/pdf_book first.
+- b: 5,000 personal notes, 2,000 bookmarks, 5,000 history rows, 30 workspaces: open each screen, type in its search, delete one, save one. Full re-reads or re-writes for one changed row?
+- c: indexing: where does the time go (read, decompress, clean text, add, commit), what is done twice, and is the UI free meanwhile? App side only: no engine changes, no crash / hang issues, no linker.
+
+## dead32 (31.12 15:20Z)
+prbody/dead31-fix removed four unused pieces and stopped early. Continue: helpers written twice (keep one, same behaviour, prove with the tests of both), parameters and flags that every caller passes the same way, branches that cannot be reached any more, private fields only written. Skip what TABLE.tsv of dead31 already checked, files of open PRs, and embedded_text (must stay the same as the engine).
+
+## split32 (31.12 15:20Z)
+Next longest files under lib that no open PR and none of split31a-e touches. Move only, one commit per new file, the same proofs as split31d. Stop at three source files.
