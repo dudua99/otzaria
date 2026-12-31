@@ -12,3 +12,4 @@ progress 2026-12-31T12:57:46Z: proofs 1-3 done: split_check OK (MISSING 0, ADDED
 running: full suites (/tmp/full_b.log, /tmp/full_a.log), app build+run (/tmp/claude-0/env/run.log)
 next: compare suite counts, check run log (0 FLUTTER ERROR), open PR conflict re-check, write prbody/split31a-fix
 heartbeat: 2026-12-31T12:59:59Z (loop)
+heartbeat: 2026-12-31T13:15:01Z (loop)
