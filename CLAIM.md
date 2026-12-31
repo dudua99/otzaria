@@ -224,3 +224,6 @@ No commits.
 
 ## RUN T3 28.12 16:20Z — upstream/dev 68c5cad04 → 6e2933a3e (side-panel refactor: library / find-ref / search as side panels). Changed tests of this area re-read in full on dev 6e2933a3e (changed test bodies + siblings); run on dev: 16 files of ta11–ta14 687 pass / 2 skip (macOS-only mac_menu_bar) / 0 fail. No branch commits.
 test/plugins/services/plugin_settings_access_policy_test.dart | kept | T3 28.12 re-read — keyLibraryViewMode removed from the list (setting removed in lib)
+
+## RUN T3 31.12 07:20Z — upstream/dev cfbd210aa → aa70ad07f (69 merges, incl. #8460 #8480 #8504 #8506 #8540 #8548 #8568). 40 open PRs (search API, heads fetched).
+CLAIM T3 31.12 07:40Z: test/plugins/services/bundled_plugin_seed_service_test.dart test/plugins/services/bundled_plugin_upgrade_concurrency_test.dart test/plugins/services/plugin_dev_loader_service_test.dart test/plugins/services/plugin_installer_service_test.dart test/plugins/services/plugin_report_service_test.dart test/plugins/services/plugin_usage_entry_points_test.dart(new) test/plugins/services/plugin_usage_tracker_test.dart(new) test/plugins/services/unused_plugins_notifier_test.dart(new) — changed on dev since cfbd210aa, not touched by an open PR; auditing now. Any change → NEW group test/audit-ta12b-style key (next free letter).
