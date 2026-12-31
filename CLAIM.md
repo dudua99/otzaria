@@ -6,3 +6,7 @@ done so far:
 - test fails on base 0cb9cc1b4 (4/9), passes on branch 787fba879 (9/9)
 - defect: doc comment of _dbHitResults merged with new _isAliasSectionHeading doc (to fix)
 next: own v45 alias query set dev vs branch via fv harness (wip/fix-acr8646)
+heartbeat: 2026-12-31T23:19:23Z
+wip: wip/qa-find8666 (queries + harness + README)
+running: 35,048 v45 aliases dev vs branch (command in README of wip/qa-find8666)
+own 416 queries v45: only the 9 Tur rows changed (all correct)
