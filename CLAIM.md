@@ -17,3 +17,5 @@ update 2026-12-31T13:53:26Z: wip/fix-find8617 @ 5ddd59d91: bound key '\0פרשת
 update 2026-12-31T13:55:33Z: final branch fix/find-ref-parasha-8617 @ d9c6bf75a (test 9f9ca4a67 + fix). NOTE: by mistake wip/fix-find8617 was force-updated to d9c6bf75a; the earlier wip history is kept as wip/fix-find8617-hist @ 5ddd59d91. next: related tests branch vs base (test/find_ref test/data_providers test/utils/text), analyze/ui_lint, merge-tree, prbody
 
 update 2026-12-31T14:00:04Z: branch fix/find-ref-parasha-8617 @ 4483a6545 (3 commits). merge-tree: 0 new conflicts with 70 open PRs (moved rewrite out of find_ref_db_isolate for #8510). running: flutter test -j 1 test/find_ref test/data_providers test/utils/text test/migration on branch (/home/user/otzaria) and base (/home/user/base). next: counts, quiet timing dev vs branch, prbody
+
+update 2026-12-31T14:19:21Z: branch @ 1e5caaa00; suites branch 2648/10 skip/3 fail (root-perm env, same on base), base 2644/10/7 (4 = new test). next: quiet timing, prbody
