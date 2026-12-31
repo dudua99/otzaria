@@ -21,3 +21,9 @@ running: full suites both sides (~3,300/42,000 at 21:13Z, same 5 failures so far
 next: compare failures, VERDICT/BODY, push prbody/func35-fix
 
 update: 2026-12-31T21:33:59Z full suites still running (see counts in next update); BODY/TABLE drafted in container
+
+update: 2026-12-31T21:44:22Z
+wip: wip/fix-func35 bf546437cd (BODY/TABLE/SPLIT_CHECK drafts)
+done so far: first full-suite pair stopped by a 30-min limit at ~13,100 tests: branch and dev identical (+13127/+13126, ~199 skipped, the same 13 failures).
+running: branch full suite alone, -j 4: cd /home/user/f35 && tool/flutter_test_in_ram.sh -j 4 -r failures-only > /root/m/full-branch2.txt
+next: compare with func32's dev run on the same base 7c7efc06c (42,252 pass / 450 skip / 27 fail) + my partial dev; push prbody/func35-fix
