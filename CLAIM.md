@@ -240,3 +240,6 @@ T3 31.12: NEW group test/audit-ta12d @ 7cecc0fd3 (1 commit on upstream/dev aa70a
 ## T2 31.12 (helping) — upstream/dev aa70ad07f: test files on dev in no ledger
 test/plugins/services/plugin_highlight_reveal_service_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
 test/plugins/services/text_source_map_holy_names_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+
+## RUN T1 31.12 15:45Z (helping; ta1/ta2/ta4/ta5 unchanged) — upstream/dev aa70ad07f → 7c7efc06c (#8612 #8618)
+CLAIM T1 31.12 15:45Z (dev 7c7efc06c): test/plugins/services/plugin_installed_archive_prover_test.dart (new, +277, #8612) test/plugins/services/plugin_trust_store_test.dart (+64, #8612/#8618) — auditing now; no open PR (73, heads fetched 15:40Z) touches them. Any change → NEW group test/audit-ta12e.
