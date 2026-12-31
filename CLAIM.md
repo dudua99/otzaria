@@ -9,3 +9,4 @@ wip: wip/qa-dead32 c943ce8a8
 done so far: diff reviewed (6 items behavior-identical); merge-tree: no new conflict vs 127 unmerged upstream PRs >=7900; found textual conflict with refactor/split31-e in shamor_zachor_data_provider.dart -> fixed by moving isOfficialSeforimBook before the class (commit on wip)
 next: flutter pub get, analyze, format, ui_lint, related tests branch vs dev
 running: flutter test -j 1 $(cat /tmp/related.txt) on qa (log /home/user/otzaria/../t_qa.log) and base df9820af5 (/home/user/base); related list = tests mentioning touched files (113)
+heartbeat: 2026-12-31T16:20:03Z (loop)
