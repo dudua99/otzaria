@@ -7,3 +7,4 @@ done so far:
 - failing test test/plugins/view/plugin_tabs_close_local_test.dart (18 cases, 18 fail on dev 0cb9cc1b4)
 - fix: closePluginTabsInWindow in plugin_actions.dart, used by togglePluginEnabled, showDeletePluginsDialog, tools_management_panel _onToggleEnabled; 21/21 pass
 next: related tests branch vs base, ui_lint, merge-tree open PRs, prbody
+heartbeat: 2026-12-31T22:37:40Z running related tests (see /tmp/w/T.txt list in CLAIM next)
