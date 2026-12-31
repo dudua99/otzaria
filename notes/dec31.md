@@ -63,3 +63,20 @@ Nathaniel-260 (30.12): for the dragging, undecided about an automatic order by l
 
 ## twin8554
 audit31a found the place: tab_visuals.dart buildFadedTabTitle, twin tabs under _kMinBookTitleBesideLocation (24 px) show only the location. A tab that says only "siman 13" does not say which book it is. Rule: the beginning of the book name always stays readable, then the location, faded as today. Two twins must still differ when there is room for it, the tooltip stays full. git log on the function first (why the location alone was chosen), the tests of the twins issue must stay green. Widths 60 / 80 / 100 / 140 / 200 px, long and short names, active and background tab, split view, larger text. Real screenshots before / after.
+
+## rev8583
+Comment of mmichaelush (team member) on PR #8583, 31.12 07:36Z. git fetch the branch first, start from its head (0081fa8fc or later), new commits on top, no force push, no rebase. Push to the branch only after everything is green, otherwise wip/. One commit (test first) per item:
+1. WindowsSystemColors.readableButtonText compares with window, the button is painted on buttonFace. Compare with the real background; the fallback must be readable on buttonFace too (windowText is not always). Test: custom theme with window != buttonFace, both directions.
+2. AppThemeData.textSelection: fixed alpha 28% / 38%. In the contrast theme: a pair, or a tint that adapts and keeps 4.5:1 for text and link (lineTint does this already: reuse it). Without the contrast theme: not one pixel different.
+3. WindowsContrastTheme statics (_cached, _selectedScheme, _selectedSource, _selectedTheme, _activeScheme): one isolate, several windows, each with its own density. onSelected may return the density of another window, and _cached is thrown away on every switch. Derive from the theme of the caller (ThemeExtension on the ThemeData, or a cache keyed by colors + compactMenuMode). Test: two windows, compact and normal, built in turns.
+4. OnSelectedRow changes the tree when the row becomes selected. Test first: focus, State (a text field / expansion inside the row) and the id of the semantics node survive selected <-> not selected. If they do not, keep one tree in both states.
+5. Disabled controls (GRAYTEXT), window buttons (minimize / maximize / close, also hover and pressed), fixed display colors: go over the hard-coded colors that are visible in the contrast theme, table before / after. Never the content of books or documents (images, PDF pages, colors inside a book, highlights chosen by the user stay).
+6. Works together with #8576 (branch of that PR): merge the two on a temporary branch, both channel blocks in flutter_window.cpp stay, tests of both green.
+Real check on windows-2025 with Night sky, Desert and a custom theme (window != buttonFace), contrast numbers in a table; the runner only, never a PC. NOTES.md: which commit answers which item.
+Not in this row: the second part of the comment (Android / macOS contrast, screen readers) = a11y31.
+
+## a11y31
+The part of the comment marked "separate follow-up". First read what exists: prbody/winreader30-fix, winsem30 (claimed), wincaret30, PR #8576, and do not repeat it.
+Look for proven gaps only, each one with a failing semantics test: (a) context menu and choosing a line in the text readers have a semantics action; (b) headings in the readers are marked as headings; (c) select / copy for the text layer of a PDF; (d) opening a search result (not only the preview), expanded / collapsed state in the trees and in the results; (e) Android high contrast text and macOS increase contrast: what the Flutter engine gives (MediaQuery.highContrastOf, boldText) and what we ignore.
+Cost matters: the semantics tree of a big book caused hangs before (#5632, #8100). Measure nodes and frame time with semantics on, before / after, book of 20,000 lines.
+No new setting. One branch per gap, ordered by how much a blind user gains; build the first three, list the rest. Tests with a real screen reader cannot be done in the cloud: write exact manual steps for NVDA / Narrator / TalkBack / VoiceOver into MANUAL.md, never claim they were done.
