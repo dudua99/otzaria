@@ -635,3 +635,7 @@ CLAIM T1 29.12 10:40Z: test/attached_libraries/attached_libraries_panel_test.dar
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12 07:55Z: taking over T1's 29.12 10:40Z claim (no result for 2 days): test/attached_libraries/attached_libraries_panel_test.dart test/attached_libraries/attached_libraries_repository_test.dart test/data/repository/text_book_repository_links_identity_test.dart — auditing now on dev aa70ad07f.
+test/attached_libraries/attached_libraries_panel_test.dart | kept | T3 31.12 diff read on dev aa70ad07f (issue #8333 chip tooltip names the holder, not the unreachable one)
+test/attached_libraries/attached_libraries_repository_test.dart | kept | T3 31.12 diff read (issue #8333 link/copy notice table + path collision ≠ id collision)
+test/data/repository/text_book_repository_links_identity_test.dart | kept | T3 31.12 diff read (#8364 hidden commentator filtered before LIMIT; summary / detailed / visible commentators)
+T3 31.12: no commits (kept). Green on dev aa70ad07f.
