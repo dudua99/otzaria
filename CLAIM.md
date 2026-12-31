@@ -391,3 +391,12 @@ T3 31.12: no commits (kept).
 - test/audit-ta2e (T1 29.12, 1 commit aa1d0c445) still has no prbody result; T3 re-ran its mutation (holds) — see claim/ta2.
 - Port: nothing. QA: no READY -g-fix without -g-qa except T3's own ta12d/ta1f. All 46 group branches merge-tree clean with aa70ad07f.
 - Completeness: every *_test.dart on dev (except goldens) is in some claim/ta* ledger or touched by an open PR.
+
+## T2 31.12 (helping) — upstream/dev aa70ad07f: test files on dev in no ledger
+test/personal_notes/note_anchor_paths_probe_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/personal_notes/note_anchor_probe_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/personal_notes/note_lost_words_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/personal_notes/saved_notes_compat_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/personal_notes/storage/personal_notes_locations_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/personal_notes/utils/note_print_html_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
