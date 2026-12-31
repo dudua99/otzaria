@@ -8,3 +8,8 @@ heartbeat: 2026-12-31T21:24:57Z
 wip: wip/fix-speed37 ab1bcf25d (branch perf/pdf-3112 from upstream/dev b4d907044)
 done so far: older reports read (speed32a: open/scroll/zoom/thumbnails no waste; speed31: reading; btn-pdfui ACTIONS p7-p10 left open). p7 left pane tab switch: count test 7c3d5da50 (3 screen builds on dev) + fix ab1bcf25d (ListenableBuilder on the tab controller for ThumbnailsView) -> 0; pdf_restored_search_pane_test 19/19.
 next: measure cost of p7 (rebuilt elements/time) dev vs branch; then p9 commentary panel setState x2 per page turn with empty query (_applySearchState, pdf_commentary_panel.dart:1038); related tests branch vs dev
+heartbeat: 2026-12-31T21:34:50Z
+wip: wip/fix-speed37 fff1fd503
+done so far: p7 fixed (7c3d5da50 test, ab1bcf25d fix): left pane tab switch 1,083 -> 167 rebuilt elements, first frame 68 -> 26 ms (widget test, 3 runs). p9 fixed (92f82c00f test, fff1fd503 fix): page turn w/o query panel builds 3x -> 1x; 20 turns 17,045 -> 9,550 rebuilt elements, 1,514 -> 979 ms.
+running: related tests (149 files = test/pdf_book + importers of pdf_book_screen/pdf_commentary_panel) on branch, flutter test -j 2, then the same on dev
+next: dev run, analyze, ui_lint, merge-tree with open PRs, check speed36 overlap, TABLE/BODY/VERDICT
