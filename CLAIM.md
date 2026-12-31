@@ -14,3 +14,4 @@ heartbeat: 2026-12-31T19:41:39Z
 - merge-tree: dev clean, 86 unmerged PR heads no new conflict, no open PR touches library.dart
 running: same 225 files on dev worktree /home/user/base -> /tmp/pdf_base.log
 next: compare failures, verdict + BODY
+heartbeat: 2026-12-31T19:52:06Z (dev run at ~1987)
