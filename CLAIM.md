@@ -10,10 +10,11 @@ done so far (reading only):
 - Open lead from readerlinks30 VERDICT: quiet_ms empty in every sample, also on dev: the app does not go quiet 15 s after scrolling. Not checked by anyone -> good first target (timers/frames after the last scroll step).
 - tzurat hadaf (TalmudDafView) CANNOT be measured on this machine: library v44 has no fixed_page_* tables, and releases/latest of SeforimLibrary is still v44 (checked 31.12 12:45Z via the latest/download redirect); v45 is not published. Measure only text book (3 commentators) + PDF, say so in the VERDICT.
 - Linux build env recipe that worked today in ~10 min: see prbody/note8605-fix VERDICT (apt list of SHOTS.md, WPE 2.48.7, lunar libicu72/libavif15 (pool/universe/liba/libavif)/libdav1d6, libjpeg 2.1.5); library v44 parts sha256 896855774120.../dfbd9a0eb8be...
-next: dev profile built in /tmp/mdev; running 3 runs normal (/tmp/sc/run.sh); then analyze build counts per scroll
+next: dev 3 runs normal done (measure31/data/dev-normal.tsv): scroll costs 6-11 s process CPU, UI thread only 0.5-1.9 s; quiet 2-14 s. Running "after scroll" with per-thread CPU per second to find the burning thread
 takeover: 2026-12-31T12:53:00Z from 0375fd7 by worker 00-F
-next: dev profile built in /tmp/mdev; running 3 runs normal (/tmp/sc/run.sh); then analyze build counts per scroll
+next: dev 3 runs normal done (measure31/data/dev-normal.tsv): scroll costs 6-11 s process CPU, UI thread only 0.5-1.9 s; quiet 2-14 s. Running "after scroll" with per-thread CPU per second to find the burning thread
 heartbeat: 2026-12-31T12:57:41Z
 wip: wip/fix-speed31 55d09b763
 heartbeat: 2026-12-31T13:00:43Z
 heartbeat: 2026-12-31T13:08:12Z
+heartbeat: 2026-12-31T13:15:38Z
