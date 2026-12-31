@@ -331,3 +331,12 @@ CLAIM T1 29.12 09:45Z (dev 1305517a6): test/plugins/bridge/plugin_bridge_adapter
 test/plugins/bridge/plugin_bridge_adapter_test.dart | kept | T3 31.12 #8364 diff read (hidden-books group + identity case); now also touched by open PRs #8337 #8072 #3036
 test/plugins/bridge/plugin_bridge_links_api_test.dart | kept | T3 31.12 #8364 diff read (hidden commentator group, 2 cases)
 CLAIM T3 31.12 07:55Z: changed on dev cfbd210aa → aa70ad07f, not touched by an open PR: test/plugins/bloc/plugin_system_bloc_new_tab_page_test.dart test/plugins/bloc/plugin_system_bloc_uninstall_race_test.dart test/plugins/bridge/plugin_bridge_reader_tabs_api_test.dart test/plugins/bridge/plugin_bridge_ui_message_tap_test.dart test/plugins/bridge/plugin_reply_size_log_test.dart test/plugins/bridge/plugin_section_unloaded_line_test.dart test/plugins/repository/plugin_registry_repository_test.dart test/plugins/view/unused_plugins_dialog_test.dart — auditing now. Any change → NEW group test/audit-ta2f.
+test/plugins/bloc/plugin_system_bloc_new_tab_page_test.dart | kept | T3 31.12 diff read on dev aa70ad07f (+1 blocTest: removal and pin in another window reload this window's list)
+test/plugins/bloc/plugin_system_bloc_uninstall_race_test.dart | kept | T3 31.12 read fully (new; the writer×stage matrix asserts through survivedWhole(), which itself expects all-or-nothing; interrupted-removal group distinct)
+test/plugins/bridge/plugin_bridge_reader_tabs_api_test.dart | kept | T3 31.12 diff read (navigation.goTo tool: short/full id + isTrue, whole catalogue, invalid ids — overlapping short-name case kept for the full-id and return-value assertions)
+test/plugins/bridge/plugin_bridge_ui_message_tap_test.dart | kept | T3 31.12 diff read (+1: message shown ≠ use, tap = use)
+test/plugins/bridge/plugin_reply_size_log_test.dart | kept | T3 31.12 read fully (new, #8537; 'תשובה רגילה אינה נרשמת' 1000 chars also guards the threshold size, not a dup of the encoding test's small values)
+test/plugins/bridge/plugin_section_unloaded_line_test.dart | kept | T3 31.12 read fully (new, issue #8390)
+test/plugins/repository/plugin_registry_repository_test.dart | kept | T3 31.12 diff = fake updatePluginEnabled
+test/plugins/view/unused_plugins_dialog_test.dart | kept | T3 31.12 read fully (new, 9 cases incl. a11y guideline)
+T3 31.12: no commits (all kept).
