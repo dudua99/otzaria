@@ -34,3 +34,4 @@ progress 2026-12-31T13:49:50Z:
 - final branch pushed: refactor/split31-b @ a6fbefbb3 (3 dispatcher commits). CI on the 6-commit head: branch = dev (45,279 test lines, 0 failures); WPE probe success.
 - running on a6fbefbb3: fork flutter_tests 52975991784, WPE probe 52975994942, local test/plugins.
 next: collect results, push prbody/split31b-fix (BODY, VERDICT, TABLE, split_check.txt) from /tmp/out31b.
+heartbeat: 2026-12-31T13:53:24Z (loop)
