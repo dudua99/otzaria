@@ -18,3 +18,5 @@ instructions: QA.md + notes/dec31.md split31/split31c + notes/round29.md split29
 next: re-verify split (declarations), analyze, tests branch vs dev, prbody/split31c-qa
 
 heartbeat 2026-12-31T17:03:05Z: verified split_check OK (MISSING 0, ADDED code 0, names 78->78), per-commit dart analyze clean, ref counts equal, CI runs 52980792641 vs 52972018728 identical per shard (logs read), no open PR touches files, dev unchanged there. running local tests (/tmp/w/qa3.sh) branch vs aa70ad07f
+
+done: prbody/split31c-qa ddc10fab9 (READY, no new commits; branch refactor/split31-c @ cec4c071c) 2026-12-31T17:08:46Z
