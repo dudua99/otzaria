@@ -19,3 +19,5 @@ update: 2026-12-31T21:13:26Z
 done so far: split_check (MISSING only continue->return x2 + 3 format rejoins; names 35->35), analyze whole project clean, merge-tree: only stale PRs #756 #2487 #3925 #5515 #6540 conflict (they conflict with dev too). TABLE.tsv drafted (/root/prb3).
 running: full suites both sides (~3,300/42,000 at 21:13Z, same 5 failures so far)
 next: compare failures, VERDICT/BODY, push prbody/func35-fix
+
+update: 2026-12-31T21:33:59Z full suites still running (see counts in next update); BODY/TABLE drafted in container
