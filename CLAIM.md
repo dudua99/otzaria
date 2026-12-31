@@ -9,3 +9,6 @@ heartbeat: 2026-12-31T22:00:06Z
 wip: none (QA, no code yet)
 done so far: diff read (2 files, retitleRetainedHeading); ForDbTitleGate / scripts/qa/common.py split checks use heRef+title+line ids only (unaffected); local build needs JDK25 (apt openjdk-25-jdk-headless) and removing android plugin/compose runtime locally (dl.google.com blocked); Maven Central 429s -> retry loop
 next: SefariaPeriMegadimSplitTest base(a6d85ff) vs branch, full :sefariasqlite:jvmTest, hardening review of tocText insert
+heartbeat: 2026-12-31T22:12:35Z
+done so far: build works locally (JDK25 apt, GCS maven mirror, no android plugin, LC_ALL=C.UTF-8; all local only). SefariaPeriMegadimSplitTest: base main file (75318fe) + branch tests 20/21 (new test fails), branch 21/21.
+next: full :sefariasqlite:jvmTest branch vs base, check later stages that rewrite h1/TOC root
