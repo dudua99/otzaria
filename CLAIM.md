@@ -422,3 +422,8 @@ test/widgets/smart_text/smart_text_highlight_whitespace_test.dart | skipped(open
 
 ## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
 CLAIM T1 31.12 21:35Z: test/widgets/navigation/panel_open_handle_semantics_test.dart test/widgets/smart_text/heading_semantics_test.dart test/goldens/partial_book_mark/partial_book_mark_golden_test.dart test/test_helpers/error_log_flush.dart — new/changed on dev since 7c7efc06c; auditing now.
+test/widgets/navigation/panel_open_handle_semantics_test.dart | kept | T1 31.12 read fully (new, #8596, 1: handle is its own semantics node — label/button/tap, 80px tall ≤48 wide, parent pane has none of them, semantic tap fires once)
+test/widgets/smart_text/heading_semantics_test.dart | kept | T1 31.12 read fully (new, a11y31, 14 = 7 × fast path/HtmlWidget: h1/h2/h3/h6 exact headingLevel, Windows stays plain, plain line level 0, only the heading in a list)
+test/goldens/partial_book_mark/partial_book_mark_golden_test.dart | kept | T1 31.12 golden (protected; image not opened)
+test/test_helpers/error_log_flush.dart | kept | T1 31.12 new helper used by test/navigation/startup_reveal_without_tabs_test
+T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
