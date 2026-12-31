@@ -1,0 +1,6 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/widgets/text/rtl_text_field.dart	1191	604	lib/widgets/text/rtl_text_field_hard_break_controller.dart	103	המחלקה _HardBreakController: ה-controller שמציג בשדה רב-שורתי את הטקסט בלי תווי ה-CR שהעוקף הוסיף	92256a8ac
+lib/widgets/text/rtl_text_field.dart			lib/widgets/text/rtl_text_field_context_menu.dart	159	תפריט ההקשר של השדה (גזור, העתק, הדבק, בחר הכל): _showContextMenu ו-_buildMenuItem	d8e1600dc
+lib/widgets/text/rtl_text_field.dart			lib/widgets/text/rtl_text_field_caret_navigation.dart	338	ניווט הסמן בחיצים ובלחיצה בשורות RTL: _handleArrowKey, _crossAdjacentText, _adjacentLineEdge, _snapTapPastLineEdge, _caretPoint	5453272b0
+lib/tools/shamor_zachor/providers/shamor_zachor_progress_provider.dart	1205	807	lib/tools/shamor_zachor/providers/shamor_zachor_mishnah_progress.dart	155	כתיבת התקדמות המשנה: _adoptMishnahRecord, _recordMishnahError, _updateMishnahProgress, _clearMishnahProgress	0d5f9da33
+lib/tools/shamor_zachor/providers/shamor_zachor_progress_provider.dart			lib/tools/shamor_zachor/providers/shamor_zachor_column_writes.dart	258	כתיבת העמודות: _updateColumns, _persistColumns, _syncColumnCompletionDate, _handleCompletionEventsById, _applyBulkColumnUpdate, _isColumnCompleteById	f9768896c

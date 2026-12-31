@@ -1,0 +1,54 @@
+
+MISSING code: 2
+  x1 _logger.warning('Mishnah progress was not published', error, stack);
+  x1 _logger.severe(errorMessage, e, stackTrace);
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 5
+  x1 ShamorZachorProgressProvider._logger.severe(errorMessage, e, stackTrace);
+  x1 ShamorZachorProgressProvider._logger.warning(
+  x1 'Mishnah progress was not published',
+  x1 error,
+  x1 stack,
+
+ADDED imports/parts/extensions/comments/brackets: 23
+  x2 part of 'shamor_zachor_progress_provider.dart';
+  x1 /// כתיבת עמודות ההתקדמות: שינוי עמודות, תאריכי השלמה, אירועי השלמה ועדכון של עמודה שלמה.
+  x1 extension _ColumnWrites on ShamorZachorProgressProvider {
+  x4 }
+  x1 );
+  x1 /// כתיבת התקדמות המשנה בגרסה השמורה: אימוץ הרשומה, שגיאות כתיבה, עדכון וניקוי.
+  x1 extension _MishnahProgressWrites on ShamorZachorProgressProvider {
+  x1 part 'shamor_zachor_mishnah_progress.dart';
+  x1 part 'shamor_zachor_column_writes.dart';
+  x1 part 'rtl_text_field_hard_break_controller.dart';
+  x1 part 'rtl_text_field_context_menu.dart';
+  x1 part 'rtl_text_field_caret_navigation.dart';
+  x3 part of 'rtl_text_field.dart';
+  x1 /// ניווט הסמן בחיצים ובלחיצה בשורות RTL ובגבולות בין עברית ללטינית.
+  x1 extension _RtlTextFieldCaretNavigation on _RtlTextFieldState {
+  x1 /// תפריט ההקשר של השדה: גזור, העתק, הדבק ובחר הכל.
+  x1 extension _RtlTextFieldContextMenu on _RtlTextFieldState {
+
+RUNS
+  lib/tools/shamor_zachor/providers/shamor_zachor_column_writes.dart: 258 lines, 9 blocks
+  lib/tools/shamor_zachor/providers/shamor_zachor_mishnah_progress.dart: 155 lines, 10 blocks
+  lib/widgets/text/rtl_text_field_caret_navigation.dart: 338 lines, 3 blocks
+  lib/widgets/text/rtl_text_field_context_menu.dart: 159 lines, 2 blocks
+  lib/widgets/text/rtl_text_field_hard_break_controller.dart: 103 lines, 1 blocks
+
+NAMES top-level: 7 -> 7
+  gone: []
+  new: []
+
+SIZES
+  lib/tools/shamor_zachor/providers/shamor_zachor_column_writes.dart: 0 -> 258
+  lib/tools/shamor_zachor/providers/shamor_zachor_mishnah_progress.dart: 0 -> 155
+  lib/tools/shamor_zachor/providers/shamor_zachor_progress_provider.dart: 1205 -> 807
+  lib/widgets/text/rtl_text_field.dart: 1191 -> 604
+  lib/widgets/text/rtl_text_field_caret_navigation.dart: 0 -> 338
+  lib/widgets/text/rtl_text_field_context_menu.dart: 0 -> 159
+  lib/widgets/text/rtl_text_field_hard_break_controller.dart: 0 -> 103
+
+RESULT: CHECK: something is missing
