@@ -13,3 +13,4 @@ running: run_start.sh dev cold 5 + warm 5 (one core taskset -c 0).
 finding: Linux PluginProtocolRegistrationService rewrites otzaria.desktop + ~8 Process.run (which/update-desktop-database/xdg-mime, runInShell) on EVERY launch, 2 s after reveal: ~120 ms sync on UI isolate (probe).
 next: table of dev runs; per-thread CPU 30 s after reveal; candidate fix = writeIfChanged for the desktop file + run the commands only when it changed.
 heartbeat: 2026-12-31T17:30:22Z (loop)
+heartbeat: 2026-12-31T17:45:25Z (loop)
