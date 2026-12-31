@@ -723,3 +723,4 @@ test/data_providers/books_cache_catalog_seed_test.dart | kept | T1 31.12 diff re
 test/migration/database/book_dao_partial_test.dart | kept | T1 31.12 read fully (new, 3: no table / empty table / one row → exact isPartial map; DAO level, distinct from the cache and widget tests)
 test/migration/database/isolate_row_queries_test.dart | kept | T1 31.12 diff = isPartial in the exact column set
 T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
+test/library/view/library_panel_mark_rebuild_test.dart | kept | T1 31.12 21:35Z read fully on dev 7758b738e (new, #8599, 1: arrow in the library panel rebuilds exactly 2 LibraryRow (old + new mark) with >20 rows built, marked row exact — rebuild-count perf guard, kept by rule). Run on dev: 17/0/0 with tabs/reading_screen_background_resize_test.
