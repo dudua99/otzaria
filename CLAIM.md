@@ -18,3 +18,7 @@ heartbeat: 2026-12-31T18:42:50Z
 done: related tests branch (195 files, -j2): +4303 ~30 -1 (semantic_models_test "מחיקה שנכשלה באמצע..." — root)
 running: related tests on dev (/home/user/s33base); smoke: local integration test (not committed) via xvfb-run flutter test -d linux, library v41 in ~/.local/share/otzaria; fork CI 53018551850
 heartbeat: 2026-12-31T18:56:17Z
+done: related tests dev = branch: +4303 ~30 -1, same failing test (root). smoke on branch: SMOKE OK (בראשית 24 / ברכות 20 selection-fill widgets, consent unknown, pending reports 0); only error = IndexingBloc "Cannot add new events after calling close" after the test ended
+running: smoke on dev for comparison; fork CI 53018551850
+next: VERDICT/BODY, recheck open PRs + merge-tree, push prbody/split33-fix, delete tmp/split33-probe after CI
+heartbeat: 2026-12-31T19:08:54Z
