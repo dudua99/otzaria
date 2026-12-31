@@ -41,3 +41,4 @@ heartbeat: 2026-12-31T17:23:28Z
 - real app cand-v sequence: right slot unchanged until the leaf reaches it; first/last frames identical to dev. Frames in container /home/user/work/seq_*-v (to be pushed as qa-shots/8608-real).
 - running: /home/user/work/tests.sh (flutter test -j 1 test/tzurat_hadaf on branch /home/user/app and base /home/user/base)
 next: analyze/format/ui_lint, merge-tree vs open PRs, shots branch, prbody/daf8608-fix
+done: prbody/daf8608-fix eb1018eca (READY, branch fix/book-view-first-turn-flash-8608 @ d2e8d36f9, shots qa-shots/8608-real @ ff1e22790) 2026-12-31T17:29:20Z
