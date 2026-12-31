@@ -17,3 +17,5 @@ next: push scenario+instrumentation to wip/fix-speed35, analyze log: phases + db
 heartbeat: 2026-12-31T21:15:28Z (loop)
 heartbeat: 2026-12-31T21:30:32Z (loop)
 heartbeat: 2026-12-31T21:45:34Z (loop)
+
+done: prbody/speed35-fix 5a9b4b366 (2026-12-31T22:00:14Z) — NOT READY / REPORT ONLY, data wip/fix-speed35 @ 30a58948c
