@@ -23,3 +23,4 @@ done so far: read wip (runs 1-4, mem35/36 dev vs fix: TextBookBloc after close 1
 running: flutter analyze + related tests (grep TabsState/rawActivePane/tabs_bloc in test) branch vs base aa70ad07f
 next: merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT -> prbody/mem31-fix
 heartbeat: 2026-12-31T16:53:30Z (loop, tests running)
+heartbeat: 2026-12-31T17:08:33Z (loop, tests running)
