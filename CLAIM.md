@@ -14,3 +14,4 @@ heartbeat: 2026-12-31T18:58:39Z
 - non-primary books cannot open daf view (openingsOf/isPrimary) -> haftarah carry-forward concern theoretical
 running: related tests branch+base (/tmp/qa_branch.log /tmp/qa_base.log): flutter test -j 1 test/tzurat_hadaf test/text_book/bloc/text_book_bloc_test.dart test/tabs/models/text_tab_fixed_page_mode_test.dart test/plugins/bridge/plugin_bridge_reader_fixed_page_test.dart test/design_system/responsive/fixed_page_reader_responsive_test.dart  test/text_book/view/text_book_title_overflow_test.dart
 next: analyze/format/ui_lint, merge-tree vs open PRs, verdict
+done: prbody/ttl8633-qa 976bbed (READY, no code change; branch fix/daf-title-introductions-8633 @ fef5a18e1) 2026-12-31T19:05:57Z
