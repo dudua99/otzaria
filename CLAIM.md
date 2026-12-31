@@ -10,3 +10,6 @@ findings (widget probe test/zz/cal_probe_test.dart + cal_open_probe_test.dart, l
 - next month ~4,000 (grid 2,135 legit, bells AppIconButton ~600, BarButton 350, events panel 199)
 - next day ~1,700 (bells ~600 = C3, BarButton 350 = C1 of btn-tools1b, events panel 199)
 next: try CustomSingleChildLayout instead of LayoutBuilder in CalendarMainPanel._buildPanel; count per-frame builds during side-pane slide
+heartbeat: 2026-12-31T23:39:30Z
+wip: wip/fix-speed41 ad8b95165 (= perf/calendar-3112: test b68835523 fails on dev 42 vs 0, change ad8b95165 CustomSingleChildLayout in CalendarMainPanel)
+next: test/tools/calendar branch vs base, probe numbers 16ms frames 3 runs, analyze/format/ui_lint, merge-tree, prbody/speed41-fix with TABLE.tsv
