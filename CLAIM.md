@@ -9,3 +9,7 @@ next: corpus 10000 pages, v0.3.5 orphan index (FLUSH_MB=4, close+reopen without 
 takeover: 2026-12-31T07:53:45Z from 63323aa (worker 00-A)
 instructions: notes/pal30.md section engcheck108 + prbody/idxsize8533-fix recipe (wip/fix-idxsize8533)
 next: no wip of previous run; start from scratch: build engine v0.3.5 + 6ff4dc32, corpus, rows 1-4
+progress 2026-12-31T07:59:36Z (00-A):
+wip: wip/fix-engcheck108 cd65b33 (scripts + NOTES.md)
+done so far: corpus 10000 pages from v41; engine worktrees v0.3.5 + 6ff4dc32 building with --no-default-features --features onnx
+next: mk108.dart with v0.3.5 (25 rounds, FLUSH_MB=4) -> row 1; copy folder 4x; rows108 search / writer / merge with 6ff; clean index with 6ff (1 round, clean) for query comparison
