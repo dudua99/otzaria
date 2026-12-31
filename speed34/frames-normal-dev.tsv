@@ -1,0 +1,13 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+normal	1	36.4	library open	cold	0	103.7	370.1	8840.0	28.0	23	23	23		8240.0	843.5	0	24	27875	8722		28.0	67.1	12.2	13.0	0.0	536.0	12.3	118.4	0
+normal	1	36.4	library open	warm	1	80.3	352.1	8792.1	27.6	23	23	23		8080.0	849.9	0	0	27745	8677		27.6	60.7	12.1	12.0	0.0	536.7	17.6	116.1	0
+normal	1	36.4	library open	builds	2	74.7	299.3	8501.4	45.9	23	23	23	6195	7870.0	860.4	0	0	26870	8373		45.9	71.1	22.1	20.4	0.0	511.4	21.4	103.6	0
+normal	1	36.4	library expand top	cold	0	137.7	310.4	1115.2	30.6	6	6	6		2180.0	859.9	0	0	4331	1273		30.6	170.1	3.2	13.2	0.0	115.8	8.0	111.0	0
+normal	1	36.4	library expand top	warm	1	127.1	291.4	1118.1	26.8	6	6	6		2040.0	863.1	0	0	4286	1256		26.8	236.1	2.8	4.5	0.0	111.6	10.4	106.3	0
+normal	1	36.4	library expand top	builds	2	115.0	291.4	1377.9	25.9	7	7	7	3833	2390.0	867.7	0	0	5126	1515		25.9	405.7	2.7	1.2	0.0	125.0	15.7	109.2	0
+normal	1	36.4	library expand large	cold	0	158.1	158.1	1635.3	62.1	6	6	6		2380.0	874.2	0	0	5901	1738		62.1	401.2	33.3	22.2	0.0	166.7	42.1	112.0	0
+normal	1	36.4	library expand large	warm	1	132.2	132.2	669.4	36.8	6	6	6		2220.0	875.4	0	0	3049	850		36.8	357.9	32.5	0.6	0.0	130.9	19.1	114.1	0
+normal	1	36.4	library expand large	builds	2	113.0	113.0	1293.9	64.7	7	7	7	12950	2460.0	877.9	0	0	4777	1377		64.7	368.5	33.4	25.5	0.0	157.4	48.2	112.8	0
+normal	1	36.4	library collapse large	cold	0	169.2	169.2	979.4	30.7	6	6	6		2330.0	875.9	0	0	3862	1111		30.7	549.3	2.7	5.7	0.0	116.4	12.6	105.1	0
+normal	1	36.4	library collapse large	warm	1	107.3	107.3	963.7	30.6	7	7	7		2400.0	877.6	0	0	3813	1091		30.6	578.3	3.0	11.4	0.0	124.3	11.0	107.6	0
+normal	1	36.4	library collapse large	builds	2	125.8	125.8	983.4	41.2	6	6	6	8131	2140.0	878.4	0	0	3898	1112		41.2	532.6	2.9	6.6	0.0	136.3	17.7	112.9	0

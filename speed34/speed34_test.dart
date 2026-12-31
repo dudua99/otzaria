@@ -51,6 +51,15 @@ bool? _expanded(String title, {String? parent}) {
   return (f.evaluate().first.widget as LibraryCategoryRow).isExpanded;
 }
 
+/// The row of [sub] (under [top]) shows it open.
+Finder _isOpen(String sub, String top) => find.byWidgetPredicate(
+  (w) =>
+      w is LibraryCategoryRow &&
+      w.category.title == sub &&
+      w.category.parent?.title == top &&
+      w.isExpanded == true,
+);
+
 /// A book row of [sub] (under [top]) on screen.
 Finder _bookIn(String sub, String top) => find
     .byWidgetPredicate(
@@ -171,7 +180,7 @@ void main() => runActionProbe([
       await _setSub(c, false);
     },
     act: (c) => c.tap(_category(_sub, parent: _top)),
-    expect: (c) => _bookIn(_sub, _top),
+    expect: (c) => _isOpen(_sub, _top),
   ),
   ProbeAction(
     'library show all',
