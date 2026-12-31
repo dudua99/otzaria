@@ -16,3 +16,4 @@ heartbeat: 2026-12-31T18:34:12Z
 wip: wip/fix-speed33 f7dadea97 (37cd79584 count test, 12c6b7825 fix, f7dadea97 test fakes: mixin test/helpers/inline_bookmark_removal.dart; final branch = squash fix+fakes)
 running: /tmp/runrel.sh = flutter test -j 2 on 53 files importing bookmark_bloc/bookmark_repository, branch then ../b32 (1b1d44af2)
 next: harness re-measure (bm_scale_test from claim notes: 2000 bookmarks, removeBookmarkAndSave x6, Timer 1ms gap) on both; final branch perf/personal-3112b; prbody/speed33-fix
+done: prbody/speed33-fix 71f5e5328 (branch perf/personal-3112b @ db3b28dd1) 2026-12-31T18:49:49Z 00-E
