@@ -11,7 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [after, before]
+        variant: [before]
     env:
       UseMultiToolTask: 'true'
       EnforceProcessCountAcrossBuilds: 'true'
@@ -20,7 +20,7 @@ jobs:
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
     steps:
       - uses: actions/checkout@v7.0.1
-        with: {fetch-depth: 8}
+        with: {fetch-depth: 30}
       - name: Before = dev (lib + windows of the base commit)
         if: matrix.variant == 'before'
         shell: bash
