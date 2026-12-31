@@ -13,3 +13,5 @@ takeover: 2026-12-31T17:08:59Z from 6ada2fd13 (worker 00-B; last commit 98 min a
 next: analyze/format/ui_lint, related tests branch vs dev, merge-tree, CI runs of author, prbody/split31e-qa
 
 heartbeat 2026-12-31T17:15:17Z: split_check same as author (MISSING 10 = class prefixes inside extensions), per-commit analyze clean (5), format clean, tear-offs: only _closePreview, receivers never compare. running /tmp/w/qa4.sh (shamor_zachor + semantic_search + subclass tests) branch vs df9820af5
+
+done: prbody/split31e-qa c241efbcd (READY, no new commits; branch refactor/split31-e @ be469044a) 2026-12-31T17:32:18Z
