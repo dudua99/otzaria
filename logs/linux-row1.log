@@ -1,0 +1,50 @@
+P1 ROUND 1 11s bytes=113497144 files=22 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P1 FINAL bytes=113497144 files=22 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P2 ROUND 1 11s bytes=159435803 files=26 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P2 FINAL bytes=168069575 files=26 live_segments=1 orphan_files=8 orphan_segments=2 orphan_bytes=65526010
+P3 ROUND 1 12s bytes=207482015 files=32 live_segments=1 orphan_files=14 orphan_segments=3 orphan_bytes=109339158
+P3 FINAL bytes=211864498 files=32 live_segments=1 orphan_files=14 orphan_segments=3 orphan_bytes=109339158
+P4 ROUND 1 12s bytes=255694811 files=38 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P4 FINAL bytes=255694811 files=38 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P5 ROUND 1 11s bytes=304844385 files=42 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P5 FINAL bytes=310244840 files=42 live_segments=1 orphan_files=24 orphan_segments=6 orphan_bytes=207706912
+P6 ROUND 1 12s bytes=327496828 files=47 live_segments=1 orphan_files=30 orphan_segments=7 orphan_bytes=251521138
+P6 FINAL bytes=354088048 files=48 live_segments=1 orphan_files=30 orphan_segments=7 orphan_bytes=251521138
+P7 ROUND 1 12s bytes=384158459 files=54 live_segments=1 orphan_files=36 orphan_segments=8 orphan_bytes=295351038
+P7 FINAL bytes=397868330 files=54 live_segments=1 orphan_files=36 orphan_segments=8 orphan_bytes=295351038
+P8 ROUND 1 12s bytes=441675474 files=60 live_segments=1 orphan_files=42 orphan_segments=9 orphan_bytes=339155817
+P8 FINAL bytes=441675474 files=60 live_segments=1 orphan_files=42 orphan_segments=9 orphan_bytes=339155817
+P9 ROUND 1 12s bytes=458745451 files=65 live_segments=1 orphan_files=48 orphan_segments=10 orphan_bytes=382965601
+P9 FINAL bytes=485513160 files=66 live_segments=1 orphan_files=48 orphan_segments=10 orphan_bytes=382965601
+P10 ROUND 1 12s bytes=529331044 files=72 live_segments=1 orphan_files=58 orphan_segments=13 orphan_bytes=481357617
+P10 FINAL bytes=529331044 files=72 live_segments=1 orphan_files=58 orphan_segments=13 orphan_bytes=481357617
+P11 ROUND 1 11s bytes=583858560 files=76 live_segments=1 orphan_files=62 orphan_segments=15 orphan_bytes=535885721
+P11 FINAL bytes=583858560 files=76 live_segments=1 orphan_files=62 orphan_segments=15 orphan_bytes=535885721
+P12 ROUND 1 11s bytes=638391501 files=80 live_segments=1 orphan_files=62 orphan_segments=15 orphan_bytes=535885721
+P12 FINAL bytes=638391501 files=80 live_segments=1 orphan_files=62 orphan_segments=15 orphan_bytes=535885721
+P13 ROUND 1 12s bytes=685512191 files=87 live_segments=1 orphan_files=68 orphan_segments=16 orphan_bytes=579680205
+P13 FINAL bytes=685512191 files=87 live_segments=1 orphan_files=68 orphan_segments=16 orphan_bytes=579680205
+P14 ROUND 1 11s bytes=726045159 files=92 live_segments=1 orphan_files=74 orphan_segments=17 orphan_bytes=623508534
+P14 FINAL bytes=726045159 files=92 live_segments=1 orphan_files=74 orphan_segments=17 orphan_bytes=623508534
+P15 ROUND 1 12s bytes=786016603 files=101 live_segments=1 orphan_files=80 orphan_segments=18 orphan_bytes=667311425
+P15 FINAL bytes=786016603 files=101 live_segments=1 orphan_files=80 orphan_segments=18 orphan_bytes=667311425
+P16 ROUND 1 11s bytes=813620071 files=104 live_segments=1 orphan_files=86 orphan_segments=19 orphan_bytes=711123999
+P16 FINAL bytes=813620071 files=104 live_segments=1 orphan_files=86 orphan_segments=19 orphan_bytes=711123999
+P17 ROUND 1 12s bytes=831626296 files=110 live_segments=1 orphan_files=92 orphan_segments=20 orphan_bytes=754910541
+P17 FINAL bytes=857434569 files=110 live_segments=1 orphan_files=92 orphan_segments=20 orphan_bytes=754910541
+P18 ROUND 1 12s bytes=886659870 files=116 live_segments=1 orphan_files=98 orphan_segments=21 orphan_bytes=798735924
+P18 FINAL bytes=901271385 files=116 live_segments=1 orphan_files=98 orphan_segments=21 orphan_bytes=798735924
+P19 ROUND 1 12s bytes=945083873 files=122 live_segments=1 orphan_files=108 orphan_segments=24 orphan_bytes=897107825
+P19 FINAL bytes=945083873 files=122 live_segments=1 orphan_files=108 orphan_segments=24 orphan_bytes=897107825
+P20 ROUND 1 11s bytes=993287060 files=126 live_segments=1 orphan_files=108 orphan_segments=24 orphan_bytes=897107825
+P20 FINAL bytes=999649513 files=126 live_segments=1 orphan_files=108 orphan_segments=24 orphan_bytes=897107825
+P21 ROUND 1 11s bytes=1053851796 files=134 live_segments=1 orphan_files=114 orphan_segments=25 orphan_bytes=940923460
+P21 FINAL bytes=1057150898 files=134 live_segments=1 orphan_files=114 orphan_segments=25 orphan_bytes=940923460
+P22 ROUND 1 11s bytes=1085170783 files=138 live_segments=1 orphan_files=120 orphan_segments=26 orphan_bytes=984753645
+P22 FINAL bytes=1087269306 files=138 live_segments=1 orphan_files=120 orphan_segments=26 orphan_bytes=984753645
+P23 ROUND 1 11s bytes=1127277704 files=144 live_segments=1 orphan_files=126 orphan_segments=27 orphan_bytes=1028558105
+P23 FINAL bytes=1131096546 files=144 live_segments=1 orphan_files=126 orphan_segments=27 orphan_bytes=1028558105
+P24 ROUND 1 11s bytes=1170902179 files=150 live_segments=1 orphan_files=132 orphan_segments=28 orphan_bytes=1072384316
+P24 FINAL bytes=1174913506 files=150 live_segments=1 orphan_files=132 orphan_segments=28 orphan_bytes=1072384316
+P25 ROUND 1 11s bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+P25 FINAL bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406

@@ -1,0 +1,16 @@
+platform	row	what	bytes_on_disk	files	live_segments	orphan_files	orphan_segments	orphan_bytes	lines	note
+linux	1	v0.3.5, 25 re-index runs (one process each), commits of 4 MB, reopen while merges run	1218762790	156	1	138	29	1116201406	349905	orphans: store 29 (757,623,421), fast 29 (28,975,967), idx/pos/term/fieldnorm 20 each
+linux	2	same folder, 6ff4dc32: UserIndex.open + update(merge: true)	47995213	14	1	0	0	0	349905	20 queries: totals and per-book counts identical to the clean index
+linux	3	same folder, 6ff4dc32: openShared(noMerge) + openWriter + closeAndWait, no merge	47995213	14	1	0	0	0	349905	20 queries identical to the clean index
+linux	4	same folder, 6ff4dc32: openReadOnly 15 s, closeAndWait	1218762790	156	1	138	29	1116201406	349905	nothing deleted
+linux	4b	same folder, 6ff4dc32: openSharedReadOnly 15 s	1218762790	156	1	138	29	1116201406		nothing deleted
+linux	10s-a	same folder, every segment file touched now, writer	1164196619	152	1	138	29	1116201406		only managed-but-dead files went (54,566,171 B); the orphans skipped (younger than 10 s)
+linux	10s-b	same folder 11 s later, writer	47995213	14	1	0	0	0		all orphans gone
+linux	clean	6ff4dc32, one run, no reopen while merges run, then update(merge: true)	47971134	14	1	0	0	0	349905	reference for the queries
+windows-2025	1	v0.3.5 release dll, 25 re-index runs (one process each), commits of 4 MB, reopen while merges run	1413824729	116	1	102	50	1365829272	349905	2 orphan segments per run
+windows-2025	2	same folder, native-6ff4dc32 release dll: UserIndex.open + update(merge: true)	47995457	14	1	0	0	0	349905	20 queries identical to the clean index
+windows-2025	3	same folder, native-6ff4dc32: writer opened, no merge	47995457	14	1	0	0	0	349905	20 queries identical to the clean index
+windows-2025	4	same folder, native-6ff4dc32: openReadOnly / openSharedReadOnly	1413824729	116	1	102	50	1365829272	349905	nothing deleted
+windows-2025	10s-a	every segment file touched now, writer	1413824729	116	1	102	50	1365829272		nothing deleted (younger than 10 s)
+windows-2025	10s-b	same folder 11 s later, writer	47995457	14	1	0	0	0		all orphans gone
+windows-2025	clean	native-6ff4dc32, one run, no reopen while merges run, then update(merge: true)	47971134	14	1	0	0	0	349905	reference for the queries

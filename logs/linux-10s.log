@@ -1,0 +1,6 @@
+## fresh (touched now)
+BEFORE writer bytes=1218762790 files=156 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+AFTER writer bytes=1164196619 files=152 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+## same folder 11 s later
+BEFORE writer bytes=1164196619 files=152 live_segments=1 orphan_files=138 orphan_segments=29 orphan_bytes=1116201406
+AFTER writer bytes=47995213 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0

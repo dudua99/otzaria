@@ -1,0 +1,83 @@
+dart.exe
+dartaotruntime.exe
+dartvm.exe
+Dart SDK version: 3.14.5 (stable) (Tue Dec 22 00:00:35 2026 -0800) on "windows_x64"
+f325092870295412bd036a0d5ced28fefc0d283453b2d0ff4d60570d7e3b4368 *d035/seforim_search_native.dll
+b7ba75dd2fea7410e2904c64e9f683db3b1ba17020bc4c255b0a57c00ee8d840 *d6ff/seforim_search_native.dll
+## row 1: v0.3.5, one process per re-index round, FLUSH_MB=4
+P1 ROUND 1 12s bytes=101243687 files=19 live_segments=1 orphan_files=5 orphan_segments=2 orphan_bytes=53272553
+P1 FINAL bytes=101243687 files=19 live_segments=1 orphan_files=5 orphan_segments=2 orphan_bytes=53272553
+P2 ROUND 1 11s bytes=159131889 files=24 live_segments=1 orphan_files=10 orphan_segments=4 orphan_bytes=111159176
+P2 FINAL bytes=159131889 files=24 live_segments=1 orphan_files=10 orphan_segments=4 orphan_bytes=111159176
+P3 ROUND 1 11s bytes=213682029 files=28 live_segments=1 orphan_files=14 orphan_segments=6 orphan_bytes=165704768
+P3 FINAL bytes=213682029 files=28 live_segments=1 orphan_files=14 orphan_segments=6 orphan_bytes=165704768
+P4 ROUND 1 11s bytes=268242721 files=32 live_segments=1 orphan_files=18 orphan_segments=8 orphan_bytes=220254822
+P4 FINAL bytes=268242721 files=32 live_segments=1 orphan_files=18 orphan_segments=8 orphan_bytes=220254822
+P5 ROUND 1 11s bytes=322790019 files=36 live_segments=1 orphan_files=22 orphan_segments=10 orphan_bytes=274816230
+P5 FINAL bytes=322790019 files=36 live_segments=1 orphan_files=22 orphan_segments=10 orphan_bytes=274816230
+P6 ROUND 1 11s bytes=377380653 files=40 live_segments=1 orphan_files=26 orphan_segments=12 orphan_bytes=329391184
+P6 FINAL bytes=377380653 files=40 live_segments=1 orphan_files=26 orphan_segments=12 orphan_bytes=329391184
+P7 ROUND 1 11s bytes=431905989 files=44 live_segments=1 orphan_files=30 orphan_segments=14 orphan_bytes=383941640
+P7 FINAL bytes=431905989 files=44 live_segments=1 orphan_files=30 orphan_segments=14 orphan_bytes=383941640
+P8 ROUND 1 11s bytes=486458810 files=48 live_segments=1 orphan_files=34 orphan_segments=16 orphan_bytes=438489462
+P8 FINAL bytes=486458810 files=48 live_segments=1 orphan_files=34 orphan_segments=16 orphan_bytes=438489462
+P9 ROUND 1 11s bytes=541034534 files=52 live_segments=1 orphan_files=38 orphan_segments=18 orphan_bytes=493040558
+P9 FINAL bytes=541034534 files=52 live_segments=1 orphan_files=38 orphan_segments=18 orphan_bytes=493040558
+P10 ROUND 1 11s bytes=595571591 files=56 live_segments=1 orphan_files=42 orphan_segments=20 orphan_bytes=547598164
+P10 FINAL bytes=595571591 files=56 live_segments=1 orphan_files=42 orphan_segments=20 orphan_bytes=547598164
+P11 ROUND 1 11s bytes=650099107 files=60 live_segments=1 orphan_files=46 orphan_segments=22 orphan_bytes=602126268
+P11 FINAL bytes=650099107 files=60 live_segments=1 orphan_files=46 orphan_segments=22 orphan_bytes=602126268
+P12 ROUND 1 11s bytes=704629317 files=64 live_segments=1 orphan_files=50 orphan_segments=24 orphan_bytes=656675232
+P12 FINAL bytes=704629317 files=64 live_segments=1 orphan_files=50 orphan_segments=24 orphan_bytes=656675232
+P13 ROUND 1 11s bytes=759186199 files=68 live_segments=1 orphan_files=54 orphan_segments=26 orphan_bytes=711198270
+P13 FINAL bytes=759186199 files=68 live_segments=1 orphan_files=54 orphan_segments=26 orphan_bytes=711198270
+P14 ROUND 1 11s bytes=813732408 files=72 live_segments=1 orphan_files=58 orphan_segments=28 orphan_bytes=765769920
+P14 FINAL bytes=813732408 files=72 live_segments=1 orphan_files=58 orphan_segments=28 orphan_bytes=765769920
+P15 ROUND 1 11s bytes=868291899 files=76 live_segments=1 orphan_files=62 orphan_segments=30 orphan_bytes=820319726
+P15 FINAL bytes=868291899 files=76 live_segments=1 orphan_files=62 orphan_segments=30 orphan_bytes=820319726
+P16 ROUND 1 11s bytes=922813311 files=80 live_segments=1 orphan_files=66 orphan_segments=32 orphan_bytes=874867166
+P16 FINAL bytes=922813311 files=80 live_segments=1 orphan_files=66 orphan_segments=32 orphan_bytes=874867166
+P17 ROUND 1 11s bytes=977388707 files=84 live_segments=1 orphan_files=70 orphan_segments=34 orphan_bytes=929403722
+P17 FINAL bytes=977388707 files=84 live_segments=1 orphan_files=70 orphan_segments=34 orphan_bytes=929403722
+P18 ROUND 1 11s bytes=1031936696 files=88 live_segments=1 orphan_files=74 orphan_segments=36 orphan_bytes=983959520
+P18 FINAL bytes=1031936696 files=88 live_segments=1 orphan_files=74 orphan_segments=36 orphan_bytes=983959520
+P19 ROUND 1 11s bytes=1086489892 files=92 live_segments=1 orphan_files=78 orphan_segments=38 orphan_bytes=1038513844
+P19 FINAL bytes=1086489892 files=92 live_segments=1 orphan_files=78 orphan_segments=38 orphan_bytes=1038513844
+P20 ROUND 1 11s bytes=1141052801 files=96 live_segments=1 orphan_files=82 orphan_segments=40 orphan_bytes=1093077564
+P20 FINAL bytes=1141052801 files=96 live_segments=1 orphan_files=82 orphan_segments=40 orphan_bytes=1093077564
+P21 ROUND 1 12s bytes=1195606345 files=100 live_segments=1 orphan_files=86 orphan_segments=42 orphan_bytes=1147616558
+P21 FINAL bytes=1195606345 files=100 live_segments=1 orphan_files=86 orphan_segments=42 orphan_bytes=1147616558
+P22 ROUND 1 11s bytes=1250129732 files=104 live_segments=1 orphan_files=90 orphan_segments=44 orphan_bytes=1202165670
+P22 FINAL bytes=1250129732 files=104 live_segments=1 orphan_files=90 orphan_segments=44 orphan_bytes=1202165670
+P23 ROUND 1 11s bytes=1304701624 files=108 live_segments=1 orphan_files=94 orphan_segments=46 orphan_bytes=1256715814
+P23 FINAL bytes=1304701624 files=108 live_segments=1 orphan_files=94 orphan_segments=46 orphan_bytes=1256715814
+P24 ROUND 1 11s bytes=1359242517 files=112 live_segments=1 orphan_files=98 orphan_segments=48 orphan_bytes=1311265832
+P24 FINAL bytes=1359242517 files=112 live_segments=1 orphan_files=98 orphan_segments=48 orphan_bytes=1311265832
+P25 ROUND 1 11s bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+P25 FINAL bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+## row 4: search only (openReadOnly), 6ff
+BEFORE search bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+lines=349905
+AFTER search bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+## row 4b: search only (openSharedReadOnly), 6ff
+BEFORE searchShared bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+AFTER searchShared bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+## row 3: writer opened, no merge, 6ff
+BEFORE writer bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+AFTER writer bytes=47995457 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+## row 2: UserIndex.open + update(merge: true), 6ff
+BEFORE merge bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+AFTER merge bytes=47995457 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+## 10 s rule: every segment file touched now, writer; then 11 s later again
+BEFORE writer bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+AFTER writer bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+BEFORE writer bytes=1413824729 files=116 live_segments=1 orphan_files=102 orphan_segments=50 orphan_bytes=1365829272
+AFTER writer bytes=47995457 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+## clean index (6ff, one round, no reopen while merges run) + queries
+ROUND 1 40s bytes=47971134 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+FINAL bytes=47971134 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+BEFORE merge bytes=47971134 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+AFTER merge bytes=47971134 files=14 live_segments=1 orphan_files=0 orphan_segments=0 orphan_bytes=0
+QUERIES r2m vs clean: IDENTICAL (21 lines)
+QUERIES r2w vs clean: IDENTICAL (21 lines)
+DONE

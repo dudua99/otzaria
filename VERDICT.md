@@ -1,0 +1,3 @@
+READY (measure only, no code, no QA needed)
+6ff4dc32 removes real v0.3.5 orphans: Linux 29 orphan segments 1,116,201,406 B -> 0, Windows (release dll native-6ff4dc32) 50 segments 1,365,829,272 B -> 0, both on writer open alone (row 3) and on UserIndex.open + update(merge: true) (row 2); search-only open (row 4) deletes nothing; files younger than 10 s are skipped and go on the next open; afterwards 349,905 lines and 20 queries identical to a never-orphaned index. Row 1 = 25 re-index runs, one process each.
+Temporary branches tmp/engcheck108-win1..4 and tmp/engcheck108-out-* were deleted (logs copied into logs/).
