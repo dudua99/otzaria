@@ -9,3 +9,4 @@ done so far:
 next: finish 3 normal + 3 weak runs on dev; experiment build without the TickerMode dependency to size it (builds, ui_cpu, rss)
 heartbeat: 2026-12-31T14:44:36Z
 heartbeat: 2026-12-31T14:51:42Z (loop)
+heartbeat: 2026-12-31T15:06:47Z (loop)
