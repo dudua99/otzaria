@@ -1,0 +1,11 @@
+קובץ	מתודה	שורות לפני	שורות אחרי	מתודות חדשות (שורות)	מה עבר לשם	commit
+lib/utils/file/cfb_reader.dart	CfbFile.parse	241	184	_readDirectorySlots (40), _rootChildrenInOrder (26)	קריאת כל משבצות הספרייה לפי מיקומן; הליכה על עץ הילדים של השורש בסדר in-order	ab1acee2b
+lib/plugins/services/plugin_packager.dart	PluginPackager.packDirectory	256	176	_readManifest (31), _validate (31), _skipDirs, _isMetadataDir (7), _isMetadataFile (13)	קריאת manifest.json ופענוחו; ולידציה בסיסית ומורחבת; רשימת תיקיות הפיתוח ושני כללי המטא-דאטה (היו פונקציות מקומיות בלי מצב משותף)	87ab7af3a
+lib/plugins/services/plugin_book_correction_service.dart	PluginBookCorrectionService.submit	212	165	_loadMatchingSources (29), _selectionStart (25), _mappedCorrection (34)	טעינת מקור כל פסקה ובדיקה שהוא זהה למה שהתוסף ראה; מיקום הטקסט המקורי; מיפוי השינוי לתיקון מובנה	84f719d33
+lib/tools/tikkun_korim/engine/line_paginator.dart	paginateAllTokens	568	568	—	לא נגעתי: הפונקציות הפנימיות משנות משתנים מקומיים משותפים (השורה הנוכחית, הסימונים). הוצאה החוצה דורשת מחלקת מצב חדשה = הזזת מורכבות, לא פישוט	—
+lib/plugins/view/plugin_webview_host.dart	PluginWebViewHost.initPluginHost	358	358	—	לא נגעתי: רוב השורות הן callbacks שנמסרים לגשר התוסף. לקח 30.12 (#8548): שינוי בתוך callback של גשר דורש בדיקה דרך מה שנרשם בפועל; הסיכון גדול מהרווח	—
+lib/settings/tabs/design_settings_tab.dart	DesignSettingsTab.build	335	335	—	לא נגעתי: רשימת וידג'טים אחת של מסך הגדרות; פיצול היה רק העברה	—
+lib/pdf_book/view/pdf_scrollbar.dart	_PdfScrollbarState.build	327	327	—	לא נגעתי: יחידת speed32a (PDF) עובדת עכשיו על lib/pdf_book	—
+lib/widgets/text/otzaria_search_field.dart	_OtzariaSearchFieldState._buildField	216	216	—	לא נגעתי: עץ וידג'טים אחד; עדיף בסבב הבא	—
+lib/tools/shamor_zachor/widgets/category_books_grid.dart	_CategoryBooksGridState.build	214	214	—	לא נגעתי: עץ וידג'טים אחד; עדיף בסבב הבא	—
+lib/navigation/view/tab_context_menu.dart	buildTabContextMenuEntries	212	212	—	לא נגעתי: רשימת פריטי תפריט; פיצול היה רק העברה	—

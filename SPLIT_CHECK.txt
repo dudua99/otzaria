@@ -1,0 +1,120 @@
+
+MISSING code: 10
+  x1 correction = mapped.start == mapped.end
+  x1 const skipDirs = <String>{
+  x1 bool isMetadataDir(String base) {
+  x1 bool isMetadataFile(String base) {
+  x1 if (skipDirs.contains(segments[i])) {
+  x1 if (isMetadataDir(segments[i])) {
+  x1 if (isMetadataFile(segments.last)) {
+  x1 if (skipDirs.contains(base)) continue;
+  x1 final meta = inMetadata || isMetadataDir(base);
+  x1 if (inMetadata || isMetadataFile(base)) {
+
+MISSING imports/comments/brackets: 12
+  x1 // תיקיות פיתוח שאין צורך לארוז — שומרות על חבילה רזה ומונעות הדלפת
+  x1 // היסטוריית git/הגדרות IDE לתוך ה-.otzplugin שמופץ.
+  x1 // תיקיות מטא-דאטה של המאגר שאינן חלק מהתוסף (הגדרות CI, צילומי מסך לחנות)
+  x1 // וכל תיקייה נסתרת. מוחרגות מעבר ל-skipDirs. חייב להישאר זהה ל-knownApi.js
+  x1 // (isMetadataDir) בוולידטור כדי ששתי הסביבות יפיקו אותו ארכיון בדיוק.
+  x1 // קבצי מטא-דאטה שאינם נכס של התוסף (תיעוד, רישיונות, dotfiles, lockfiles).
+  x1 // זהה ל-knownApi.js (isMetadataFile) בוולידטור.
+  x1 // שלב 1: קריאת כל משבצות הספרייה *לפי מיקומן*. משבצת פנויה נשמרת כ-null
+  x1 // ואינה מדולגת — מזהי האחים מפנים למיקום, ודילוג היה מזיז את כל המפתחות.
+  x1 //
+  x1 // ההליכה איטרטיבית ולא רקורסיבית: עומק העץ שווה למספר המשבצות, ושרשרת
+  x1 // `leftId` ליניארית בת עשרות אלפים (חוקית) הייתה מקריסה את המחסנית.
+
+ADDED code: 65
+  x1 final (sources, plainLines) = await _loadMatchingSources(
+  x1 first,
+  x1 last,
+  x1 snapshots,
+  x1 loadSource,
+  x1 final selectionStart = _selectionStart(plain, original, start, end);
+  x1 correction = _mappedCorrection(
+  x1 raw,
+  x1 selectionStart,
+  x1 original,
+  x1 proposed,
+  x1 static Future<(List<PluginBookReportSource>, List<String>)>
+  x1 _loadMatchingSources(
+  x1 int first,
+  x1 int last,
+  x1 List<dynamic> snapshots,
+  x1 Future<PluginBookReportSource> Function(int) loadSource,
+  x2 ) async {
+  x1 return (sources, plainLines);
+  x1 static int? _selectionStart(
+  x1 String plain,
+  x2 String original,
+  x1 Object? start,
+  x1 Object? end,
+  x4 ) {
+  x1 return selectionStart;
+  x1 static TextCorrection? _mappedCorrection(
+  x1 String raw,
+  x1 int selectionStart,
+  x1 String proposed,
+  x1 return mapped.start == mapped.end
+  x1 return null;
+  x1 static const _skipDirs = <String>{
+  x1 static bool _isMetadataDir(String base) {
+  x1 static bool _isMetadataFile(String base) {
+  x1 final (manifestJson, manifest) = _readManifest(dir, directoryPath);
+  x1 final report = await _validate(manifest, manifestJson, dir);
+  x1 if (_skipDirs.contains(segments[i])) {
+  x1 if (_isMetadataDir(segments[i])) {
+  x1 if (_isMetadataFile(segments.last)) {
+  x1 if (_skipDirs.contains(base)) continue;
+  x1 final meta = inMetadata || _isMetadataDir(base);
+  x1 if (inMetadata || _isMetadataFile(base)) {
+  x1 static (Map<String, dynamic>, PluginManifest) _readManifest(
+  x2 Directory dir,
+  x1 String directoryPath,
+  x1 return (manifestJson, manifest);
+  x1 static Future<PluginValidationReport> _validate(
+  x1 PluginManifest manifest,
+  x1 Map<String, dynamic> manifestJson,
+  x1 return report;
+  x1 final slots = _readDirectorySlots(dirBytes);
+  x1 final entries = _rootChildrenInOrder(slots, rootSlot);
+  x1 static List<CfbEntry?> _readDirectorySlots(Uint8List dirBytes) {
+  x1 return slots;
+  x1 static List<CfbEntry> _rootChildrenInOrder(
+  x1 List<CfbEntry?> slots,
+  x1 CfbEntry rootSlot,
+  x1 return entries;
+
+ADDED imports/parts/extensions/comments/brackets: 25
+  x7 }
+  x2 );
+  x1 /// טוען את מקור כל פסקה בטווח ומוודא שהוא זהה לתמונה שהתוסף ראה.
+  x1 /// מיקום המקור בטקסט הפשוט: הטווח שנשלח, או מופע יחיד של [original].
+  x1 /// תיקון מובנה בשורה [raw], או null כשאי אפשר למפות את השינוי במדויק.
+  x1 /// תיקיות פיתוח שאין צורך לארוז — שומרות על חבילה רזה ומונעות הדלפת
+  x1 /// היסטוריית git/הגדרות IDE לתוך ה-.otzplugin שמופץ.
+  x1 /// תיקיות מטא-דאטה של המאגר שאינן חלק מהתוסף (הגדרות CI, צילומי מסך לחנות)
+  x1 /// וכל תיקייה נסתרת. מוחרגות מעבר ל-[_skipDirs]. חייב להישאר זהה ל-knownApi.js
+  x1 /// (isMetadataDir) בוולידטור כדי ששתי הסביבות יפיקו אותו ארכיון בדיוק.
+  x1 /// קבצי מטא-דאטה שאינם נכס של התוסף (תיעוד, רישיונות, dotfiles, lockfiles).
+  x1 /// זהה ל-knownApi.js (isMetadataFile) בוולידטור.
+  x1 /// קורא ומפענח את manifest.json שבשורש [dir].
+  x1 /// ולידציה בסיסית ומורחבת; שגיאה חוסמת זורקת [PluginPackagerException].
+  x1 /// שלב 1: קריאת כל משבצות הספרייה *לפי מיקומן*. משבצת פנויה נשמרת כ-null
+  x1 /// ואינה מדולגת — מזהי האחים מפנים למיקום, ודילוג היה מזיז את כל המפתחות.
+  x1 /// ההליכה איטרטיבית ולא רקורסיבית: עומק העץ שווה למספר המשבצות, ושרשרת
+  x1 /// `leftId` ליניארית בת עשרות אלפים (חוקית) הייתה מקריסה את המחסנית.
+
+RUNS
+
+NAMES top-level: 9 -> 9
+  gone: []
+  new: []
+
+SIZES
+  lib/plugins/services/plugin_book_correction_service.dart: 274 -> 318
+  lib/plugins/services/plugin_packager.dart: 310 -> 329
+  lib/utils/file/cfb_reader.dart: 410 -> 421
+
+RESULT: CHECK: something is missing
