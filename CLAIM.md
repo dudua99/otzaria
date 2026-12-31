@@ -685,3 +685,5 @@ test/attached_libraries/update/attached_update_end_to_end_test.dart | kept | bat
 CLAIM T1 31.12 10:46Z: full read of test/attached_libraries/attached_library_rich_content_test.dart — auditing now.
 test/attached_libraries/attached_library_rich_content_test.dart | kept | batch ta9-26 T1 31.12 full read (19: links/commentators/alt-toc/dibburim/editions/PDF path read from the attached DB with exact values; isolate write rejected; notes key per DB)
 CLAIM T1 31.12 10:46Z: full read of test/data_providers/books_cache_catalog_seed_test.dart — auditing now.
+test/data_providers/books_cache_catalog_seed_test.dart | kept | batch ta9-27 T1 31.12 full read (9: one shared book-table read with exact counters for catalog/warmUp orderings, fresh read after finished warmUp, FindRef fallback, clear invalidates seed, worker paused in external write, TOC routing)
+CLAIM T1 31.12 10:46Z: full read of test/data_providers/file_system_data_provider_test.dart — auditing now.
