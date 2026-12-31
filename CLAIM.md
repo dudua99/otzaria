@@ -702,3 +702,5 @@ test/data_providers/book_text_reader_test.dart | kept | batch ta9-27 T1 31.12 fu
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/user_books_merge_scan_test.dart — auditing now.
 test/data_providers/user_books_merge_scan_test.dart | kept | batch ta9-27 T1 31.12 full read (5: TOC-failure case overlaps migration/sync/external_book_import_paths_test.dart:234 but alone checks the reference cache (getTocEntriesForReference) after retry; merge-mode tree placement; hidden folder hide/restore without rescan)
 CLAIM T1 31.12 10:56Z: full read of test/data_providers/library_provider_manager_prefer_user_books_test.dart — auditing now.
+test/data_providers/library_provider_manager_prefer_user_books_test.dart | kept | batch ta9-27 T1 31.12 full read (10: title-candidate precedence and remap/replace, preferSource routing for text/TOC, book→provider mapping; all exact same()/values)
+CLAIM T1 31.12 10:56Z: full read of test/data_providers/book_database_resolver_test.dart — auditing now.
