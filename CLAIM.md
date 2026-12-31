@@ -32,3 +32,4 @@ heartbeat: 2026-12-31T17:38:54Z
 - shots pushed: qa-shots/8554-mixed-real2 @ 02072beec (dev/PR/new strips 8/12/16); final branch fix/twin-tab-book-name-8554n @ db707b445 (= wip/twin8554n)
 - BODY drafted (/home/user/work/pb). running: test/design_system/responsive branch vs base
 next: push prbody/twin8554n-fix
+done: prbody/twin8554n-fix 6b0361342 (2026-12-31T17:43:25Z)
