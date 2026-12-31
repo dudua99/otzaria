@@ -27,3 +27,5 @@ update 2026-12-31T08:01:06Z (00-F):
 wip: wip/qa-segall8506 e25f43b7c
 found: _fitCache did not clear on fontsChange (system fonts loaded by FontLoader under the same family name, app_fonts.dart) -> stale measure; test c00946a42 fails before, fix pushed. segmented_control_test 22/22.
 next: rerun 23 related files branch vs dev, write BODY+VERDICT, push prbody/segall8506-qa
+
+done: prbody/segall8506-qa 8b9ebb4, branch fix/segmented-labels-all-controls @ e25f43b7c (00-F 2026-12-31T08:09:08Z)
