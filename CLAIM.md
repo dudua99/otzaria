@@ -10,3 +10,4 @@ next: related tests branch vs dev, merge-tree, shots
 heartbeat: 2026-12-31T08:24:08Z
 running: related tests (153 files importing text_manipulation/literal_search_pattern) branch /tmp/br8552.log, dev /tmp/dev8552.log; Windows shots runs 52930736226 (tmp/hl8552q-dev) + 52930743312 (tmp/hl8552q-fix) -> tmp/hl8552q-out-*
 next: collect counts + shots -> qa-shots/8552-real, prbody/hl8552-qa
+heartbeat: 2026-12-31T08:44:26Z tests done (branch 3248/0/5, dev 3247/1/5 = new test), ui_lint clean; waiting for windows runs
