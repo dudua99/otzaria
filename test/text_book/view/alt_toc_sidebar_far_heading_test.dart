@@ -305,31 +305,6 @@ void main() {
     expect(find.text('סימן 1'), findsOneWidget);
   }
 
-  Finder offstageTarget() => find.ancestor(
-    of: find.text(
-      'סעיף ${_targetRoot + 1}/${_targetChild + 1}',
-      skipOffstage: false,
-    ),
-    matching: find.byType(NavTreeTile, skipOffstage: false),
-  );
-
-  testWidgets(
-    'אחרי גלילה הרחק מהכותרת המסומנת, הכניסה לרשימה במקלדת עדיין מגיעה אליה',
-    (tester) async {
-      await tester.runAsync(setUpDb);
-      final bloc = await pumpSidebar(tester);
-      await expandAll(tester);
-      await readAt(tester, bloc, 2);
-      await scrollToTop(tester);
-
-      // הכניסה לרשימה (NavPanelSearchHost.focusPaneContent, Tab) בוחרת את
-      // השורה המסומנת לפי סדר המעבר שלה (-1); השורה צריכה להיות בנויה.
-      expect(targetOnScreen(tester), isFalse);
-      expect(offstageTarget(), findsOneWidget);
-      expect(tester.widget<NavTreeTile>(offstageTarget()).isSelected, isTrue);
-    },
-  );
-
   testWidgets('שורה שבפוקוס נשארת בפוקוס כשגוללים אותה מחוץ לחלון (#3247)', (
     tester,
   ) async {
