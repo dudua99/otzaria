@@ -19,3 +19,6 @@ done so far (takeover run):
 - flutter 3.50.1 + gtk libs installed; faded_tab_title_test: 10/10 pass on db707b445, new test fails on 673f4d925 lib (book 20 > 10.01)
 next: test/navigation + tab tests branch vs 673f4d925, analyze/format/ui_lint, merge-tree, real shots
 heartbeat: 2026-12-31T17:02:43Z (loop)
+heartbeat: 2026-12-31T17:07:37Z
+- test/navigation: branch 842 pass / 1 fail, base 673f4d925 841 / 1 (same root-only failure checkLibraryIsEmpty #1483); analyze+format clean; ui_lint 0 new; merge-tree clean vs dev; only open PR touching the files is #8593 (ff from it)
+next: real shots per twin8554m harness (prbody/twin8554m-fix), then prbody/twin8554n-fix
