@@ -1,0 +1,8 @@
+app up=true
+commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+typed settings options={} mode=SearchMode.exact policy=SearchMatchPolicy(querySemantics: SearchQuerySemantics.regular, proximityScope: SearchScope.wordDistance, wordMatchMode: WordMatchMode.all, wordMatchCount: 2, anyOrder: false) wholeWord=false results=1000
+shot line8 1028x751 top: #fff8f4:61% #f3e6da:22% #fbdebc:4%
+WALK יין #0 line=8 hits=2 lineHasExact=false snippet="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מקרע כסותו או לן בבית הקברות. או מאבד מה שנותנים לו אפילו באחת" text="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מ"
+WALK יין #1 line=8 hits=2 lineHasExact=false snippet="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מקרע כסותו או לן בבית הקברות. או מאבד מה שנותנים לו אפילו באחת" text="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מ"
+WALK יין #2 line=21 hits=1 lineHasExact=true snippet="טריפה פעם אחת מתחת ידו אם לא הוחזק בכך מותר לאכול אח"כ משחיטתו מ"מ דנין בזה לפי ראות עיני הדיין באדם השוחט אם כבר נכשל ורגלים לדבר מעבירין אותו (מהרי"ק שורש ל"ג):" text=" מ"מ דנין בזה לפי ראות עיני הדיין באדם השוחט אם כבר נכשל ורגלים"
+done

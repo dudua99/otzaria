@@ -1,0 +1,74 @@
+Building Windows application...                                   508.8s
+√ Built build\windows\x64\runner\Profile\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:49898/NXoBGEG7QN8=/
+VMServiceFlutterDriver: Isolate found with number: 5100076091897327
+VMServiceFlutterDriver: Isolate 5100076091897327 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+00:00 +0: hl8552 matrix
+VMServiceFlutterDriver: Connected to Flutter application.
+Setting PdfrxEntryFunctions instance: Instance of '_CooperativePdfiumPreloadGate'
+Pdfrx cache directory set to: C:\Users\RUNNER~1\AppData\Local\Temp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+⏱️ Metadata + providers init: 0ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 178ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 57ms
+[BooksCache] Loaded 8372 books into shared cache
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 266ms
+Library version from schema_meta: 44
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+WINC app up=true
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at D:\winc\data\databases\cache.db
+DEBUG: הוספת טאב חדש - שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📁 File does not exist
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+DEBUG: saved: null, returning: 0
+WINC commentators [באר הגולה על שולחן ערוך יורה דעה, באר היטב יורה דעה, ביאור הגר"א על שולחן ערוך יורה דעה, בית יוסף]
+📁 Looking for file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📁 File does not exist
+📁 Saving to file: D:\winc\data\app-data\per_book_settings/settings_1f2cc2fdccafc18c6f98267b048dac6ca3522d60.json
+📄 JSON content: {"activeCommentators":["באר הגולה על שולחן ערוך יורה דעה","באר היטב יורה דעה","ביאור הגר\"א על שולחן ערוך יורה דעה","בית יוסף"]}
+✅ Saved per-book settings for: o__61__שולחן ערוך, יורה דעה
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+PluginRuntimeDispatcher: Dispatching reader.sectionContentChanged
+WINC typed settings options={} mode=SearchMode.exact policy=SearchMatchPolicy(querySemantics: SearchQuerySemantics.regular, proximityScope: SearchScope.wordDistance, wordMatchMode: WordMatchMode.all, wordMatchCount: 2, anyOrder: false) wholeWord=false results=1000
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC shot line8 1028x751 top: #fff8f4:61% #f3e6da:22% #fbdebc:4%
+WINC WALK יין #0 line=8 hits=2 lineHasExact=false snippet="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מקרע כסותו או לן בבית הקברות. או מאבד מה שנותנים לו אפילו באחת" text="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מ"
+WINC WALK יין #1 line=8 hits=2 lineHasExact=false snippet="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מקרע כסותו או לן בבית הקברות. או מאבד מה שנותנים לו אפילו באחת" text="(ה) חרש שאינו שומע ואינו מדבר ושוטה דהיינו שהוא יוצא יחידי בלילה. או מ"
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+WINC WALK יין #2 line=21 hits=1 lineHasExact=true snippet="טריפה פעם אחת מתחת ידו אם לא הוחזק בכך מותר לאכול אח"כ משחיטתו מ"מ דנין בזה לפי ראות עיני הדיין באדם השוחט אם כבר נכשל ורגלים לדבר מעבירין אותו (מהרי"ק שורש ל"ג):" text=" מ"מ דנין בזה לפי ראות עיני הדיין באדם השוחט אם כבר נכשל ורגלים"
+WINC done
+00:27 +1: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+00:27 +2: All tests passed!
+All tests passed.
