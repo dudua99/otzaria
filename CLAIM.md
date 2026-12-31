@@ -901,3 +901,6 @@ T1 29.12 06:57Z run summary: upstream/dev 2f553ff46 → cfbd210aa (#8319 #8323 #
 
 ## RUN T1 29.12 09:21Z — upstream/dev cfbd210aa → 1305517a6 (#8344 #8349 #8350 #8364 #8381)
 CLAIM T1 29.12 09:45Z (dev 1305517a6): test/text_book/bloc/links_load_coalescing_test.dart (+3, #8381) test/text_book/toc_filter_test.dart (+5, #8344) test/text_book/view/toc_navigator_amud_search_test.dart (+1, #8344) — auditing now. Any change → NEW group test/audit-ta1f.
+
+## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
+CLAIM T3 31.12 07:55Z: taking over T1's 29.12 09:45Z claim (no result for 2 days): test/text_book/bloc/links_load_coalescing_test.dart test/text_book/toc_filter_test.dart test/text_book/view/toc_navigator_amud_search_test.dart — auditing now on dev aa70ad07f.
