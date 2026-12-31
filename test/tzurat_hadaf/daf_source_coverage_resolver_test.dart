@@ -29,6 +29,22 @@ class _RetiringRepository extends SeforimRepository {
   }
 }
 
+/// סופר כמה פעמים נבדקה גרסת הנתונים של הספרייה (PRAGMA data_version).
+class _CountingRepository extends SeforimRepository {
+  _CountingRepository(super.database);
+
+  int versionChecks = 0;
+
+  @override
+  Future<void Function()> captureDataVersion() async {
+    final check = await super.captureDataVersion();
+    return () {
+      versionChecks++;
+      check();
+    };
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -58,6 +74,7 @@ void main() {
     bool retireAfterLines = false,
     bool legacyUnrestricted = false,
     bool wal = false,
+    bool counting = false,
   }) async {
     final root = await Directory.systemTemp.createTemp(
       'daf-coverage-resolver-',
@@ -95,6 +112,7 @@ void main() {
     }
     final database = MyDatabase.withPath(path, readOnly: true, official: true);
     addTearDown(database.close);
+    if (counting) return _CountingRepository(database);
     return retireAfterLines
         ? _RetiringRepository(database)
         : SeforimRepository(database);
@@ -144,6 +162,49 @@ void main() {
     expect(policy.requirePrint, throwsStateError);
     expect(policy.assertCurrentLibrary, throwsStateError);
   });
+
+  test(
+    'the library version is checked per source, not per run of the page',
+    () async {
+      Future<int> checksFor(int runs) async {
+        final repository = await fixture(counting: true) as _CountingRepository;
+        final page = DafPage(
+          tract: 'volume',
+          page: 'runs-$runs',
+          width: 100,
+          height: 150,
+          boldEm: 1,
+          leadEm: 1,
+          elements: [
+            for (var i = 0; i < runs; i++)
+              DafElement(classes: ['line'], runs: [DafRun('text', const [])]),
+          ],
+        );
+        final coverage = DafSourceCoverage({
+          DafSourceCoverage.pageKey(page.tract, page.page): [
+            for (var i = 0; i < runs; i++)
+              DafCoveredRun(
+                i,
+                0,
+                DafSourceCoverage.textHash('text'),
+                source: source(),
+              ),
+          ],
+        });
+        final policy = DafOutputPolicy(
+          coverage,
+          currentLibrary: () => repository,
+        );
+        await policy.include(page);
+        expect(policy.protection.level, 2);
+        return repository.versionChecks;
+      }
+
+      final few = await checksFor(2);
+      expect(few, greaterThan(0));
+      expect(await checksFor(40), few);
+    },
+  );
 
   test('current selected-book protection overrides stale unrestricted state and verifies identity', () async {
     final repository = await fixture(level: 2);
