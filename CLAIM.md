@@ -10,3 +10,4 @@ next: re-setup, read prbody/report8494b-fix, fail-on-base, related suites
 heartbeat: 2026-12-31T07:31:20Z setup done (flutter 3.50.1, pub get); code review done; running new tests on branch
 heartbeat: 2026-12-31T07:38:17Z fail-on-base OK (compile errs + target_line_links Expected [11,12] Actual [null]); new tests 173/173 on branch; merge-tree vs dev aa70ad07f clean; running 218 related files branch+base (logs only local; rerun: flutter test -j 1 <files importing touched lib files>)
 next: real shots per SHOTS.md, then BODY/VERDICT
+heartbeat: 2026-12-31T07:40:36Z review: no wrapper/merged-link issue found; related suites running; real-shot env being set up (WPE/lunar libs/libjpeg per SHOTS.md, library v44), harness = shots30 harness + rep3 picks a sibling with exactly one DB link
