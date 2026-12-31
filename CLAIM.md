@@ -27,3 +27,4 @@ heartbeat: 2026-12-31T08:58:39Z
 - running: buildOrUpdateIndex of a trimmed DB (/root/lib41/sample.db, books id%8==0, 1036 books) -> /root/idx41, then real groupTerms counts + prime stall (test/tmp_h/real_terms_test.dart, log /root/build.log), ETA 09:45Z
 next: real counts; time lists with patched engine; BODY/VERDICT
 heartbeat: 2026-12-31T09:12:38Z (loop)
+done: prbody/hang8566-fix eb13cac (NOT READY, NEEDS LIBRARY MERGE: dudua99/SeforimSearchEngine fix/plain-terms-linear-8566 @ 2113379b; app test on wip/fix-hang8566 d228d5d25) 2026-12-31T09:20:04Z
