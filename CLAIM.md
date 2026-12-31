@@ -19,3 +19,5 @@ heartbeat: 2026-12-31T00:30:02Z json suites running; branch pushed perf/dialog-8
 
 takeover: 2026-12-31T07:47:01Z from 06b8f8d14 (worker 00-A)
 next: per-file suite comparison branch vs dev, analyze/format/ui_lint/merge-tree, BODY, prbody/dialog8480b-fix
+running: related suites (-j 2 -r json) branch rebased on dev aa70ad07f (/tmp/wd, local 43e9bbe3d) and dev (+ new test file): script /tmp/aud/run.sh; files: test/navigation/tab_search_menu_test.dart test/navigation/main_window_library_load_failure_test.dart test/text_book/view/text_book_font_size_settings_sync_test.dart test/tabs test/pdf_book/pdf_trackpad_tab_swipe_test.dart test/navigation/side_panels
+heartbeat: 2026-12-31T07:47:42Z
