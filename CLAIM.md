@@ -20,3 +20,5 @@ next: compare suites, QA checklist (keyboard/semantics/flicker), Windows shots o
 
 update 2026-12-31T00:34:23Z: suites 23 files: branch 300 pass/2 skip, dev 296/2. merge-tree dev clean; no open PR 84xx-85xx touches segmented_control/overflow_tooltip_text. Windows probe run 52871323981 (tmp/seg8506-run2): 9 sites x widths 200-480 x scale 1.0/1.3, before=dev aa70ad07f after=575d87442, out branches tmp/seg8506-out-*-52871323981.
 next: read table-before/after.tsv, write BODY (Refs #8493, continues #8506) + VERDICT, push prbody/segall8506-qa; push branch fix/segmented-labels-all-controls
+
+takeover: 2026-12-31T07:53:15Z from 28eb104e620bf1648bf83d584bee50bcd9f54f6c (worker 00-F)
