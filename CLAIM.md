@@ -313,3 +313,5 @@ T3 31.12: no commits (kept). Run on dev: green.
 
 ## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
 CLAIM T1 31.12 21:35Z: test/core/windowing/mac_edit_menu_shortcuts_test.dart — new/changed on dev since 7c7efc06c; auditing now.
+test/core/windowing/mac_edit_menu_shortcuts_test.dart | kept | T1 31.12 diff read (#8586 flag removed from lib: 4 flag cases → 1 exact shortcut map of the 6 items; kMacEditMenuShortcutsEnabled no longer exists on dev)
+T1 31.12: no commits (kept). T1 31.12 run on dev b4d907044: green.
