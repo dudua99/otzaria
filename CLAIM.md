@@ -9,3 +9,4 @@ done so far:
 - scenario speed31b_test.dart (library open/back/filter letter-by-letter, find-ref letter-by-letter short+long, book open from library row, close tab 15 / 3) in wip
 next: python3 tool/ci/prepare_native_build_dependencies.py --platform linux --arch x64 --mode profile in /home/user/work/dev (upstream/dev aa70ad07f + probe overlay from perf/action-probe-btn @ f1509e686 + measure31/action_probe_quiet.patch), then run_action_probe.sh normal+weak --runs 3 --count-builds
 heartbeat: 2026-12-31T13:57:52Z
+heartbeat: 2026-12-31T14:13:43Z (loop, build+probe running: /home/user/work/run1.sh)
