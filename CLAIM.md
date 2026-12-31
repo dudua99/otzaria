@@ -13,3 +13,4 @@ heartbeat: 2026-12-31T09:37:41Z (loop; suites running: /tmp/suite.sh <dir> <log>
 heartbeat: 2026-12-31T09:52:43Z (loop; suites running: /tmp/suite.sh <dir> <log> on qa head and upstream/dev; dirs test/plugins tools workspaces tabs core app_scope navigation settings)
 2026-12-31T10:01:51Z done so far: merge-tree dev + 45 open PRs: no new conflict; analyze whole project clean; format 82 files clean; ui_lint exit 0. Suite branch (all but test/settings) +11233 ~46 -5; FLAKE found: plugin_disable_other_window_test 'רשימת תוספים שקדמה להסרה...' failed 1/12 under CPU load (state.plugins empty after openWindows)
 next: branch test/settings rerun (/tmp/suite2.sh), base suite finishing, diagnose flake, BODY/VERDICT
+heartbeat: 2026-12-31T10:07:46Z (loop; suites running: /tmp/suite.sh <dir> <log> on qa head and upstream/dev; dirs test/plugins tools workspaces tabs core app_scope navigation settings)
