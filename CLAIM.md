@@ -308,3 +308,5 @@ test/core/windowing/mac_menu_bar_test.dart | kept | T3 28.12 re-read — expects
 
 ## RUN T3 31.12 07:20Z — upstream/dev cfbd210aa → aa70ad07f (69 merges, incl. #8460 #8480 #8504 #8506 #8540 #8548 #8568). 40 open PRs (search API, heads fetched).
 CLAIM T3 31.12 07:40Z: test/core/windowing/windows_touch_keyboard_test.dart — changed on dev since cfbd210aa, not touched by an open PR; auditing now. Any change → NEW group test/audit-ta11b-style key (next free letter).
+test/core/windowing/windows_touch_keyboard_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new, #6563, 11 cases: touch/stylus show, mouse/autofocus/readOnly/drag/drag-back/outside/non-Windows don't, refocus shows again, blur hides — each a distinct branch of WindowsTouchKeyboard; no sibling test of that lib file)
+T3 31.12: no commits (kept). Run on dev: green.
