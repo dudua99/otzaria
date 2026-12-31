@@ -9,3 +9,8 @@ heartbeat: 2026-12-31T23:32:33Z
 wip: wip/fix-split36 a6243c0e17
 done so far: search_scope_menu.dart 1405->1018 in 3 move commits (search_scope_summary.dart, search_scope_menu_layout.dart, part search_scope_menu_content.dart = private extension); analyze clean on lib/search/view + test/search
 next: pdf_search_screen.dart: SearchResultTile -> pdf_search_result_tile.dart; part pdf_search_page_matches.dart (lines _goToMatchOnPage.._preparePageWordHighlights as private extension); then proofs (split_check, refcounts, flutter analyze, tests branch vs dev, merge-tree, Xvfb start)
+heartbeat: 2026-12-31T23:36:01Z
+wip: wip/fix-split36 = refactor/split36 719ef2d52 (7 move commits)
+done so far: search_scope_menu 1405->681 (summary, layout, part content, part view); pdf_search_screen 1771->1435 (result tile, part page_matches in 2 commits). split_check OK (MISSING 0, ADDED code 0, names 12->12). refcounts equal for the 4 moved public names.
+running: fork CI Flutter Tests 53056296973 (branch) and 53056315040 (tmp/split36-dev = dev b9993cfda); flutter analyze; ui_lint
+next: related tests locally, merge-tree vs 73 open PRs, Xvfb start, TABLE/VERDICT/BODY; delete tmp/split36-dev at the end
