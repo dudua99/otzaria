@@ -3018,6 +3018,29 @@ class FindRefRepository {
 
   /// תוצאות ספר מהמסד: שורות מדויקות, ותוכן העניינים וה-AltToc שלו מתוך
   /// [toc] (`null` = הספר לא הגיע לחיפוש TOC).
+  /// האם כל המיקום של [entry] (אחרי שם הספר) הוא החלק שבזנב הכינוי: "יורה
+  /// דעה" עבור "טור יוד", ולא "סימן א" שבתוכו או "דף ב" עבור "פסחים דף".
+  bool _isAliasSectionHeading(
+    ReferenceBookHit hit,
+    Map<String, dynamic> entry,
+  ) {
+    if (entry['partialMatch'] == true) return false;
+    final section = _spelledOutSection(hit.bookId, _acronymSectionTokens(hit));
+    if (section.isEmpty) return false;
+    final words = _tokenize(_normalizeForMatch(entry['reference'] as String));
+    final title = hit.titleTokens;
+    final location =
+        words.length > title.length &&
+            listEquals(words.sublist(0, title.length), title)
+        ? words.sublist(title.length)
+        : words;
+    // ראשי תיבות אינם נקראים כמספר: "פל"א" של "הרד"ל פל"א" אינו "פרק לא".
+    return listEquals(location, section) ||
+        (section.length == 1 &&
+            !location.any(readsAsHebrewNumber) &&
+            hebrewAbbreviationMatchesWords(section.single, location));
+  }
+
   DbReferenceResult _tocEntryResult(
     ReferenceBookHit hit,
     Map<String, dynamic> entry,
@@ -3066,11 +3089,11 @@ class FindRefRepository {
     }
 
     // הוקלדה רק כותרת הספר — הספר בלבד, בלי ערכי TOC. כינוי שזנבו נוקב בחלק
-    // ("טור יוד", #8666) מביא את החלק שנמצא בתוכן העניינים.
+    // ("טור יוד", #8666) מביא את כותרת החלק עצמה, אם יש כזו בתוכן העניינים.
     if (remainingTokens.isEmpty) {
       final sections = [
         for (final entry in toc?.toc ?? const <Map<String, dynamic>>[])
-          if (entry['partialMatch'] != true) _tocEntryResult(hit, entry),
+          if (_isAliasSectionHeading(hit, entry)) _tocEntryResult(hit, entry),
       ];
       return results..addAll(sections.isEmpty ? [_bookResult(hit)] : sections);
     }

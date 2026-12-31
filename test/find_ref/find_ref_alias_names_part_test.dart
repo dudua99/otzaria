@@ -32,6 +32,38 @@ const _yorehDeahHeading = <String, dynamic>{
   'level': 1,
 };
 
+const _pesachim = (
+  id: 106,
+  title: 'פסחים',
+  acronyms: [
+    'בבלי פסחים',
+    'מסכת פסחים',
+    'פס',
+    "פסח'",
+    'פסחים דף',
+    'תלמוד בבלי פסחים',
+    'תלמוד פסחים',
+  ],
+);
+
+const _radalPirkeiDeRabbiEliezer = (
+  id: 3058,
+  title: 'ביאור הרד"ל על פרקי דרבי אליעזר',
+  acronyms: [
+    'ביאור רדל על פרקי דרבי אליעזר',
+    'הרד"ל פדר"א',
+    'הרד"ל פל"א',
+    'הרדל על פדרא',
+    'הרדל על פלא',
+    'פדר"א הרד"ל',
+    'פדר"א רד"ל',
+    'פל"א הרד"ל',
+    'פל"א רד"ל',
+    'רד"ל פדר"א',
+    'רדל על פדרא',
+  ],
+);
+
 void main() {
   tearDown(resetSeededLibrary);
 
@@ -78,5 +110,54 @@ void main() {
 
     expect(seen, isEmpty);
     expect(results.map((r) => (r.reference, r.segment)), [('טור', 0)]);
+  });
+
+  test('"פסחים דף" — זנב שאינו שם חלק אינו מביא את כל הדפים', () async {
+    seedLibrary(const [_pesachim]);
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        106: [
+          {'reference': 'פסחים דף ב.', 'segment': 1, 'level': 2},
+          {'reference': 'פסחים דף ב:', 'segment': 9, 'level': 2},
+        ],
+      },
+    ).findRefs('פסחים דף');
+
+    expect(results.map((r) => (r.reference, r.segment)), [('פסחים', 0)]);
+  });
+
+  test('"טור יוד" — סימן בתוך החלק אינו כותרת החלק', () async {
+    seedLibrary(const [_tur]);
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        380: [
+          {'reference': 'טור יורה דעה סימן א', 'segment': 1449, 'level': 2},
+          _yorehDeahHeading,
+        ],
+      },
+    ).findRefs('טור יוד');
+
+    expect(results.map((r) => (r.reference, r.segment)), [
+      ('טור יורה דעה', 1441),
+    ]);
+  });
+
+  test('"הרד"ל פל"א" — ראשי התיבות של שם הספר אינם "פרק לא"', () async {
+    seedLibrary(const [_radalPirkeiDeRabbiEliezer]);
+    final results = await buildFindRefRepo(
+      tocEntries: const {
+        3058: [
+          {
+            'reference': 'ביאור הרד"ל על פרקי דרבי אליעזר פרק לא',
+            'segment': 1697,
+            'level': 2,
+          },
+        ],
+      },
+    ).findRefs('הרד"ל פל"א');
+
+    expect(results.map((r) => (r.reference, r.segment)), [
+      ('ביאור הרד"ל על פרקי דרבי אליעזר', 0),
+    ]);
   });
 }
