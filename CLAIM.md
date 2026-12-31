@@ -10,3 +10,4 @@ wip: wip/fix-func36 d7e16953e9 (= refactor/func36)
 done so far: e403df0282 performLibraryMove -> _saveMovedLocationSettings, _deleteOldLocationAfterMove (+ source-text test indent/indexOf start updated); tests change_location_dialog + semantic_model_catalog 98 = dev 98. d7e16953e9 _downloadToPathOnce -> _finishUnsatisfiedRange, _verifyDownloadedLength, _discardUnsafePartial; 9 files +511 ~3 -1 = dev (same failure: plugin_bridge_adapter_test fs write mid-failure, root).
 next: PluginFsService.extractZstd -> _deleteSourceIfUnchanged; then split_check, analyze whole project, merge-tree, TABLE/VERDICT
 notes: flutter 3.50.1 at /root/flutter; needs apt libgtk-3-dev for native assets; method list: mlen tool from wip/fix-func35 func35/mlen.dart.txt
+heartbeat: 2026-12-31T23:00:03Z (loop; full suites running: /root/m/run.sh <tree> <out>)
