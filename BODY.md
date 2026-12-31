@@ -130,8 +130,6 @@ Night sky: ![לפני](https://raw.githubusercontent.com/dudua99/otzaria/9704ff2
 - `test/support/contrast_audit.dart` (גלאי, חדש) ו-`test/theme/contrast_pairs_test.dart` (חדש, **290 בדיקות: 58 מקרים × 5 ערכות**): על הקוד של #8564 נכשלים 43 מקרים, ו-38 זוגות של כפתור סרגל נבחר וכפתור הניווט נכשלים גם אחרי התיקון של השורות הנבחרות; בענף 290/290.
 - `flutter test` על 175 קבצים (כל בדיקה שמייבאת קובץ ששונה, `app_surfaces.dart` או `theme_exports.dart`, ו-test/theme, test/design_system): **בענף 5,572 עברו, 0 נכשלו; לפני שני התיקונים האחרונים 5,522 עברו, 0 נכשלו** (ההפרש: 50 המקרים החדשים). בהרצה רחבה יותר (234 קבצים) מול dev: בענף 6,824 עברו, ב-dev 6,577, 0 נכשלו בשניהם אחרי עדכון ה-baseline של ui_lint.
 - `dart analyze` ו-`dart format` על הקבצים ששונו: נקי. `dart tool/ui_lint_cli.dart`: אין הפרות חדשות.
-- מתמזג בלי התנגשות עם dev העדכני (87075345d).
-
 ## צילומים מהאפליקציה
 האפליקציה המלאה (`main.dart`, ספריית v44 עם 8,372 ספרים), build profile על runner של GitHub עם windows-2025, חלון 1028×751. הצילום הוא כל הפיקסלים של חלון האפליקציה (שכבת השורש של התצוגה), בלי המסגרת של Windows. בכל תמונה **משמאל: אחרי (הענף), מימין: לפני (dev, בלי התמיכה)**, באותו מצב של Windows.
 
@@ -163,9 +161,10 @@ Night sky: ![לפני](https://raw.githubusercontent.com/dudua99/otzaria/9704ff2
 **חלון שני** (חלון Dart אמיתי שנפתח ב-`WindowOpener.openEmptyWindow()`, build debug בלי ספרייה): [Night sky](https://raw.githubusercontent.com/dudua99/otzaria/956994ecd3e6654dac430e32a4a6b39ac88b5de4/sbs-second-window-nightsky.png), [צהוב על שחור](https://raw.githubusercontent.com/dudua99/otzaria/956994ecd3e6654dac430e32a4a6b39ac88b5de4/sbs-second-window-yellow.png) (משמאל אחרי, מימין לפני).
 
 ## PRs פתוחים שנוגעים באותם קבצים
-- #8516 (runner, ערוץ מקלדת המגע), #8536 (runner, WM_SIZE), #8464 (runner): נוגעים ב-`flutter_window.cpp`/`.h`, מתמזגים בלי התנגשות.
-- #8392 (`app_surfaces.dart`, `app_theme_data.dart`), #8465 (`lib/app.dart`): מתמזגים בלי התנגשות.
-- #7623, #8545 (`app_surfaces.dart`) ו-#8576 (`bar_split_button.dart`): מתנגשים כבר עם dev עצמו, לא התנגשות חדשה.
+- מתמזג בלי התנגשות עם dev העדכני (87075345d).
+- #8576 (הפחתת אנימציות של Windows): התנגשות ב-`windows/runner/flutter_window.cpp`, בגלל ששני ה-PRs מוסיפים ערוץ באותו מקום (`otzaria/system_colors` כאן, `otzaria/system_motion` שם). פתרון: להשאיר את שניהם, זה אחרי זה.
+- #8545 (קיצורי מקשים): התנגשות ב-`docs/design-system/CI_ENFORCEMENT.md`, רק בשורת מספר ה-baseline של ui_lint (488 כאן, 481 שם). פתרון: להריץ את ui_lint אחרי המיזוג ולעדכן את המספר.
+- `lib/theme/app_surfaces.dart` ו-`lib/widgets/controls/bar_split_button.dart` מתמזגים אוטומטית עם שני ה-PRs.
 
 ## מה עוד לא בצבעי Windows (לא חוסם)
 - פקד מושבת מצויר ב-38% מצבע הטקסט (ברירת המחדל של Material 3), לא ב-GrayText של Windows: ב-Night sky ‏#616161 על שחור (בערך 3.3:1). לסגור את זה צריך ערכת רכיב לכל פקד.
