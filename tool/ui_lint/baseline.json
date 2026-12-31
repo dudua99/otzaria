@@ -623,7 +623,7 @@
         {"scope":"_ShamorZachorMainScreenState._buildFilterControls","fp":"a215a261","n":1},
         {"scope":"_ShamorZachorMainScreenState.build","fp":"ebe52bba","n":1}
       ],
-      "lib/tools/tikkun_korim/view/tikkun_korim_screen.dart": [
+      "lib/tools/tikkun_korim/view/widgets/tikkun_page_indicator.dart": [
         {"scope":"_PageIndicatorState.build","fp":"4762469a","n":1}
       ],
       "lib/tour/view/tour_overlay_screen.dart": [

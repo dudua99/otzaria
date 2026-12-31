@@ -23,16 +23,15 @@ import 'package:otzaria/shortcuts/shortcut_validator.dart';
 import 'package:otzaria/tools/tikkun_korim/view/tikkun_render_metrics.dart';
 import 'package:otzaria/tools/tikkun_korim/view/widgets/reader_page.dart';
 import 'package:otzaria/tools/tikkun_korim/view/widgets/tikkun_bookmarks_panel.dart';
+import 'package:otzaria/tools/tikkun_korim/view/widgets/tikkun_page_indicator.dart';
 import 'package:otzaria/tools/tikkun_korim/view/widgets/tikkun_settings_panel.dart';
 import 'package:otzaria/utils/text/numeral_formats.dart';
-import 'package:otzaria/widgets/controls/action_buttons.dart';
 import 'package:otzaria/widgets/feedback/otzaria_empty_state.dart';
 import 'package:otzaria/widgets/controls/bar_button.dart';
 import 'package:otzaria/widgets/layout/context_overlay_panel.dart';
 import 'package:otzaria/widgets/misc/app_dropdown_field.dart';
 import 'package:otzaria/widgets/misc/app_popup_menu.dart';
 import 'package:otzaria/widgets/navigation/app_top_bar.dart';
-import 'package:otzaria/widgets/text/rtl_text_field.dart';
 import 'package:otzaria/widgets/widgets_exports.dart' show showWarningDialog;
 import 'package:otzaria/widgets/dialogs/dialog_teardown.dart';
 import 'package:otzaria/printing/view/printing_screen.dart';
@@ -646,7 +645,7 @@ class _TikkunKorimViewState extends State<TikkunKorimView> {
             ),
             SizedBox(
               width: _kSelectorWidth,
-              child: _PageIndicator(state: state),
+              child: TikkunPageIndicator(state: state),
             ),
             BarButton.icon(
               compact: isCompact,
@@ -969,7 +968,6 @@ class _TikkunKorimViewState extends State<TikkunKorimView> {
   }
 }
 
-/// מחוון העמוד — לחיצה פותחת דילוג לעמוד מסוים.
 /// אילו טורים מוצגים ואם יש לחצן החלפה ביניהם.
 class _TikkunColumns {
   final TikkunSettings settings;
@@ -983,105 +981,4 @@ class _TikkunColumns {
     required this.hideNikud,
     required this.canSwap,
   });
-}
-
-class _PageIndicator extends StatefulWidget {
-  final TikkunKorimState state;
-
-  const _PageIndicator({required this.state});
-
-  @override
-  State<_PageIndicator> createState() => _PageIndicatorState();
-}
-
-class _PageIndicatorState extends State<_PageIndicator> {
-  final TextEditingController _input = TextEditingController();
-  late final FocusNode _focus = FocusNode(onKeyEvent: _onKey)
-    ..addListener(_onFocusChange);
-  bool _editing = false;
-
-  @override
-  void dispose() {
-    _input.dispose();
-    _focus.dispose();
-    super.dispose();
-  }
-
-  void _startEditing(int current) {
-    _input.text = '$current';
-    _input.selection = TextSelection(
-      baseOffset: 0,
-      extentOffset: _input.text.length,
-    );
-    setState(() => _editing = true);
-  }
-
-  void _onFocusChange() {
-    if (!_focus.hasFocus && _editing) setState(() => _editing = false);
-  }
-
-  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
-    if (event is! KeyDownEvent ||
-        event.logicalKey != LogicalKeyboardKey.escape) {
-      return KeyEventResult.ignored;
-    }
-    setState(() => _editing = false);
-    return KeyEventResult.handled;
-  }
-
-  void _jump() {
-    final page = int.tryParse(_input.text.trim());
-    setState(() => _editing = false);
-    if (page == null) return;
-    context.read<TikkunKorimBloc>().add(TikkunColumnSelected(page - 1));
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final total = widget.state.columnCount;
-    if (total == 0) {
-      return const ActionButton.ghost(text: 'טוען...', onPressed: null);
-    }
-    final current = widget.state.nav.currentColumnIndex + 1;
-    return FittedBox(
-      fit: BoxFit.scaleDown,
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Text('עמוד'),
-          const SizedBox(width: 4),
-          if (_editing)
-            SizedBox(
-              width: 56,
-              child: RtlTextField(
-                controller: _input,
-                focusNode: _focus,
-                autofocus: true,
-                keyboardType: TextInputType.number,
-                inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-                textAlign: TextAlign.center,
-                decoration: const InputDecoration(
-                  isDense: true,
-                  contentPadding: EdgeInsets.symmetric(
-                    horizontal: 4,
-                    vertical: 6,
-                  ),
-                ),
-                onSubmitted: (_) => _jump(),
-              ),
-            )
-          else
-            Tooltip(
-              message: 'הזן מספר עמוד',
-              child: ActionButton.ghost(
-                text: '$current',
-                onPressed: () => _startEditing(current),
-              ),
-            ),
-          const SizedBox(width: 4),
-          Text('מתוך $total'),
-        ],
-      ),
-    );
-  }
 }
