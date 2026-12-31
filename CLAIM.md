@@ -9,3 +9,8 @@ next: numbers on dev; count test (bloc, fake repo) failing; fix (track covered r
 heartbeat: 2026-12-31T21:19:16Z (loop)
 heartbeat: 2026-12-31T21:34:20Z (loop)
 heartbeat: 2026-12-31T21:49:22Z (loop)
+update: 2026-12-31T21:50:47Z
+branch perf/side-3112 @ 51377b8ee pushed: f78ad0806 test + 4bd760f0b fix (links window counts retained lines), 225b262d2 test + 6be3b092e format + 51377b8ee fix (TargetLineLinksService cache 256->400; root 536e2436c made every pane item use the context-menu cache of a68227f79).
+dev real-app numbers (1 run, /tmp only, see wip after push): per 200-line pass back over shown lines 39-48 target-line re-reads; 500-line back: 3 link windows (~1050 lines) + 37 re-reads.
+running: AFTER measurement 3 runs (run36.sh RUNS=3), then dev 3 runs; related tests branch/dev running (/tmp/w/b36.log d36.log)
+next: TABLE.tsv, BODY, VERDICT, merge-tree vs open PRs, analyze
