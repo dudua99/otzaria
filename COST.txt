@@ -1,0 +1,17 @@
+Cost measurements (a11y31). Harness: flutter test (debug JIT, Linux cloud container), ListView.builder of 20,000 lines,
+each line a SmartTextWidget (fontSize 20), every 20th line a whole-line <h1..3>. View 1000x1400. 200 x jumpTo(+700) + pump.
+nodes = SemanticsNode count of the whole tree at the top / after the 200 jumps. Script: a11y_cost_test.dart (this branch).
+
+G2 headings (fix/reader-heading-semantics-a11y31), semantics ON:
+  base  aa70ad07f: nodes 33 / 39, ms/frame 18.06 16.75 16.10
+  branch a562e13a6: nodes 33 / 39, ms/frame 15.74 16.51 17.09 (headers visible: 1, base 0)
+  -> no new node, no measurable time.
+
+G3 context-menu action (fix/context-menu-semantics-action-a11y31): same list, each line wrapped in AppContextMenuRegion.
+  semantics ON  (alternating runs, a test suite running in parallel): g3 24.30 24.62 25.28 | without 22.56 23.95 22.65
+  semantics OFF (alternating runs):                                   g3 25.19 25.54 25.07 | without 23.17 23.83 23.36
+  semantics OFF (4 dirs, CPU quieter):  g3 24.26 24.31 | G2 branch 22.93 21.61 | dev 22.62 20.85 | G1 branch 23.38 21.10
+  nodes 33 / 39 in both (the action merges into the existing line node).
+  -> about +1.5 ms per frame in this debug harness, i.e. ~40 us per newly built line (≈35 lines built per jump), with semantics on
+     AND off. Caching the action map in the State (built once in didChangeDependencies) did not change it (tried, reverted).
+     Not measured in a release build or in the real reader, where one line is far heavier than here. Maintainers decide.
