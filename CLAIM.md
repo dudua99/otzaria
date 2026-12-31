@@ -16,3 +16,4 @@ done: SeforimLibrary branch fix/arukh-entry-headings-7988 (local /home/user/sl) 
 running: full :sefariasqlite:jvmTest branch + base
 next: push patch files to prbody/lib7988b-fix (no push access to SeforimLibrary fork assumed), BODY/VERDICT
 heartbeat: 2026-12-31T07:45:46Z
+done: prbody/lib7988b-fix 07146c2fb (patches 0001-0003 for SeforimLibrary on 75318fe9: 55e080b6, 38d6c359, 9a76f50c)
