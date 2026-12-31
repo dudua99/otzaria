@@ -39,7 +39,7 @@ fi
 mkdir -p "${out}/books" "${out}/download"
 cd "${out}/download"
 
-fetch() { curl -fSL --retry 3 --retry-delay 5 -o "$2.part" "$1" && mv -f "$2.part" "$2"; }
+fetch() { for i in 1 2 3 4 5 6 7 8; do curl -sfSL --retry 3 --retry-delay 5 -C - -o "$2.part" "$1" && { mv -f "$2.part" "$2"; return 0; }; sleep 3; done; return 1; }
 
 sha_of() { sha256sum "$1" | cut -d' ' -f1; }
 
