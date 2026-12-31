@@ -12,3 +12,4 @@ done so far:
 - commits: test dac26deb1 (3 fail on dev, 5 pass on branch), fix 46b7e4e88
 running: snapshot 18,355 queries (q0 + 16,304 multi-word aliases with a section tail + every 10th of both.txt) dev vs branch: /root/w/run.sh <tree> <out> FV_TOP=200
 next: compare snapshots, related tests branch vs dev, analyze/format/ui_lint, merge-tree vs open PRs touching find_ref_repository.dart, result prbody/find8666-fix
+heartbeat: 2026-12-31T22:43:45Z (loop)
