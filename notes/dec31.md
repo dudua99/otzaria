@@ -170,3 +170,21 @@ PR #8594, branch feat/workspaces-drag-order-8467 @ a1a6b8b9e. Nathaniel-260 asks
 - The name of the workspace must not be cut more than needed; the handle must not cover the row actions; with one workspace only: no handle.
 - Tests: handle is there / not there while searching / not in bookmarks; mouse drag from the handle; touch drag from the handle without waiting; touch scroll of the list elsewhere still works.
 - Real shots, Hebrew UI, before (a1a6b8b9e) next to after: list at rest, mouse over the handle, during a drag, narrow pane. Push to qa-shots/8467-grip-real, links with one Hebrew line each in BODY.md (only the part to add to the PR body).
+
+## regress31 (31.12 15:10Z)
+List the PRs merged into Otzaria/otzaria dev since 28.12 (gh pr list --state merged, all authors). For each one that changes behaviour: read the diff, list every caller of what changed, and look for a user path that worked before and does not now. Prove each suspicion with a small test: passes on the parent commit, fails on dev. Report only proven ones: file:line, PR number, steps for the user, smallest fix. No fix branch unless it is one of dudua99's PRs. No linker, no crash / hang, no accessibility. Nothing found = say so with the list that was checked.
+
+## speeddaf31 (31.12 15:10Z)
+speed31 could not measure the fixed page shape (v44 has no tables). Use the pre-release v45-20261229144852 of Otzaria/SeforimLibrary; it has pages only for the five books of the Torah (see prbody/note8605s-fix). Measure: open a book, turn 20 pages one by one, zoom, scroll, open and close the commentaries pane, hover with the mouse. DB reads, decompressions, rebuilds, frames over 16 ms per step; normal and weak PC (one core), 3 runs. Look at open PR #8577 and #8510 first and do not touch their lines. Use the fixed measuring tool of speed31 (ACTION_PROBE_QUIET_NO_LAG=1).
+
+## speed31d (31.12 15:10Z)
+20 open tabs (text, PDF, search, tool): switching between tabs, closing one, closing all others, opening the 21st, workspace switch. What do the tabs in the background still do (streams, timers, rebuilds, DB)? Remove only what nobody uses. Look at #8599 and older LOADS.tsv first.
+
+## speed31e (31.12 15:10Z)
+Calendar (open, month change, city change), tools screen, plugins list and plugin settings: open, first frame, what runs while the screen is hidden.
+
+## mem31 (31.12 15:10Z)
+Memory after: start, 10 books, close all 10, 5 searches, PDF of 300 pages open + close. What stays although nobody can use it any more (caches without a limit, closed tabs still held, listeners never removed)? Prove with a heap snapshot or a retained object test, before / after in MB. No shrinking of a cache that is really used.
+
+## dead31 (31.12 15:10Z)
+Unused public declarations, files imported by nobody, parameters always passed with the same value, the same helper written twice. Proof for each: search in lib, test, integration_test, tool, packages, plugins API docs and strings (reflection / plugin bridge names!). One commit per item, no behaviour change, public plugin API untouched, no file an open PR changes. TABLE.tsv in plain Hebrew: what, where, why it is safe, lines removed.

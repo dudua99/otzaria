@@ -83,7 +83,7 @@ DONE(31.12 READY 2eb3210c2, QA: code fine, new test flaky -> close7883f) close78
 # 31.12 05:55Z, owner: 'there are very many issues and no open PR that handles them'. Below: TOP rows for account 00 workers. After them the audits, they feed the queue.
 # 31.12 12:40Z, owner: NO MORE CRASHES OR HANGS. Do not take a new crash / hang issue. Only what was already started is finished.
 # 31.12 13:40Z, maintainer (Y-PLONI on #8597): STOP the accessibility PRs. No new accessibility issue, branch, PR or push. Existing ones stay as they are until the owner decides.
-note8605s shots (31.12 TOP #8605: only the real screenshots are missing. Read notes/dec31.md section note8605s. Result prbody/note8605s-fix. No PR, no comments.)
+DONE(31.12 PR #8620) note8605s shots (31.12 TOP #8605: only the real screenshots are missing. Read notes/dec31.md section note8605s. Result prbody/note8605s-fix. No PR, no comments.)
 grip8467 bug (31.12 TOP FIRST, a maintainer asked on PR #8594: a six-dots drag handle in the workspaces list + screenshots. Read notes/dec31.md section grip8467. Result prbody/grip8467-fix. No PR, no comments.)
 find8617 bug (31.12 TOP #8617: find-ref does not find "פרשת בשלח". Read notes/dec31.md section find8617, then FIX.md. Result prbody/find8617-fix. No PR, no comments.)
 twin8554m shots (31.12 TOP, a reviewer asked on PR #8593: screenshots with MIXED tabs. Read notes/dec31.md section twin8554m. Result prbody/twin8554m-fix. No PR, no comments.)
@@ -92,6 +92,13 @@ speed31b perf (31.12 owner: speed, library screen + find-ref + opening a book. R
 daf8608 bug (31.12 TOP #8608: jump when turning the first page in book view, fixed page shape. Read notes/dec31.md section daf8608, then FIX.md. Result prbody/daf8608-fix. No PR, no comments.)
 split31d refactor (31.12 owner: split long files, round 2, next files. Read notes/dec31.md section split31d. Branch refactor/split31-d. Result prbody/split31d-fix with TABLE.tsv. No PR.)
 speed31c perf (31.12 owner: speed, search results + settings + personal notes. Read notes/dec31.md sections speed31 and speed31c. Branch perf/results-3112. Result prbody/speed31c-fix with TABLE.tsv. No PR.)
+regress31 scout (31.12 TOP: did a PR merged since 28.12 break something? Read notes/dec31.md section regress31. Result prbody/regress31-fix. No PR, no comments.)
+speeddaf31 perf (31.12 owner: speed of the fixed page shape, needs library v45. Read notes/dec31.md sections speed31 and speeddaf31. Branch perf/daf-3112. Result prbody/speeddaf31-fix with TABLE.tsv. No PR.)
+speed31d perf (31.12 owner: speed with many open tabs. Read notes/dec31.md sections speed31 and speed31d. Branch perf/tabs-3112. Result prbody/speed31d-fix with TABLE.tsv. No PR.)
+speed31e perf (31.12 owner: speed, calendar + tools + plugin screens. Read notes/dec31.md sections speed31 and speed31e. Branch perf/tools-3112. Result prbody/speed31e-fix with TABLE.tsv. No PR.)
+mem31 perf (31.12 owner: memory. Read notes/dec31.md sections speed31 and mem31. Branch perf/memory-3112. Result prbody/mem31-fix with TABLE.tsv. No PR.)
+dead31 refactor (31.12 owner: code quality, unused and duplicated code. Read notes/dec31.md section dead31. Branch refactor/dead-3112. Result prbody/dead31-fix with TABLE.tsv. No PR.)
+split31e refactor (31.12 owner: split long files, last one of this round. Read notes/dec31.md section split31d. Branch refactor/split31-e. Result prbody/split31e-fix with TABLE.tsv. No PR.)
 WAIT-MAINT(31.12 suggestion, needs a product decision, see #5511) 8609 suggestion (book error reports for attached libraries)
 DONE(31.12 READY bb4abae50 + QA READY; code reviewed; PR waits only for real shots -> note8605s) note8605 bug (31.12 TOP #8605: hovering a personal note in the tzurat hadaf page shows nothing. Read notes/dec31.md section note8605, then FIX.md. Result prbody/note8605-fix. No PR, no comments.)
 DONE(31.12 PR #8614) smart7948 qa (31.12 TOP 0.9.99 #7948: numbers in the smart-search tree. Read notes/dec31.md section smart7948, then QA.md. Result prbody/smart7948-qa. No PR, no comments.)
@@ -99,7 +106,7 @@ WAIT-REPORTER(31.12 QA NOT READY: dev already reads the PDF outline into user_bo
 DONE(31.12 PR #8613) draft8581 qa (31.12 #8581: a message after a report draft was kept. Read notes/dec31.md section draft8581, then QA.md + SHOTS.md. Result prbody/draft8581-qa. No PR, no comments.)
 split31a refactor (31.12 owner: split long files, round 2. Read notes/dec31.md section split31 + notes/round29.md split29 rules. Branch refactor/split31-a. Result prbody/split31a-fix with TABLE.tsv. No PR.)
 split31b refactor (31.12 owner: split long files, round 2. Read notes/dec31.md section split31 + notes/round29.md split29 rules. Branch refactor/split31-b. Result prbody/split31b-fix with TABLE.tsv. No PR.)
-speed31 perf (31.12 owner: speed while reading. Read notes/dec31.md section speed31 + notes/round29.md perf29 rules. Branch perf/reading-3112. Result prbody/speed31-fix with TABLE.tsv. No PR.)
+DONE(31.12 measured, no needless work while reading, no code) speed31 perf (31.12 owner: speed while reading. Read notes/dec31.md section speed31 + notes/round29.md perf29 rules. Branch perf/reading-3112. Result prbody/speed31-fix with TABLE.tsv. No PR.)
 DONE(31.12 READY d0c441596 -> close7883f qa) close7883f fix (31.12 TOP 0.9.99, #7883: only the flaky new test is left. Read notes/dec31.md section close7883f, then prbody/close7883e-qa. Result prbody/close7883f-fix. No PR, no comments.)
 DONE(31.12 PR opened) a11y31s shots (31.12 small: real screenshots for fix/search-siblings-expanded-a11y31 @ 37de6f392. Read notes/dec31.md section a11y31s. Result prbody/a11y31s-fix. No PR, no comments.)
 DONE(31.12 PR #8600) eng6351s shots (31.12 TOP 0.9.99, #6351: real screenshots of the advanced search panel. Read notes/dec31.md section eng6351s. Result prbody/eng6351s-fix. No PR, no comments.)
