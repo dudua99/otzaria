@@ -1,0 +1,58 @@
+diff --git a/lib/app_report/services/recent_book_opens.dart b/lib/app_report/services/recent_book_opens.dart
+index b83c8b4fd..9c350c4da 100644
+--- a/lib/app_report/services/recent_book_opens.dart
++++ b/lib/app_report/services/recent_book_opens.dart
+@@ -175,6 +175,8 @@ class BookOpenAttempt {
+ 
+   /// שלב הטעינה שמתחיל עכשיו; תקיעה מדווחת באיזה שלב היא אירעה.
+   void phase(String name) {
++    // ignore: avoid_print
++    print('[S35] phase $name ${_monotonicElapsed().inMicroseconds} ${DateTime.now().microsecondsSinceEpoch}');
+     if (_finalOutcome != null) return;
+     _closePhase();
+     _phase = name;
+@@ -207,6 +209,8 @@ class BookOpenAttempt {
+ 
+   /// [outcome] הוא loaded, failed או closed; קריאה נוספת אינה עושה דבר.
+   void finish(BookOpenOutcome outcome) {
++    // ignore: avoid_print
++    if (_finalOutcome == null) print('[S35] finish ${outcome.name} ${_monotonicElapsed().inMicroseconds} ${DateTime.now().microsecondsSinceEpoch}');
+     if (_finalOutcome != null) return;
+     _finalOutcome = outcome;
+     _finishedElapsed = _monotonicElapsed();
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index 70942a974..88b791c7e 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -535,6 +535,8 @@ class DbReadWorker {
+     String method,
+     Map<String, Object?> args,
+   ) async {
++    // ignore: avoid_print
++    print('[S35] db req $method ${DateTime.now().microsecondsSinceEpoch}');
+     final generation = _generation;
+     // קודם ההשהיה: worker תקוע היה שולח את הקורא לפתוח את הקובץ באמצע כתיבה.
+     if (_suspendedForExternalWrite || _closedUntilReopen) {
+@@ -728,6 +730,13 @@ class DbReadWorker {
+ 
+   /// רישום קריאה זמנית כפוף לאותו admission, לפני הפעלת הקורא.
+   static Future<T> trackTemporaryRead<T>(Future<T> Function() read) =>
++      _s35Temp(read);
++  static Future<T> _s35Temp<T>(Future<T> Function() read) {
++    // ignore: avoid_print
++    print('[S35] db temp ${StackTrace.current.toString().split('\n').skip(2).take(2).map((l) => l.replaceAll(RegExp(r'\s+'), ' ')).join(' | ')} ${DateTime.now().microsecondsSinceEpoch}');
++    return _s35TempOrig(read);
++  }
++  static Future<T> _s35TempOrig<T>(Future<T> Function() read) =>
+       trackFallbackRead(read);
+ 
+   /// הגבלת קריאות חיות: timeout אינו עוצר I/O ולכן אינו מפנה מקום.
+@@ -844,6 +853,8 @@ class DbReadWorker {
+   /// כמו [request], אבל בקשות שנשלחות באותו סבב סינכרוני (למשל כל המפרשים
+   /// שנבנו באותו פריים) יוצאות ל-worker כבקשה אחת.
+   static Future<Object?> batched(String method, Map<String, Object?> args) {
++    // ignore: avoid_print
++    print('[S35] db batch $method ${args['operation'] ?? ''} ${DateTime.now().microsecondsSinceEpoch}');
+     if (_suspendedForExternalWrite || _closedUntilReopen) {
+       return Future.error(const DbReadWorkerSuspended());
+     }
