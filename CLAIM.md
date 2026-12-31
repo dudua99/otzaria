@@ -247,3 +247,8 @@ test/utils/file/zstd_parts_extraction_test.dart | kept | T1 29.12 NEW file full 
 test/utils/file/download_space_test.dart | batch ta5d-1 (REMOVE-DUP x1: 'חלקים מלאים אינם דורשים מקום נוסף' = same full-size early-return path and (0,0) as 'חלק בגודל מלא מזוכה גם בלי סימון תואם' :107; mutations: drop size credit :94 → removed passes, :107 fails; size-1 / joined copy back → 4 remaining fail) | other 12 cases kept ('.joining' leftover case kept: unique input, a crediting mutation is caught only there)
 T1 29.12 — NEW GROUP ta5d: test/audit-ta5d @ 15a839652 (from upstream/dev cb4800b9e), result prbody/ta5d-g-fix READY (needs QA qa-ta5d-g, not T1). test/utils/file base 1427/0/42 → branch 1426/0/42; coverage 9619 = 9619.
 T2 29.12 01:04Z: QA ta5d-g READY → prbody/ta5d-g-qa d9fe5d38e (claim/qa-ta5d-g). Mutations (a)/(b)/(c) of the row reproduced (remaining 3/4/4 fail); counts 1427/0/42 → 1426/0/42 and coverage 9619 = 9619 reproduce; 61 open PRs (01:00Z) do not touch the file; merge-tree with f1ed8c883 clean.
+
+## RUN T1 31.12 — upstream/dev cb4800b9e → aa70ad07f
+test/utils/remove_punctuation_word_separation_test.dart | skipped(open PR #8337 #3036) | T1 31.12 changed on dev by 0214a7037 (shared text anchor, +2/−3); both open PRs edit it
+test/utils/text_manipulation_test.dart | skipped(open PR #8337 #3036) | T1 31.12 changed on dev by 0214a7037 (+28); both open PRs edit it
+T1 31.12: no other test/utils file changed or new since cb4800b9e; every test/utils *_test.dart on aa70ad07f is in this ledger. No commits.
