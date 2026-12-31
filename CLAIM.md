@@ -25,3 +25,4 @@ running: same on base (/tmp/rel_base.log)
 next: base counts, rerun the 2 flaky files 3x branch+dev, write prbody/split31a-qa
 heartbeat: 2026-12-31T15:14:28Z (loop)
 done: prbody/split31a-qa 1d97be40f (READY, no new commits; fix branch head ddc7a7977) 2026-12-31T15:19:23Z
+update 2026-12-31T15:28:32Z: prbody/split31a-qa 09dc43e1d now NOT READY / WAIT 8625 (our PR #8625 opened 15:00Z conflicts in seforim_repository.dart AltToc part)
