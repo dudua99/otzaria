@@ -18,3 +18,4 @@ progress 2026-12-31T09:12:29Z:
 - analyze/format/ui_lint/l10n --check clean; merge-tree 45 open PRs: no new conflict
 - shots for branch 3 NOT made (needs WPE build + new-engine index); left as REAL SHOTS NEEDED
 next: suites b1/base running, then b2/b3 auto-start (/tmp/w/run.sh); write prbody/a11y31-qa
+progress 2026-12-31T09:17:17Z: QA tests pushed: branch1 308f3602c, branch2 fa640af6e (fail on dev, pass on branch). suites still running.
