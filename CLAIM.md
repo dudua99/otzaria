@@ -13,3 +13,4 @@ next: real shots per SHOTS.md, then BODY/VERDICT
 heartbeat: 2026-12-31T07:40:36Z review: no wrapper/merged-link issue found; related suites running; real-shot env being set up (WPE/lunar libs/libjpeg per SHOTS.md, library v44), harness = shots30 harness + rep3 picks a sibling with exactly one DB link
 heartbeat: 2026-12-31T07:53:08Z AFTER shots done (3/3, indexing cancelled in harness, report buttons 1/1/1); BEFORE running on aa70ad07f; suites at ~2145 branch / ~1987 base; local only: /home/user/w/out
 next: push qa-shots/8494b-real, write BODY/VERDICT
+done: prbody/report8494b-qa 1fd32b0d3 (READY, no commits added; shots qa-shots/report8494b-real 83adf0249) 2026-12-31T08:05:02Z
