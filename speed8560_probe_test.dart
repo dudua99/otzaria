@@ -266,24 +266,40 @@ void main() {
       final ids = [
         for (final d in docs.reversed.skip(200).take(50)) first(d.bookId),
       ];
-      final stream = repo2
-          .searchTextsStreamWithCounts(
-            const SearchEngineRequest(
-              query: 'עולם',
-              facets: ['/'],
-              limit: 100,
-              order: ResultsOrder.catalogue,
-              searchMode: SearchMode.exact,
-              distance: 0,
-            ),
-            chunkSize: 50,
-          )
-          .drain<void>();
-      await Future<void>.delayed(const Duration(milliseconds: 5));
-      final i = Stopwatch()..start();
-      await slib.userLineTexts(ids);
-      print('BUSY userLineTexts ids=${ids.length} ${i.elapsedMicroseconds}us');
-      await stream;
+      for (final (k, word) in ['עולם', 'מלך', 'שבת אמר', 'משה כהן'].indexed) {
+        final ids = [
+          for (final d in docs.reversed.skip(200 + 50 * k).take(50))
+            first(d.bookId),
+        ];
+        var asked = false;
+        final w = Stopwatch()..start();
+        await for (final u in repo2.searchTextsStreamWithCounts(
+          SearchEngineRequest(
+            query: word,
+            facets: const ['/'],
+            limit: 100,
+            order: ResultsOrder.catalogue,
+            searchMode: SearchMode.exact,
+            distance: 0,
+            searchOptions: {
+              for (final (j, x) in word.split(' ').indexed) '${x}_$j': grammar,
+            },
+          ),
+          chunkSize: 50,
+        )) {
+          final update = u is SearchSnapshotUpdate ? u.update : u;
+          if (!asked && update.results.isNotEmpty) {
+            asked = true;
+            final at = w.elapsedMilliseconds;
+            final i = Stopwatch()..start();
+            await slib.userLineTexts(ids);
+            print(
+              'BUSY($word) userLineTexts after first page @${at}ms ids=${ids.length} ${i.elapsedMicroseconds}us',
+            );
+          }
+        }
+        print('BUSY($word) search end @${w.elapsedMilliseconds}ms');
+      }
     }
     await lib.dispose();
   }, timeout: const Timeout(Duration(hours: 2)));
