@@ -8,3 +8,4 @@ heartbeat: 2026-12-31T18:09:48Z
 - found: release_index_builder_cli logs only done % 500 == 0 -> with throttle almost no progress lines. QA commits a7c178c52 (test) + 443f786ed (fix) pushed to perf/indexing-3112-b
 running: test/search/seforim test/indexing branch vs dev 7c7efc06c
 next: counts, pause/resume review, prbody/speed32c-qa
+done: prbody/speed32c-qa 44616ffe8 (2026-12-31T18:15:29Z) READY, branch perf/indexing-3112-b @ 443f786ed (QA commits a7c178c52 + 443f786ed)
