@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/find_ref/view/find_ref_panel.dart';
+import 'package:otzaria/library/view/library_panel.dart';
 import 'package:otzaria/library/view/library_rows.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/navigation/view/reading_tab_strip.dart';
@@ -36,7 +37,10 @@ bool _loaded(ProbeContext c, [String? title]) {
 }
 
 Finder _libraryField() => find.descendant(
-  of: find.byType(OtzariaSearchField),
+  of: find.descendant(
+    of: find.byType(LibraryPanel),
+    matching: find.byType(OtzariaSearchField),
+  ),
   matching: find.byType(TextField),
 );
 
