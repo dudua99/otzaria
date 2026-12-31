@@ -70,6 +70,12 @@ Future<void> _wheel(ProbeContext c, Finder over, {int steps = 40}) async {
   }
 }
 
+/// The tab is an icon with a tooltip when the label does not fit.
+Finder _pagesTab() {
+  final byText = find.text('דפים');
+  return byText.evaluate().isNotEmpty ? byText : find.byTooltip('דפים');
+}
+
 int _page() => _tab?.pdfViewerController.pageNumber ?? 0;
 
 List<ProbeAction> _actions(int n) => [
@@ -118,10 +124,10 @@ List<ProbeAction> _actions(int n) => [
     setup: (c) async {
       final tab = await _open(c, n);
       tab.showLeftPane.value = true;
-      await c.waitFor(() => find.text('דפים').evaluate().isNotEmpty, 'pane');
+      await c.waitFor(() => _pagesTab().evaluate().isNotEmpty, 'pane');
       await c.settle();
     },
-    act: (c) => c.tap(find.text('דפים').first),
+    act: (c) => c.tap(_pagesTab().first),
     expect: (c) => find.byType(ThumbnailsView),
     reset: (c) async {
       await c.tester.pump(const Duration(milliseconds: 1500));
@@ -133,8 +139,8 @@ List<ProbeAction> _actions(int n) => [
     setup: (c) async {
       final tab = await _open(c, n);
       tab.showLeftPane.value = true;
-      await c.waitFor(() => find.text('דפים').evaluate().isNotEmpty, 'pane');
-      await c.tap(find.text('דפים').first);
+      await c.waitFor(() => _pagesTab().evaluate().isNotEmpty, 'pane');
+      await c.tap(_pagesTab().first);
       await c.waitFor(
         () => find.byType(ThumbnailsView).evaluate().isNotEmpty,
         'thumbs',

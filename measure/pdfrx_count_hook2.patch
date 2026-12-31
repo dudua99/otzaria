@@ -1,0 +1,23 @@
+2125a2126,2128
+>     final _sw32 = Stopwatch()..start();
+>     // ignore: avoid_print
+>     print('[PDF32R] render p=$pageNumber w=${width ?? fullWidth?.toInt()} h=${height ?? fullHeight?.toInt()} fw=${fullWidth?.toInt()} prio=$priority');
+2182a2186,2187
+>       // ignore: avoid_print
+>       print('[PDF32D] done p=$pageNumber w=$width h=$height ok=${bufferAddress.value != 0} canceled=${ct?.isCanceled} ms=${_sw32.elapsedMilliseconds}');
+2231a2237,2238
+>     // ignore: avoid_print
+>     print('[PDF32R] text p=$pageNumber');
+2827a2835
+>   var _work32 = 0;
+2829c2837,2844
+<   bool run() => _missingFonts.run(_run);
+---
+>   bool run() {
+>     final sw = Stopwatch()..start();
+>     final r = _missingFonts.run(_run);
+>     _work32 += sw.elapsedMicroseconds;
+>     // ignore: avoid_print
+>     if (r) print('[PDF32W] p=${params.pageNumber} w=${params.width} work=${_work32}us canceled=$isCanceled');
+>     return r;
+>   }
