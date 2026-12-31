@@ -1,0 +1,3 @@
+DONE audit31b: 57/57 issues in TABLE.tsv (2 FIX NOW, 7 FIXED, 23 WAIT-MAINT, 7 REPORTER, 14 SUGGESTION, 4 LIBRARY)
+FIX NOW #8331: fix/back-history-duplicates-8331 @ 784899f1b (READY+QA) — PR #8307 that blocked it was closed unmerged; it merges cleanly into dev aa70ad07f; rerun 31.12 (Flutter 3.50.1): reader_back_history_menu_test + small_screens_reader_nav_test + reading_navigation_history_test branch 39/0/0, dev 37/2/0. PR title/body as in prbody/8331-qa (Fixes #8331). The full test/text_book/view directory was not rerun here (too long for the run); prbody/8331-qa has 16 related files 492/0/0 vs dev 491/0/0.
+FIX NOW #8237: queue section in TABLE.tsv (larger than 60 lines).
