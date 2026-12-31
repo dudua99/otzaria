@@ -5,3 +5,8 @@ what: independent QA of prbody/split31c-fix, branch refactor/split31-c @ cec4c07
 instructions: QA.md + notes/dec31.md section split31c + notes/round29.md split29 rules
 wip: wip/qa-split31c (none yet)
 next: setup flutter, read notes, verify split
+heartbeat: 2026-12-31T14:55:51Z
+done so far:
+- split_check vs upstream/dev: MISSING 0, ADDED code 0, 14 import/export/part lines, names 78->78 (verified independently)
+- 71 open PRs: none touches the 5 files; merge-tree vs dev 7c7efc06c clean, no new conflicts with any PR
+next: flutter 3.50.1 in /root/fl, analyze, per-commit analyze, ref counts, tests branch vs dev, dart compile tool/verify
