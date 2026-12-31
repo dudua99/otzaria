@@ -11,3 +11,4 @@ running: instrumented build (/root/winstr), then scenarios book/pdf/search/two (
 next: measure, push results/*.json to wip
 heartbeat: 2026-12-31T16:57:27Z measuring (/root/measure/all.sh, ~70 min, re-run: measure/run_idle2.sh per scenario). Note: set_pref must run with HOME=/root, else auto-index runs during idle (first attempt invalid: 169% CPU from indexing).
 heartbeat: 2026-12-31T17:14:21Z book+pdf measured (instr): idle 0.21%/0.25% of a core, 3 frames/5min, hidden 0.04%/0.03%. search+two running, then plain builds
+done: prbody/idle32-fix 7e616f2d9 (2026-12-31T17:31:45Z)
