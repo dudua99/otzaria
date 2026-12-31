@@ -15,3 +15,5 @@ next: build branch, after-normal (3 runs, same flags as dev-normal: no QUIET fla
 heartbeat: 2026-12-31T14:59:27Z (loop)
 heartbeat: 2026-12-31T15:14:30Z (loop)
 heartbeat: 2026-12-31T15:29:32Z (loop)
+takeover: 2026-12-31T17:32:19Z from 7596b33 by worker 00-B (no heartbeat since 15:29Z)
+next: fetch wip/fix-speeddaf31 + perf/daf-3112, set up v45 + probe, continue from 'next' above
