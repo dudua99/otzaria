@@ -55,7 +55,7 @@ DONE(30.12 PR 8525) swap5994 qa (30.12 TOP hang. Read notes/pal30.md section swa
 WAIT-LIB(30.12 bold of the opening words comes from the source text of the book) 8524 bug
 WAIT-MAINT(30.12 not reproduced, no mechanism in the code; questions for the reporter in prbody/plug8531-fix) plug8531 bug (30.12 #8531 plugins fail in a folder named Otzaria in Hebrew. Read notes/pal30.md rules + section plug8531 fully, then FIX.md. Result prbody/plug8531-fix. No PR, no comments.)
 DONE(30.12 PR #8535 closed with two regressions -> re8535) sem5994 qa (30.12 hang. Independent QA per QA.md of prbody/sem5994-fix: branch fix/alt-toc-lazy-semantics-5994 @ 17c3d637d. Check hard: the active heading is centred when it is far, expand all, heading search, keyboard focus, RTL, nested indents, ensureVisualUpdate causes no endless frames at rest. Result prbody/sem5994-qa. No PR, no comments.)
-WAIT-MAINT(30.12 design: name of the workspace hidden when there is only one) 8526 suggestion
+DONE(31.12 Nathaniel asked for the fix; coordinator PR from fix/workspace-name-only-when-several-8526) 8526 bug
 WAIT-MAINT(30.12 selection and scrolling of the Tur by seif; refused before as a big change in #7015) 8527 suggestion
 WAIT-MAINT(30.12 default commentators per part of Shulchan Aruch) 8530 suggestion
 WAIT-MAINT(30.12 one button that cycles the PDF view modes) 8541 suggestion
@@ -87,6 +87,8 @@ lib7988b library (31.12 TOP, a maintainer asks for the PR: #7988, entries of the
 lib7050 bug (31.12 #7050: the wait is over, the new library design is on dev. Read notes/dec31.md section lib7050 + notes/7050h.md, then FIX.md. Result prbody/lib7050-fix. No PR, no comments.)
 WAIT(otzaria PR #8586 brings the pin of flutter_inappwebview with #92 #94 #95; after its merge: close 8447 and 7516 with the commit, then the app side) iaw8257 bug (#8257 + #8179: shortcuts after a WebView had the focus, app side)
 hang8585 bug (31.12 TOP hang, today only: #8585, 32 s at start. Read notes/dec31.md section hang8585, then FIX.md. Result prbody/hang8585-fix. No PR, no comments.)
+drag8467 feature (31.12 #8467, only the part the maintainers agreed on: drag the workspaces into order. Read notes/dec31.md section drag8467, then FIX.md. Result prbody/drag8467-fix. No PR, no comments.)
+twin8554 bug (31.12 0.9.99 #8554: two tabs of one book show only the location, without the book name. Read notes/dec31.md section twin8554, then FIX.md. Result prbody/twin8554-fix. No PR, no comments.)
 eng6351 bug (31.12 TOP, 0.9.99 #6351: a two-word alternative in the advanced search. The new engine can do it, our own guard of PR #7444 still refuses it. Read notes/dec31.md section eng6351, then FIX.md. Result prbody/eng6351-fix. No PR, no comments.)
 abar8228 bug (31.12 0.9.99 #8228: a long commentary shows only its first part in the commentators popup, no sign that there is more. Read notes/dec31.md section abar8228, then FIX.md. Result prbody/abar8228-fix. No PR, no comments.)
 sug31a feature (31.12 OWNER REQUEST: the open suggestions nobody handled, part a. Read notes/dec31.md section sug31 fully. Result prbody/sug31a-fix with TABLE.tsv. No PR, no comments.)
@@ -171,7 +173,7 @@ DONE(29.12 only 5%, not taken; perf/find-2912 @ 16cebc5c4) perf29-find perf (29.
 WAIT-MAINT(shorten m to the first words when a range exists? display name when copying to Word?) wordlink8475 scout (29.12 #8475. Read notes/new29d.md section wordlink8475 fully. Result prbody/wordlink8475-fix. No PR, no comments.)
 DONE(PARTIAL, no code: numbers and next step in prbody/perf29-reg2-fix -> perf29-find) perf29-reg2 perf (29.12 owner: speed. Read notes/round29.md fully (perf29 rules + section perf29-reg). Branch perf/reg-2912. Result prbody/perf29-reg-fix with TABLE.tsv. No PR.) CONTINUE: the first run stopped at its time limit; start from wip/fix-perf29-reg (perf29-reg/FINDINGS.md, section "next"). Results go to prbody/perf29-reg2-fix.
 WAIT-USER(not reproduced, needs font name and what is missing from the reporter) pmg8468 scout (29.12 #8468. Read notes/new29d.md section pmg8468 fully. Result prbody/pmg8468-fix. No PR, no comments.)
-WAIT-MAINT(suggestion: order of the workspaces by last use + dragging; no decision of the team yet, #8407 of Rivka-Or is open on the same screen) 8467
+WAIT-MAINT(suggestion: order of the workspaces by last use + dragging; 30.12: dragging = Nathaniel yes, Y-PLONI useful; automatic order by last use = undecided -> drag8467, #8407 of Rivka-Or is open on the same screen) 8467
 WAIT-LIB(v44: Rashba responsa parts 1-3 have orderIndex 999. Library repo 21fb6365 gave 1/2/3; df475737 stopped packaging parts 2-3, corrupted text; part 1 keeps 1. Check in the official v45, then one closing line) 8474
 CLOSED(30.12 Y-PLONI: no, see 8495) 8473
 WAIT-MAINT(asked Nathaniel-260 on 29.12: connect the side pane to line_ref for Shulchan Aruch, or close) 8327-lineref
