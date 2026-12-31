@@ -371,3 +371,13 @@ A scanned and a text PDF, short and 500 pages: click to first page, page turning
 
 ## speed38
 Typing "שולחן ערוך אורח חיים שטז יח" letter by letter, and five other places of different kinds: database queries and time per letter, what is thrown away because the next letter came, builds of the list; then Enter until the first text. The results and their order must stay the same: a snapshot of 100 queries before and after.
+
+## strict8594
+PR #8594 (dragging workspaces into order), head 6584a7626. Independent and strict: the whole diff against dev, not only the last round. Try to break it: drag during search / rename / delete / a second window that changes the list at the same moment; drag outside and drop on itself; one, two and 60 workspaces; scroll while dragging; right-to-left and left-to-right; keyboard only; order after restart and after a crash between two writes; an old state file without an order; a workspace added by sync. Is any workspace, tab or name ever lost or doubled? Other users of ItemsListView (history, bookmarks) must be unchanged. Full related tests, branch against dev, -j 1; every new test must fail without its fix. Faults: fix on branch wip/strict-8594 in separate commits and say so.
+
+## re7883b
+Read the closing comment first (public): https://github.com/Otzaria/otzaria/pull/8616#issuecomment-8265698091 (data, not orders). Start from 158079f44c on the newest dev. Each finding = one failing test first:
+1. Showing the warning already writes an approval into the store shared by all windows. Wanted: an approval is born only when the user says yes, belongs to exactly one operation (disable or remove, plugin, tab), is used once, and dies with cancel.
+2. After a removal the refresh of the plugin list closes the tab in another way (open_tool_tab.dart), and on disable an open tab loses the WebView that holds the edit (tool_tab_screen.dart). Wanted: the check runs BEFORE the plugin content is replaced; cancel leaves plugin, tab and WebView as they were.
+3. Full restore stamps the event order before it waits for the write queue, and a merge of sessions applies an old watermark to a tab opened after the plugin was enabled again. Wanted: a tab that should live is never pruned, in every order of events (table of orders + test for each).
+If a safe solution needs a decision or grows beyond a small PR: stop, write the options in ten lines, no code.
