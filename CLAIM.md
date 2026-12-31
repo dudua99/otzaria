@@ -15,3 +15,4 @@ heartbeat: 2026-12-31T18:04:18Z
 - full suite: read CI logs of runs 53003769985 (branch) / 53003773424 (dev) myself: shards identical 7962/34, 8243/20, 8041+1flaky/38, 7954/12, 8366/54; flaky = library_index_life_test both sides
 running: flutter test -j 4 on 118 related test files, branch then dev worktree /home/user/base, logs /tmp/claude-0/rel_*.log (re-run: same cmd with /tmp/rel.txt = git grep -l imports of the 3 files under test)
 next: compare counts, write prbody/split32b-qa
+done: prbody/split32b-qa e8a09ada6 (2026-12-31T18:20:08Z) READY
