@@ -9,7 +9,10 @@ import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/data/book_identity.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
+import 'package:otzaria/search/seforim/seforim_backend.dart';
+import 'package:otzaria/search/seforim/seforim_index_writer.dart';
 import 'package:otzaria/search/utils/facet_helper.dart';
+import 'package:otzaria_search/seforim_db.dart' as sdb;
 import 'package:otzaria/search/models/search_engine_types.dart';
 import 'package:otzaria/search/search_engine_gateway.dart';
 import 'package:otzaria/search/search_repository.dart';
@@ -19,6 +22,8 @@ import '../support/small_seforim_library.dart';
 
 final _books = int.parse(Platform.environment['P_BOOKS'] ?? '500');
 final _lines = int.parse(Platform.environment['P_LINES'] ?? '200');
+final _userDocs = int.parse(Platform.environment['P_USER'] ?? '0');
+final _userPages = int.parse(Platform.environment['P_PAGES'] ?? '20');
 final _runs = int.parse(Platform.environment['P_RUNS'] ?? '5');
 
 const _letters = 'אבגדהוזחטיכלמנסעפצקרשת';
@@ -59,11 +64,67 @@ void main() {
         ]);
       }
     });
+    for (var i = 0; i < _userDocs; i++) {
+      lib.personal.add(
+        (shelf) => PdfBook(
+          title: 'אישי $i',
+          path: '/personal/$i.pdf',
+          category: shelf,
+        ),
+      );
+    }
     await lib.loadLibrary();
     print('DB books=$_books lines=$_lines ${sw.elapsedMilliseconds}ms');
     sw.reset();
     await lib.buildIndex();
     print('INDEX ${sw.elapsedMilliseconds}ms');
+    Future<void> addUserDocs() async {
+      if (_userDocs == 0) return;
+      final u = Stopwatch()..start();
+      final (slib, catalog) = await SeforimBackend.instance.library();
+      var batch = <sdb.UserDocument>[];
+      var bytes = 0;
+      for (var i = 0; i < _userDocs; i++) {
+        final pages = [
+          for (var pg = 0; pg < _userPages; pg++)
+            sdb.PdfPageText(
+              pg,
+              [
+                for (var l = 0; l < 35; l++)
+                  [for (var k = 0; k < 10; k++) word()].join(' '),
+              ].join('\n'),
+              reference: 'אישי $i, עמוד ${pg + 1}',
+            ),
+        ];
+        bytes += pages.fold(0, (s, p) => s + p.text.length * 2);
+        batch.add(
+          sdb.UserDocuments.fromPdfPages(
+            storedUserKey('/personal/$i.pdf'),
+            'otz1;m=1;s=2;t=3',
+            pages,
+          ),
+        );
+        if (bytes > 64 << 20) {
+          await slib.updateUserDocuments(put: batch, merge: false, threads: 1);
+          batch = [];
+          bytes = 0;
+        }
+      }
+      await slib.updateUserDocuments(put: batch, merge: false, threads: 1);
+      await catalog.refreshUserBooks();
+      catalog.attachUserDocuments(await slib.documents());
+      final userDir = await SeforimBackend.userIndexDir();
+      final segs = Directory(userDir)
+          .listSync()
+          .where((f) => f.path.endsWith('.idx'))
+          .length;
+      print('USERDIR $userDir segments(.idx)=$segs');
+      print(
+        'USER docs=$_userDocs pages=$_userPages ${u.elapsedMilliseconds}ms attached=${catalog.byUserBookId.length}',
+      );
+    }
+
+    await addUserDocs();
     final repo = SearchRepository();
     const grammar = {'קידומות דקדוקיות': true, 'סיומות דקדוקיות': true};
     for (final name in ['exact', 'exact-grammar', 'exact-2words-grammar']) {
