@@ -5,3 +5,7 @@ instructions: FIX.md + notes/round29.md perf29 rules + notes/dec31.md sections s
 wip: wip/fix-speed40 (none yet)
 done so far: -
 next: read older TABLE.tsv on in-book search, set up flutter 3.50.1 + dev worktree, count builds/DB reads per keystroke
+heartbeat: 2026-12-31T22:29:02Z
+wip: none yet
+done so far: flutter 3.50.1 at /home/user/flutter; worktree /home/user/dev = upstream/dev 0cb9cc1b4, branch perf/inbook-3112 (local). Older work: btn-nav + btn-search2 (merged: reader lines, scan narrowing). Probe test test/probe/speed40_probe_test.dart (40,000 lines, echo bloc, count rebuilt elements/events per letter, next, close). Candidate: SelectSearchResult+HighlightLine = 2 emits per next-result step.
+next: run probe on dev, decide
