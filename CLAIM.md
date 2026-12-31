@@ -22,3 +22,4 @@ done so far:
 - merge-tree vs 73 open PRs: no new conflict; none touches find_ref_repository.dart
 running: related tests (test/find_ref + importers) branch and dev: /root/w/rt.sh <tree> <out>
 next: counts, ui_lint, build final branch fix/find-ref-part-only-8666 (test commit, fix commit), prbody/find8666-fix
+heartbeat: 2026-12-31T22:58:48Z (loop)
