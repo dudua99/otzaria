@@ -13,3 +13,7 @@ next: after-build normal 3 runs (running, /root/logs/fix-normal.log), dev --only
 heartbeat: 2026-12-31T15:27:39Z
 heartbeat: 2026-12-31T15:36:55Z (loop)
 takeover: 2026-12-31T17:36:18Z from ecd03e6 (worker 00-D)
+progress (00-D 2026-12-31T17:37:37Z):
+- fix branch rebased onto upstream/dev 7c7efc06c (4 commits, clean), will push as wip/fix-speed31d-branch2
+- container measurements of 00-B were lost (only in /root/ap); redoing dev + fix normal 3 runs with measure31d/tabs20_test.dart
+next: build devm/fixm profile, run normal 3 runs each, weak --only switch actions, related tests, merge-tree, prbody
