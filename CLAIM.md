@@ -20,3 +20,4 @@ done so far:
 next: full suite on union running (log /home/user/runs/union.log); then rerun failing files on dev worktree to separate dev failures; table
 heartbeat: 2026-12-31T16:50:54Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
 heartbeat: 2026-12-31T17:05:57Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
+heartbeat: 2026-12-31T17:21:00Z (loop, full suite running on union: tool/flutter_test_in_ram.sh -j 4 --no-pub in /home/user/union @ tmp/union32)
