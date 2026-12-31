@@ -450,3 +450,11 @@ T2 29.12 04:07Z: QA qa-ta4f-g → prbody/ta4f-g-qa 1cc6c58cf READY (test/audit-t
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12: test/installer/full_installer_semantic_model_test.dart test/installer/support/full_installer_semantic_model_probe.pas test/support/personal_notes_search_host.dart test/tools/calendar/services/calendar_alerts_owner_test.dart test/tools/calendar/support/calendar_alerts_fakes.dart test/tools/gematria/gematria_result_card_test.dart test/tools/plugin_group_launcher_test.dart — changed on dev since cfbd210aa, no open PR; auditing now. Any change → NEW group test/audit-ta4g.
+test/installer/full_installer_semantic_model_test.dart | kept | T3 31.12 diff read on dev aa70ad07f (+1: installer's managed-entry list = DatabaseConstants.libraryManagedEntryNames(); +6 probe scenario names)
+test/installer/support/full_installer_semantic_model_probe.pas | kept | T3 31.12 probe for the new scenarios
+test/support/personal_notes_search_host.dart | kept | T3 31.12 diff = fake indexedBooksAvailabilityChanges
+test/tools/calendar/services/calendar_alerts_owner_test.dart | kept | T3 31.12 diff read (+1: schedule/show for a removed plugin acks false)
+test/tools/calendar/support/calendar_alerts_fakes.dart | kept | T3 31.12 fake used by plugin_installer_service_test too
+test/tools/gematria/gematria_result_card_test.dart | kept | T3 31.12 diff read (#8469 table: with/without cantillation)
+test/tools/plugin_group_launcher_test.dart | kept | T3 31.12 diff = event rename
+T3 31.12: no commits (all kept). tools_launcher_panel_test / calendar_cubit_test skipped (open PRs).
