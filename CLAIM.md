@@ -6,3 +6,4 @@ running: related tests -j 1 on branch (worktree pr-8594) and on dev: test/widget
 next: adversarial tests (drag during search/rename, delete in other window during drag, self drop, 1/2/60 items, RTL/LTR), then prbody/strict8594-qa
 heartbeat: 2026-12-31T21:40:01Z running related tests branch then dev (rust 1.99 toolchain repaired: cargo missing)
 heartbeat: 2026-12-31T21:55:04Z (loop)
+done: prbody/strict8594-qa 9f0716b18 (2026-12-31T22:06:16Z); extra tests wip/strict-8594 ed2439b21
