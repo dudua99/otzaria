@@ -35,3 +35,4 @@ progress 2026-12-31T13:49:50Z:
 - running on a6fbefbb3: fork flutter_tests 52975991784, WPE probe 52975994942, local test/plugins.
 next: collect results, push prbody/split31b-fix (BODY, VERDICT, TABLE, split_check.txt) from /tmp/out31b.
 heartbeat: 2026-12-31T13:53:24Z (loop)
+heartbeat: 2026-12-31T14:08:26Z (loop)
