@@ -163,6 +163,14 @@ void main() {
     }
 
     await addUserDocs();
+    if (Platform.environment['P_MERGE'] != null) {
+      final m = Stopwatch()..start();
+      final (slib, catalog) = await SeforimBackend.instance.library();
+      await slib.updateUserDocuments(merge: true, threads: 1);
+      catalog.attachUserDocuments(await slib.documents());
+      final userDir = await SeforimBackend.userIndexDir();
+      print('MERGED ${m.elapsedMilliseconds}ms segments(.idx)=${Directory(userDir).listSync().where((f) => f.path.endsWith('.idx')).length}');
+    }
     final repo = SearchRepository();
     const grammar = {'קידומות דקדוקיות': true, 'סיומות דקדוקיות': true};
     for (final name in ['exact', 'exact-grammar', 'exact-2words-grammar']) {
@@ -237,6 +245,45 @@ void main() {
           'RUN $name #$run q=$query first=${(first ?? -1) / 1000}ms counts=${(counts ?? -1) / 1000}ms end=${end / 1000}ms results=$n total=$total books=${bookCounts?.length} maxStallUI=${maxGap / 1000}ms byPath=${pathMs}ms facets=${facetMs}ms(${facets.length})',
         );
       }
+    }
+    if (_userDocs > 0) {
+      final (slib, _) = await SeforimBackend.instance.library();
+      final docs = await slib.documents();
+      int first(int bookId) =>
+          sdb.userIdBase + ((bookId - sdb.userIdBase) << sdb.userLineBits);
+      for (var b = 0; b < 3; b++) {
+        final ids = [
+          for (final d in docs.reversed.skip(b * 50).take(50)) first(d.bookId),
+        ];
+        final i = Stopwatch()..start();
+        final texts = await slib.userLineTexts(ids);
+        print(
+          'IDLE userLineTexts ids=${ids.length} ${i.elapsedMicroseconds}us nonNull=${texts.nonNulls.length}',
+        );
+      }
+      // the same read while a search runs
+      final repo2 = SearchRepository();
+      final ids = [
+        for (final d in docs.reversed.skip(200).take(50)) first(d.bookId),
+      ];
+      final stream = repo2
+          .searchTextsStreamWithCounts(
+            const SearchEngineRequest(
+              query: 'עולם',
+              facets: ['/'],
+              limit: 100,
+              order: ResultsOrder.catalogue,
+              searchMode: SearchMode.exact,
+              distance: 0,
+            ),
+            chunkSize: 50,
+          )
+          .drain<void>();
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+      final i = Stopwatch()..start();
+      await slib.userLineTexts(ids);
+      print('BUSY userLineTexts ids=${ids.length} ${i.elapsedMicroseconds}us');
+      await stream;
     }
     await lib.dispose();
   }, timeout: const Timeout(Duration(hours: 2)));

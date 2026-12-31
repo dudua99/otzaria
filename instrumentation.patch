@@ -69,7 +69,7 @@ index b3437c562..9768c81a3 100644
 +
 +final probeLog = <String>[];
 diff --git a/lib/search/seforim/user_headings.dart b/lib/search/seforim/user_headings.dart
-index 72c1a5515..2831970c7 100644
+index 72c1a5515..cc901e368 100644
 --- a/lib/search/seforim/user_headings.dart
 +++ b/lib/search/seforim/user_headings.dart
 @@ -6,6 +6,7 @@ import 'package:collection/collection.dart';
@@ -94,7 +94,7 @@ index 72c1a5515..2831970c7 100644
        final isPdf = books[doc.bookId];
        if (isPdf == null || _cache[doc.bookId]?.$1 == doc.stamp) continue;
        stamps[doc.bookId] = doc.stamp;
-@@ -149,8 +155,17 @@ class UserHeadings {
+@@ -149,12 +155,24 @@ class UserHeadings {
            ? const []
            : isPdf
            ? [_lineId(doc.bookId, 0)]
@@ -112,4 +112,12 @@ index 72c1a5515..2831970c7 100644
 +    );
      if (wanted.isEmpty) return;
      final ids = [for (final lines in wanted.values) ...lines];
++    final __u = Stopwatch()..start();
++    final __texts = await _lib.userLineTexts(ids);
++    probeLog.add('headings.userLineTexts ${__u.elapsedMicroseconds}us ids=${ids.length} chars=${__texts.fold<int>(0, (s, t) => s + (t?.length ?? 0))}');
      final texts = {
+-      for (final (i, text) in (await _lib.userLineTexts(ids)).indexed)
++      for (final (i, text) in __texts.indexed)
+         ids[i]: text == null ? null : personalLineOf(text),
+     };
+     for (final MapEntry(key: book, value: lines) in wanted.entries) {

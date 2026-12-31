@@ -1,0 +1,152 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+Resolving dependencies...
+Downloading packages...
+  _fe_analyzer_shared 111.0.0 (112.0.0 available)
+! analyzer 14.7.0 (overridden) (14.8.0 available)
+! android_file_picker 2.4.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_android (overridden)
+! bidi 3.0.0 (overridden) (3.0.1 available)
+  build_runner 2.17.1 (2.17.2 available)
+  built_collection 5.1.2 (6.0.0 available)
+! characters 1.4.2-wip from git https://github.com/Otzaria/core at 47e8fc in pkgs/characters (overridden)
+! collection 1.20.0-wip from git https://github.com/Otzaria/core at 47e8fc in pkgs/collection (overridden)
+  cross_file 0.3.5+5 (0.4.1 available)
+! csslib 1.0.3-wip from git https://github.com/Otzaria/tools at 15f1b1 in pkgs/csslib (overridden)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dart_pre_commit 6.1.5 (discontinued replaced by dart_test_tools)
+! device_info_plus 13.3.0 (overridden)
+! equatable 3.0.0 from git https://github.com/Otzaria/equatable.git at c2b2d6 (overridden)
+! file_picker_darwin 2.7.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_darwin (overridden)
+! file_picker_linux 2.1.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_linux (overridden)
+! file_picker_web 4.3.1-otzaria.1 from git https://github.com/Otzaria/flutter_file_picker at 180ab5 in packages/file_picker_web (overridden)
+! flutter_inappwebview_android 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_android (overridden)
+! flutter_inappwebview_ios 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_ios (overridden)
+! flutter_inappwebview_linux 0.1.0-beta.1 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_linux (overridden)
+! flutter_inappwebview_macos 1.2.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_macos (overridden)
+! flutter_inappwebview_platform_interface 1.4.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_platform_interface (overridden)
+! flutter_inappwebview_windows 0.7.0-beta.3 from git https://github.com/Otzaria/flutter_inappwebview at 7db700 in flutter_inappwebview_windows (overridden)
+  flutter_keyboard_visibility_linux 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_macos 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_platform_interface 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_windows 1.0.0 (2.0.0 available)
+! flutter_local_notifications_windows 4.0.1 from git https://github.com/Otzaria/flutter_local_notifications at f69910 in flutter_local_notifications_windows (overridden)
+! flutter_widget_from_html_core 0.18.0 from git https://github.com/Otzaria/flutter_widget_from_html at f36c51 in packages/core (overridden)
+  hive_ce 2.25.0 (2.28.2 available)
+! html 0.15.8 from git https://github.com/Otzaria/tools at 846fb2 in pkgs/html (overridden)
+  http_parser 4.1.2 (4.1.3 available)
+  injector 3.0.0 (4.0.0 available)
+! irondash_engine_context 0.6.0-dev.0 from git https://github.com/Otzaria/irondash at f7c318 in engine_context/dart (overridden)
+  isolate_channel 0.6.3 (0.6.5 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+! markdown 7.4.1-wip from git https://github.com/Otzaria/tools at d58b80 in pkgs/markdown (overridden)
+! matcher 0.12.20 (overridden)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  mockito 5.9.0 (5.9.1 available)
+  native_toolchain_c 0.19.6 (0.19.7 available)
+  native_toolchain_rust 1.1.1 (1.2.0 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+! pdf 3.13.2 from git https://github.com/Otzaria/dart_pdf at c19042 in pdf (overridden)
+  pdf_widget_wrapper 1.0.4 (1.0.5 available)
+  pdfium_dart 0.4.5 (0.4.6 available)
+  pdfium_flutter 0.4.4 (0.4.5 available)
+! pdfrx 3.8.1 from git https://github.com/Otzaria/pdfrx at b6f533 in packages/pdfrx (overridden)
+  pdfrx_engine 0.10.9 (0.11.2 available)
+! provider 6.1.6 from git https://github.com/Otzaria/provider at 087ccb in packages/provider (overridden)
+  qr 3.0.3 (4.0.1 available)
+  screen_retriever 0.2.2 (0.4.2 available)
+  sentry 10.8.0 (10.10.0 available)
+  sentry_dart_plugin 3.7.0 (3.9.0 available)
+  sentry_flutter 10.8.0 (10.10.0 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqlite3 3.9.4 (3.9.5 available)
+! super_native_extensions 0.10.0-dev.2 from path packages/super_native_extensions (overridden)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.6.1+1 (3.6.1+3 available)
+  system_info2 4.2.0 (4.2.2 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+! timezone 0.11.3-wip from git https://github.com/Otzaria/labs.git at de9078 in pkgs/timezone (overridden)
+  tzurat_hadaf 0.13.0 (0.13.1 available)
+  url_launcher_android 6.3.35 (6.3.36 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics_compiler 1.3.8 (1.3.10 available)
+! xml 7.4.0 from git https://github.com/renggli/dart-xml.git at 7ed40d (overridden)
+  zstandard 1.5.0 (1.6.0 available)
+  zstandard_android 1.5.0 (1.6.0 available)
+  zstandard_ios 1.5.0 (1.6.0 available)
+  zstandard_linux 1.5.0 (1.6.0 available)
+  zstandard_macos 1.5.0 (1.6.0 available)
+  zstandard_native 1.5.0 (1.6.0 available)
+  zstandard_platform_interface 1.5.6 (1.6.0 available)
+  zstandard_web 1.5.6 (1.6.0 available)
+  zstandard_windows 1.5.0 (1.6.0 available)
+Got dependencies!
+1 package is discontinued.
+58 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.
+00:00 +0: loading /home/user/otzaria/test/zz_probe/speed8560_probe_test.dart
+00:00 +0: speed8560 probe
+DB books=2000 lines=100 1588ms
+[GenerationCache] DB not initialized; skipping warmup
+[BookFacetMetadataCache] DB not initialized; skipping
+[GenerationCache] DB not initialized; skipping warmup
+[BooksCache] DB not initialized; skipping warmup
+[ReferenceBooksCache] aborting warmUp — BooksCache not loaded; next warmUp() will retry
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+INDEX 4279ms
+USERDIR /tmp/small_seforimEXCSBG/index/user segments(.idx)=24
+USER docs=3938 pages=10 59569ms attached=7138
+  LOG scoped 40108 books=null | list@85006 len=50 counts=false | rows 21709 | resultsOf.results 9882 | resultsOf 11199 n=50 | list@214315 len=20034 counts=false | rows 8672 | resultsOf.results 7331 | resultsOf 7441 n=50 | list@437744 len=60994 counts=false | list@538332 len=265794 counts=false | list@729840 len=331330 counts=false | list@831893 len=560706 counts=false | list@955778 len=754792 counts=true | bookCounts 6655 n=9138
+  GAPS 15ms@15 114ms@132 11ms@179 31ms@211 27ms@576 12ms@604
+RUN exact #0 q=תורה first=209.048ms counts=1053.794ms end=1056.35ms results=100 total=754792 books=9138 maxStallUI=114.551ms byPath=11.549ms facets=38.978ms(9140)
+  LOG scoped 1455 books=null | list@30263 len=50 counts=false | rows 3525 | resultsOf.results 2172 | resultsOf 2381 n=50 | list@135129 len=36418 counts=false | rows 6868 | resultsOf.results 1789 | resultsOf 1897 n=50 | list@237721 len=216642 counts=false | list@268752 len=217832 counts=true | bookCounts 10168 n=9138
+  GAPS 22ms@29 15ms@195
+RUN exact #1 q=שבת first=45.687ms counts=291.639ms end=291.95ms results=100 total=217832 books=9138 maxStallUI=22.7ms byPath=9.992ms facets=15.861ms(9140)
+  LOG scoped 1336 books=null | list@32341 len=50 counts=false | rows 2746 | resultsOf.results 1680 | resultsOf 1761 n=50 | list@144312 len=69186 counts=false | rows 2139 | resultsOf.results 3468 | resultsOf 3566 n=50 | list@178875 len=155267 counts=true | bookCounts 10412 n=9135
+  GAPS 23ms@23 18ms@144
+RUN exact #2 q=משה first=38.933ms counts=194.081ms end=194.366ms results=100 total=155267 books=9135 maxStallUI=23.949ms byPath=4.382ms facets=13.04ms(9137)
+  LOG scoped 1386 books=null | list@32890 len=50 counts=false | rows 1826 | resultsOf.results 2055 | resultsOf 2129 n=50 | list@137043 len=20034 counts=false | rows 3987 | resultsOf.results 1703 | resultsOf 4471 n=50 | list@199971 len=124338 counts=true | bookCounts 4657 n=9128
+  GAPS 18ms@18 10ms@169
+RUN exact #3 q=ישראל first=38.96ms counts=209.315ms end=209.674ms results=100 total=124338 books=9128 maxStallUI=18.448ms byPath=6.532ms facets=14.047ms(9130)
+  LOG scoped 2084 books=null | list@60336 len=50 counts=false | rows 2423 | resultsOf.results 2728 | resultsOf 2876 n=50 | list@182214 len=3650 counts=false | rows 2063 | resultsOf.results 3475 | resultsOf 3586 n=50 | list@406414 len=77378 counts=false | list@507487 len=216642 counts=false | list@666741 len=380482 counts=false | list@769101 len=552514 counts=false | list@908081 len=854617 counts=true | bookCounts 4676 n=9138
+  GAPS 31ms@31 23ms@87 36ms@186 11ms@267
+RUN exact-grammar #0 q=תורה first=68.665ms counts=918.479ms end=918.878ms results=100 total=854617 books=9138 maxStallUI=36.196ms byPath=4.709ms facets=15.642ms(9140)
+  LOG scoped 1444 books=null | list@61679 len=50 counts=false | rows 5661 | resultsOf.results 2758 | resultsOf 2871 n=50 | list@222319 len=20034 counts=false | rows 8064 | resultsOf.results 8418 | resultsOf 8582 n=50 | list@322519 len=110146 counts=false | list@398327 len=273779 counts=true | bookCounts 4631 n=9138
+  GAPS 20ms@28 23ms@97 13ms@250 23ms@295
+RUN exact-grammar #1 q=שבת first=80.952ms counts=416.56ms end=416.901ms results=100 total=273779 books=9138 maxStallUI=23.664ms byPath=5.148ms facets=14.902ms(9140)
+  LOG scoped 1988 books=null | list@66337 len=50 counts=false | rows 2130 | resultsOf.results 1752 | resultsOf 1911 n=50 | list@175582 len=11842 counts=false | rows 2534 | resultsOf.results 7057 | resultsOf 7153 n=50 | list@277023 len=134722 counts=false | list@300513 len=179339 counts=true | bookCounts 3392 n=9137
+  GAPS 37ms@37 10ms@80 14ms@203
+RUN exact-grammar #2 q=משה first=73.218ms counts=308.508ms end=308.765ms results=100 total=179339 books=9137 maxStallUI=37.312ms byPath=3.02ms facets=8.653ms(9139)
+  LOG scoped 1898 books=null | list@41290 len=50 counts=false | rows 2593 | resultsOf.results 1815 | resultsOf 2079 n=50 | list@146631 len=28226 counts=false | rows 1860 | resultsOf.results 1590 | resultsOf 1658 n=50 | list@260900 len=156607 counts=true | bookCounts 3861 n=9134
+  GAPS 25ms@25 11ms@55 15ms@182
+RUN exact-grammar #3 q=ישראל first=48.526ms counts=269.04ms end=269.3ms results=100 total=156607 books=9134 maxStallUI=25.962ms byPath=7.56ms facets=20.138ms(9136)
+  LOG scoped 1896 books=null | list@74942 len=50 counts=false | rows 7989 | resultsOf.results 7598 | resultsOf 7774 n=50 | list@275822 len=3650 counts=false | rows 7673 | resultsOf.results 1900 | resultsOf 1991 n=50 | list@302351 len=5439 counts=true | bookCounts 1728 n=4031
+  GAPS 15ms@24 22ms@112
+RUN exact-2words-grammar #0 q=תורה ישראל first=103.059ms counts=316.845ms end=317.081ms results=100 total=5439 books=4031 maxStallUI=22.322ms byPath=2.929ms facets=4.124ms(4033)
+  LOG scoped 1552 books=null | list@75555 len=50 counts=false | rows 29934 | headings.load documents()=3914us(7138) headingWalk=0us newBooks=1 | headings.userLineTexts 62205us ids=1 chars=52 | resultsOf.results 1952 | resultsOf 75303 n=50 | list@186967 len=450 counts=false | rows 49105 | headings.load documents()=5717us(7138) headingWalk=0us newBooks=47 | headings.userLineTexts 56457us ids=47 chars=2575 | resultsOf.results 1751 | resultsOf 65784 n=50 | list@302445 len=1259 counts=false | list@305004 len=1259 counts=true | bookCounts 706 n=1160
+  GAPS 19ms@19 25ms@114 12ms@189
+RUN exact-2words-grammar #1 q=שבת אמר first=182.977ms counts=308.085ms end=308.312ms results=100 total=1259 books=1160 maxStallUI=25.432ms byPath=3.176ms facets=1.39ms(1162)
+  LOG scoped 1487 books=null | list@78539 len=50 counts=false | rows 6383 | headings.load documents()=5373us(7138) headingWalk=0us newBooks=19 | headings.userLineTexts 66267us ids=19 chars=1060 | resultsOf.results 2845 | resultsOf 76038 n=50 | list@211995 len=634 counts=false | rows 6600 | headings.load documents()=10343us(7138) headingWalk=0us newBooks=49 | headings.userLineTexts 1374us ids=49 chars=2677 | resultsOf.results 1638 | resultsOf 14699 n=50 | list@234629 len=634 counts=true | bookCounts 395 n=608
+  GAPS 15ms@15 12ms@172 13ms@234
+RUN exact-2words-grammar #2 q=משה כהן first=165.036ms counts=239.232ms end=239.493ms results=100 total=634 books=608 maxStallUI=15.822ms byPath=3.134ms facets=0.644ms(610)
+  LOG scoped 1962 books=null | list@74780 len=50 counts=false | rows 4620 | headings.load documents()=3664us(7138) headingWalk=0us newBooks=17 | headings.userLineTexts 93611us ids=17 chars=940 | resultsOf.results 2880 | resultsOf 106758 n=50 | list@195299 len=450 counts=false | rows 53153 | headings.load documents()=5291us(7138) headingWalk=0us newBooks=49 | headings.userLineTexts 1318us ids=49 chars=2741 | resultsOf.results 2632 | resultsOf 10324 n=50 | list@261008 len=524 counts=true | bookCounts 384 n=503
+  GAPS 16ms@16 10ms@92 12ms@197
+RUN exact-2words-grammar #3 q=ישראל מלך first=188.898ms counts=264.163ms end=264.381ms results=100 total=524 books=503 maxStallUI=16.449ms byPath=2.937ms facets=0.57ms(505)
+01:10 +1: (tearDownAll)
+01:11 +1: All tests passed!
+EXIT 0
