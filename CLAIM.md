@@ -36,3 +36,4 @@ heartbeat: 2026-12-31T00:24:40Z
 - run7 52871559524 (after only) on tmp/caret30-run7.
 next: read tmp/caret30-out-after-52871559524, finish BODY/VERDICT (save caret.tsv files into prbody), delete tmp/caret30-*
 heartbeat: 2026-12-31T00:35:07Z
+heartbeat: 2026-12-31T00:47:59Z run7 building
