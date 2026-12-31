@@ -20,3 +20,7 @@ next: related tests branch vs base (worktree /home/user/base), analyze, ui_lint,
 heartbeat: 2026-12-31T15:20:58Z
 - final local fix 61fb5d702 on wip/fix-daf8608-2 (keeps the .then(_applyFit) to avoid conflict with PR #8610; adds _applyFit in update()). merge-tree: only PR #8510 (our split PR, moves the file) conflicts. analyze/format clean.
 next: tests running: /home/user/branch_tests.log and /home/user/base_tests.log (flutter test -j 1 test/tzurat_hadaf), then shots with v45 Shemot
+heartbeat: 2026-12-31T15:24:01Z
+- branch fix/book-view-first-turn-jump-8608 @ 61fb5d702 pushed (2 commits over dev 7c7efc06c)
+- tests: test/tzurat_hadaf branch 677 pass 8 skip 0 fail, dev 674/8/0; text_book_bloc + fixed_page_reader_responsive 71/71 both. ui_lint rc 0.
+next: real shots (Shemot v45, book view, fit page, turn from first page): shot test at /home/user/shots/shots_8608_test.dart (local); then prbody/daf8608-fix
