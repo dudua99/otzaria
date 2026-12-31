@@ -10,3 +10,4 @@ wip: branch fix/daf-report-commentary-8631 f94749ebe (test 94bf580d0 + fix) push
 done so far: new tests pass on branch (41/41 in the two files); on dev: daf_selection_actions_test 36 pass 1 fail (the new one), daf_report_target_test does not compile (new API)
 running: flutter test -j 2 test/tzurat_hadaf on branch (/home/user/e31, log /root/logs/e31-branch.log) and dev (/home/user/base31, log /root/logs/e31-base.log)
 next: analyze/format/ui_lint, merge-tree open PRs touching daf_selection_actions.dart, prbody
+done: prbody/err8631-fix a1238e6e9 branch fix/daf-report-commentary-8631 @ 15592cb50
