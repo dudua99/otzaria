@@ -16,3 +16,4 @@ heartbeat: 2026-12-31T23:24:45Z
 done so far: union suite first attempt failed on native build (needs libgtk-3-dev: apt-get install libgtk-3-dev pkg-config clang cmake ninja-build); restarted 23:27Z.
 finding: #8640 merged to dev 4d24c00e3 at ~23:15Z -> #8510 now CONFLICTS with dev (talmud_daf_view.dart); resolution = 8640 hunk applied to talmud_daf_pager.dart (same tree as union). all other PRs clean vs new dev.
 next: when suite ends: list failing files, rerun them on dev worktree /home/user/dev33 (dev 0cb9cc1b4), write BODY/VERDICT + diffs -> prbody/union33-qa
+heartbeat: 2026-12-31T23:33:21Z (loop, suite running)
