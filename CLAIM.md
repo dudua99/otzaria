@@ -23,3 +23,4 @@ progress 2026-12-31T17:41:41Z: tests test/tzurat_hadaf + plugin_bridge_reader_fi
 running: /root/measure_daf.sh (dev+fix, normal+weak, 3 runs, --only open+turn20) -> /root/mres
 next: compare_action_probe.py, flutter analyze, push results to wip, prbody/speeddaf31-fix
 heartbeat: 2026-12-31T17:59:15Z normal done (no measurable diff: turn20 ui_cpu 2034 vs 2098 ms warm median); weak running
+done: prbody/speeddaf31-fix 56ef9b4af (2026-12-31T18:06:54Z)
