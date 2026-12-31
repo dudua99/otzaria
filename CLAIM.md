@@ -13,3 +13,9 @@ done so far:
 - env: flutter 3.50.1 at /root/flutter, apt libgtk-3-dev needed for flutter test (native assets).
 - scratch tools: carve.py (move line ranges into a part+private extension), qualify.py (prefix statics after analyze).
 next: part 2 = foreground suspend/resume lifecycle (_scheduleForegroundReconciliation, _desiredForegroundKeys, _serialize*, _reconcileForeground, _suspend/_resumeForeground, _ownsLifecycle, _setNativeSuspended, _flushQueued, _enqueue, _dispatchLifecycleEvent, _scheduleSuspendAfterGrace); part 3 = discard (_discardLimits, _scheduleDiscardCheck, _isDiscardExempt, _discardBlocker). Then proofs.
+
+progress 2026-12-31T13:07:44Z:
+wip: wip/fix-split31b3 0cb842477 (USE THIS; b and b2 are stale copies)
+done so far: 6 commits: dispatcher -> event_delivery / foreground_lifecycle / discard parts (2247->1340); tabs_bloc -> tab_matching / existing_tab_updates / panes parts (2272->1438). Each: analyze clean, related tests pass.
+skipped: find_ref_repository.dart (branch feat/find-ref-personal-pdf-outline-8237 changes it, PR allowed by the owner); fluent_icon_resolver.dart (one data table); *.g.dart (generated).
+next: maybe one more free file, then proofs (split_check.py, ref counts, flutter analyze, full suite branch vs dev, Xvfb app start), TABLE.tsv, prbody.
