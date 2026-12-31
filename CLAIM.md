@@ -19,3 +19,5 @@ heartbeat: 2026-12-31T18:53:40Z
 - finding: panel draws a 1px outlineVariant border at the list edge; round-3 outer dot column (outlineVariant too) touched it -> looked cut. Now ink 4.67 from edge (3.67 clear of the border), 4.67 to row bg; rest contrast 3.67:1 light / 4.56:1 dark at x2 (was 1.39 / 1.54)
 running: design review sub-agent, branch suite of 22 files
 next: DESIGN.md from the agent, analyze/format/ui_lint, merge-tree, final branch feat/workspaces-grip-spacing-8467 (squash fixups), prbody/grip8467d-fix
+done: prbody/grip8467d-fix ac7271c2a (READY; branch feat/workspaces-grip-spacing-8467 @ d4312943b; shots qa-shots/8467-grip-real4 @ 74f55f26c)
+time: 2026-12-31T19:08:17Z
