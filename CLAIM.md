@@ -26,3 +26,10 @@ done so far:
 - measured history write 5000 rows, 3x6 runs: dev total 284-407ms maxUiGap 111-215ms; branch total 214-305ms maxUiGap 11-35ms
 - 12 test fakes override mutate -> bloc bypassed them (12 failures); fixed: fakes route mutateInWorker -> mutate (9b99ef303) + format commit of a dev-unformatted file (2df09d20b)
 next: related tests branch vs base (/tmp list: history bookmarks core/user_state workspaces backup app_scope find_ref utils plugins/bridge/plugin_bridge_reader_tools_api_test), then build final branch perf/personal-3112 = 5ca4ffc7d + (c814340ee+9b99ef303 squashed) + 2df09d20b
+
+progress 2026-12-31T17:31:44Z (00-G):
+wip: wip/fix-speed32b 8d39396b1
+done so far:
+- found: worker path returned JSON copies of the tab snapshots -> state lost object identity + live Book (category). Fixed: mutateInWorker<R> returns (next, sources); bloc puts the original snapshot objects back. Test fakes use test/helpers/inline_worker_mutation.dart mixin; 9 assertions in 2 history tests compare toJson (a real store keeps no identity). test/history 196/196 pass.
+- re-measured 3x6: total 239-337ms, maxUiGap 10-26ms (dev 111-215ms)
+next: full related run (137 files) branch vs base; then final branch + prbody
