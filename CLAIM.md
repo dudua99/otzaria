@@ -1,3 +1,6 @@
 claim: 2026-12-31T09:23:14Z
 worker: 00-B
 what: eng6351s: real screenshots per notes/dec31.md section eng6351s
+instructions: WORKER.md + notes/dec31.md section eng6351s + notes/linuxshots/SHOTS.md; shot list = REAL SHOTS NEEDED comment in prbody/eng6351-qa:BODY.md
+done so far: 2026-12-31T09:26:09Z library v44 DB (sha ok) + v44 prebuilt index installed in ~/.local/share/otzaria; apt deps, Flutter 3.50.1 installed; harness written (shots_6351_test.dart, will be in the report)
+next: WPE SDK + lunar libs, flutter pub get, build+run BEFORE (dev aa70ad07f) then AFTER (fix/multiword-alternative-6351 @ fe4b7b46b, directly on dev)
