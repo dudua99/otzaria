@@ -24,3 +24,4 @@ heartbeat: 2026-12-31T16:54:13Z (loop)
 - real pdfium probe via PdfViewer (test/zz_probe, not committed; copy in prbody later): pin bad 216/486 drags take next letter; fix 0/486; long-press word selection exact both.
 - running: same app tests + probe on pin -> /tmp/otz_pdf_base.log
 next: write prbody/pdf8332-fix (NOT READY, NEEDS LIBRARY MERGE dudua99/pdfrx fix/pdf-selection-caret-8332 @ 7df6fb9)
+heartbeat: 2026-12-31T17:09:16Z (loop)
