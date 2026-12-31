@@ -15,3 +15,7 @@ heartbeat: 2026-12-31T21:22:28Z
 done so far: branch 827/8/0 (base dev 829/8/0; diff = 2 new tests on branch, 4 dev-only tests newer than branch base); mutations (_stepsByPage=false, registry removed) fail the new overflow test; analyze 0, format 0, ui_lint 0 new; merge-tree dev clean; open PRs: only #8510 conflicts, already from #8661 itself; BEFORE shot done (dev: tooltip "הדף הבא")
 running: AFTER real-app run (/root/work/run_phase.sh after), tests on branch+dev merge
 next: push qa-shots/8632-words, BODY/VERDICT -> prbody/words8632-qa
+heartbeat: 2026-12-31T21:29:45Z
+done so far: shots pushed qa-shots/8632-words @ 1129d5ace (before "הדף הבא", after "העמוד הבא"); fix commit 52d1e40f0 on wip/leaf-words-8632 (test uses cover instead of pairs, which #8577/#8606 remove; fails without the step fix); branch+dev merged 831/8/0 vs dev 829/8/0
+running: related set on #8606+branch merge, then on branch head
+next: BODY/VERDICT -> prbody/words8632-qa
