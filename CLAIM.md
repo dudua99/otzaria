@@ -13,3 +13,5 @@ heartbeat: 2026-12-31T12:32:53Z
 - ui_lint no new; merge-tree: new conflict only with #8510 (split of talmud_daf_view.dart)
 next: real shots (check tzurat hadaf data availability on linux), then prbody
 heartbeat: 2026-12-31T12:38:25Z
+done: prbody/note8605-fix 396539a9c (READY, REAL SHOTS NEEDED: library v45 not published; v44 has no fixed_page tables). branch fix/daf-note-hover-8605 @ bb4abae50. shots harness on wip/fix-note8605 @ 990c845ad (integration_test/shots_8605_test.dart).
+finished: 2026-12-31T12:50:45Z
