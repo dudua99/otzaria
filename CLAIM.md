@@ -6,3 +6,7 @@ wip: wip/fix-pdf8565 f0cb961d7 (failing reproduction test of round 1)
 plan: option A: text->PDF only same shelf or attached Bavli tractate; personal PDF via גרסאות.csv only; PDF->text unchanged; flip f3c51645d test. Result prbody/pdf8565-fix2 (fix branch exists).
 done so far: claimed
 next: setup flutter, rebase wip on upstream/dev, failing tests, fix
+wip: wip/fix-pdf8565-r2 73aad1914 (rebased on upstream/dev 7c7efc06c: round-1 test + new tests + fix in lib/library/models/library.dart)
+done so far: tests fail on dev (7), pass with fix (30/30) - get_companion_book_test + companion_pdf_personal_folder_8565_test
+next: related tests branch vs base, analyze, ui_lint, merge-tree, prbody/pdf8565-fix2
+heartbeat: 2026-12-31T18:25:42Z
