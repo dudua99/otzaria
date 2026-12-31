@@ -27,3 +27,6 @@ wip: wip/fix-close7883e-r2 2a106b3d2  (USE THIS, not wip/fix-close7883e)
 done so far: fix 2 (99-U8) + its broken tests adapted; fix 3; fix 1 (UI re-check + prune safety net). All details + design for fix 4/5 in NOTES-close7883e.md on the wip branch (section "Progress 30.12 23:45Z").
 interrupted: this run's time budget (worker 99-U7, 3 units). Continue from next:
 next: fix 4 (closed windows keep plugin tabs after disable: store closure seq with the closed session, baseline the restored window's PluginTabClosureWatcher at it), then fix 5 (drag in flight), then build the clean branch fix/close-disabled-plugin-tabs-7883-v5 (test commit before each fix), full related tests vs dev, merge-tree, BODY with the commit-point table.
+
+takeover: 2026-12-31T05:48Z from e21d544 (worker 00-E)
+next: fix 4 per NOTES-close7883e.md on wip/fix-close7883e-r2 2a106b3d2
