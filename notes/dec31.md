@@ -80,3 +80,17 @@ The part of the comment marked "separate follow-up". First read what exists: prb
 Look for proven gaps only, each one with a failing semantics test: (a) context menu and choosing a line in the text readers have a semantics action; (b) headings in the readers are marked as headings; (c) select / copy for the text layer of a PDF; (d) opening a search result (not only the preview), expanded / collapsed state in the trees and in the results; (e) Android high contrast text and macOS increase contrast: what the Flutter engine gives (MediaQuery.highContrastOf, boldText) and what we ignore.
 Cost matters: the semantics tree of a big book caused hangs before (#5632, #8100). Measure nodes and frame time with semantics on, before / after, book of 20,000 lines.
 No new setting. One branch per gap, ordered by how much a blind user gains; build the first three, list the rest. Tests with a real screen reader cannot be done in the cloud: write exact manual steps for NVDA / Narrator / TalkBack / VoiceOver into MANUAL.md, never claim they were done.
+
+## pdf8565 (31.12 09:30Z)
+Issue #8565. A maintainer wrote on 31.12: the PDF button should not be there at all; it is there only because a personal book, or something like it, with this name was recognised.
+Rule: the text book of the library offers a PDF only when that PDF is really its own edition (same source / same shelf as today for Talmud Bavli etc.), and not a personal or unrelated book that only has the same title.
+- First the history (6f2664e9cc, 095368b00f, 66c64b6b00) and the table of ALL callers of getCompanionBook / getCompanionBooks (notes/pal30.md, section new30f).
+- Reproduce with two unrelated books of one name, one of them personal. Failing test first.
+- Look for a test or an issue where a personal PDF is connected to a library text ON PURPOSE. If there is one, keep it working and say so in VERDICT.md; if the two contradict, stop with NOT READY and the example.
+- Prefer removing the wide search over adding conditions.
+
+## eng6351s (31.12 09:30Z)
+Branch fix/multiword-alternative-6351 @ fe4b7b46b (READY, QA done, code reviewed). Only real screenshots are missing: the list is in the comment "REAL SHOTS NEEDED" at the end of prbody/eng6351-qa:BODY.md. Real app, real library, Hebrew UI, before = dev. Push the images to qa-shots/eng6351-real and put the finished BODY.md (with the images, without the comment) in prbody/eng6351s-fix. No code changes. Do not open more images than needed.
+
+## flaky31 (31.12 09:30Z)
+test/navigation/startup_reveal_without_tabs_test.dart, tearDownAll: `dataRoot.delete(recursive: true)` fails on Windows CI with errno 32 (a file in the folder is still open; run 52934932365, PR #8583, which did not touch it). Find WHICH file is still open and close it at the source (a database or a log opened by the test and never closed). A retry loop only if the holder is outside our code, and say why. Look for other tests with the same shape. Check on windows-latest in the fork, repeat 30 times. Not a try/catch that hides it.
