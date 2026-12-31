@@ -18,3 +18,7 @@ done: split_check (MISSING 11 = only the 3 renames, each with its ADDED line; na
 running: full suites (/root/m/full-{s35,base}.txt), flutter build linux --debug (/root/m/build.sh) for Xvfb start
 next: compare suites, Xvfb start of the bundle, BODY/VERDICT/TABLE -> prbody/split35-fix
 heartbeat: 2026-12-31T21:51:03Z (loop)
+update: 2026-12-31T21:55:41Z
+done: flutter build linux --debug OK; bundle started under Xvfb 60s (he_IL), no FLUTTER ERROR, only 'no library' messages (no library in this container)
+running: full suites still (/root/m/full-*.txt); BODY/TABLE drafts in /tmp/r35
+next: compare failures branch vs dev (rerun differing files alone), push prbody/split35-fix
