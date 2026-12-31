@@ -56,3 +56,4 @@ next: suite on v5 head, BODY (draft in session) + VERDICT -> prbody/close7883e-f
 heartbeat: 2026-12-31T08:02:58Z (loop, suites running: /tmp/suite.sh on branch and base)
 heartbeat: 2026-12-31T08:18:03Z (loop, suites running: /tmp/suite.sh on branch and base)
 heartbeat: 2026-12-31T08:33:08Z (loop, suites running: /tmp/suite.sh on branch and base)
+done: prbody/close7883e-fix 2223e31 (branch fix/close-disabled-plugin-tabs-7883-v5 @ 2eb3210c2, READY) — 2026-12-31T08:43:27Z worker 00-B
