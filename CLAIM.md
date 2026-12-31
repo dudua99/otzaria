@@ -20,3 +20,6 @@ a: extra commit fe14a61b4 (plugin_group_dialog_test pinned isButton).
 running: run2 52870177620 (tmp/winsem30-run2) MSAA without ensureSemantics
 next: read run2 msaa-*.tsv, finish suites (/tmp/w/run_bc.sh), write prbody/winsem30-fix
 heartbeat: 2026-12-31T00:35:42Z run2 52870177620 in MSAA step; bodies drafted in container (BODY-switch/handle/navname)
+--- 2026-12-31T07:53:37Z
+takeover: 2026-12-31T07:53:37Z from c14a566b7 (worker 00-C)
+next: read run2 results, run related suites a/b/c, write prbody/winsem30-fix
