@@ -4,3 +4,8 @@ worker: 00-D
 instructions: WORKER.md + notes/dec31.md section func32 (same rules) + notes/round29.md split29 proofs + prbody/func32-fix TABLE.tsv (skip its ten)
 plan: list longest methods under lib with the analyzer (not widget trees, not files of open PRs), extract 3-5 clearest into named private methods, one commit each, branch refactor/func35 on upstream/dev 7c7efc06c
 next: method-length list
+
+update: 2026-12-31T21:05:17Z
+branch: refactor/func35 (pushed), commit 1 = ExternalUriRouter._parseOpen 225 -> split (tests of 11 files: 374 pass branch = dev; analyze clean)
+held files = open PRs via refs/pull/*/merge (86 open), excluding #6540 #5515 #3925 #2487 #3036 #756 (conflict with dev)
+next: UserSidecarSync._applyFile, PluginStartupContributionsService._syncInternal, PluginFileDownloadService._downloadToPathOnce; then split_check, full suite, TABLE
