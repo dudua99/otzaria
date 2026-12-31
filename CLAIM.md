@@ -11,3 +11,4 @@ next: highlight check (reader/PDF) of phrase alternative, related suites branch 
 RUNNING: related suites branch & base: /tmp/w/run_suite.sh <dir> <log> with dirs from suite.txt = test/search + importers of touched files.
 next: counts, ui_lint, merge-tree vs open PRs, BODY/VERDICT.
 heartbeat: 2026-12-31T07:38:55Z (loop)
+2026-12-31T07:41:00Z done: prbody/eng6351-fix 41d965a52 (READY, Refs #6351; branch fix/multiword-alternative-6351 @ 37979f80e)
