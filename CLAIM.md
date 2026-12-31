@@ -419,3 +419,15 @@ test/settings/panels/semantic_data_panel_offline_test.dart | kept | T3 28.12 ful
 
 ## RUN T3 31.12 (helping) — upstream/dev aa70ad07f
 CLAIM T3 31.12: test/design_system/contracts/components_contract_test.dart test/design_system/contracts/scroll_edge_shadow_contract_test.dart test/design_system/responsive/library_setup_responsive_test.dart test/navigation/hebrew_title_in_ltr_chrome_test.dart test/navigation/tab_context_menu_test.dart test/navigation/title_bar_flyout_test.dart test/settings/dialogs/reports_management_dialog_test.dart test/settings/engine/unused_plugins_notice_test.dart test/settings/panels/app_report_pending_issue_test.dart test/shortcuts/keyboard_shortcuts_multi_window_test.dart test/theme/white_selected_test.dart — changed on dev since cfbd210aa, no open PR; auditing now. Any change → NEW group test/audit-ta8f.
+test/design_system/contracts/components_contract_test.dart | kept | T3 31.12 diff read on dev aa70ad07f (protected contract; icon 18→20 + centring case)
+test/design_system/contracts/scroll_edge_shadow_contract_test.dart | kept | T3 31.12 new contract (protected)
+test/design_system/responsive/library_setup_responsive_test.dart | kept | T3 31.12 diff = indentation (testResponsive, protected)
+test/navigation/hebrew_title_in_ltr_chrome_test.dart | kept | T3 31.12 read fully (new, issue #8372, 6 cases on buildFadedTabTitle)
+test/navigation/tab_context_menu_test.dart | kept | T3 31.12 diff read (+1 geresh in English submenu label)
+test/navigation/title_bar_flyout_test.dart | kept | T3 31.12 diff read (+1 colon in English history flyout — a different widget than hebrew_title_in_ltr_chrome_test, kept both)
+test/settings/dialogs/reports_management_dialog_test.dart | kept | T3 31.12 diff read (queue/sent counters, reloads)
+test/settings/engine/unused_plugins_notice_test.dart | kept | T3 31.12 read fully (new, 3)
+test/settings/panels/app_report_pending_issue_test.dart | kept | T3 31.12 diff read (issue #8134 +2)
+test/shortcuts/keyboard_shortcuts_multi_window_test.dart | kept | T3 31.12 diff read (shortcut counts as plugin use: isNull before, isNotNull after — the property is "recorded or not")
+test/theme/white_selected_test.dart | kept | T3 31.12 diff read (+1, PR #8506 two-row radii)
+T3 31.12: no commits (all kept). Goldens changed on dev not opened (rule).
