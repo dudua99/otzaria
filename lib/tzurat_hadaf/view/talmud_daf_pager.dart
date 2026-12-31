@@ -190,6 +190,8 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
   double? _restoreScale;
   DafTextSource? _tapMarkSource, _tapTarget;
   (int, DafHit)? _tapMarkHit, _menuMark;
+  List<String> _hoveredNotes = const [];
+  Offset _hoverGlobal = Offset.zero;
   int _sourceRevision = 0, _menuRequest = 0;
   DafMenuTarget? _preparedMenuTarget;
   String? _reportedPages;
@@ -483,7 +485,10 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
   }
 
   void _highlightsChanged() {
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    // עמוד אחר או הערות אחרות: ההערה שתחת הסמן כבר אינה בהכרח שם.
+    _hoverNotes(null, _hoverGlobal);
   }
 
   void _selectionChanged() {
