@@ -11,3 +11,7 @@ wip: wip/fix-split33 66674a000c
 done so far: 4 move commits (search_feedback_service 889->816: consent persistence + network block files; direct_error_report_service 879->818: delivery result file; selection_fill_text 868->357 + part selection_fill_paragraph 514). skipped plugin_webview_host (one mixin), about_settings_tab (baseline entries).
 next: split_check.py, reference counts, analyze whole project, related tests branch vs dev, fork CI probe, merge-tree, Xvfb start, TABLE/VERDICT
 heartbeat: 2026-12-31T18:38:03Z
+done: split_check OK (MISSING 0, ADDED code 0, names 38->38); refcounts equal; flutter analyze whole project clean; format clean; ui_lint 0 new; merge-tree 0 new conflicts (77 PRs + 37 our branches)
+running: fork CI run 53018551850 on tmp/split33-probe @ 66674a000 (dev baseline run 53003773424 @ 7c7efc06c); local related tests (195 files) branch
+next: related tests on dev (/home/user/s33base), Xvfb start, TABLE/VERDICT/BODY
+heartbeat: 2026-12-31T18:42:50Z
