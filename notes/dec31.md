@@ -94,3 +94,6 @@ Branch fix/multiword-alternative-6351 @ fe4b7b46b (READY, QA done, code reviewed
 
 ## flaky31 (31.12 09:30Z)
 test/navigation/startup_reveal_without_tabs_test.dart, tearDownAll: `dataRoot.delete(recursive: true)` fails on Windows CI with errno 32 (a file in the folder is still open; run 52934932365, PR #8583, which did not touch it). Find WHICH file is still open and close it at the source (a database or a log opened by the test and never closed). A retry loop only if the holder is outside our code, and say why. Look for other tests with the same shape. Check on windows-latest in the fork, repeat 30 times. Not a try/catch that hides it.
+
+## a11y31s (31.12 10:20Z)
+Real app, real library, Hebrew UI: a search result card with the counter of merged results, collapsed and expanded, before (dev) and after (the branch). The arrow now turns instead of being swapped: check from the log or the widget tree that collapsed points down and expanded points up, as before. Images to qa-shots/a11y31-real. BODY.md = only section 3 of prbody/a11y31-qa:BODY.md (without TABLE.tsv / MANUAL.md references) + its tests + the images. The build and the index of eng6351s can be used again if they are still there.
