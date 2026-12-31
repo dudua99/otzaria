@@ -51,3 +51,9 @@ Part b: 8581 8557 8410 8404 8398 8365 8326 8291 8290 8289 5322 7209
 ## audit31, added 07:15Z
 The 22 issues of sug31, #6351, #8228 and #8237 belong to those rows: skip them. #8181 #7835 #8420 #8393 are closed.
 Issues with a merged PR of ours that says Refs are the main part: 8537 8458 8429 8418 8412 8403 8401 8399 8389 8375 8333 7976 7948 7887 7878 7876 7625 7033 5994 5498. Write exactly which part of the report is still open. If that part can be done without a decision: do it. If nothing is left: FIXED, with the commit.
+
+## hang8585
+Two hangs in one report (public text on the issue), version 0.9.98, library 44.
+1. 32.4 s, SeforimRepository.backfillMissingLineRefIndexes on the UI isolate. The triage says a2b635ccd5 fixed it (background isolate). Prove it on the latest dev: real start with a personal books database whose lineRefIndexVersion is old and with 1,000,000 lines; longest stop of the UI isolate; and that nobody else waits for it before the first frame. Every other caller of the backfill as well.
+2. 18.7 s earlier, load 93%, little free memory: ReferenceBooksCache._loadInternal <- BookTitleIndex.installTitles <- bookNameMatchForm (regex) on the UI thread. Is it still on the UI isolate in dev? Measure with 8,372 library books + 7,000 personal books, CPU limited to 25%. Above ~50 ms: move it off the UI or cut the work (compiled regex, one pass, cache), results identical, failing test first.
+Both proven fixed -> FIXED with the commits, for closing.

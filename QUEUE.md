@@ -86,6 +86,7 @@ report8494b qa (31.12 TOP, a maintainer closed the first PR: independent QA per 
 lib7988b library (31.12 TOP, a maintainer asks for the PR: #7988, entries of the Aruch as headings. Read notes/dec31.md section lib7988b, then prbody/lib7988-fix. Result prbody/lib7988b-fix. No PR, no comments.)
 lib7050 bug (31.12 #7050: the wait is over, the new library design is on dev. Read notes/dec31.md section lib7050 + notes/7050h.md, then FIX.md. Result prbody/lib7050-fix. No PR, no comments.)
 WAIT(otzaria PR #8586 brings the pin of flutter_inappwebview with #92 #94 #95; after its merge: close 8447 and 7516 with the commit, then the app side) iaw8257 bug (#8257 + #8179: shortcuts after a WebView had the focus, app side)
+hang8585 bug (31.12 TOP hang, today only: #8585, 32 s at start. Read notes/dec31.md section hang8585, then FIX.md. Result prbody/hang8585-fix. No PR, no comments.)
 eng6351 bug (31.12 TOP, 0.9.99 #6351: a two-word alternative in the advanced search. The new engine can do it, our own guard of PR #7444 still refuses it. Read notes/dec31.md section eng6351, then FIX.md. Result prbody/eng6351-fix. No PR, no comments.)
 abar8228 bug (31.12 0.9.99 #8228: a long commentary shows only its first part in the commentators popup, no sign that there is more. Read notes/dec31.md section abar8228, then FIX.md. Result prbody/abar8228-fix. No PR, no comments.)
 sug31a feature (31.12 OWNER REQUEST: the open suggestions nobody handled, part a. Read notes/dec31.md section sug31 fully. Result prbody/sug31a-fix with TABLE.tsv. No PR, no comments.)
