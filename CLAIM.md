@@ -15,3 +15,4 @@ done so far:
 running: full flutter test -j2 on branch (/tmp/full_branch.log) and dev worktree /home/user/base (/tmp/full_base.log); rerun: cd <tree> && flutter test -j 2
 next: split_check.py, ref counts, flutter analyze whole project, ui_lint, merge-tree vs open PRs, Xvfb smoke, TABLE/VERDICT/BODY -> prbody/split34-fix
 heartbeat: 2026-12-31T20:03:13Z (loop)
+heartbeat: 2026-12-31T20:18:16Z (loop)
