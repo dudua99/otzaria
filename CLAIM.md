@@ -41,3 +41,4 @@ heartbeat: 2026-12-31T00:47:59Z run7 building
 takeover: 2026-12-31T08:02:40Z from 214ae73f2 (worker 00-A)
 next: read run7 after + run6 before caret.tsv, finish BODY/VERDICT, push prbody/wincaret30-fix
 heartbeat: 2026-12-31T08:03:24Z (00-A) run7 after read: caret follows (settings search field: type/home/end/arrows/back from notepad, parked on tab); run6 dev: stuck at field start. installing flutter for related tests on head 72a4d8303 vs dev aa70ad07f
+heartbeat: 2026-12-31T08:29:25Z (00-A) related tests (test/core/windowing + main importers): branch 72a4d8303 508 pass 2 skip, dev aa70ad07f 497 pass 2 skip. analyze/format/ui_lint clean. merge-tree 42 open PRs: no new conflict. running cost bench (5000-line field); next: BODY/VERDICT -> prbody/wincaret30-fix
