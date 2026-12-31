@@ -13,3 +13,4 @@ done so far:
 next: flutter pub get + build, run before/after, push qa-shots/8554-mixed-real + prbody/twin8554m-fix
 heartbeat: 2026-12-31T13:58:34Z (loop, building/running shots)
 heartbeat: 2026-12-31T14:01:22Z BEFORE done (out/before_*), AFTER running; harness /tmp/w/harness (will be in REPORT.md)
+done: prbody/twin8554m-fix 4c71fcddd6 (shots qa-shots/8554-mixed-real @ 11a84a091) at 2026-12-31T14:06:24Z
