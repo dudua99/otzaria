@@ -13,3 +13,7 @@ wip: wip/fix-speed37 fff1fd503
 done so far: p7 fixed (7c3d5da50 test, ab1bcf25d fix): left pane tab switch 1,083 -> 167 rebuilt elements, first frame 68 -> 26 ms (widget test, 3 runs). p9 fixed (92f82c00f test, fff1fd503 fix): page turn w/o query panel builds 3x -> 1x; 20 turns 17,045 -> 9,550 rebuilt elements, 1,514 -> 979 ms.
 running: related tests (149 files = test/pdf_book + importers of pdf_book_screen/pdf_commentary_panel) on branch, flutter test -j 2, then the same on dev
 next: dev run, analyze, ui_lint, merge-tree with open PRs, check speed36 overlap, TABLE/BODY/VERDICT
+heartbeat: 2026-12-31T21:43:04Z
+done so far: analyze/format clean on 4 files; ui_lint 0 new; merge-tree vs 73 open PRs: no new conflict (8337, 3036 only an extra auto-merge). TABLE/BODY drafted in container (/root/out).
+running: related tests branch (log /root/m/rel-branch.txt), ~1200 tests done
+next: dev run of the same 149 files (git checkout upstream/dev -- the 4 changed files), compare, push prbody/speed37-fix
