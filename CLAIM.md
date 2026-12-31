@@ -27,3 +27,4 @@ next: write prbody/pdf8332-fix (NOT READY, NEEDS LIBRARY MERGE dudua99/pdfrx fix
 heartbeat: 2026-12-31T17:09:16Z (loop)
 heartbeat: 2026-12-31T17:24:19Z (loop)
 heartbeat: 2026-12-31T17:39:22Z (loop)
+done: prbody/pdf8332-fix cc8219810 (2026-12-31T17:45:10Z); library branch dudua99/pdfrx fix/pdf-selection-caret-8332 @ 7df6fb9; wip/fix-pdf8332 443436d7b (probes)
