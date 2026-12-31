@@ -290,3 +290,27 @@ Build (reorderable list only, sizes from AppTokens):
 Tests: the gaps (edge-dots, dots-background) in RTL and LTR, no jump in search, header alignment. The 22 related files.
 Design review: after the screenshots are pushed start a SEPARATE sub-agent (so a failed image read cannot break your session) that sees only the pictures and the request of Nathaniel-260, not your opinion. It answers per picture: are all six dots complete, are the gaps even, does the highlight end between dots and name, distance from the edge and the scroll bar, light and dark, what looks wrong. Fix what it finds and let it look again. Its answer goes to prbody as DESIGN.md, honestly, also when it is negative.
 Screenshots: Hebrew, x2 AND x1 (most users), each beside round three; one zoom of the edge x4; long list; docked; hover; selected; dragging; dark. BODY.md = full replacement of the section "ידית גרירה (שש נקודות)".
+
+## Five issues of 31.12 19:20Z
+Same rules as "Rules for the five issues of 31.12 18:15Z". The triage part of an issue is written by a bot: check it. Use the real library v45. Our open PRs in find-ref: #8625, #8627.
+
+## toc8642
+#8423 / PR #8431 (e455120737) drops the TOC root when its words are in the book title in the same order. Here the root is "פרי מגדים על אורח חיים משבצות זהב" and the title "פרי מגדים משבצות זהב על אורח חיים". Count over the whole library which roots are the title in another order, and what a looser rule would drop wrongly (list them). Both display and search.
+
+## sync8643
+lib/text_book/companion/companion_books.dart `syncsByHeadings`, companion_book_sync.dart `sameSimanLine` (745201c8). The numbers in the two parts follow the small seifim of the Taz and of the Magen Avraham, which do not run parallel. Go through the Shulchan Arukh: line of part A -> seif of the SA by the base links (or by the Taz / Magen Avraham) -> line of part B for the same seif. Measure on the whole book how many lines get a right target, before and after, and what happens where links are missing (stay in the siman, do not jump back). Read why 745201c8 left the links.
+
+## find8644
+"שער הציון שטז יח": siman works, the small seif does not. Check what the library holds (TOC, line_ref, alt TOC). If the data is missing say LIBRARY and name the generator; if it is there fix find-ref. The same for "משנה ברורה שטז יח", "ביאור הלכה", and other notes of that kind.
+
+## rep8645
+The report form passes onCaptureScreenshot / onRecordGif to AppReportImagesSection; app_reports_panel.dart and plugin_reports_panel.dart do not. Use the same coordinator, hide the settings window during the capture like the form does, come back to the same draft with nothing lost. Mind: the capture must not show the settings on top.
+
+## acr8646
+A closed earlier case: #7973, data fix Otzaria/SeforimAcronymizer#145. Is it merged, and is it in library v45? Test "חזו\"א או\"ח", "חזו\"א או", "חזוא אוח" with v44 and v45 on dev. If v45 has it: say so with the numbers. If not: what is missing, exactly.
+
+## rebase33
+Rebase copies: wip/rebase-8144 and wip/rebase-7417 on the newest dev, no force push to the PR branches. Compare the diff of the PR before and after (must be the same apart from context), analyze, the related tests. #7417 meets #8599 in reading_screen.dart (resolve-8599-x-7417.diff in prbody/union32-fix), only write it down.
+
+## speed34
+Open the library (large category), open each settings page, switch between them: builds, database reads, time of the UI isolate, one core. What is built or read twice, or read while nobody sees it? Older TABLE.tsv files first.
