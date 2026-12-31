@@ -9,3 +9,8 @@ done so far:
 - code review: errors (missing/encrypted) -> [] in ReferenceBooksCache._parsePdfOutlineEntries; bounded by maxSecondaryTocLookups=50
 next: own break-it tests (200 PDFs, cancel, same-name library book), related tests branch vs base, analyze/format/ui_lint, merge-tree, real shots
 heartbeat: 2026-12-31T12:45:56Z
+progress 2026-12-31T12:51:22Z:
+- own QA tests (not pushed yet, /tmp only): 200 PDFs -> 50 outline reads max; cancel stops after 1; empty outline ok; 5000 entries ok
+- merge-tree vs dev aa70ad07f + 63 open PRs: no new conflict; analyze/format clean; ui_lint rc=0
+- running: test/find_ref + 12 importers, branch then base (flutter test -j 1)
+next: real shots (WPE env + v44 lib being prepared), harness shots_8237_test.dart: personal folder with PDF 'סיכומי בדיקה' outline 'סימן קכח' p6
