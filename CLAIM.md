@@ -29,3 +29,6 @@ running: branch full suite alone, -j 4: cd /home/user/f35 && tool/flutter_test_i
 next: compare with func32's dev run on the same base 7c7efc06c (42,252 pass / 450 skip / 27 fail) + my partial dev; push prbody/func35-fix
 
 update: 2026-12-31T22:04:10Z branch full suite at +17677 ~250 -14 (running)
+
+done: prbody/func35-fix d181eba (READY, branch refactor/func35 @ 756c624e1c)
+time: 2026-12-31T22:32:36Z
