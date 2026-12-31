@@ -12,7 +12,15 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:otzaria/tabs/models/pdf_tab.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:pdfrx/pdfrx.dart';
 import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/view/combined_view/combined_book_screen.dart';
@@ -122,6 +130,7 @@ void main() => runActionProbe([
   _scroll('ברכות'),
   _scroll('בראשית'),
   _tail('ברכות'),
+  _pdfScroll(),
 ]);
 
 // The seconds after a scroll: what draws, and which widgets build, per second.
@@ -222,3 +231,58 @@ Map<String, double> _threadCpu() {
   }
   return out;
 }
+
+// PDF: 40 wheel steps through a generated 60-page PDF (no linked text book).
+PdfBookTab? _pdfTab;
+int _pdfStartPage = 1;
+int _pdfStates = 0;
+void _countPdfTitle() => _pdfStates++;
+
+ProbeAction _pdfScroll() => ProbeAction(
+  'pdf scroll 40 steps',
+  setup: (c) async {
+    await c.closeAllTabs();
+    final tab = _pdfTab = PdfBookTab(
+      book: PdfBook(title: 'speed31 pdf', path: '/tmp/sc/book.pdf'),
+      pageNumber: 1,
+    );
+    c.tabs.add(AddTab(tab));
+    c.appContext.read<NavigationBloc>().add(
+      const NavigateToScreen(Screen.reading),
+    );
+    await c.waitFor(
+      () => tab.pdfViewerController.isReady,
+      'pdf ready',
+      timeout: const Duration(seconds: 90),
+    );
+    await c.settle();
+    await c.tester.pump(const Duration(seconds: 2));
+    _pdfStartPage = tab.pdfViewerController.pageNumber ?? 1;
+    _pdfStates = 0;
+    tab.currentTitle.removeListener(_countPdfTitle);
+    tab.currentTitle.addListener(_countPdfTitle);
+  },
+  act: (c) async {
+    final r = c.tester.getRect(find.byType(PdfViewer).first);
+    final pointer = TestPointer(2, PointerDeviceKind.mouse);
+    c.tester.binding.handlePointerEvent(pointer.hover(r.center));
+    for (var i = 0; i < 40; i++) {
+      c.tester.binding.handlePointerEvent(pointer.scroll(const Offset(0, 300)));
+      await Future<void>.delayed(const Duration(milliseconds: 16));
+    }
+  },
+  expect: (c) {
+    final page = _pdfTab?.pdfViewerController.pageNumber ?? 0;
+    return page - _pdfStartPage >= 5 ? find.byType(PdfViewer) : _never;
+  },
+  reset: (c) async {
+    await c.tester.pump(const Duration(milliseconds: 1500));
+    _pdfTab?.currentTitle.removeListener(_countPdfTitle);
+    // ignore: avoid_print
+    print(
+      '[PDF] moved=${(_pdfTab?.pdfViewerController.pageNumber ?? 0) - _pdfStartPage} '
+      'pages titleChanges=$_pdfStates',
+    );
+    await c.closeAllTabs();
+  },
+);

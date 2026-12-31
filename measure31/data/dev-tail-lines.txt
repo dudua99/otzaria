@@ -1,0 +1,36 @@
+[THREADS] ברכות sec=1 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=480, DartWorker=330, io.flutter.rast=100
+[THREADS] ברכות sec=2 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=560, io.flutter.rast=100, dart:io EventHa=50
+[THREADS] ברכות sec=3 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=630, io.flutter.rast=100, dart:io EventHa=80
+[THREADS] ברכות sec=4 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=700, dart:io EventHa=110, io.flutter.rast=100
+[THREADS] ברכות sec=5 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=770, dart:io EventHa=140, io.flutter.rast=100
+[THREADS] ברכות sec=6 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=830, dart:io EventHa=160, io.flutter.rast=100
+[THREADS] ברכות sec=7 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=890, dart:io EventHa=190, io.flutter.rast=100
+[THREADS] ברכות sec=8 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=940, dart:io EventHa=220, io.flutter.rast=100
+[THREADS] ברכות sec=9 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=1000, dart:io EventHa=240, io.flutter.rast=100
+[THREADS] ברכות sec=10 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=1050, dart:io EventHa=260, io.flutter.rast=100
+[THREADS] ברכות sec=11 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=1100, dart:io EventHa=290, io.flutter.rast=100
+[THREADS] ברכות sec=12 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=1160, dart:io EventHa=310, io.flutter.rast=100
+[THREADS] ברכות sec=13 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=1210, dart:io EventHa=330, io.flutter.rast=100
+[THREADS] ברכות sec=14 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=1280, dart:io EventHa=350, io.flutter.rast=100
+[THREADS] ברכות sec=15 llvmpipe-1=1630, llvmpipe-2=1610, llvmpipe-3=1470, llvmpipe-0=1450, otzaria=1340, dart:io EventHa=380, io.flutter.rast=100
+[TAIL] ברכות t0=1798723134897975 frames=22 perSecond={0: 12, 1: 10}
+[TAIL] ברכות sec=0 builds=21014 Listener=1327, Semantics=977, SelectionRegistrarScope=684, RepaintBoundary=670, RawGestureDetector=552, Padding=542, KeyedSubtree=538, _SelectionKeepAlive=482, AutomaticKeepAlive=482, KeepAlive=482, NotificationListener<KeepAliveNotification>=482, IndexedSemantics=482, MouseRegion=476, _GestureSemantics=417, SizedBox=398, Builder=353, GestureDetector=333, CustomPaint=304, DecoratedBox=302, LayoutBuilder=290, _FocusInheritedScope=263, Focus=255, ListenableBuilder=250, Column=230, DefaultSelectionStyle=222
+[TAIL] ברכות sec=1 builds=3615 Listener=254, SelectionRegistrarScope=125, Semantics=124, RepaintBoundary=123, RawGestureDetector=105, KeyedSubtree=91, Padding=89, _GestureSemantics=88, _SelectionKeepAlive=84, IndexedSemantics=84, NotificationListener<KeepAliveNotification>=84, KeepAlive=84, AutomaticKeepAlive=84, MouseRegion=80, SizedBox=71, GestureDetector=62, Builder=60, DecoratedBox=58, LayoutBuilder=57, CustomPaint=54, Column=49, ListenableBuilder=47, SelectionContainer=41, BlocListener<SettingsBloc, SettingsState>=39, EnhancedGestureDetector=39
+[THREADS] ברכות sec=1 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=480, DartWorker=300, io.flutter.rast=90, dart:io EventHa=20
+[THREADS] ברכות sec=2 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=540, DartWorker=210, io.flutter.rast=90, dart:io EventHa=50
+[THREADS] ברכות sec=3 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=590, DartWorker=210, io.flutter.rast=90, dart:io EventHa=70
+[THREADS] ברכות sec=4 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=640, DartWorker=210, io.flutter.rast=90, dart:io EventHa=90
+[THREADS] ברכות sec=5 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=690, DartWorker=210, dart:io EventHa=110, io.flutter.rast=90
+[THREADS] ברכות sec=6 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=740, dart:io EventHa=130, DartWorker=110, io.flutter.rast=90
+[THREADS] ברכות sec=7 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=800, dart:io EventHa=150, DartWorker=110, io.flutter.rast=90
+[THREADS] ברכות sec=8 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=850, dart:io EventHa=170, DartWorker=110, io.flutter.rast=90
+[THREADS] ברכות sec=9 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=910, dart:io EventHa=200, DartWorker=110, io.flutter.rast=90
+[THREADS] ברכות sec=10 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=960, dart:io EventHa=220, DartWorker=120, io.flutter.rast=90
+[THREADS] ברכות sec=11 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=1020, dart:io EventHa=240, DartWorker=120, io.flutter.rast=90
+[THREADS] ברכות sec=12 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=1090, dart:io EventHa=270, DartWorker=120, io.flutter.rast=90
+[THREADS] ברכות sec=13 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=1140, dart:io EventHa=290, DartWorker=120, io.flutter.rast=90
+[THREADS] ברכות sec=14 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=1190, dart:io EventHa=320, DartWorker=120, io.flutter.rast=90
+[THREADS] ברכות sec=15 llvmpipe-1=1600, llvmpipe-0=1570, llvmpipe-3=1550, llvmpipe-2=1450, otzaria=1240, dart:io EventHa=330, DartWorker=120, io.flutter.rast=90
+[TAIL] ברכות t0=1798723156498632 frames=24 perSecond={0: 13, 1: 11}
+[TAIL] ברכות sec=0 builds=18311 Listener=1110, Semantics=862, SelectionRegistrarScope=605, RepaintBoundary=593, KeyedSubtree=489, Padding=468, RawGestureDetector=463, _SelectionKeepAlive=440, AutomaticKeepAlive=440, KeepAlive=440, NotificationListener<KeepAliveNotification>=440, IndexedSemantics=440, MouseRegion=409, _GestureSemantics=344, SizedBox=342, Builder=298, GestureDetector=283, CustomPaint=256, DecoratedBox=255, LayoutBuilder=246, _FocusInheritedScope=231, Focus=224, ListenableBuilder=207, DefaultSelectionStyle=196, Column=192
+[TAIL] ברכות sec=1 builds=8121 Listener=539, Semantics=363, SelectionRegistrarScope=247, RepaintBoundary=241, RawGestureDetector=224, Padding=212, MouseRegion=188, KeyedSubtree=185, _GestureSemantics=174, KeepAlive=164, _SelectionKeepAlive=164, IndexedSemantics=164, AutomaticKeepAlive=164, NotificationListener<KeepAliveNotification>=164, SizedBox=159, Builder=139, GestureDetector=135, DecoratedBox=124, CustomPaint=120, LayoutBuilder=119, ListenableBuilder=101, _FocusInheritedScope=98, Column=96, Focus=95, SelectionContainer=83
