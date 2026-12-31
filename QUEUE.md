@@ -83,7 +83,7 @@ DONE(31.12 READY 2eb3210c2, QA: code fine, new test flaky -> close7883f) close78
 # 31.12 05:55Z, owner: 'there are very many issues and no open PR that handles them'. Below: TOP rows for account 00 workers. After them the audits, they feed the queue.
 # 31.12 12:40Z, owner: NO MORE CRASHES OR HANGS. Do not take a new crash / hang issue. Only what was already started is finished.
 # 31.12 13:40Z, maintainer (Y-PLONI on #8597): STOP the accessibility PRs. No new accessibility issue, branch, PR or push. Existing ones stay as they are until the owner decides.
-pane8573 bug (31.12 TOP FIRST 0.9.99 #8573: a maintainer decided: a click on the text must not open the commentaries pane again. Read notes/dec31.md section pane8573. Branch fix/daf-click-keeps-pane-closed-8573. Result prbody/pane8573-fix. No PR, no comments.)
+COVERED(PR #8584 of Y-PLONI fixes #8573 and #8571; do not take) pane8573 bug (31.12 TOP FIRST 0.9.99 #8573: a maintainer decided: a click on the text must not open the commentaries pane again. Read notes/dec31.md section pane8573. Branch fix/daf-click-keeps-pane-closed-8573. Result prbody/pane8573-fix. No PR, no comments.)
 pdf8332 bug (31.12 TOP #8332, new lead: PDF. Read notes/dec31.md section pdf8332. Result prbody/pdf8332-fix. No PR, no comments.)
 off8276 bug (31.12 TOP #8276, new lead: offline mode. Read notes/dec31.md section off8276. Result prbody/off8276-fix. No PR, no comments.)
 union32 test (31.12: do our open PRs work TOGETHER? Read notes/dec31.md section union32. Result prbody/union32-fix. No PR, no comments.)
