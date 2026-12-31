@@ -6,3 +6,4 @@ done so far: 2026-12-31T09:26:09Z library v44 DB (sha ok) + v44 prebuilt index i
 next: WPE SDK + lunar libs, flutter pub get, build+run BEFORE (dev aa70ad07f) then AFTER (fix/multiword-alternative-6351 @ fe4b7b46b, directly on dev)
 2026-12-31T09:29:06Z building+running BEFORE: bash /work/run.sh before (flutter test integration_test/shots_6351_test.dart -d linux, harness from the report); WPE+lunar libs ok
 heartbeat: 2026-12-31T09:44:09Z (loop)
+heartbeat: 2026-12-31T09:59:12Z (loop)
