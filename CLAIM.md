@@ -664,3 +664,6 @@ test/printing/printing_screen_file_export_test.dart | kept | T3 31.12 diff = res
 test/printing/printing_screen_mobile_export_test.dart | kept | T3 31.12 same
 test/printing/printing_screen_remembered_choices_test.dart | kept | T3 31.12 read fully (new, #8476, 7 cases)
 T3 31.12: no commits (all kept).
+
+## RUN T2 31.12 09:47Z — upstream/dev aa70ad07f (unchanged since T3 08:01Z)
+CLAIM T2 31.12 10:05Z: test/book_common/text_anchor/ (6 new test files + 2 helpers, dev 0214a7037), test/book_common/selection/selection_hit_test_test.dart, test/tzurat_hadaf/daf_highlights_test.dart — changed on dev since cfbd210aa, not in T3's 31.12 list because open PRs #8337 #3036 edit them. Reading for the record; skipped(open PR) — no commits.
