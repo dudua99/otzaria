@@ -11,3 +11,4 @@ update: 2026-12-31T19:42:48Z
 done: 3 own QA tests 80b33a55a pushed to the branch (fail on dev 6->19, 14->7, 0->3; pass on branch); analyze/format clean; merge-tree dev clean; 82 open PRs: none touches text_book/companion
 running: suites branch/base (45 companion files)
 next: counts, prbody/sync8643-qa
+done: prbody/sync8643-qa 352225cc6 READY, branch @ 80b33a55a (2026-12-31T19:48:20Z)
