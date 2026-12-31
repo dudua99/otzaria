@@ -8,3 +8,4 @@ heartbeat: 2026-12-31T19:08:45Z
 - review: versions.csv path separate; official PDFs = talmud-pdf only (allowed off-shelf); hebrewbooks = display copy; fromJson keeps id/categoryId/categoryPath
 running: flutter test -j 1 on 225 files (test files with getCompanion*/PdfBook( ) branch: /tmp/pdf_branch.log; then base
 next: merge-tree vs PR heads, own scenarios, verdict
+heartbeat: 2026-12-31T19:25:34Z (branch suite at ~2040, 2 helper files w/o main fail to load = not tests)
