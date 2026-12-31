@@ -8,3 +8,4 @@ next: profile detectBooks for רמב"ם, look for waste that keeps results ident
 2026-12-31T21:42:58Z heartbeat: measuring panel rebuilds per keystroke (test/zz_scratch/panel_count_test.dart = copy of find_ref_panel_view_test + ZZ count test, local)
 2026-12-31T22:10:12Z heartbeat: candidate 1 = find_ref_panel rows rebuild on every letter (9 ListTiles/~710 of 844 widgets per key); test + fix written locally on perf/findref-3112 (not pushed yet)
 2026-12-31T22:31:02Z heartbeat: perf/findref-3112 pushed @ 6cb4753ef (test ee621922e + fix). next: related tests branch vs dev (8 files), analyze/format/ui_lint, merge-tree, snapshot unchanged (panel only), BODY/VERDICT/TABLE
+2026-12-31T22:41:03Z done: prbody/speed38-fix e356696 (branch perf/findref-3112 @ 6cb4753ef, wip 1cec2f4)
