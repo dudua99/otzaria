@@ -22,3 +22,7 @@ heartbeat: 2026-12-31T17:02:43Z (loop)
 heartbeat: 2026-12-31T17:07:37Z
 - test/navigation: branch 842 pass / 1 fail, base 673f4d925 841 / 1 (same root-only failure checkLibraryIsEmpty #1483); analyze+format clean; ui_lint 0 new; merge-tree clean vs dev; only open PR touching the files is #8593 (ff from it)
 next: real shots per twin8554m harness (prbody/twin8554m-fix), then prbody/twin8554n-fix
+heartbeat: 2026-12-31T17:10:31Z
+- shots env ready (WPE 2.48.7 + lunar libs + libjpeg62, library v44 db.zst sha 13ba97ef..., Xvfb :99). harness = shots_8554m_test.dart from prbody/twin8554m-fix REPORT.md
+running: BEFORE phase (aa70ad07f) via flutter test integration_test/shots_8554m_test.dart -d linux; then PR 673f4d925, then new head db707b445
+next: strips dev/PR/new, push qa-shots/8554-mixed-real2, prbody/twin8554n-fix
