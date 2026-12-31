@@ -262,8 +262,20 @@ void main() {
                 '${row['connectionTypeName']}',
           );
 
-      expect(signatures, isNot(contains('2:0:OTHER')));
-      expect(signatures, isNot(contains('2:1:SOURCE')));
+      // רק הזרוע הקדמית (כולל שורת ה-coverage של קישור 7); בלי 2:0 / 2:1
+      // של הזרוע ההפוכה.
+      expect(
+        signatures,
+        unorderedEquals([
+          '0:2:OTHER',
+          '0:1:OTHER',
+          '0:1:OTHER',
+          '1:2:OTHER',
+          '1:2:COMMENTARY',
+          '1:1:OTHER',
+          '1:1:OTHER',
+        ]),
+      );
     });
 
     test('צד 0 מדוכא עובר לעוגן צד 1 שאינו חופף', () {
