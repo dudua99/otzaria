@@ -1,0 +1,57 @@
+name: tmp-flaky31
+on:
+  push:
+    branches: ['tmp/flaky31-win*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [after, before]
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 6}
+      - name: Before = the test file of dev
+        if: matrix.variant == 'before'
+        shell: bash
+        run: |
+          git checkout HEAD~3 -- test/navigation/startup_reveal_without_tabs_test.dart
+          git log -4 --oneline
+          ! grep -q flushErrorLog test/navigation/startup_reveal_without_tabs_test.dart
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - name: 30 copies, -j 4 like the Windows CI job
+        shell: bash
+        timeout-minutes: 50
+        run: |
+          mkdir -p /c/f31
+          for i in $(seq 1 30); do cp test/navigation/startup_reveal_without_tabs_test.dart test/navigation/flaky31_copy_${i}_test.dart; done
+          set +e
+          flutter test -j 4 -r expanded test/navigation/flaky31_copy_*_test.dart > /c/f31/run.log 2>&1
+          echo "exit=$?" > /c/f31/summary.txt
+          grep -E "errno|PathAccessException|FileSystemException|being used|tearDownAll\) \[E\]" /c/f31/run.log | sort | uniq -c >> /c/f31/summary.txt
+          tail -5 /c/f31/run.log >> /c/f31/summary.txt
+          cat /c/f31/summary.txt
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/f31
+          cd /c/f31
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "flaky31 ${{ matrix.variant }} run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/flaky31-out-${{ matrix.variant }}-${{ github.run_id }}
