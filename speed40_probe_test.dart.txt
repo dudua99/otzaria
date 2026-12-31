@@ -1,0 +1,174 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/library/models/library.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/settings/engine/settings_state.dart';
+import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/utils/section_search_utils.dart';
+import 'package:otzaria/text_book/view/reading_viewport/line_scroll_controller.dart';
+import 'package:otzaria/text_book/view/text_book_search_screen.dart';
+import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
+import 'package:otzaria/widgets/navigation/search_pane_base.dart';
+
+import '../test_helpers/memory_cache_provider.dart';
+import '../test_helpers/stub_settings_bloc.dart';
+
+final _content = List<String>.generate(
+  40000,
+  (i) => i % 50 == 7
+      ? 'שורה $i ובה כתוב שולחן ערוך אורח חיים סימן ${i % 700}'
+      : 'שורה $i של טקסט רגיל בלי המילה ההיא, ועוד כמה מילים למילוי השורה',
+);
+
+class _EchoBloc extends Bloc<TextBookEvent, TextBookState>
+    implements TextBookBloc {
+  final events = <String, int>{};
+  _EchoBloc(super.s) {
+    on<TextBookEvent>((e, emit) {
+      events.update(e.runtimeType.toString(), (v) => v + 1, ifAbsent: () => 1);
+      final st = state as TextBookLoaded;
+      if (e is UpdateSearchText) {
+        emit(st.copyWith(searchText: e.text, searchTextSource: e.textSource ?? Object()));
+      } else if (e is UpdateSearchResultLines) {
+        emit(st.copyWith(searchResultLines: e.lines));
+      } else if (e is UpdateSelectedIndex) {
+        emit(st.copyWith(selectedIndex: e.index));
+      } else if (e is HighlightLine) {
+        emit(st.copyWith(highlightedLine: e.lineIndex));
+      }
+    });
+  }
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+TextBookLoaded _state() => TextBookLoaded(
+  book: TextBook(title: 'ספר גדול'),
+  showLeftPane: true,
+  content: _content,
+  fontSize: 18,
+  showSplitView: false,
+  activeCommentators: const [],
+  commentatorGroups: const [],
+  availableCommentators: const [],
+  links: const [],
+  visibleLinks: const [],
+  linksByLine: const {},
+  tableOfContents: const [],
+  removeNikud: false,
+  visibleIndices: const [0],
+  selectedIndex: 0,
+  searchText: '',
+);
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    await Settings.init(cacheProvider: MemoryCacheProvider());
+  });
+  setUp(() {
+    DataRepository.instance.library = Future.value(Library(categories: const []));
+  });
+
+  testWidgets('probe', timeout: const Timeout(Duration(minutes: 30)), (tester) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    final bloc = _EchoBloc(_state());
+    final settings = StubSettingsBloc(SettingsState.initial());
+    final focus = FocusNode();
+    var loads = 0;
+    Object? cachedInputs;
+    Widget? cached;
+    addTearDown(resetSectionSearchWorkerForTesting);
+    await tester.pumpWidget(MaterialApp(
+      home: MultiBlocProvider(
+        providers: [
+          BlocProvider<TextBookBloc>.value(value: bloc),
+          BlocProvider<SettingsBloc>.value(value: settings),
+        ],
+        child: Scaffold(
+          body: SizedBox(width: 350, child: BlocBuilder<TextBookBloc, TextBookState>(
+            builder: (context, state) {
+              final s = state as TextBookLoaded;
+              final inputs = (s.searchText, s.searchTextSource);
+              if (cachedInputs == inputs) return cached!;
+              cachedInputs = inputs;
+              return cached = TextBookSearchView(
+              contentLoader: () async { loads++; return _content; },
+              lines: LineScrollController(),
+              focusNode: focus,
+              closeLeftPaneCallback: () {},
+              initialQuery: s.searchText,
+              initialQuerySource: s.searchTextSource,
+            );
+            },
+          )),
+        ),
+      ),
+    ));
+    await tester.pump();
+    var rebuilt = 0, rows = 0;
+    final byType = <String, int>{};
+    debugOnRebuildDirtyWidget = (e, _) {
+      rebuilt++;
+      byType.update(e.widget.runtimeType.toString(), (v) => v + 1, ifAbsent: () => 1);
+      if (e.widget is NavTreeContentRow) rows++;
+    };
+    Future<void> settle() async {
+      for (var i = 0; i < 12; i++) {
+        await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 16));
+      }
+    }
+    const word = 'שולחן';
+    for (var n = 1; n <= word.length; n++) {
+      rebuilt = 0; rows = 0; bloc.events.clear(); byType.clear();
+      final sw = Stopwatch()..start();
+      final log = <String>[];
+      var last = 0;
+      void mark(String what) { log.add('$what:${rows - last}'); last = rows; }
+      await tester.enterText(find.byType(TextField), word.substring(0, n));
+      mark('enter');
+      await tester.pump(kSearchFieldDebounce);
+      mark('debounce');
+      for (var i = 0; i < 12; i++) {
+        await tester.runAsync(() => Future.delayed(const Duration(milliseconds: 20)));
+        await tester.pump(const Duration(milliseconds: 16));
+        mark('f$i');
+      }
+      // ignore: avoid_print
+      print('  frames: ${log.join(' ')}');
+      sw.stop();
+      final found = find.byType(NavTreeContentRow).evaluate().length;
+      // ignore: avoid_print
+      print('TYPE\t${word.substring(0, n)}\trebuilt=$rebuilt\trows=$rows\tvisibleRows=$found\tevents=${bloc.events}\tloads=$loads\tms=${sw.elapsedMilliseconds}');
+      final top = byType.entries.toList()..sort((a, b) => b.value - a.value);
+      // ignore: avoid_print
+      print('  top: ${top.take(12).map((e) => '${e.key}=${e.value}').join(' ')}');
+    }
+    for (var k = 0; k < 3; k++) {
+      rebuilt = 0; rows = 0; bloc.events.clear(); byType.clear();
+      await tester.tap(find.byTooltip('התוצאה הבאה'));
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 300));
+      // ignore: avoid_print
+      print('NEXT\t$k\trebuilt=$rebuilt\trows=$rows\tevents=${bloc.events}');
+      final top = byType.entries.toList()..sort((a, b) => b.value - a.value);
+      // ignore: avoid_print
+      print('  top: ${top.take(12).map((e) => '${e.key}=${e.value}').join(' ')}');
+    }
+    rebuilt = 0; rows = 0; bloc.events.clear();
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+    // ignore: avoid_print
+    print('CLOSE\trebuilt=$rebuilt\tevents=${bloc.events}');
+    debugOnRebuildDirtyWidget = null;
+    await bloc.close(); await settings.close(); focus.dispose();
+  });
+}
