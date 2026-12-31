@@ -13,3 +13,5 @@ progress 2026-12-31T17:28:42Z: files chosen (74 open PRs at 17:30Z touch none; n
  skipped calendar_location.dart (one data table, as split32b)
 branch refactor/split32-c from upstream/dev 7c7efc06c; flutter 3.50.1 /root/flutter
 next: the three move commits, push wip/fix-split32c, then proofs
+progress 2026-12-31T17:32:42Z: wip/fix-split32c @ 49f68f606: 3 move commits done (9d5de84c9 raised overlay, 85541f24c disk queue, then index input types). full flutter analyze clean.
+next: split_check.py, ref counts, ui_lint, related tests branch vs dev, full suite via fork CI tmp/ (like split32b), merge-tree vs open PRs, Xvfb start, prbody
