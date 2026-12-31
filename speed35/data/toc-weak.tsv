@@ -1,0 +1,4 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	222.5	search|אספקלריה אותיות א - מ	cold	0	318.8	1944.4		289.0	154	154	154		39850.0	851.6	0	316	25080	6601		289.0	3377.8	36.2	241.9	179.5	2323.8	210.9	250.8	21
+weak	1	222.5	search|אספקלריה אותיות א - מ	warm	1	95.5	1098.2		491.0	169	169	169		41980.0	866.8	0	168	23246	7906		491.0	1011.7	73.6	416.7	293.5	2433.5	406.5	186.7	14
+weak	1	222.5	search|אספקלריה אותיות א - מ	warm	2	107.7	830.4		305.9	157	157	157		39250.0	860.4	0	124	21519	7103		305.9	842.9	48.5	248.7	178.4	2308.0	179.3	169.6	16

@@ -1,0 +1,1010 @@
+[action-probe] 21:57:15.440 app up in 2600 ms, ui thread otzaria cgroup /sys/fs/cgroup/cpu/action_probe_weak; calibration 222.5 ms, library /home/user/m/toc-weak.work/run-1/home/.local/share/otzaria/books
+[action-probe] 21:57:27.496 semantics enabled: true
+[action-probe] 21:57:27.496 idle 2 s: 0 frames; builds: 
+[action-probe] 21:57:27.497 search|אספקלריה אותיות א - מ: setup
+[action-probe] 21:57:27.654 search|אספקלריה אותיות א - מ: act
+[S35] act search|אספקלריה אותיות א - מ 1798754247682697
+[S35] db batch breadcrumb  @ _lineRefFromDb (utils/text/ref_helper.dart:75) < refFromDbLine (utils/text/ref_helper.dart:34) < TextBookTab._resolveLocationTitle (tabs/models/text_tab.dart:202) 1798754247701735
+[S35] db req batch @  1798754247761196
+[S35] phase content 71 1798754247761725
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754247761976
+[S35] db done batch 97231 1798754247858467
+[S35] db done textRange 103313 1798754247865301
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754247865474
+[S35] db done textRange 2151 1798754247867635
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754247867833
+[S35] db done textRange 70770 1798754247938620
+[S35] phase toc 179779 1798754247941433
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754247975382
+[S35] db req batch @  1798754247975445
+[S35] db done batch 1629 1798754247977081
+[S35] fr-main bookToc send 1798754247977152
+[S35] fr-worker bookToc start=1798754247977255 end=1798754248861503 n=28590
+[S35] fr-main bookToc got 1798754248978187
+[S35] toc n=28590 read=1001079 tree=8366 1798754248986580
+[S35] phase bookInfo 1397091 1798754249158745
+[S35] db req linksRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider._getLinkRowsForBookRange (data/data_providers/database_library_provider.dart:5492) < DatabaseLibraryProvider.getAnchoredSourceLinesForBookRange (data/data_providers/database_library_provider.dart:5446) 1798754249176433
+[S35] phase hiddenCommentators 1416295 1798754249177949
+[S35] phase protection 1416315 1798754249177969
+[S35] phase bookNotes 1416327 1798754249177981
+[S35] phase anchorLines 1416335 1798754249177988
+[S35] db done linksRange 3124 1798754249179576
+[S35] phase emit 1417982 1798754249179635
+[S35] finish loaded 1421340 1798754249182994
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754249187044
+[S35] db req batch @  1798754249187104
+[S35] db req inlineSectionMarks @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getInlineSectionMarksByLineIndex.<anonymous closure> (data/data_providers/database_library_provider.dart:6049) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754249253841
+[S35] db done batch 277983 1798754249465101
+[S35] db batch commentatorsByBook  @ TextBookBloc._loadCommentatorsInBackground (text_book/bloc/text_book_bloc.dart:4121) 1798754249465231
+[S35] db req batch @  1798754249465273
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754249538697
+[S35] db done inlineSectionMarks 306164 1798754249560020
+[S35] db done batch 96865 1798754249562143
+[S35] db batch bookRead BookReadOperation.defaultCommentators @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < DefaultCommentators._fetchDefaults (book_common/utils/default_commentators.dart:69) 1798754249562323
+[S35] db req batch @  1798754249562373
+[S35] db done textRange 100039 1798754249638772
+[S35] db done batch 76618 1798754249638996
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754249677120
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754249677579
+[S35] db req batch @  1798754249677623
+[S35] db req linksRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider._getLinkRowsForBookRange (data/data_providers/database_library_provider.dart:5492) < DatabaseLibraryProvider.getLinksForBookRange (data/data_providers/database_library_provider.dart:5419) 1798754249691923
+[S35] db done textRange 17758 1798754249694909
+[S35] db done batch 17343 1798754249694970
+[S35] db done linksRange 89668 1798754249781611
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754249947309
+[S35] db done textRange 36751 1798754249984092
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754250065512
+[S35] db done textRange 106579 1798754250172120
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754250251533
+[S35] db done textRange 17488 1798754250269054
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754250357908
+[S35] db done textRange 7295 1798754250365236
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754250383589
+[S35] db done textRange 7856 1798754250391471
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754250467015
+[S35] db done textRange 16041 1798754250483087
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754250582838
+[S35] db done textRange 105190 1798754250743668
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251041381
+[S35] db done textRange 140901 1798754251182324
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251199699
+[S35] db done textRange 60437 1798754251260166
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251265632
+[S35] db done textRange 9410 1798754251275066
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251325906
+[S35] db done textRange 10019 1798754251335956
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251401955
+[S35] db done textRange 9071 1798754251411057
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251477997
+[S35] db done textRange 7945 1798754251485971
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251549767
+[S35] db done textRange 9283 1798754251559080
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251675456
+[S35] db done textRange 196274 1798754251871768
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754251949905
+[S35] db done textRange 121272 1798754252071204
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252074883
+[S35] db done textRange 165764 1798754252240665
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252259475
+[S35] db done textRange 6283 1798754252265782
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252283495
+[S35] db done textRange 7782 1798754252291303
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252353655
+[S35] db done textRange 7160 1798754252360841
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252434372
+[S35] db done textRange 6433 1798754252440835
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252525964
+[S35] db done textRange 6293 1798754252532287
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252649554
+[S35] db done textRange 30405 1798754252679989
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252752319
+[S35] db done textRange 6865 1798754252759218
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252765930
+[S35] db done textRange 13128 1798754252779082
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252843878
+[S35] db done textRange 14150 1798754252858066
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252919777
+[S35] db done textRange 7947 1798754252927782
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754252995769
+[S35] db done textRange 7984 1798754253003781
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253083691
+[S35] db done textRange 7700 1798754253091420
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253158366
+[S35] db done textRange 13342 1798754253171742
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253275358
+[S35] db done textRange 100368 1798754253375757
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253472643
+[S35] db done textRange 103489 1798754253576161
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253644265
+[S35] db done textRange 24703 1798754253668997
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253761664
+[S35] db done textRange 18465 1798754253780162
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253841600
+[S35] db done textRange 34777 1798754253876415
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253883706
+[S35] db done textRange 7302 1798754253891031
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754253945954
+[S35] db done textRange 9037 1798754253955021
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254031555
+[S35] db done textRange 10533 1798754254042116
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254166780
+[S35] db done textRange 96848 1798754254263683
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254361978
+[S35] db done textRange 87621 1798754254449628
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254569855
+[S35] db done textRange 79302 1798754254649189
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254669704
+[S35] db done textRange 7593 1798754254677329
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254683623
+[S35] db done textRange 75858 1798754254759504
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254765702
+[S35] db done textRange 6741 1798754254772474
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254855734
+[S35] db done textRange 5992 1798754254861754
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754254925643
+[S35] db done textRange 5961 1798754254931633
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255042152
+[S35] db done textRange 8837 1798754255051024
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255084369
+[S35] db done textRange 7995 1798754255092389
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255228935
+[S35] db done textRange 13053 1798754255242016
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255253614
+[S35] db done textRange 9524 1798754255263161
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255324483
+[S35] db done textRange 8743 1798754255333260
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255394008
+[S35] db done textRange 6752 1798754255400789
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255469740
+[S35] db done textRange 6800 1798754255476567
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255541954
+[S35] db done textRange 6992 1798754255548978
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255659240
+[S35] db done textRange 12594 1798754255671864
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255752306
+[S35] db done textRange 27705 1798754255780090
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255782593
+[S35] db done textRange 7034 1798754255789644
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255850175
+[S35] db done textRange 8826 1798754255859029
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255921631
+[S35] db done textRange 9382 1798754255931040
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754255997620
+[S35] db done textRange 7365 1798754256005013
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754256073589
+[S35] db done textRange 8017 1798754256081632
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754256149715
+[S35] db done textRange 7332 1798754256157084
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754256284470
+[S35] db done textRange 91046 1798754256375546
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754256467091
+[S35] db done textRange 179578 1798754256646696
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754256670425
+[S35] db done textRange 105600 1798754256776052
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754256783582
+[S35] db done textRange 155892 1798754256939497
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754256963592
+[S35] db done textRange 99503 1798754257063123
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257155515
+[S35] db done textRange 15429 1798754257170975
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257255249
+[S35] db done textRange 15673 1798754257270953
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257283613
+[S35] db done textRange 8562 1798754257292202
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257452971
+[S35] db done textRange 102681 1798754257555682
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257673033
+[S35] db done textRange 94298 1798754257767361
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257867549
+[S35] db done textRange 13466 1798754257881052
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257965432
+[S35] db done textRange 7916 1798754257973379
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754257983565
+[S35] db done textRange 75039 1798754258058630
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258065572
+[S35] db done textRange 7458 1798754258073053
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258115592
+[S35] db done textRange 20842 1798754258136462
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258211660
+[S35] db done textRange 7394 1798754258219083
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258349527
+[S35] db done textRange 99859 1798754258449424
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258552132
+[S35] db done textRange 102794 1798754258654954
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258758143
+[S35] db done textRange 20838 1798754258779010
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258783508
+[S35] db done textRange 95388 1798754258878917
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754258965663
+[S35] db done textRange 190310 1798754259156009
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754259165544
+[S35] db done textRange 91581 1798754259257149
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754259265498
+[S35] db done textRange 88238 1798754259353760
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754259365668
+[S35] db done textRange 7422 1798754259373115
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754259469409
+[S35] db done textRange 89769 1798754259559204
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754259653585
+[S35] db done textRange 115844 1798754259769459
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754259875679
+[S35] db done textRange 90845 1798754259966553
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260041653
+[S35] db done textRange 11677 1798754260053362
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260065603
+[S35] db done textRange 7356 1798754260072986
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260172533
+[S35] db done textRange 167406 1798754260339984
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260380005
+[S35] db done textRange 70900 1798754260450934
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260472259
+[S35] db done textRange 9033 1798754260481334
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260648411
+[S35] db done textRange 14675 1798754260663116
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260755261
+[S35] db done textRange 6344 1798754260761633
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260766685
+[S35] db done textRange 8384 1798754260775091
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260849722
+[S35] db done textRange 7271 1798754260857023
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754260927594
+[S35] db done textRange 11496 1798754260939119
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261010260
+[S35] db done textRange 5612 1798754261015903
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261086028
+[S35] db done textRange 6051 1798754261092109
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261153786
+[S35] db done textRange 7715 1798754261161590
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261278408
+[S35] db done textRange 112028 1798754261390466
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261393221
+[S35] db done textRange 8277 1798754261401520
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261547737
+[S35] db done textRange 113408 1798754261661193
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261740378
+[S35] db done textRange 22711 1798754261763121
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261853719
+[S35] db done textRange 8177 1798754261861931
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261865642
+[S35] db done textRange 6921 1798754261872587
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754261955767
+[S35] db done textRange 9218 1798754261965013
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262038407
+[S35] db done textRange 11133 1798754262049574
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262164835
+[S35] db done textRange 102615 1798754262267490
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262360655
+[S35] db done textRange 105349 1798754262466036
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262557902
+[S35] db done textRange 83411 1798754262641346
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262657626
+[S35] db done textRange 13359 1798754262671013
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262760100
+[S35] db done textRange 6898 1798754262767034
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262781565
+[S35] db done textRange 7045 1798754262788644
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262866214
+[S35] db done textRange 7662 1798754262873906
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754262941751
+[S35] db done textRange 7257 1798754262949036
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263054718
+[S35] db done textRange 105796 1798754263160544
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263263188
+[S35] db done textRange 196063 1798754263459279
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263479678
+[S35] db done textRange 75726 1798754263555433
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263573692
+[S35] db done textRange 84753 1798754263658474
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263665770
+[S35] db done textRange 7281 1798754263673075
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263683553
+[S35] db done textRange 11424 1798754263694999
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263757701
+[S35] db done textRange 12086 1798754263769815
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263837614
+[S35] db done textRange 8183 1798754263845841
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754263960460
+[S35] db done textRange 107163 1798754264067654
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754264176481
+[S35] db done textRange 175476 1798754264351985
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754264381595
+[S35] db done textRange 69504 1798754264451130
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754264540493
+[action-probe] 21:57:44.557 search|אספקלריה אותיות א - מ cold#0 reaction=318.827 content=1944.421 quiet=null block=288.999 cpu=39850.0 lag=288.999@3377.825 run=36.157 wait=241.858 throttled=179.531 ui_cpu=2323.787 build=210.929 raster=250.809 
+[S35] db done textRange 18578 1798754264559103
+[action-probe] 21:57:44.559 search|אספקלריה אותיות א - מ: setup
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754264575524
+[S35] db done textRange 8004 1798754264583549
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754264659653
+[S35] db done textRange 9183 1798754264668866
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754264697474
+[S35] db done textRange 7288 1798754264704789
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754264748262
+[S35] db done textRange 30687 1798754264778979
+[action-probe] 21:57:45.559 search|אספקלריה אותיות א - מ: act
+[S35] act search|אספקלריה אותיות א - מ 1798754265565142
+[S35] db batch breadcrumb  @ _lineRefFromDb (utils/text/ref_helper.dart:75) < refFromDbLine (utils/text/ref_helper.dart:34) < TextBookTab._resolveLocationTitle (tabs/models/text_tab.dart:202) 1798754265585356
+[S35] db req batch @  1798754265593642
+[S35] phase content 40 1798754265594185
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754265594370
+[S35] db done batch 3376 1798754265597055
+[S35] db done textRange 2770 1798754265597155
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754265597279
+[S35] db done textRange 4585 1798754265601872
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754265602004
+[S35] db done textRange 9092 1798754265611103
+[S35] phase toc 19218 1798754265613365
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754265621207
+[S35] db req batch @  1798754265621266
+[S35] db done batch 1741 1798754265623013
+[S35] fr-main bookToc send 1798754265623043
+[S35] fr-worker bookToc start=1798754265623133 end=1798754265957903 n=28590
+[S35] fr-main bookToc got 1798754266003835
+[S35] toc n=28590 read=380854 tree=3773 1798754266007668
+[S35] phase bookInfo 462727 1798754266056875
+[S35] db req linksRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider._getLinkRowsForBookRange (data/data_providers/database_library_provider.dart:5492) < DatabaseLibraryProvider.getAnchoredSourceLinesForBookRange (data/data_providers/database_library_provider.dart:5446) 1798754266057289
+[S35] phase hiddenCommentators 463215 1798754266057361
+[S35] phase protection 463221 1798754266057367
+[S35] phase bookNotes 463225 1798754266057370
+[S35] phase anchorLines 463228 1798754266057374
+[S35] db done linksRange 16383 1798754266073683
+[S35] phase emit 479593 1798754266073739
+[S35] finish loaded 483076 1798754266077222
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754266080638
+[S35] db req batch @  1798754266080716
+[S35] db done batch 1814 1798754266082537
+[S35] db batch commentatorsByBook  @ TextBookBloc._loadCommentatorsInBackground (text_book/bloc/text_book_bloc.dart:4121) 1798754266082617
+[S35] db req batch @  1798754266082656
+[S35] db req inlineSectionMarks @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getInlineSectionMarksByLineIndex.<anonymous closure> (data/data_providers/database_library_provider.dart:6049) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754266149010
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754266577796
+[S35] db done batch 574657 1798754266657318
+[S35] db batch bookRead BookReadOperation.defaultCommentators @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < DefaultCommentators._fetchDefaults (book_common/utils/default_commentators.dart:69) 1798754266657535
+[S35] db req batch @  1798754266657584
+[S35] db done inlineSectionMarks 509011 1798754266658037
+[S35] db done textRange 80775 1798754266658655
+[S35] db done batch 1107 1798754266658697
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754266755507
+[S35] db done textRange 28821 1798754266784356
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754266787952
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754266792308
+[S35] db req batch @  1798754266792364
+[S35] db req linksRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider._getLinkRowsForBookRange (data/data_providers/database_library_provider.dart:5492) < DatabaseLibraryProvider.getLinksForBookRange (data/data_providers/database_library_provider.dart:5419) 1798754266797111
+[S35] db done textRange 55083 1798754266843068
+[S35] db done batch 50800 1798754266843171
+[S35] db done linksRange 76163 1798754266873289
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267035138
+[S35] db done textRange 17243 1798754267052408
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267101884
+[S35] db done textRange 9085 1798754267110999
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267177982
+[S35] db done textRange 10830 1798754267188841
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267251640
+[S35] db done textRange 9846 1798754267261521
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267325941
+[S35] db done textRange 5909 1798754267331888
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267443147
+[S35] db done textRange 32885 1798754267476072
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267550245
+[S35] db done textRange 37814 1798754267588087
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267590338
+[S35] db done textRange 81902 1798754267672258
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267691389
+[S35] db done textRange 80623 1798754267772042
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754267855533
+[S35] db done textRange 184643 1798754268040205
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754268049557
+[S35] db done textRange 21736 1798754268071321
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754268084534
+[S35] db done textRange 133926 1798754268218482
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754268352843
+[S35] db done textRange 18850 1798754268371723
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754268671637
+[S35] db done textRange 80150 1798754268751833
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754268765454
+[S35] db done textRange 75947 1798754268841429
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754268860628
+[S35] db done textRange 8872 1798754268869531
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754268959599
+[S35] db done textRange 7403 1798754268967035
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269042154
+[S35] db done textRange 7599 1798754269049782
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269120640
+[S35] db done textRange 7310 1798754269127979
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269193528
+[S35] db done textRange 8919 1798754269202474
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269269569
+[S35] db done textRange 7413 1798754269277010
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269380354
+[S35] db done textRange 99306 1798754269479704
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269573620
+[S35] db done textRange 89287 1798754269662939
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269779226
+[S35] db done textRange 90444 1798754269869700
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269953597
+[S35] db done textRange 6946 1798754269960578
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754269965719
+[S35] db done textRange 7651 1798754269973396
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270045781
+[S35] db done textRange 8111 1798754270053952
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270127576
+[S35] db done textRange 7898 1798754270135503
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270217589
+[S35] db done textRange 15882 1798754270233498
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270350889
+[S35] db done textRange 100750 1798754270451669
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270572428
+[S35] db done textRange 178972 1798754270751426
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270768121
+[S35] db done textRange 77351 1798754270845497
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270861311
+[S35] db done textRange 12620 1798754270873967
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270883438
+[S35] db done textRange 7651 1798754270891114
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754270957631
+[S35] db done textRange 6382 1798754270964046
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271041566
+[S35] db done textRange 9538 1798754271051134
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271121648
+[S35] db done textRange 6790 1798754271128474
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271248565
+[S35] db done textRange 10429 1798754271259032
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271360132
+[S35] db done textRange 8944 1798754271369104
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271472485
+[S35] db done textRange 175321 1798754271647833
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271673565
+[S35] db done textRange 67622 1798754271741216
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271761631
+[S35] db done textRange 8324 1798754271769982
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271783469
+[S35] db done textRange 7509 1798754271790998
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271937422
+[S35] db done textRange 6481 1798754271943937
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754271949479
+[S35] db done textRange 5655 1798754271955157
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272070922
+[S35] db done textRange 88779 1798754272159732
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272273031
+[S35] db done textRange 82624 1798754272355685
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272447617
+[S35] db done textRange 29077 1798754272476728
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272556471
+[S35] db done textRange 14045 1798754272570547
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272581625
+[S35] db done textRange 7508 1798754272589156
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272665718
+[S35] db done textRange 7193 1798754272672940
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272746091
+[S35] db done textRange 7305 1798754272753428
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272833695
+[S35] db done textRange 6798 1798754272840521
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754272957044
+[S35] db done textRange 94550 1798754273051625
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273148621
+[S35] db done textRange 89909 1798754273238558
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273371391
+[S35] db done textRange 15611 1798754273387036
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273440414
+[S35] db done textRange 32142 1798754273472593
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273483677
+[S35] db done textRange 8797 1798754273492502
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273565000
+[S35] db done textRange 10055 1798754273575084
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273616533
+[S35] db done textRange 14671 1798754273631231
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273693643
+[S35] db done textRange 6902 1798754273700576
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273843048
+[S35] db done textRange 95964 1798754273939044
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754273972781
+[S35] db done textRange 186103 1798754274158954
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274254252
+[S35] db done textRange 13734 1798754274268021
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274353407
+[S35] db done textRange 7586 1798754274361025
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274365483
+[S35] db done textRange 7085 1798754274372589
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274447843
+[S35] db done textRange 7810 1798754274455686
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274519530
+[S35] db done textRange 9631 1798754274529188
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274602294
+[S35] db done textRange 9021 1798754274611350
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274743257
+[S35] db done textRange 28782 1798754274772070
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274782614
+[S35] db done textRange 90005 1798754274872651
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274875679
+[S35] db done textRange 12471 1798754274888171
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274913754
+[S35] db done textRange 7275 1798754274921056
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754274985621
+[S35] db done textRange 7084 1798754274992747
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275057696
+[S35] db done textRange 6841 1798754275064570
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275140491
+[S35] db done textRange 8497 1798754275149018
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275220012
+[S35] db done textRange 7311 1798754275227351
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275340550
+[S35] db done textRange 5740 1798754275346336
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275383095
+[S35] db done textRange 57410 1798754275440537
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275529176
+[S35] db done textRange 26847 1798754275556061
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275601491
+[S35] db done textRange 15586 1798754275617111
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275681959
+[S35] db done textRange 11278 1798754275693274
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275760629
+[S35] db done textRange 8447 1798754275769107
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275841169
+[S35] db done textRange 7963 1798754275849159
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754275908557
+[S35] db done textRange 7071 1798754275915656
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276043151
+[S35] db done textRange 32834 1798754276076016
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276082487
+[S35] db done textRange 67477 1798754276149985
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276151005
+[S35] db done textRange 25004 1798754276176029
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276208522
+[S35] db done textRange 6471 1798754276215020
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276284616
+[S35] db done textRange 7370 1798754276292015
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276360650
+[S35] db done textRange 8340 1798754276369026
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276432525
+[S35] db done textRange 8461 1798754276441015
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276508591
+[S35] db done textRange 8567 1798754276517185
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276646596
+[S35] db done textRange 96336 1798754276742970
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276756592
+[S35] db done textRange 103608 1798754276860228
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754276862051
+[S35] db done textRange 101338 1798754276963411
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277051584
+[S35] db done textRange 11406 1798754277063019
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277139310
+[S35] db done textRange 34281 1798754277173621
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277181548
+[S35] db done textRange 4336 1798754277185909
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277236396
+[S35] db done textRange 6626 1798754277243047
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277312567
+[S35] db done textRange 8476 1798754277321072
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277448566
+[S35] db done textRange 32303 1798754277480896
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277482412
+[S35] db done textRange 7295 1798754277489724
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277533158
+[S35] db done textRange 33234 1798754277566418
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277643917
+[S35] db done textRange 103275 1798754277747221
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277770684
+[S35] db done textRange 97460 1798754277868196
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277940437
+[S35] db done textRange 14582 1798754277955051
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754277965541
+[S35] db done textRange 7449 1798754277973015
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278039167
+[S35] db done textRange 24836 1798754278064033
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278158406
+[S35] db done textRange 8250 1798754278166689
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278256575
+[S35] db done textRange 14419 1798754278271022
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278272068
+[S35] db done textRange 7700 1798754278279794
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278376633
+[S35] db done textRange 6391 1798754278383051
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278449558
+[S35] db done textRange 12357 1798754278461953
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278525106
+[S35] db done textRange 7048 1798754278532179
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278602770
+[S35] db done textRange 10960 1798754278613793
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278676742
+[S35] db done textRange 6680 1798754278683460
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754278785404
+[S35] db done textRange 175463 1798754278960896
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279048138
+[S35] db done textRange 22624 1798754279070824
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279139128
+[S35] db done textRange 38238 1798754279177398
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279259630
+[S35] db done textRange 24410 1798754279284068
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279340521
+[S35] db done textRange 21425 1798754279361979
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279363711
+[S35] db done textRange 9335 1798754279373078
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279444517
+[S35] db done textRange 8590 1798754279453136
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279520550
+[S35] db done textRange 14472 1798754279535052
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279648468
+[S35] db done textRange 27404 1798754279675903
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279681898
+[S35] db done textRange 131414 1798754279813332
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279832750
+[S35] db done textRange 8234 1798754279841012
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279900548
+[S35] db done textRange 8453 1798754279909031
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754279976728
+[S35] db done textRange 8420 1798754279985175
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280053049
+[S35] db done textRange 8022 1798754280061099
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280140868
+[S35] db done textRange 13736 1798754280154634
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280219207
+[S35] db done textRange 8358 1798754280227594
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280344226
+[S35] db done textRange 14657 1798754280358925
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280388418
+[S35] db done textRange 58925 1798754280447369
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280472259
+[S35] db done textRange 10769 1798754280483066
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280548505
+[S35] db done textRange 8591 1798754280557127
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280620855
+[S35] db done textRange 7821 1798754280628710
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280696581
+[S35] db done textRange 6658 1798754280703273
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280772517
+[S35] db done textRange 8531 1798754280781077
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280848491
+[S35] db done textRange 10493 1798754280859012
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754280973114
+[S35] db done textRange 191553 1798754281164722
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281264889
+[S35] db done textRange 133662 1798754281398578
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281440330
+[S35] db done textRange 100268 1798754281540639
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281558487
+[S35] db done textRange 8490 1798754281567005
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281583502
+[S35] db done textRange 7587 1798754281591118
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281711598
+[S35] db done textRange 24387 1798754281736015
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281749731
+[S35] db done textRange 7747 1798754281757511
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281808569
+[S35] db done textRange 6740 1798754281815336
+[action-probe] 21:58:01.852 search|אספקלריה אותיות א - מ warm#1 reaction=95.513 content=1098.184 quiet=null block=491.048 cpu=41980.0 lag=491.048@1011.666 run=73.598 wait=416.666 throttled=293.492 ui_cpu=2433.458 build=406.5 raster=186.656 
+[action-probe] 21:58:01.853 search|אספקלריה אותיות א - מ: setup
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281890419
+[S35] db done textRange 6607 1798754281897049
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754281953407
+[S35] db done textRange 8143 1798754281961575
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754282012397
+[S35] db done textRange 7259 1798754282019689
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754282072387
+[S35] db done textRange 7310 1798754282079723
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754282136722
+[S35] db done textRange 6472 1798754282143231
+[action-probe] 21:58:02.803 search|אספקלריה אותיות א - מ: act
+[S35] act search|אספקלריה אותיות א - מ 1798754282809504
+[S35] db batch breadcrumb  @ _lineRefFromDb (utils/text/ref_helper.dart:75) < refFromDbLine (utils/text/ref_helper.dart:34) < TextBookTab._resolveLocationTitle (tabs/models/text_tab.dart:202) 1798754282817943
+[S35] db req batch @  1798754282825953
+[S35] phase content 41 1798754282826150
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754282826316
+[S35] db done batch 2418 1798754282828414
+[S35] db done textRange 2130 1798754282828451
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754282828589
+[S35] db done textRange 2010 1798754282830606
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754282830735
+[S35] db done textRange 11214 1798754282841956
+[S35] phase toc 18085 1798754282844194
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754282848251
+[S35] db req batch @  1798754282848307
+[S35] db done batch 1692 1798754282850004
+[S35] fr-main bookToc send 1798754282850026
+[S35] fr-worker bookToc start=1798754282850060 end=1798754283160088 n=28590
+[S35] fr-main bookToc got 1798754283166420
+[S35] toc n=28590 read=316415 tree=15111 1798754283181550
+[S35] phase bookInfo 440892 1798754283267002
+[S35] db req linksRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider._getLinkRowsForBookRange (data/data_providers/database_library_provider.dart:5492) < DatabaseLibraryProvider.getAnchoredSourceLinesForBookRange (data/data_providers/database_library_provider.dart:5446) 1798754283267386
+[S35] phase hiddenCommentators 441340 1798754283267449
+[S35] phase protection 441347 1798754283267456
+[S35] phase bookNotes 441350 1798754283267459
+[S35] phase anchorLines 441353 1798754283267462
+[S35] db done linksRange 15175 1798754283282573
+[S35] phase emit 456505 1798754283282613
+[S35] finish loaded 459926 1798754283286035
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754283341358
+[S35] db req batch @  1798754283341447
+[S35] db done batch 1867 1798754283343321
+[S35] db batch commentatorsByBook  @ TextBookBloc._loadCommentatorsInBackground (text_book/bloc/text_book_bloc.dart:4121) 1798754283343408
+[S35] db req batch @  1798754283343456
+[S35] db req inlineSectionMarks @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getInlineSectionMarksByLineIndex.<anonymous closure> (data/data_providers/database_library_provider.dart:6049) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754283371196
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754283667683
+[S35] db done batch 418054 1798754283761515
+[S35] db batch bookRead BookReadOperation.defaultCommentators @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < DefaultCommentators._fetchDefaults (book_common/utils/default_commentators.dart:69) 1798754283761709
+[S35] db req batch @  1798754283761765
+[S35] db done inlineSectionMarks 396212 1798754283767423
+[S35] db done textRange 100475 1798754283768186
+[S35] db done batch 6462 1798754283768233
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754283863550
+[S35] db batch bookRead BookReadOperation.byTitleAndCategory @ SqliteDataProvider._readBooks (data/data_providers/sqlite_data_provider.dart:197) < SqliteDataProvider._initializeInternal.<anonymous closure> (data/data_providers/sqlite_data_provider.dart:135) < BookDatabaseResolver.findBookInRepository (data/data_providers/book_database_resolver.dart:251) 1798754283866304
+[S35] db req batch @  1798754283866351
+[S35] db req linksRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider._getLinkRowsForBookRange (data/data_providers/database_library_provider.dart:5492) < DatabaseLibraryProvider.getLinksForBookRange (data/data_providers/database_library_provider.dart:5419) 1798754283939669
+[S35] db done textRange 87349 1798754283950931
+[S35] db done batch 143147 1798754284009504
+[S35] db done linksRange 70266 1798754284009971
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284238722
+[S35] db done textRange 29378 1798754284268129
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284353179
+[S35] db done textRange 110774 1798754284463982
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284542654
+[S35] db done textRange 8281 1798754284550973
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284566503
+[S35] db done textRange 7490 1798754284574025
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284638751
+[S35] db done textRange 8224 1798754284647004
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284746669
+[S35] db done textRange 6251 1798754284752948
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284860665
+[S35] db done textRange 13748 1798754284874454
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754284968251
+[S35] db done textRange 14819 1798754284983100
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285042905
+[S35] db done textRange 25999 1798754285068934
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285146583
+[S35] db done textRange 10178 1798754285156790
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285218580
+[S35] db done textRange 9906 1798754285228516
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285303478
+[S35] db done textRange 12452 1798754285315961
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285390882
+[S35] db done textRange 7709 1798754285398624
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285458648
+[S35] db done textRange 8249 1798754285466925
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285581516
+[S35] db done textRange 173607 1798754285755162
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285772567
+[S35] db done textRange 99418 1798754285872010
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754285876007
+[S35] db done textRange 167240 1798754286043269
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286048537
+[S35] db done textRange 16064 1798754286064623
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286140593
+[S35] db done textRange 35502 1798754286176124
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286182842
+[S35] db done textRange 7114 1798754286190009
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286250562
+[S35] db done textRange 6661 1798754286257256
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286334546
+[S35] db done textRange 10522 1798754286345098
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286459367
+[S35] db done textRange 100346 1798754286559742
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286575646
+[S35] db done textRange 162866 1798754286738537
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286762588
+[S35] db done textRange 113288 1798754286875909
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286940638
+[S35] db done textRange 14168 1798754286954837
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754286966492
+[S35] db done textRange 7580 1798754286974097
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287058595
+[S35] db done textRange 7778 1798754287066401
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287110538
+[S35] db done textRange 7607 1798754287118171
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287166505
+[S35] db done textRange 17672 1798754287184208
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287343118
+[S35] db done textRange 97561 1798754287440709
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287552132
+[S35] db done textRange 211808 1798754287763976
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287782778
+[S35] db done textRange 61201 1798754287844032
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287848518
+[S35] db done textRange 27644 1798754287876183
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287882643
+[S35] db done textRange 7481 1798754287890145
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754287962564
+[S35] db done textRange 6271 1798754287968871
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288036520
+[S35] db done textRange 9533 1798754288046084
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288104592
+[S35] db done textRange 7426 1798754288112048
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288247563
+[S35] db done textRange 26167 1798754288273785
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288282697
+[S35] db done textRange 85227 1798754288367944
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288369377
+[S35] db done textRange 10652 1798754288380048
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288417450
+[S35] db done textRange 41462 1798754288458937
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288558541
+[S35] db done textRange 109553 1798754288668122
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288766567
+[S35] db done textRange 12593 1798754288779188
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288852819
+[S35] db done textRange 6068 1798754288858956
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288866589
+[S35] db done textRange 5604 1798754288872215
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754288980596
+[S35] db done textRange 74340 1798754289054970
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289251400
+[S35] db done textRange 107622 1798754289359051
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289453480
+[S35] db done textRange 12750 1798754289466263
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289482487
+[S35] db done textRange 7664 1798754289490178
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289565670
+[S35] db done textRange 8606 1798754289574303
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289638553
+[S35] db done textRange 7570 1798754289646149
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289710646
+[S35] db done textRange 7443 1798754289718124
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289789959
+[S35] db done textRange 6561 1798754289796548
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754289892394
+[S35] db done textRange 110912 1798754290003347
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290068565
+[S35] db done textRange 171084 1798754290239677
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290242393
+[S35] db done textRange 25617 1798754290268033
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290358571
+[S35] db done textRange 18328 1798754290376932
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290382497
+[S35] db done textRange 79698 1798754290462219
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290466656
+[S35] db done textRange 7325 1798754290474004
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290528666
+[S35] db done textRange 8053 1798754290536746
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290614550
+[S35] db done textRange 10843 1798754290625420
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290744048
+[S35] db done textRange 32299 1798754290776394
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290781970
+[S35] db done textRange 133245 1798754290915236
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290928979
+[S35] db done textRange 7201 1798754290936213
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754290948478
+[S35] db done textRange 7561 1798754290956061
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291022659
+[S35] db done textRange 7321 1798754291030012
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291115237
+[S35] db done textRange 8946 1798754291124221
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291216699
+[S35] db done textRange 13609 1798754291230343
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291301159
+[S35] db done textRange 8864 1798754291310067
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291450069
+[S35] db done textRange 30167 1798754291480263
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291555432
+[S35] db done textRange 8734 1798754291564194
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291567382
+[S35] db done textRange 7575 1798754291574976
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291648029
+[S35] db done textRange 7989 1798754291656044
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291734561
+[S35] db done textRange 7621 1798754291742207
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291808559
+[S35] db done textRange 7520 1798754291816108
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291882788
+[S35] db done textRange 13532 1798754291896369
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754291962593
+[S35] db done textRange 7437 1798754291970056
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292071951
+[S35] db done textRange 99656 1798754292171648
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292350350
+[S35] db done textRange 96534 1798754292446912
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292480709
+[S35] db done textRange 87282 1798754292568027
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292582487
+[S35] db done textRange 69715 1798754292652225
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292666595
+[S35] db done textRange 21297 1798754292687934
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292698529
+[S35] db done textRange 8187 1798754292706738
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292758543
+[S35] db done textRange 9929 1798754292768498
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292846620
+[S35] db done textRange 7414 1798754292854063
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754292969764
+[S35] db done textRange 107742 1798754293077572
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293153881
+[S35] db done textRange 85785 1798754293239695
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293375525
+[S35] db done textRange 68463 1798754293444029
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293460120
+[S35] db done textRange 10917 1798754293471080
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293482463
+[S35] db done textRange 87392 1798754293569876
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293582551
+[S35] db done textRange 7511 1798754293590089
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293634910
+[S35] db done textRange 8044 1798754293642981
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293715020
+[S35] db done textRange 9101 1798754293724150
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293841679
+[S35] db done textRange 16255 1798754293857960
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293889053
+[S35] db done textRange 82972 1798754293972050
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754293975714
+[S35] db done textRange 12331 1798754293988066
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294044589
+[S35] db done textRange 6323 1798754294050953
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294122701
+[S35] db done textRange 5699 1798754294128431
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294201662
+[S35] db done textRange 5449 1798754294207141
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294268682
+[S35] db done textRange 5779 1798754294274489
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294340607
+[S35] db done textRange 7263 1798754294347908
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294544477
+[S35] db done textRange 27924 1798754294572435
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294575386
+[S35] db done textRange 7677 1798754294583085
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294676733
+[S35] db done textRange 200630 1798754294877389
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294948609
+[S35] db done textRange 14493 1798754294963133
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754294982619
+[S35] db done textRange 7930 1798754294990575
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754295072562
+[S35] db done textRange 95386 1798754295167981
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754295338932
+[S35] db done textRange 36581 1798754295375548
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754295442868
+[S35] db done textRange 20101 1798754295463039
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754295639990
+[S35] db done textRange 99185 1798754295739222
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754295759567
+[S35] db done textRange 114136 1798754295873731
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754295968453
+[S35] db done textRange 94973 1798754296063451
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296141516
+[S35] db done textRange 12707 1798754296154254
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296166502
+[S35] db done textRange 7742 1798754296174266
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296238889
+[S35] db done textRange 7231 1798754296246155
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296310923
+[S35] db done textRange 7692 1798754296318646
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296386710
+[S35] db done textRange 7291 1798754296394027
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296500110
+[S35] db done textRange 138535 1798754296638674
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296750577
+[S35] db done textRange 105122 1798754296855728
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754296968431
+[S35] db done textRange 78623 1798754297047085
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297066702
+[S35] db done textRange 7382 1798754297074122
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297082579
+[S35] db done textRange 6338 1798754297088939
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297158880
+[S35] db done textRange 9169 1798754297168082
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297234526
+[S35] db done textRange 8138 1798754297242695
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297318667
+[S35] db done textRange 7853 1798754297326548
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297447461
+[S35] db done textRange 29454 1798754297476945
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297553520
+[S35] db done textRange 13230 1798754297566779
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297646786
+[S35] db done textRange 13210 1798754297660051
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297728748
+[S35] db done textRange 7421 1798754297736202
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297807234
+[S35] db done textRange 9012 1798754297816276
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297882585
+[S35] db done textRange 7687 1798754297890304
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754297966438
+[S35] db done textRange 7547 1798754297974019
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754298030671
+[S35] db done textRange 8243 1798754298038941
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754298157405
+[S35] db done textRange 101630 1798754298259062
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754298364572
+[S35] db done textRange 95948 1798754298460549
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754298466550
+[S35] db done textRange 120534 1798754298587107
+[action-probe] 21:58:18.739 search|אספקלריה אותיות א - מ warm#2 reaction=107.664 content=830.379 quiet=null block=305.859 cpu=39250.0 lag=305.859@842.898 run=48.524 wait=248.738 throttled=178.441 ui_cpu=2308.049 build=179.311 raster=169.641 
+[S35] db req textRange @ _loadOnReadWorker (data/data_providers/database_library_provider.dart:2284) < DatabaseLibraryProvider.getBookTextRange.<anonymous closure> (data/data_providers/database_library_provider.dart:5604) < DatabaseLibraryProvider._readTarget (data/data_providers/database_library_provider.dart:6028) 1798754298741775
+[action-probe] 21:58:18.748 done
