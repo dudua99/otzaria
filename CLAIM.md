@@ -32,3 +32,6 @@ update: 2026-12-31T20:40:24Z
 done so far: A/B done (wip speed34/NOTES.md): builds -57/-49/-60% on expand top/large/collapse, real ui_cpu small; arrow key harness 1,171->184 builds, 25->9 ms per press.
 running: VM CPU profile of 'settings tab system' (lag_run ~55 ms on normal and weak) /root/m/prof
 next: decide on System tab; then BODY.md/TABLE.tsv/VERDICT.md -> prbody/speed34-fix
+
+done: prbody/speed34-fix ea53fb6 (branch perf/screens-3112 @ c301c78bd)
+time: 2026-12-31T20:49:19Z
