@@ -16,3 +16,4 @@ heartbeat: 2026-12-31T08:31:59Z
 done: head jvmTest 1456/0/0; real-export dump head vs base: line key hashes 0 diff of 10727, refs identical (10648), headings only added (5761+1613), 5 Tikkun part titles; findings: 2 non-headword entries ((א"ב Alef 27, [פפויא] Tet 37), app default TOC expands all Aruch entries. merge-tree vs SeforimLibrary PR 309: clean.
 running: base jvmTest count
 next: push prbody/lib7988b-qa (patches unchanged + BODY + VERDICT)
+done: prbody/lib7988b-qa 39de79469
