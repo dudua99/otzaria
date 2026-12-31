@@ -1,0 +1,71 @@
+name: tmp-hl8552
+on:
+  push:
+    branches: ['tmp/hl8552-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 80
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 0}
+      - name: library v44
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force D:\winc\lib, D:\winc\out, D:\winc\data | Out-Null
+          $base = 'https://github.com/Otzaria/SeforimLibrary/releases/download/v44-20261218123905'
+          curl.exe -fsSL --retry 3 -o D:\winc\p0 "$base/seforim-schema7.db.zst.part-000"
+          curl.exe -fsSL --retry 3 -o D:\winc\p1 "$base/seforim-schema7.db.zst.part-001"
+          python -m pip install -q zstandard
+          python tool_winc_unzstd.py D:\winc\p0 D:\winc\p1 D:\winc\lib\seforim.db
+          Remove-Item D:\winc\p0, D:\winc\p1
+          python tool_winc_lexical.py D:\winc\lib\lexical.db
+          Get-ChildItem D:\winc\lib | Format-Table Name, Length
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --mode profile --with-sentry
+      - name: probe dev
+        shell: pwsh
+        continue-on-error: true
+        timeout-minutes: 35
+        run: |
+          flutter drive --profile -d windows --no-pub --driver=test_driver/integration_test.dart --target=integration_test/hl8552_probe_test.dart --dart-define=WINC_OUT=D:\winc\out --dart-define=WINC_DATA=D:\winc\data --dart-define=WINC_LIB=D:\winc\lib --dart-define=WINC_LABEL=fix 2>&1 | Tee-Object -FilePath D:\winc\out\drive-fix.txt
+          Write-Output "RESULT exit=$LASTEXITCODE"
+      - name: restore contrast off
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public static class H{[StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]public struct HC{public int cb;public int f;public string s;}[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern bool SystemParametersInfo(int a,int b,ref HC c,int d);}'
+          $h = New-Object H+HC; $h.cb = [Runtime.InteropServices.Marshal]::SizeOf($h); $h.f = 0; $h.s = ''
+          [H]::SystemParametersInfo(0x43, $h.cb, [ref]$h, 3)
+      - name: push results
+        if: always()
+        shell: pwsh
+        env:
+          GIT_AUTHOR_NAME: qa-runner
+          GIT_AUTHOR_EMAIL: runner@users.noreply.github.com
+          GIT_COMMITTER_NAME: qa-runner
+          GIT_COMMITTER_EMAIL: runner@users.noreply.github.com
+        run: |
+          Copy-Item D:\winc\data\app-data\logs\errors.txt D:\winc\out\errors-fix.txt -ErrorAction SilentlyContinue
+          Set-Location D:\winc\out
+          git init -q
+          git checkout -q --orphan out
+          git add -A
+          git commit -qm "hl8552 fix run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/tmp/hl8552-out-${{ github.run_id }}"
