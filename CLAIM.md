@@ -310,3 +310,6 @@ test/core/windowing/mac_menu_bar_test.dart | kept | T3 28.12 re-read — expects
 CLAIM T3 31.12 07:40Z: test/core/windowing/windows_touch_keyboard_test.dart — changed on dev since cfbd210aa, not touched by an open PR; auditing now. Any change → NEW group test/audit-ta11b-style key (next free letter).
 test/core/windowing/windows_touch_keyboard_test.dart | kept | T3 31.12 read fully on dev aa70ad07f (new, #6563, 11 cases: touch/stylus show, mouse/autofocus/readOnly/drag/drag-back/outside/non-Windows don't, refocus shows again, blur hides — each a distinct branch of WindowsTouchKeyboard; no sibling test of that lib file)
 T3 31.12: no commits (kept). Run on dev: green.
+
+## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
+CLAIM T1 31.12 21:35Z: test/core/windowing/mac_edit_menu_shortcuts_test.dart — new/changed on dev since 7c7efc06c; auditing now.
