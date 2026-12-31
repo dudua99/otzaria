@@ -345,3 +345,7 @@ T3 31.12 check of test/audit-ta2e @ aa1d0c445 (T1 29.12, plugin_reference_resolv
 ## T2 31.12 (helping) — upstream/dev aa70ad07f: test files on dev in no ledger
 test/plugins/bridge/plugin_bridge_notes_ownership_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
 test/plugins/bridge/plugin_highlight_book_test.dart | skipped(open PR #8337 #3036) | T2 31.12 new on dev (0214a7037/a88212216, shared text anchor); both open PRs edit it — case names + assertion scan only (no weak-pattern hits worth noting); full read when it frees.
+
+## RUN T1 31.12 — upstream/dev aa70ad07f
+test/plugins/view/plugin_reference_resolver_wiring_test.dart | changed | batch ta2-? → test/audit-ta2e aa1d0c445 (T1 29.12): strengthened 'מופע התוסף הקדמי ומופע הרקע משתמש ב-resolver המשותף' (respectHidden: true wiring; mutation plugin_webview_host.dart:322 → old passes, new fails). Other 2 cases read: kept.
+T1 31.12: test/plugins/view on aa70ad07f without/with the change 731/0/4 = 731/0/4; coverage 13986 → 13994, 0 lost; analyze/format clean; 54 open PRs do not touch the file. prbody/ta2e-g-fix READY 29a3a2b86 — needs QA qa-ta2e-g (not T1).
