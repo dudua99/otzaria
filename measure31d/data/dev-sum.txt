@@ -1,0 +1,21 @@
+action	n	reaction_med	quiet_med	block_med	cpu_med	build_ms_med	built_elements(per run)
+switch text to text	12	151.2	1075.5	59.6	3450	34.6	[8249, 8249, 8238]
+switch text to pdf	12	120.7	682.9	29.2	1710	17.0	[5644, 5322, 5966]
+switch text to search	12	96.5	670.1	25.5	1720	14.4	[5021, 4987, 4987]
+switch text to tool	12	134.1	704.3	49.6	2240	30.4	[7614, 7614, 7614]
+close current tab	12	141.3	712.2	43.0	1845	20.4	[6339, 6339, 6339]
+close all other tabs	12	133.1	458.0	72.9	910	20.3	[400, 3164, 400]
+open 21st tab	12	162.2	2051.6	77.6	5560	40.4	[15634, 14389, 16961]
+rest 10 s	12	61.0	640.4	2.2	555	0.1	[10, 10, 10]
+workspace 20 tabs to 1 tab	12	88.8	1708.8	69.3	4770	25.0	[13184, 12096, 9539]
+workspace 1 tab to 20 tabs	12	84.5	1514.7	52.5	4715	28.1	[16651, 19336, 18252]
+switch text with side pane to pdf	12	121.3	987.4	33.5	1855	16.6	[6133, 6178, 6133]
+REST 20 tabs tabs=20 frames=0 cpu_ms=0 syscr=233 read_kb=0 ctx=22 builds={}
+REST 1 tab tabs=1 frames=0 cpu_ms=10 syscr=233 read_kb=0 ctx=22 builds={}
+REST 0 tabs tabs=0 frames=0 cpu_ms=10 syscr=230 read_kb=0 ctx=20 builds={}
+REST 20 tabs tabs=20 frames=0 cpu_ms=10 syscr=230 read_kb=0 ctx=19 builds={}
+REST 1 tab tabs=1 frames=0 cpu_ms=10 syscr=236 read_kb=0 ctx=19 builds={}
+REST 0 tabs tabs=0 frames=0 cpu_ms=10 syscr=233 read_kb=0 ctx=22 builds={}
+REST 20 tabs tabs=20 frames=0 cpu_ms=20 syscr=237 read_kb=0 ctx=22 builds={}
+REST 1 tab tabs=1 frames=0 cpu_ms=20 syscr=237 read_kb=0 ctx=22 builds={}
+REST 0 tabs tabs=0 frames=0 cpu_ms=20 syscr=234 read_kb=0 ctx=21 builds={}

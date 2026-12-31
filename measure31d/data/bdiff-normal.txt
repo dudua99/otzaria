@@ -1,0 +1,109 @@
+== switch text to text: dev 8245 fix 8242
+== switch text to pdf: dev 5644 fix 5859
+   Semantics: 482.0 -> 556.0
+   Positioned: 122.0 -> 159.3
+   _FocusInheritedScope: 289.0 -> 325.7
+   Focus: 262.0 -> 298.7
+   Listener: 332.0 -> 335.3
+   RawGestureDetector: 130.0 -> 132.0
+   GestureDetector: 81.0 -> 83.0
+   _GestureSemantics: 103.0 -> 105.0
+   ExcludeSemantics: 32.0 -> 33.3
+   Semantics.updateChildren: 8.0 -> 9.3
+   Semantics.ensureSemanticsNode: 8.0 -> 9.3
+   Semantics.ensureGeometry: 8.0 -> 9.3
+== switch text to search: dev 4998 fix 4987
+   ScaleTransition: 46.0 -> 44.0
+   Transform: 65.0 -> 63.0
+== switch text to tool: dev 7614 fix 4336
+   Semantics: 501.0 -> 209.0
+   Padding: 194.0 -> 79.0
+   RichText: 131.0 -> 30.0
+   Listener: 388.0 -> 295.0
+   IconTheme: 196.0 -> 115.0
+   SizedBox: 140.0 -> 59.0
+   MouseRegion: 141.0 -> 61.0
+   DefaultSelectionStyle: 193.0 -> 115.0
+   Align: 94.0 -> 18.0
+   CustomPaint: 101.0 -> 39.7
+   ExcludeSemantics: 79.0 -> 18.0
+   _InkFeatures: 79.0 -> 19.0
+== close current tab: dev 6339 fix 3061
+   Semantics: 498.0 -> 206.0
+   Padding: 204.0 -> 89.0
+   RichText: 140.0 -> 39.0
+   Listener: 263.0 -> 170.0
+   IconTheme: 139.0 -> 58.0
+   SizedBox: 179.0 -> 98.0
+   MouseRegion: 139.0 -> 59.0
+   DefaultSelectionStyle: 135.0 -> 57.0
+   Align: 86.0 -> 10.0
+   CustomPaint: 94.0 -> 32.7
+   ExcludeSemantics: 72.0 -> 11.0
+   _InkFeatures: 71.0 -> 11.0
+== close all other tabs: dev 1321 fix 400
+   Listener: 93.7 -> 20.0
+   Semantics: 60.3 -> 22.0
+   RawGestureDetector: 44.3 -> 14.0
+   Padding: 35.7 -> 10.0
+   _GestureSemantics: 34.0 -> 9.0
+   SelectionRegistrarScope: 23.3 -> 0.0
+   RepaintBoundary: 25.7 -> 3.0
+   MouseRegion: 29.7 -> 7.0
+   SizedBox: 27.0 -> 8.0
+   Builder: 22.3 -> 4.0
+   GestureDetector: 24.3 -> 7.0
+   DecoratedBox: 18.0 -> 2.0
+== open 21st tab: dev 15661 fix 15300
+   Listener: 1136.3 -> 1084.7
+   RawGestureDetector: 452.7 -> 432.0
+   _GestureSemantics: 370.0 -> 349.3
+   Padding: 412.7 -> 401.0
+   SelectionRegistrarScope: 326.7 -> 316.3
+   SizedBox: 342.7 -> 332.3
+   MouseRegion: 343.7 -> 333.3
+   LayoutBuilder: 226.3 -> 216.0
+   SelectionFillText: 127.7 -> 117.3
+   SelectionContainer: 158.3 -> 148.0
+   SelectionFillRichText: 127.7 -> 117.3
+   ListenableBuilder: 168.3 -> 158.0
+== rest 10 s: dev 10 fix 10
+== workspace 20 tabs to 1 tab: dev 11606 fix 12471
+   Semantics: 623.7 -> 697.0
+   Listener: 765.7 -> 794.0
+   Padding: 316.3 -> 342.7
+   MouseRegion: 280.0 -> 302.3
+   Focus: 206.7 -> 227.3
+   DefaultSelectionStyle: 135.7 -> 153.0
+   _FocusInheritedScope: 235.3 -> 252.0
+   IconTheme: 125.7 -> 141.0
+   SizedBox: 237.3 -> 252.3
+   KeyedSubtree: 188.0 -> 203.0
+   Actions: 101.3 -> 115.3
+   Center: 113.0 -> 127.0
+== workspace 1 tab to 20 tabs: dev 18080 fix 15797
+   Listener: 1385.7 -> 1223.7
+   Semantics: 912.0 -> 797.0
+   RawGestureDetector: 543.3 -> 475.7
+   Padding: 530.3 -> 465.7
+   SelectionRegistrarScope: 366.7 -> 308.0
+   RepaintBoundary: 396.7 -> 340.0
+   MouseRegion: 451.3 -> 394.7
+   _GestureSemantics: 449.0 -> 397.3
+   SizedBox: 471.7 -> 426.0
+   Builder: 291.3 -> 248.0
+   KeyedSubtree: 245.3 -> 204.3
+   GestureDetector: 310.3 -> 270.0
+== switch text with side pane to pdf: dev 6148 fix 5678
+   Positioned: 71.0 -> 122.0
+   Semantics: 452.7 -> 495.7
+   Focus: 235.3 -> 266.3
+   _FocusInheritedScope: 257.3 -> 287.3
+   Padding: 131.0 -> 102.0
+   SizedBox: 151.0 -> 131.0
+   Center: 61.7 -> 42.7
+   Listener: 338.7 -> 320.7
+   MouseRegion: 111.0 -> 95.0
+   Builder: 88.7 -> 73.7
+   RichText: 48.3 -> 34.3
+   DefaultSelectionStyle: 144.0 -> 131.0
