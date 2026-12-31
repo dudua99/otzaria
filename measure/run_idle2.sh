@@ -14,7 +14,7 @@ sleep 45; kill -9 $pid; sleep 1
 db=$(find "$root/home" -name user_state.db | head -1); echo "user_state: $db"
 python3 -I /root/measure/make_session2.py "$db" "$scen"
 rm -rf "$root/home/.local/share/otzaria/index"
-(cd /root/wdev && PUB_CACHE=/root/.pub-cache dart run tool/zz_local/set_pref.dart "$root/home/.local/share/otzaria" key-auto-index-update false)
+(cd /root/wdev && HOME=/root PUB_CACHE=/root/.pub-cache dart run tool/zz_local/set_pref.dart "$root/home/.local/share/otzaria" key-auto-index-update false)
 python3 -I /root/measure/idle_probe.py "$bundle/otzaria" "$out" "$phases"
 cp "$HOME/idle_counters.jsonl" "$out.counters.jsonl" 2>/dev/null
 echo "errors: $(grep -c 'FLUTTER ERROR\|Exception' "$out.app.log")"
