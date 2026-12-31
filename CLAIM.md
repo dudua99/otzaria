@@ -26,3 +26,5 @@ next: analyze/format/ui_lint, merge-tree, prbody with TABLE.tsv
 progress 2026-12-31T17:52:47Z: real isolate job full v44: dev 8372 progress msgs, branch 1298, build 544 vs 546 s. Final clean branch perf/indexing-3112-b @ ca3764bd4 (perf/indexing-3112 has an analyze warning in commit 2 -> not to use). measure32c/ on wip/fix-speed32c @ 1fae60814.
 running: 2 more branch runs + one-core (taskset) run -> /root/work/job_branch{2,3,_weak}.log
 next: prbody/speed32c-fix (BODY, VERDICT, TABLE.tsv)
+
+done: prbody/speed32c-fix 4689ba54d (branch perf/indexing-3112-b @ ca3764bd4) 2026-12-31T18:03:47Z
