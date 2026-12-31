@@ -14,3 +14,7 @@ next: harness measuring a partial library build: per-commit main-isolate work (_
 
 takeover: 2026-12-31T17:02:29Z from 6b262bc by worker 00-A (stale, last commit 15:28Z)
 next: read notes, set up env, continue from 00-B next step
+progress 2026-12-31T17:11:04Z (00-A):
+instructions: FIX.md + notes/round29.md perf29 + notes/round24.md + notes/dec31.md speed31/speed32
+done so far: flutter 3.50.1 in /root/flutter; setup_linux_probe_env from perf/action-probe-btn ok; library_index_job_test passes (engine native ok); v44 downloading via fetch_real_library.sh
+next: harness test (uncommitted) running LibraryIndexJob.runHere on real v44 for N books with timers: bookLines read, beforeBook, engine; + main-isolate cost per commit (_syncNow/openLibraryIndexNeeds, getIndexedFilePaths)
