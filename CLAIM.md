@@ -5,3 +5,9 @@ plan: real-app shots of PR #8593 head vs dev, mixed twin/regular tabs 8/12/16 + 
 instructions: WORKER.md + notes/dec31.md section twin8554m + notes/linuxshots/SHOTS.md + QA.md
 wip: wip/fix-twin8554m
 next: build env
+heartbeat: 2026-12-31T13:40:29Z
+done so far:
+- BEFORE = upstream/dev aa70ad07f (= PR base), AFTER = PR #8593 head 673f4d925 (fix/twin-tab-book-name-8554), no code change
+- env: apt deps, WPE 2.48.7 + lunar libs + libjpeg62 in /opt/wpe-sdk/lib; library v44-20261218123905 seforim-schema7 (sha verified) in ~/.local/share/otzaria/books
+- harness: adapted from prbody/taam8469-shots REPORT.md (local only, goes into REPORT.md)
+next: flutter pub get + build, run before/after, push qa-shots/8554-mixed-real + prbody/twin8554m-fix
