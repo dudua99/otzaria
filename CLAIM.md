@@ -13,3 +13,4 @@ wip: wip/fix-pad8664b b16a9d044 (branch fix/pdf-touchpad-fling-8664: test e13529
 done so far:
 - new tests fail on dev (6), pass on branch; pdf_input_gestures 27/27, recognizer+provider 35/35 on branch
 next: test/pdf_book full branch vs base, probe table (probe from wip/fix-pad8664 with dec31 sequences), analyze/format/ui_lint, merge-tree, prbody
+heartbeat: 2026-12-31T23:08:39Z suites running (/tmp logs), merge-tree vs 73 open PRs: no new conflict; analyze/format/ui_lint clean
