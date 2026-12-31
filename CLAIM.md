@@ -719,3 +719,7 @@ T1 31.12 10:58Z: all 29 ta9 files that had only 'kept (scan: ...)' lines are now
 
 ## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
 CLAIM T1 31.12 21:35Z: test/data_providers/books_cache_catalog_seed_test.dart test/migration/database/book_dao_partial_test.dart test/migration/database/isolate_row_queries_test.dart — new/changed on dev since 7c7efc06c; auditing now.
+test/data_providers/books_cache_catalog_seed_test.dart | kept | T1 31.12 diff read (+2 cases, catalog/FindRef fallback: partial set loaded by id and title, not the full book, exactly 1 notification, clear → PartialBooks.none + 2nd notification)
+test/migration/database/book_dao_partial_test.dart | kept | T1 31.12 read fully (new, 3: no table / empty table / one row → exact isPartial map; DAO level, distinct from the cache and widget tests)
+test/migration/database/isolate_row_queries_test.dart | kept | T1 31.12 diff = isPartial in the exact column set
+T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
