@@ -458,3 +458,6 @@ test/tools/calendar/support/calendar_alerts_fakes.dart | kept | T3 31.12 fake us
 test/tools/gematria/gematria_result_card_test.dart | kept | T3 31.12 diff read (#8469 table: with/without cantillation)
 test/tools/plugin_group_launcher_test.dart | kept | T3 31.12 diff = event rename
 T3 31.12: no commits (all kept). tools_launcher_panel_test / calendar_cubit_test skipped (open PRs).
+
+## RUN T1 31.12 12:21Z — upstream/dev aa70ad07f (unchanged since 00:14Z)
+T1 31.12 12:40Z: nothing to port (3a done; ta1/ta2/ta4/ta5 merged). QA: only ta2e-g and ta9f-g are READY without -qa, both T1's own (need T2/T3); ta3e-g-qa NOT READY already settled (group empty, excluded). Audit: every *_test.dart on dev in ta1/ta2/ta4/ta5 (and in every other area, incl. dependencies/external_catalog/top-level) is in a ledger. Skipped files re-checked against the heads of all 61 open PRs (fetched 12:35Z): all still edited — download_assistant_macos_workflow_test + installer_scripts_test (#6319), plugin_bridge_notes_ownership/plugin_highlight_book + utils remove_punctuation/text_manipulation (#8337 #3036). No commits.
