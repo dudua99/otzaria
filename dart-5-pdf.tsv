@@ -1,0 +1,90 @@
+nodes=89
+0	0							0	0	1028	711
+1	5							0	0	1028	711
+2	6							0	0	1028	711
+3	7					scopesRoute		0	0	1028	711
+4	8						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	198	40
+4	9				Show history (CTRL + H)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	10				Show bookmarks (CTRL + SHIFT + B)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	46				Switch workspace (CTRL + K)			0	0	130	32
+5	47	⁨שולחן עבודה 1⁩				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	130	32
+4	115				Search tabs (CTRL + SHIFT + A)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	116						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	566	40
+5	117						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	566	40
+5	118							0	0	566	40
+6	310					isFocusable	focus	0	0	140	40
+7	311	⁨מדידת PDF⁩			⁨מדידת PDF⁩	hasSelectedState,isSelected,isButton	tap,longPress	0	0	140	40
+8	312				Close tab (CTRL + W)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	25	25
+4	122						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	40	32
+4	123				Sefer Display Settings	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	32	32
+4	124				Full screen		tap	0	0	46	40
+4	14				Minimize	isButton,hasEnabledState,isEnabled	tap	0	0	46	40
+4	15				Maximize	isButton,hasEnabledState,isEnabled	tap	0	0	46	40
+4	16				Close	isButton,hasEnabledState,isEnabled	tap	0	0	46	40
+4	17					hasImplicitScrolling		0	0	74	671
+5	18	Library			CTRL + L	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	19				CTRL + L	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	20	Find			CTRL + O	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	21				CTRL + O	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	22	Learn			CTRL + R	hasSelectedState,isSelected,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	23				CTRL + R	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	24	Search			CTRL + SHIFT + F	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	25				CTRL + SHIFT + F	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	26	Tools			CTRL + M	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	27				CTRL + M	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	28	Extensions				hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	29					isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+5	30	Settings			CTRL + ,‎	hasSelectedState,isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	74	58
+6	31				CTRL + ,‎	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	56	40
+4	33							0	0	953	671
+5	40							0	0	953	671
+6	34							0	0	953	671
+7	111							0	0	953	671
+8	114							0	0	953	671
+9	294							0	0	953	671
+10	295					isFocused,isFocusable	focus	0	0	953	615
+11	315					isFocusable	tap,longPress,focus	0	0	941	615
+12	319	Page 1						0	0	653	606
+13	320	PDF preview fixture - page 1				isReadOnly,isFocusable		0	0	191	14
+13	321	Sample 1: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	322	Sample 2: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	323	Sample 3: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	324	Sample 4: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	325	Sample 5: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	326	Sample 6: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	327	Sample 7: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	328	Sample 8: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	329	Sample 9: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	168	10
+13	330	Sample 10: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	331	Sample 11: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	332	Sample 12: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	333	Sample 13: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	334	Sample 14: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	335	Sample 15: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	336	Sample 16: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	337	Sample 17: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+13	338	Sample 18: 0123456789 ABCDEFG				isReadOnly,isFocusable		0	0	174	10
+11	339						tap,scrollUp,scrollDown	0	0	12	615
+11	340	Show commentaries				isButton	tap	0	0	20	80
+10	296	Show navigation מדידת PDF						0	0	953	56
+11	297					isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	298				Back to previous location	isButton,hasEnabledState		0	0	40	40
+11	299				תחילת הספר (CTRL + HOME)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	300				הקודם	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	316				הזן מספר דף			0	0	59	32
+12	317	1/600				isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	59	32
+11	301				הבא	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	302				סוף הספר (CTRL + END)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	303				More Actions	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	304				התאם לרוחב (CTRL + SHIFT + 0)	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	305				הקטן את התצוגה	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	306				הגדל את התצוגה	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	307				מצב יד — גלילה בגרירת העכבר	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	308				חיפוש	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	318				בחר מצב תצוגה	isButton,hasEnabledState,isEnabled,isFocusable	tap,focus	0	0	40	40
+11	309				פתח כרטיסיית מפרשים	isButton,hasEnabledState		0	0	40	40
+4	41							0	0	953	671
+4	42							0	0	1028	711
+2	43						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8
+2	44						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	1012	8
+2	45						scrollLeft,scrollRight,scrollUp,scrollDown	0	0	8	8

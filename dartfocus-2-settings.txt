@@ -1,0 +1,1 @@
+primaryFocus=global_keyboard_shortcuts FocusScope

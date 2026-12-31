@@ -1,0 +1,26 @@
+﻿depth	role	name	state	value	description	defaultAction	help	location
+0	client	FLUTTERVIEW	focused,focusable					48,41,1028x711
+1	window		invisible,offscreen,focusable					48,41,0x0
+2	menu bar	System	invisible		Contains commands to manipulate the window			0,0,0x0
+2	title bar		invisible		Displays the name of the window and contains controls to manipulate it			0,0,0x0
+3	push button	Close	invisible		Closes the window	Press		0,0,0x0
+3	push button	Context help	invisible		Enters or leaves context sensitive help mode	Press		0,0,0x0
+3	push button	Maximize	invisible		Makes the window full screen	Press		0,0,0x0
+3	push button	Minimize	invisible		Moves the window out of the way	Press		0,0,0x0
+3	push button	IME	invisible		Brings up the keyboard when pressed			0,0,0x0
+2	menu bar	Application	invisible		Contains commands to manipulate the current view or document			0,0,0x0
+2	client		invisible,focusable					48,41,0x0
+2	scroll bar	Vertical	invisible	0	Used to change the vertical viewing area			0,0,0x0
+3	push button	Line down	invisible		Moves the vertical position down one line	Press		0,0,0x0
+3	push button	Page down	invisible		Moves the vertical position down a couple of lines	Press		0,0,0x0
+3	indicator	Position	invisible		Indicates the current vertical position, and can be dragged to change it directly			0,0,0x0
+3	push button	Page up	invisible		Moves the vertical position up a couple of lines	Press		0,0,0x0
+3	push button	Line up	invisible		Moves the vertical position up one line	Press		0,0,0x0
+2	scroll bar	Horizontal	invisible	0	Used to change the horizontal viewing area			0,0,0x0
+3	push button	Column right	invisible		Moves the horizontal position right one column	Press		0,0,0x0
+3	push button	Page right	invisible		Moves the horizontal position right a couple of columns	Press		0,0,0x0
+3	indicator	Position	invisible		Indicates the current horizontal position, and can be dragged to change it directly			0,0,0x0
+3	push button	Page left	invisible		Moves the horizontal position left a couple of columns	Press		0,0,0x0
+3	push button	Column left	invisible		Moves the horizontal position left one column	Press		0,0,0x0
+2	grip		unavailable,invisible					0,0,0x0
+# nodes=24
