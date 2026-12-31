@@ -13,3 +13,4 @@ heartbeat: 2026-12-31T23:31:58Z
 - real v44: chapter1 5 commentators 380 links: normal 131->43 ms, one core 176->60; book Rashi 2127 links: one core 303->75. blocks identical (sha256) dev=branch.
 - share: preview layout ~2.3 s dominates (read = ~4%); Word export: docx 20-120 ms -> read is the big share.
 next: related tests branch vs base (test/printing + importers), analyze/format/ui_lint, merge-tree open PRs, prbody
+done: prbody/speed42-fix 47b655722 (branch perf/export-3112 @ ff5a96ff8) 2026-12-31T23:40:56Z
