@@ -1,0 +1,49 @@
+Building Windows application...                                   567.4s
+√ Built build\windows\x64\runner\Profile\otzaria.exe
+VMServiceFlutterDriver: Connecting to Flutter application at http://127.0.0.1:63161/BhDozwpDP5c=/
+VMServiceFlutterDriver: Isolate found with number: 1953615155366867
+00:00 +0: rev8583 probe
+VMServiceFlutterDriver: Isolate 1953615155366867 is runnable.
+VMServiceFlutterDriver: Isolate is paused at start.
+VMServiceFlutterDriver: Attempting to resume isolate
+VMServiceFlutterDriver: Connected to Flutter application.
+PROBE set "High Contrast Black" ret=1
+PROBE SYS HighContrastBlack window=202020 text=ffffff link=75e9fc gray=a6a6a6 hl=8ee3f0 hlText=263b50 face=202020 btnText=ffffff
+PROBE ROW HighContrastBlack | button ffffff on 202020 16.29 | selection 75e9fc@28%: text 7.69 link 5.42 | disabled d-text=ffffff@38% 3.53 d-filled=ffffff@38% 3.53 d-outlined=a6a6a6 6.69 | selected row 263b50 on 8ee3f0 7.89
+PROBE shot HighContrastBlack 900x500
+PROBE set "High Contrast White" ret=1
+PROBE SYS HighContrastWhite window=fffaef text=3d3d3d link=1c5e75 gray=676767 hl=903909 hlText=fff5e3 face=fffaef btnText=202020
+PROBE ROW HighContrastWhite | button 202020 on fffaef 15.65 | selection 1c5e75@38%: text 5.63 link 3.74 | disabled d-text=3d3d3d@38% 2.03 d-filled=3d3d3d@38% 2.03 d-outlined=676767 5.43 | selected row fff5e3 on 903909 7.00
+PROBE shot HighContrastWhite 900x500
+PROBE set "High Contrast #1" ret=1
+PROBE SYS HighContrast1 window=2d3236 text=ffffff link=70ebde gray=a6a6a6 hl=a1bfde hlText=212d3b face=2d3236 btnText=b6f6f0
+PROBE ROW HighContrast1 | button b6f6f0 on 2d3236 10.75 | selection 70ebde@28%: text 6.37 link 4.44 | disabled d-text=ffffff@38% 3.26 d-filled=ffffff@38% 3.26 d-outlined=a6a6a6 5.32 | selected row 212d3b on a1bfde 7.33
+PROBE shot HighContrast1 900x500
+PROBE set "High Contrast #2" ret=1
+PROBE SYS HighContrast2 window=000000 text=ffffff link=8080ff gray=a6a6a6 hl=d6b4fd hlText=2b2b2b face=000000 btnText=ffee32
+PROBE ROW HighContrast2 | button ffee32 on 000000 17.53 | selection 8080ff@28%: text 14.82 link 4.55 | disabled d-text=ffffff@38% 3.39 d-filled=ffffff@38% 3.39 d-outlined=a6a6a6 8.63 | selected row 2b2b2b on d6b4fd 7.96
+PROBE shot HighContrast2 900x500
+PROBE set custom-btn-on-window-only ret=1
+PROBE SYS custom-btn-on-window-only window=000000 text=ffffff link=8080ff gray=a6a6a6 hl=ffff00 hlText=000000 face=ffffff btnText=ffff00
+PROBE ROW custom-btn-on-window-only | button ffff00 on ffffff 1.07 | selection 8080ff@28%: text 14.82 link 4.55 | disabled d-text=ffffff@38% 3.39 d-filled=ffffff@38% 3.39 d-outlined=a6a6a6 8.63 | selected row 000000 on ffff00 19.56
+PROBE shot custom-btn-on-window-only 900x500
+PROBE set custom-btn-on-face-only ret=1
+PROBE SYS custom-btn-on-face-only window=ffffff text=000000 link=0000c0 gray=606060 hl=000080 hlText=ffffff face=000000 btnText=ffffff
+PROBE ROW custom-btn-on-face-only | button 000000 on 000000 1.00 | selection 0000c0@38%: text 8.51 link 4.83 | disabled d-text=000000@38% 2.68 d-filled=000000@38% 2.68 d-outlined=606060 6.29 | selected row ffffff on 000080 16.01
+PROBE shot custom-btn-on-face-only 900x500
+PROBE done
+00:29 +1: (tearDownAll)
+Warning: integration_test plugin was not detected.
+
+If you're running the tests with `flutter drive`, please make sure your tests
+are in the `integration_test/` directory of your package and use
+`flutter test $path_to_test` to run it instead.
+
+If you're running the tests with Android instrumentation or XCTest, this means
+that you are not capturing test results properly! See the following link for
+how to set up the integration_test plugin:
+
+https://docs.flutter.dev/testing/integration-tests
+
+00:29 +2: All tests passed!
+All tests passed.
