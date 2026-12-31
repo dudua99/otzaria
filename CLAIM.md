@@ -925,3 +925,4 @@ test/text_book/view/page_shape/simple_text_viewer_test.dart | kept | T3 31.12 di
 test/text_book/view/reader_workspace_rebuild_test.dart | kept | T3 31.12 read fully (new)
 test/text_book/view/text_book_hidden_tab_settings_test.dart | kept | T3 31.12 read fully (new, 7)
 test/text_book/view/text_correction_editor_test.dart | kept | T3 31.12 diff read (+1 font by cantillation)
+T3 31.12: the "batch ta1-?" line above is batch ta1-21. NEW group test/audit-ta1f @ 3bb6c3c27 (1 commit on upstream/dev aa70ad07f). test/text_book/view (114 top-level files) base 1567/0 → branch 1566/0; coverage 45939 → 45992, no line of alt_toc_sidebar_view.dart lost (12 timing lines elsewhere); analyze/format clean. prbody/ta1f-g-fix READY 8815c05a8 — needs QA qa-ta1f-g (not T3).
