@@ -14,3 +14,4 @@ progress 2026-12-31T12:51:22Z:
 - merge-tree vs dev aa70ad07f + 63 open PRs: no new conflict; analyze/format clean; ui_lint rc=0
 - running: test/find_ref + 12 importers, branch then base (flutter test -j 1)
 next: real shots (WPE env + v44 lib being prepared), harness shots_8237_test.dart: personal folder with PDF 'סיכומי בדיקה' outline 'סימן קכח' p6
+heartbeat: 2026-12-31T13:04:41Z (loop)
