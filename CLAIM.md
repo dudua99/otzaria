@@ -434,3 +434,6 @@ T3 31.12: no commits (all kept). Goldens changed on dev not opened (rule).
 
 ## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 (7c7efc06c → b4d907044: #8619 #8596 #8586 #8607 #8625 #8592 #8602)
 CLAIM T1 31.12 21:35Z: test/navigation/startup_reveal_without_tabs_test.dart test/design_system/contracts/partial_book_mark_contract_test.dart — new/changed on dev since 7c7efc06c; auditing now.
+test/navigation/startup_reveal_without_tabs_test.dart | kept | T1 31.12 diff read (tearDownAll flushes background error-log writes with an elapsed<10s guard; flushErrorLog after the catalog-error case — Windows errno 32 fix, test hygiene)
+test/design_system/contracts/partial_book_mark_contract_test.dart | kept | T1 31.12 read fully (new, protected contracts/: icon size/colour per brightness, gap + baseline + row height, before-name gap, dimensionsOf at 3 text scales, tooltip, tap passes through, semantics label once)
+T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
