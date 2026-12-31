@@ -11,3 +11,9 @@ update 2026-12-31T00:21:55Z:
 wip: wip/qa-segall8506 f9dc677c4 (branch fix/segmented-labels-all-controls = upstream/dev aa70ad07f + 4 cherry-picks)
 done so far: #8506 merged as rebased head + ypl commit db35a18ea (textOverflows requireIntactWords: options>2 && lines>1). Conflict in _labelFits resolved: keep maintainer helper, requireIntactWords: maxLabelLines > 1 (our intent: 2 options too).
 next: run segmented_control_test + 20 related files branch vs dev; QA checklist; Windows shots
+
+update 2026-12-31T00:29:14Z:
+wip: wip/qa-segall8506 575d87442
+found: cache key of _fitOf lacked letterSpacing/wordSpacing/lineHeight/bold/locale -> maintainer test 'הריווח הצר נמדד גם עם ריווח אותיות מנגישות' failed in suite order. Fixed (450062aea test, 8ccee9a72 fix). Maintainer test 'תווית מקטע קטועה בשל ריווח נגישות ניתנת לקריאה בריחוף' adapted (575d87442): 2-option label that fits alone in a row is now whole (intended rule), cut+tooltip kept for a label too long even alone.
+running: /root/segtests.sh (related 23 files branch vs dev)
+next: compare suites, QA checklist (keyboard/semantics/flicker), Windows shots of VERDICT places, BODY correction (Refs #8493, continues #8506)
