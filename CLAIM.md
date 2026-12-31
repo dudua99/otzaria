@@ -15,3 +15,10 @@ next: read files, plan moves, one commit per new file on wip/fix-split32a
 takeover: 2026-12-31T17:30:13Z from ca1c97b1f by worker 00-F (stale, no heartbeat 75 min, no wip)
 instructions: FIX.md + notes/dec31.md (split31, split31c, split31d, split32) + notes/round29.md split29 rules
 next: verify file choice vs split32b/c and open PRs, then moves
+heartbeat: 2026-12-31T17:35:56Z
+wip: wip/fix-split32a (branch refactor/split32-a on dev 7c7efc06c)
+done so far:
+- a453a89fb link_anchor_markers.dart -> link_anchor_commentator_styles.dart (commentator variants table, hidden-on-base, style index, _titleMatches; old file exports it). test/book_common 683 pass.
+- (committing) tikkun page indicator -> view/widgets/tikkun_page_indicator.dart (_PageIndicator renamed TikkunPageIndicator + super.key; ui_lint baseline entry path moved). test/tools/tikkun_korim 589 pass.
+- plugin_webview_host.dart: leave (one security mixin, 360-line initPluginHost, tests read the file as text by path).
+next: tikkun top bar + selectors as part/extension, then split_check, analyze, fork CI probe tmp/split32a-probe vs dev run of tmp/split32b-dev (same 7c7efc06c), Xvfb start check
