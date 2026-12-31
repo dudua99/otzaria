@@ -15,3 +15,7 @@ heartbeat: 2026-12-31T08:44:29Z
 done: QA test commit 32de38c88 on fix/switch-row-state-screen-reader (find-ref selection-mode row: checkbox not button; fails on dev, passes on branch). analyze/format clean on a.
 running: suites (branch/base)
 next: counts, analyze b/c, ui_lint, BODY/VERDICT
+heartbeat: 2026-12-31T08:51:45Z
+done: a branch 685/0 (incl. QA test) vs dev 677/0 (dev without new tests); b branch 173/0 vs dev 172/0; ui_lint a,b exit 0 no new; analyze/format a,b clean
+running: c branch + base suites
+next: c counts, BODY/VERDICT prbody/winsem30-qa
