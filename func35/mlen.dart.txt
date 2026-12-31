@@ -1,0 +1,36 @@
+import 'dart:io';
+import 'package:analyzer/dart/analysis/utilities.dart';
+import 'package:analyzer/dart/ast/ast.dart';
+import 'package:analyzer/dart/ast/visitor.dart';
+
+class V extends RecursiveAstVisitor<void> {
+  V(this.path, this.unit);
+  final String path;
+  final CompilationUnit unit;
+  String? cls;
+  int line(int o) => unit.lineInfo.getLocation(o).lineNumber;
+  void out(String name, AstNode n, FunctionBody body, String ret) {
+    final lines = line(n.end) - line(n.offset) + 1;
+    if (lines >= 120) print('$lines\t$path\t${cls == null ? '' : '$cls.'}$name\t$ret\t${line(n.offset)}');
+  }
+  @override
+  void visitClassDeclaration(ClassDeclaration n) { final o = cls; cls = n.namePart.typeName.lexeme; super.visitClassDeclaration(n); cls = o; }
+  @override
+  void visitMixinDeclaration(MixinDeclaration n) { final o = cls; cls = n.name.lexeme; super.visitMixinDeclaration(n); cls = o; }
+  @override
+  void visitExtensionDeclaration(ExtensionDeclaration n) { final o = cls; cls = n.name?.lexeme ?? 'ext'; super.visitExtensionDeclaration(n); cls = o; }
+  @override
+  void visitMethodDeclaration(MethodDeclaration n) { out(n.name.lexeme, n, n.body, n.returnType?.toSource() ?? ''); }
+  @override
+  void visitFunctionDeclaration(FunctionDeclaration n) { if (n.parent is CompilationUnit) out(n.name.lexeme, n, n.functionExpression.body, n.returnType?.toSource() ?? ''); }
+  @override
+  void visitConstructorDeclaration(ConstructorDeclaration n) { out('<ctor>${n.name?.lexeme ?? ''}', n, n.body, ''); }
+}
+
+void main(List<String> args) {
+  for (final f in Directory(args[0]).listSync(recursive: true).whereType<File>()) {
+    if (!f.path.endsWith('.dart') || f.path.endsWith('.g.dart') || f.path.endsWith('.freezed.dart')) continue;
+    final r = parseString(content: f.readAsStringSync(), path: f.path, throwIfDiagnostics: false);
+    r.unit.accept(V(f.path.replaceFirst('${args[1]}/', ''), r.unit));
+  }
+}
