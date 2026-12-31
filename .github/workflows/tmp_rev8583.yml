@@ -1,0 +1,73 @@
+name: tmp-rev8583
+on:
+  push:
+    branches: ['tmp/rev8583-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: before
+            src: 0081fa8fc2627a35bc28a68684b1475ba94a1569
+          - label: after
+            src: ace8fb0d8ec33ed9b61cd191a40fd356c14f1ac0
+    runs-on: windows-2025
+    timeout-minutes: 75
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 0}
+      - name: app code of ${{ matrix.label }}
+        shell: pwsh
+        run: |
+          git restore --source=${{ matrix.src }} --worktree -- lib windows
+          git status --short | Select-Object -First 20
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --mode profile --with-sentry
+      - name: probe ${{ matrix.label }}
+        shell: pwsh
+        continue-on-error: true
+        timeout-minutes: 30
+        run: |
+          New-Item -ItemType Directory -Force D:\probe | Out-Null
+          flutter drive --profile -d windows --no-pub --driver=test_driver/integration_test.dart --target=integration_test/rev8583_probe_test.dart --dart-define=PROBE_OUT=D:\probe --dart-define=PROBE_LABEL=${{ matrix.label }} 2>&1 | Tee-Object -FilePath D:\probe\drive-${{ matrix.label }}.txt
+          Write-Output "RESULT exit=$LASTEXITCODE"
+      - name: restore contrast off
+        if: always()
+        shell: pwsh
+        run: |
+          Add-Type -TypeDefinition 'using System;using System.Runtime.InteropServices;public static class H{[StructLayout(LayoutKind.Sequential,CharSet=CharSet.Unicode)]public struct HC{public int cb;public int f;public string s;}[DllImport("user32.dll",CharSet=CharSet.Unicode)]public static extern bool SystemParametersInfo(int a,int b,ref HC c,int d);}'
+          $h = New-Object H+HC; $h.cb = [Runtime.InteropServices.Marshal]::SizeOf($h); $h.f = 0; $h.s = ''
+          [H]::SystemParametersInfo(0x43, $h.cb, [ref]$h, 3)
+      - name: push results
+        if: always()
+        shell: pwsh
+        env:
+          GIT_AUTHOR_NAME: qa-runner
+          GIT_AUTHOR_EMAIL: runner@users.noreply.github.com
+          GIT_COMMITTER_NAME: qa-runner
+          GIT_COMMITTER_EMAIL: runner@users.noreply.github.com
+        run: |
+          New-Item -ItemType Directory -Force D:\probe | Out-Null
+          Set-Location D:\probe
+          git init -q
+          git checkout -q --orphan out
+          git add -A
+          git commit -qm "rev8583 probe ${{ matrix.label }} run ${{ github.run_id }}" --allow-empty
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/tmp/rev8583-out-${{ matrix.label }}-${{ github.run_id }}"
