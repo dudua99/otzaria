@@ -1,0 +1,5 @@
+מה	איפה	למה בטוח	שורות שהוסרו
+הפונקציה registerSqliteAutoExtension ושלושת הקבצים שלה	lib/data/sqlite/sqlite_auto_extension.dart, sqlite_auto_extension_io.dart, sqlite_auto_extension_stub.dart	אף קובץ לא מייבא אותם. הקורא היחיד היה מנוע החיפוש הישן, והוא הוסר במעבר למנוע otzaria_search (e34af2750, #8213). חיפוש בכל המאגר (lib, test, integration_test, tool, packages, docs) מוצא רק את ההגדרה. זה לא שם שתוספים קוראים לו	18
+המחלקה RetryableInit	lib/data/data_providers/tantivy_data_provider.dart	אין לה שום שימוש, גם לא בבדיקות (אף שהיא מסומנת visibleForTesting). היא שימשה את המנוע הישן, והשימוש האחרון הוסר ב-#8213 (e34af2750)	29
+הפונקציה migrationLinesToText (וגם ייבוא line.dart שרק היא השתמשה בו)	lib/migration/models/model_adapters.dart	הקורא היחיד, sqlite_data_provider, הפסיק להשתמש בה ב-2949037de (28.12). אין לה קורא באף מקום	6 (שורה אחת נוספה כי dart format מפריד בין קבוצות הייבוא)
+הפונקציה decodePatchToFile	lib/utils/file/zstd_patch_decoder.dart	הקורא היחיד, attached_update_delta_applier, עבר ל-decodePatchVerifiedToFile ב-e2ec6c062. מאז אין לה קורא באף מקום. הפונקציות הפנימיות נשארו כמו שהן, כי הגרסה המאומתת עדיין משתמשת בהן	18
