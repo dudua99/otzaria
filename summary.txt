@@ -1,0 +1,6 @@
+exit=0
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+01:02 +119: D:/a/otzaria/otzaria/test/navigation/flaky31_copy_9_test.dart: עם כרטיסיות שמורות ממתינים להן, ורשת הביטחון חושפת בסוף
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+01:02 +120: D:/a/otzaria/otzaria/test/navigation/flaky31_copy_9_test.dart: (tearDownAll)
+01:02 +120: All tests passed!
