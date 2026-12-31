@@ -921,6 +921,11 @@ void main() {
   });
 
   group('סידור שולחנות בגרירה (#8467)', () {
+    Finder row(String name) => find.descendant(
+      of: find.byType(CompactListRow),
+      matching: find.text(name),
+    );
+
     Future<void> dragRow(
       WidgetTester tester,
       String from,
@@ -928,13 +933,13 @@ void main() {
       Offset offset = Offset.zero,
     }) async {
       final gesture = await tester.startGesture(
-        tester.getCenter(find.text(from)),
+        tester.getCenter(row(from)),
         kind: PointerDeviceKind.mouse,
       );
       await tester.pump();
       await gesture.moveBy(const Offset(0, 4));
       await tester.pump();
-      await gesture.moveTo(tester.getCenter(find.text(to)) + offset);
+      await gesture.moveTo(tester.getCenter(row(to)) + offset);
       await tester.pump();
       await gesture.up();
       await tester.pumpAndSettle();
@@ -958,6 +963,10 @@ void main() {
         [for (final m in moves) (m.workspaceId, m.newIndex)],
         [(ids[2], 0), (ids[0], 1)],
       );
+      // אין שארית של הגרירה על המסך.
+      for (final name in ['אלף', 'בית', 'גימל']) {
+        expect(find.text(name), findsOneWidget, reason: name);
+      }
       // גרירה ללא יעד אינה מזיזה.
       await dragRow(tester, 'בית', 'בית');
       expect(bloc.addedEvents.whereType<ReorderWorkspaces>(), hasLength(2));
@@ -973,7 +982,7 @@ void main() {
 
       Future<void> menuOf(String name) async {
         await tester.tapAt(
-          tester.getCenter(find.text(name)),
+          tester.getCenter(row(name)),
           buttons: kSecondaryButton,
           kind: PointerDeviceKind.mouse,
         );
@@ -1005,7 +1014,7 @@ void main() {
 
       await dragRow(tester, 'אלף בית', 'אלף');
       await tester.tapAt(
-        tester.getCenter(find.text('אלף בית')),
+        tester.getCenter(row('אלף בית')),
         buttons: kSecondaryButton,
         kind: PointerDeviceKind.mouse,
       );
