@@ -6,3 +6,4 @@ next: read all8440 harness, reproduce in real code path
 heartbeat: 2026-12-31T08:19:45Z
 done so far: code read: real panel sends facets=[] + lineRanges=[BookLineRange(filePath: BookIdentity.indexedFilePath(book))]; engine _scoped resolves the book via _bookIdOf (only 'id:N' or user index keys). Harness book keys were 'id:N'.
 next: real-engine test (SeforimTestLibrary) of searchBookWithEngine with bookRange + prefix options; then real library check if needed
+done: prbody/inbook8440b-fix e7a3867be (NOT READY: harness only, no app bug; wip/fix-inbook8440b a2dcdb384)
