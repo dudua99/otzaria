@@ -14,3 +14,4 @@ done so far:
 - new tests fail on dev (6), pass on branch; pdf_input_gestures 27/27, recognizer+provider 35/35 on branch
 next: test/pdf_book full branch vs base, probe table (probe from wip/fix-pad8664 with dec31 sequences), analyze/format/ui_lint, merge-tree, prbody
 heartbeat: 2026-12-31T23:08:39Z suites running (/tmp logs), merge-tree vs 73 open PRs: no new conflict; analyze/format/ui_lint clean
+done: prbody/pad8664b-fix 2d840cbc8 (branch fix/pdf-touchpad-fling-8664 @ b16a9d044) 2026-12-31T23:12:05Z
