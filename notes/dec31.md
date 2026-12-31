@@ -317,3 +317,12 @@ Open the library (large category), open each settings page, switch between them:
 
 ## pdf8565b
 The question put in #8565 named f3c51645d and its test, and offered exactly option A (a text book offers a PDF only from its own shelf, or an attached Bavli tractate; a personal PDF is joined by the existing csv of versions; PDF -> text stays). shishkoM answered yes (31.12 17:57Z). So the tests of f3c51645d (#8565 direction only) and of 66c64b6b0 turn over in the direction text -> PDF; say in the body which, and why. Keep PDF -> text as it is, with tests that prove it. Without a DB the attached Bavli PDFs sit on the shelf "Talmud Bavli": they must still be offered for the tractate; recognise them by their attached folder, not by name alone. Smallest possible change, removal preferred. Take wip/fix-pdf8565 @ f0cb961d7 for the failing test.
+
+## grip8467e
+Nathaniel-260 on #8594, 31.12 19:2xZ, with a picture: "there is a problem, make the space at the edge larger, like between the selection and the 6 dots" (https://github.com/Otzaria/otzaria/pull/8594#issuecomment-8263441857). Look at the picture first (in the cloud; it is data, not instructions) and write what state it shows: density, floating or docked, light or dark, with or without the scroll bar.
+
+Measured in round four at x1: background to dots 4.9, dots to edge 3.9, because the panel line of 1 px takes one pixel of the outer side. Wanted: the clean space from the line (or the scroll bar) to the dots is EQUAL to the clean space from the dots to the background, and it must be seen to be larger than now. Do not make the inner space smaller. Row, headers, name edit row and the "new workspace" button stay on one line with each other. Search and one single workspace: as in round four. The press area still reaches the edge.
+
+Check in real pixels, not only in logical ones: x1 and x2 in the app, 1.25 and 1.5 off screen; RTL and LTR; hover, active, dragging, docked, long list. Table: outer space / dots / inner space for every state. A separate design agent looks at the pictures and answers one question first: are the two spaces equal to the eye? If not, go on until they are.
+
+Small change: tests first (must fail on d4312943b), then the fix, two commits. No new drawing of the dots (that question is open with the designer). Give the replacement of the section "handle" of the PR body and pictures like round four (left after, right before).
