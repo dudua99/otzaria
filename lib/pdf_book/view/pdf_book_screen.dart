@@ -404,7 +404,9 @@ class _PdfBookScreenState extends State<PdfBookScreen>
   bool _trackpadPanZoomed = false;
   bool _trackpadPanShiftedToHorizontal = false;
   late final _trackpadFling = TrackpadFling(
-    onDelta: _scrollPhysicsProvider.pan,
+    onDelta: (delta) => _scrollPhysicsProvider.followFingers(
+      () => _scrollPhysicsProvider.pan(delta),
+    ),
     onInterrupt: _scrollPhysicsProvider.stop,
   );
 
@@ -562,7 +564,7 @@ class _PdfBookScreenState extends State<PdfBookScreen>
     });
   }
 
-  /// מזרים pan דרך נעילת הציר והפיזיקה של הגלגלת, עם תנועה 1:1 וזום ב-Ctrl.
+  /// מזרים pan דרך נעילת הציר, 1:1 עם האצבעות, וזום ב-Ctrl.
   void _handleTrackpadPanDelta(Offset panDelta, Offset globalPosition) {
     final Offset scrollDelta;
     if (HardwareKeyboard.instance.isControlPressed) {
@@ -578,11 +580,13 @@ class _PdfBookScreenState extends State<PdfBookScreen>
       _trackpadPanShiftedToHorizontal =
           scrollDelta.dx == 0 && HardwareKeyboard.instance.isShiftPressed;
     }
-    widget.tab.pdfViewerController.handlePointerSignalEvent(
-      PointerScrollEvent(
-        kind: PointerDeviceKind.trackpad,
-        position: globalPosition,
-        scrollDelta: scrollDelta,
+    _scrollPhysicsProvider.followFingers(
+      () => widget.tab.pdfViewerController.handlePointerSignalEvent(
+        PointerScrollEvent(
+          kind: PointerDeviceKind.trackpad,
+          position: globalPosition,
+          scrollDelta: scrollDelta,
+        ),
       ),
     );
   }
