@@ -28,3 +28,6 @@ next: real shots (Shemot v45, book view, fit page, turn from first page): shot t
 takeover: 2026-12-31T16:53:13Z from 01e11d76b by worker 00-F (stale, no heartbeat 75 min)
 instructions: FIX.md + notes/dec31.md section daf8608
 next: real shots (SHOTS.md) before/after, then prbody/daf8608-fix
+heartbeat: 2026-12-31T16:57:42Z
+- env ready at /home/user/work (flutter 3.50.1, WPE, v45 library seforim-schema8 sha ok), worktree /home/user/app @ 61fb5d702
+next: harness integration_test/shots_8608_test.dart (Shemot, cover layout, fit page, timeDilation for mid-turn shot), before=7c7efc06c after=61fb5d702
