@@ -23,3 +23,8 @@ heartbeat: 2026-12-31T00:35:42Z run2 52870177620 in MSAA step; bodies drafted in
 --- 2026-12-31T07:53:37Z
 takeover: 2026-12-31T07:53:37Z from c14a566b7 (worker 00-C)
 next: read run2 results, run related suites a/b/c, write prbody/winsem30-fix
+wip: rebuilt on upstream/dev aa70ad07f (cherry-pick, new final branches, local in /home/user/dev): a fix/switch-row-state-screen-reader af0a2448d, b fix/commentaries-handle-semantics 97e5a0517, c fix/nav-toggle-name 8b2f6d7ec
+run2 52870177620: MSAA tree empty again (Flutter semantics not bridged on the runner); Dart dumps confirm a (settings switch rows lose isButton, keep toggled)
+running: /tmp/w/run_abc.sh related suites branch vs base for a/b/c
+next: counts, analyze/format/ui_lint, merge-tree, push the 3 branches, prbody/winsem30-fix
+heartbeat: 2026-12-31T07:54:40Z
