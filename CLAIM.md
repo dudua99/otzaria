@@ -18,3 +18,4 @@ heartbeat: 2026-12-31T16:55:23Z
 done so far (takeover run):
 - flutter 3.50.1 + gtk libs installed; faded_tab_title_test: 10/10 pass on db707b445, new test fails on 673f4d925 lib (book 20 > 10.01)
 next: test/navigation + tab tests branch vs 673f4d925, analyze/format/ui_lint, merge-tree, real shots
+heartbeat: 2026-12-31T17:02:43Z (loop)
