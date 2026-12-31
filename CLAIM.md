@@ -11,3 +11,4 @@ done so far:
 - 0.9.98.3 (6be9c0acdb) reads notificationMinutes as int?; any int schedules (negative = after event, huge = at event) -> separate field
 running: related tests (114 files) branch vs dev: /root/w/rt2.sh
 next: counts, analyze/format/ui_lint, merge-tree, prbody/rem8669-fix (shots of the menu if possible)
+done: prbody/rem8669-fix c253aa8b1 (branch fix/calendar-no-reminder-8669 @ ef222c944d) 2026-12-31T23:15:40Z
