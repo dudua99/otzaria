@@ -4,3 +4,8 @@ wip: wip/fix-idle32 (not yet)
 done so far: -
 next: read perf29-idle / btn-idle results + harness, measure idle on current dev
 heartbeat: 2026-12-31T16:35:50Z setting up env (apt, lib v44 /root/lib44, WPE SDK); static diff bcaafd11b..dev: no new periodic timers in lib
+heartbeat: 2026-12-31T16:41:08Z
+wip: wip/fix-idle32 73d23fb (harness: measure/run_idle2.sh, make_session2.py, NOTES.md)
+done so far: env ready (WPE, lib v44 verified), plain profile build of dev 7c7efc06c OK
+running: instrumented build (/root/winstr), then scenarios book/pdf/search/two (launch:60,idle:300,hidden:300) on both builds
+next: measure, push results/*.json to wip
