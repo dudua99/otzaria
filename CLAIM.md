@@ -17,3 +17,4 @@ progress 2026-12-31T14:58:08Z:
 - merge-tree vs 72 open PRs: same conflict set as dev (3036 6220 6283 6319 8072 8337 8339 8528), none touches the folder; clean vs dev df9820af5
 running: CI run 52983272787; local related tests rerun (gtk-dev installed)
 next: compare CI counts with dev run 52972018728, write prbody/split31a-qa
+heartbeat: 2026-12-31T14:59:26Z (loop)
