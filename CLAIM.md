@@ -5,3 +5,7 @@ next: read prbody/lib7988-fix, rebase patch on SeforimLibrary upstream
 takeover: 2026-12-31T07:32:30Z from fed05281a (worker 00-C)
 instructions: WORKER.md + FIX.md + notes/dec31.md section lib7988b + prbody/lib7988-fix + LIB_BUILD.md
 next: read prbody/lib7988-fix, rebase patch on SeforimLibrary upstream
+done so far: SeforimLibrary 75318fe9 cloned, old patch (2af9833) applies cleanly; otzaria-library#1942 read (Arukh: one heading per run of identical bold entries; Tikkun: section_titles.json). SeforimLibrary #343 (merged 31.12) already has the 20 chapter topics of Tikkun Middot HaNefesh in section_topics.tsv; the 5 part (חלק) titles are missing.
+running: downloads v44 DB (/tmp/w/db) + Sefaria export 2026-12-29 (/tmp/w/sef.tar.zst)
+next: rework patch (dedupe consecutive entries like #1942, add Hafla'ah she-ba'Arakhin if same structure, 5 part rows in section_topics.tsv), tests, counts per book from export
+heartbeat: 2026-12-31T07:33:50Z
