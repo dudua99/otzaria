@@ -3,7 +3,7 @@
 ### מה השתנה
 חמישה קבצים, רק תחת test/: 3 בדיקות חוזקו, 3 הוסרו ככפילות, 4 בדיקות אוחדו ל-2. לא שונה קוד ב-lib/.
 
-נקראו במלואם 18 קבצים והושוו לבדיקות האחרות שמשתמשות באותו קוד: `library_changes_notes_test`, `library_mirror_http_client_test`, `book_search_request_order_test`, `attached_library_caches_test`, `scan_external_books_test`, `book_search_fuzzy_match_test`, `book_preview_scroll_rebuild_test`, `empty_library_access_gate_test`, `library_package_test`, `external_book_import_paths_test`, `line_ref_candidates_query_test`, `attached_update_fetcher_test`, `attached_update_end_to_end_test`, `attached_library_rich_content_test`, `books_cache_catalog_seed_test`, `file_system_data_provider_test`, `file_system_library_provider_test`, `link_visibility_sql_test`. שלושה-עשר קבצים נשארו כמו שהם.
+נקראו במלואם 29 קבצים (בתיקיות test/library_update, test/data, test/data_providers, test/library/view, test/empty_library, test/migration, test/attached_libraries) והושוו לבדיקות האחרות שמשתמשות באותו קוד. 24 קבצים נשארו כמו שהם.
 
 | # | קומיט | בדיקה (קובץ:שורה ב-dev, שם) | הקוד הנבדק — מי משתמש בו היום | למה היא מיותרת / לא בודקת כיום | בדיקה מקבילה | פעולה (+ מוטציה) |
 |---|---|---|---|---|---|---|
