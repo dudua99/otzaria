@@ -96,8 +96,9 @@ $hwnd = [IntPtr]::Zero
 for ($i = 0; $i -lt 180 -and $hwnd -eq [IntPtr]::Zero; $i++) {
   Start-Sleep 1
   $h = [C]::FindWindow('FLUTTER_RUNNER_WIN32_WINDOW', $null)
-  if ($h -ne [IntPtr]::Zero) { $pp = 0; [void][C]::GetWindowThreadProcessId($h, [ref]$pp); if ($pp -eq $proc.Id) { $hwnd = $h } }
+  if ($h -ne [IntPtr]::Zero) { [uint32]$pp = 0; [void][C]::GetWindowThreadProcessId($h, [ref]$pp); if ($pp -eq $proc.Id) { $hwnd = $h } }
 }
+if ($hwnd -eq [IntPtr]::Zero) { $proc.Refresh(); $hwnd = $proc.MainWindowHandle }
 "window after ${i}s hwnd=$hwnd" | Out-File -Append "$io\driver.log"
 Start-Sleep 20
 $global:log = New-Object System.Collections.Generic.List[string]
