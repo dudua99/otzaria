@@ -152,3 +152,13 @@ Same rules as split31. Take the next longest hand-written files under lib/ that 
 
 ## speed31b (31.12 13:50Z)
 Same rules as speed31 (measure first, one cause = one commit, no gain = no commit). Scope: library screen (open, back, filter while typing), find-ref while typing, opening a book until the first text frame, closing a tab. Not touched by speed31. No startup changes without a measurement in the real app.
+
+## find8617 (31.12 14:30Z)
+#8617: typing "פרשת <name>" in find-ref returns nothing, for example "פרשת בשלח". No version given. Reproduce first on dev with the real library (v44 and, if possible, v45): "פרשת בשלח", "בשלח", "פרשת נח", "פרשת לך לך", "פרשת כי תשא", "פר' בשלח", "שמות פרשת בשלח", "רש\"י פרשת בשלח". Table: query -> results on dev.
+Then history (git log -S on the parasha words / alternative TOC in lib/find_ref): did it work before (regression, which commit) or never? Check that parasha entries exist in the library tables (alt toc) and how the word "פרשת" is treated (stop word, book named "פרשת ..."). Fix at the cause, no list of parashot if the data is in the DB. Permanent test, no slower typing (measure), check that books whose name really starts with "פרשת" are still found. Look at open PRs on lib/find_ref first. Fixes #8617.
+
+## split31d (31.12 14:30Z)
+Same as split31c, the next files after the ones split31a-c took (read their claim/ and prbody/ first).
+
+## speed31c (31.12 14:30Z)
+Same rules as speed31. Scope: list of full-text search results (first screen, scroll, expand a group), settings screen (open, change of tab), personal notes screen. Not touched by speed31 / speed31b. No crash or hang work.

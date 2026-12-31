@@ -84,10 +84,13 @@ DONE(31.12 READY 2eb3210c2, QA: code fine, new test flaky -> close7883f) close78
 # 31.12 12:40Z, owner: NO MORE CRASHES OR HANGS. Do not take a new crash / hang issue. Only what was already started is finished.
 # 31.12 13:40Z, maintainer (Y-PLONI on #8597): STOP the accessibility PRs. No new accessibility issue, branch, PR or push. Existing ones stay as they are until the owner decides.
 note8605s shots (31.12 TOP #8605: only the real screenshots are missing. Read notes/dec31.md section note8605s. Result prbody/note8605s-fix. No PR, no comments.)
+find8617 bug (31.12 TOP #8617: find-ref does not find "פרשת בשלח". Read notes/dec31.md section find8617, then FIX.md. Result prbody/find8617-fix. No PR, no comments.)
 twin8554m shots (31.12 TOP, a reviewer asked on PR #8593: screenshots with MIXED tabs. Read notes/dec31.md section twin8554m. Result prbody/twin8554m-fix. No PR, no comments.)
 split31c refactor (31.12 owner: split long files, round 2, next files. Read notes/dec31.md section split31c. Branch refactor/split31-c. Result prbody/split31c-fix with TABLE.tsv. No PR.)
 speed31b perf (31.12 owner: speed, library screen + find-ref + opening a book. Read notes/dec31.md sections speed31 and speed31b. Branch perf/open-3112. Result prbody/speed31b-fix with TABLE.tsv. No PR.)
 daf8608 bug (31.12 TOP #8608: jump when turning the first page in book view, fixed page shape. Read notes/dec31.md section daf8608, then FIX.md. Result prbody/daf8608-fix. No PR, no comments.)
+split31d refactor (31.12 owner: split long files, round 2, next files. Read notes/dec31.md section split31d. Branch refactor/split31-d. Result prbody/split31d-fix with TABLE.tsv. No PR.)
+speed31c perf (31.12 owner: speed, search results + settings + personal notes. Read notes/dec31.md sections speed31 and speed31c. Branch perf/results-3112. Result prbody/speed31c-fix with TABLE.tsv. No PR.)
 WAIT-MAINT(31.12 suggestion, needs a product decision, see #5511) 8609 suggestion (book error reports for attached libraries)
 DONE(31.12 READY bb4abae50 + QA READY; code reviewed; PR waits only for real shots -> note8605s) note8605 bug (31.12 TOP #8605: hovering a personal note in the tzurat hadaf page shows nothing. Read notes/dec31.md section note8605, then FIX.md. Result prbody/note8605-fix. No PR, no comments.)
 DONE(31.12 PR #8614) smart7948 qa (31.12 TOP 0.9.99 #7948: numbers in the smart-search tree. Read notes/dec31.md section smart7948, then QA.md. Result prbody/smart7948-qa. No PR, no comments.)
