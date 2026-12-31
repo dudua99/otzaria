@@ -1,0 +1,16 @@
+lib=/root/.local/share/otzaria/books mode=profile
+connected isolates=[main, find_ref_db_worker]
+launch rss=890.2 MB (RssAnon:513436kB RssFile:388080kB) mainHeap=169.7 mainExt=0.0 allHeap=360.1 allExt=0.1 isolates=3
+launch at 17s
+one_open_1 rss=928.0 MB (RssAnon:544776kB RssFile:395476kB) mainHeap=173.5 mainExt=0.0 allHeap=501.5 allExt=0.1 isolates=4
+ONE run=1 open Link n=570 TextBookBloc n=2 tabs=[CombinedTab] rawActivePane=משנה ברורה
+one_closed_1 rss=926.9 MB (RssAnon:543672kB RssFile:395476kB) mainHeap=171.4 mainExt=0.0 allHeap=476.3 allExt=0.1 isolates=4
+ONE run=1 closed Link n=314 TextBookBloc n=1 rawActivePane=משנה ברורה
+one_open_2 rss=941.2 MB (RssAnon:558308kB RssFile:395476kB) mainHeap=177.2 mainExt=0.0 allHeap=497.6 allExt=0.1 isolates=4
+ONE run=2 open Link n=570 TextBookBloc n=2 tabs=[CombinedTab] rawActivePane=משנה ברורה
+one_closed_2 rss=928.8 MB (RssAnon:545620kB RssFile:395476kB) mainHeap=174.0 mainExt=0.0 allHeap=476.4 allExt=0.1 isolates=4
+ONE run=2 closed Link n=314 TextBookBloc n=1 rawActivePane=משנה ברורה
+one_open_3 rss=954.9 MB (RssAnon:572288kB RssFile:395532kB) mainHeap=178.9 mainExt=0.0 allHeap=502.3 allExt=0.1 isolates=4
+ONE run=3 open Link n=570 TextBookBloc n=2 tabs=[CombinedTab] rawActivePane=משנה ברורה
+one_closed_3 rss=941.2 MB (RssAnon:558228kB RssFile:395532kB) mainHeap=174.3 mainExt=0.0 allHeap=476.5 allExt=0.1 isolates=4
+ONE run=3 closed Link n=314 TextBookBloc n=1 rawActivePane=משנה ברורה

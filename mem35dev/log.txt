@@ -1,0 +1,16 @@
+lib=/root/.local/share/otzaria/books mode=profile
+connected isolates=[main, find_ref_db_worker, Closure: ((String, String)) => ({Map<String, List<String>> byKey, Map<String, List<String>> numberVariantsByKey, Map<String, String> originalByKey, List<String> sortedKeys}), _RemoteRunner._remoteExecute]
+launch rss=914.1 MB (RssAnon:537796kB RssFile:388172kB) mainHeap=169.5 mainExt=0.0 allHeap=355.3 allExt=0.1 isolates=3
+launch at 17s
+one_open_1 rss=1006.0 MB (RssAnon:587600kB RssFile:432476kB) mainHeap=188.3 mainExt=0.0 allHeap=519.8 allExt=0.1 isolates=4
+ONE run=1 open Link n=20718 rawActivePane=null
+one_closed_1 rss=992.6 MB (RssAnon:573912kB RssFile:432476kB) mainHeap=169.8 mainExt=0.0 allHeap=503.9 allExt=0.1 isolates=4
+ONE run=1 closed Link n=null TextBookBloc n=null rawActivePane=null
+one_open_2 rss=1017.5 MB (RssAnon:599428kB RssFile:432476kB) mainHeap=188.4 mainExt=0.0 allHeap=524.2 allExt=0.1 isolates=4
+ONE run=2 open Link n=20718 rawActivePane=null
+one_closed_2 rss=998.5 MB (RssAnon:579936kB RssFile:432476kB) mainHeap=171.9 mainExt=0.0 allHeap=758.1 allExt=1.1 isolates=4
+ONE run=2 closed Link n=null TextBookBloc n=null rawActivePane=null
+one_open_3 rss=1024.1 MB (RssAnon:606176kB RssFile:432476kB) mainHeap=184.4 mainExt=0.0 allHeap=519.9 allExt=0.1 isolates=4
+ONE run=3 open Link n=20718 rawActivePane=null
+one_closed_3 rss=1013.4 MB (RssAnon:595184kB RssFile:432476kB) mainHeap=173.5 mainExt=0.0 allHeap=503.9 allExt=0.1 isolates=4
+ONE run=3 closed Link n=null TextBookBloc n=null rawActivePane=null
