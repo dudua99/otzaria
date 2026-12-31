@@ -12,3 +12,4 @@ done so far:
 - 50889c9ab7 alt_toc_flat_entry.dart 875 -> 377 + global_alt_toc_selection.dart 512 (old file re-exports moved names; find_ref_db_isolate.dart is in an open PR)
 - skipped calendar_location.dart (960, one data table), plugin_webview_host (one mixin)
 next: split_check.py, refcounts, flutter analyze whole project, ui_lint, full suite branch vs dev, merge-tree, Xvfb smoke, TABLE/VERDICT/BODY
+running: full suite branch (/home/user/s35) and dev (/home/user/base): /root/m/run.sh <tree> = tool/flutter_test_in_ram.sh -j 2 -r failures-only > /root/m/full-<tree>.txt (re-run if interrupted)
