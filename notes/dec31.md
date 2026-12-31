@@ -274,3 +274,6 @@ Our own proposal in the issue (30-31.12), accepted: a text book offers a PDF onl
 
 ## speed33
 Notes, bookmarks, history with thousands of items: open, search, scroll, delete one. What is built or read again without need? Skip what older TABLE.tsv files already measured (list30, btn*, speed*).
+
+## split* rows: baseline.json (31.12 18:20Z)
+Never move code that has an entry in tool/ui_lint/baseline.json to a new file: the CI check "ui_lint baseline growth" counts it as a new violation and only a maintainer can allow it (PR #8641 went red). Leave such methods in the original file. baseline.json must not change in a split branch.
