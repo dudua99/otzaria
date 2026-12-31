@@ -359,3 +359,15 @@ Y-PLONI decided (#8632, 31.12 20:46Z): "only the words have to be replaced: scro
 3. Is the name right from the first frame the reader is ready, after switching the view, in a split tab with two books, and does a Talmud tractate (stems like ב-א) keep "הדף הבא"? Can the pager move to another book with other stems without a new attachNavigation?
 4. One real picture (Xvfb, library v45, Bereshit in the page view): the tooltip of the outer arrow before / after. qa-shots/8632-words.
 A fault: fix on the branch in the same spirit, small. BODY.md = the full new body of #8661.
+
+## com8663
+Reporter (0.9.98+99803, text book "יד יהודה - פירוש הקצר"): the navigation panel has "collapse all", the commentary panel has not. In dev CommentaryPanelToolbar has the button, but only when a commentator is chosen (commentary_list_base.dart:915, pdf_commentary_panel.dart:1468). List every surface with commentators that can be folded: side panel, split view, below the text, own tab, PDF, the page views, the list for CHOOSING commentators (groups that fold), links. For each: is there a fold-all button, at which width, with which state? A surface that folds and has no way to fold all = a gap: failing test + the smallest fix with the existing shared button (no new setting, no new design), branch fix/commentary-fold-all-8663. If every surface has it: say so in two lines. Only an empty panel without the button is by design.
+
+## lib8642
+Evidence in prbody/toc8642b-fix. Books 3875 (פרי מגדים משבצות זהב על אורח חיים) and 8576 (... אשל אברהם ...) were split from one book (#4991), but the first line (h1 = TOC root) and every heRef still hold the old name, so a search result shows both names one after the other. Find where the split is made in the generator, give the root and the heRef the name of the new book, and test it. Are there other split books with the same leftover? Count them in v45 (TOC root of level 0 != book title), and take only those from the same split mechanism. Check that find-ref and links of these books still work with the new heRef. If the split is not made in SeforimLibrary, name the repository and stop.
+
+## speed37
+A scanned and a text PDF, short and 500 pages: click to first page, page turning by keys and wheel, opening the side list and the commentary at the side. Builds, renders, reads of the database, UI isolate, one core. The feel of the wheel must not change. Older TABLE.tsv files first; do not measure again what they have. #8306 and #8599 are open and touch near places.
+
+## speed38
+Typing "שולחן ערוך אורח חיים שטז יח" letter by letter, and five other places of different kinds: database queries and time per letter, what is thrown away because the next letter came, builds of the list; then Enter until the first text. The results and their order must stay the same: a snapshot of 100 queries before and after.
