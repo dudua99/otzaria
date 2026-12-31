@@ -9,3 +9,4 @@ done so far:
 - real bug found: in book view (pairs/cover) every second 'next daf' click stays in the same spread. test 15021f2f3 fails on dev, fix 6188a666d (2 lines), talmud_daf_view_test 44/44 pass
 - conflicts: PR #8510 (split) moves _stepBy -> any edit conflicts
 next: test/tzurat_hadaf branch vs base (running), merge-tree, prbody/nav8632-fix NOT READY (maintainer decision + partial fix ready)
+done: prbody/nav8632-fix cab14c3ef (NOT READY: MAINTAINER DECISION for scroll view; partial fix fix/daf-leaf-step-8632 @ 6188a666d) 2026-12-31T18:22:44Z
