@@ -14,3 +14,6 @@ wip: wip/fix-engcheck108 cd65b33 (scripts + NOTES.md)
 done so far: corpus 10000 pages from v41; engine worktrees v0.3.5 + 6ff4dc32 building with --no-default-features --features onnx
 next: mk108.dart with v0.3.5 (25 rounds, FLUSH_MB=4) -> row 1; copy folder 4x; rows108 search / writer / merge with 6ff; clean index with 6ff (1 round, clean) for query comparison
 heartbeat: 2026-12-31T08:11:49Z (loop, 00-A)
+progress 2026-12-31T08:16:11Z (00-A): wip 0e38aa7
+done: both engines built; finding: orphans accumulate only across PROCESS restarts (one process per round, rounds.sh); in one process each round cleans the previous ones. Row-1 folder being made: /tmp/w/r2 by rounds.sh 25 (log mk2.log in wip)
+next: copy r2 x3, rows108 merge/writer/search with 6ff native; clean index (6ff, mk108 1 round clean) + query comparison
