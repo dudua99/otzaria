@@ -15,3 +15,8 @@ running: build profile + runs: source /opt/otzaria-probe-env.sh; python3 -I meas
 takeover: 2026-12-31T16:53:31Z from 7396a4a7c by worker 00-A (stale, no heartbeat 75+ min)
 instructions: notes/round29.md perf29 + notes/dec31.md speed31/speed32
 next: read history and continue
+heartbeat: 2026-12-31T17:01:48Z
+wip: wip/fix-speed32a 022bf1f9f (worktree /home/user/m32)
+done so far: env set up again (flutter 3.50.1 /opt/fl, probe env, pdfrx count hook applied to pub-cache pdfrx_engine 0.10.9, /tmp/sc/p300.pdf p1000.pdf from measure/make_pdf32.py)
+running: dev baseline: native deps + build + run_action_probe.sh --scenario integration_test/action_probe/pdf32_test.dart --cpu normal --data synthetic --runs 3 --out /root/ap/dev-normal.tsv (env PDF32_COUNT=1 ACTION_PROBE_QUIET_NO_LAG=1)
+next: weak runs dev, then look for renders nobody sees in [PDF32R] log lines
