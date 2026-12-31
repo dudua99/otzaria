@@ -1464,6 +1464,115 @@ Future<void> main() async {
       });
     });
 
+    // issue #8276: המדווח במצב מנותק. כל קריאה ל-app.openUrl מקבלת תשובה אחת,
+    // ודיאלוג אחד לכל היותר. ההודעה "הכתובת הועתקה" אינה מהאפליקציה.
+    group('app.openUrl במצב מנותק (#8276)', () {
+      const site = 'https://allowed.example.org';
+      late _RecordingUrlLauncher launcher;
+      late List<String> prompts;
+      late bool confirm;
+      late PluginNetworkAccessResolver originalResolver;
+
+      setUp(() {
+        prompts = [];
+        confirm = true;
+        final previous = UrlLauncherPlatform.instance;
+        launcher = _RecordingUrlLauncher();
+        UrlLauncherPlatform.instance = launcher;
+        originalResolver = PluginNetworkAccessResolver.instance;
+        PluginNetworkAccessResolver.instance = PluginNetworkAccessResolver(
+          client: MockClient(
+            (_) async => http.Response(
+              site,
+              200,
+              headers: const {'content-type': 'text/plain'},
+            ),
+          ),
+        );
+        addTearDown(() async {
+          UrlLauncherPlatform.instance = previous;
+          PluginNetworkAccessResolver.instance = originalResolver;
+          await Settings.setValue<bool>(
+            SettingsRepository.keyOfflineMode,
+            false,
+          );
+        });
+      });
+
+      PluginBridgeAdapter buildAdapter() => PluginBridgeAdapter(
+        _buildInstalledPlugin(
+          permissions: const ['app.open_url', 'network.access'],
+          networkEnabled: true,
+          networkAllowlist: const [site],
+        ),
+        dependencies: PluginBridgeDependencies(
+          historyBloc: _MockHistoryBloc(),
+          tabsBloc: _StubTabsBloc(),
+          navigationBloc: _MockNavigationBloc(),
+          calendarCubit: _StubCalendarCubit(
+            _buildCalendarState(DateTime(2026, 1, 1), inIsrael: true),
+          ),
+          workspaceBloc: _MockWorkspaceBloc(),
+          searchRepository: _MockSearchRepository(),
+          personalNotesRepository: _MockPersonalNotesRepository(),
+          bookOpenCoordinator: _MockBookOpenCoordinator(),
+          themePayloadBuilder: () => <String, dynamic>{},
+          showConfirmDialog: ({required title, required content}) async {
+            prompts.add(content);
+            return confirm;
+          },
+          showWarningDialog: ({
+            required title,
+            required content,
+            required subtitle,
+          }) async => true,
+        ),
+        pluginRepository: _StubPluginRegistryRepository()
+          ..permissionGrant = true,
+      );
+
+      test('מחובר: יעד מרשימת ההיתר נפתח בלי דיאלוג', () async {
+        expect(
+          await buildAdapter().execute('app', 'openUrl', {'url': '$site/a'}),
+          isTrue,
+        );
+        expect(prompts, isEmpty);
+        expect(launcher.launched, ['$site/a']);
+      });
+
+      test('מנותק: אותו יעד מבקש אישור, ותשובה אחת לפי ההחלטה', () async {
+        await Settings.setValue<bool>(SettingsRepository.keyOfflineMode, true);
+        final adapter = buildAdapter();
+
+        expect(
+          await adapter.execute('app', 'openUrl', {'url': '$site/a'}),
+          isTrue,
+        );
+        confirm = false;
+        expect(
+          await adapter.execute('app', 'openUrl', {'url': '$site/b'}),
+          isFalse,
+        );
+        expect(prompts, hasLength(2));
+        expect(launcher.launched, ['$site/a']);
+      });
+
+      test(
+        'מנותק: getConnectivity מדווח isOnline=false בלי בדיקת רשת',
+        () async {
+          await Settings.setValue<bool>(
+            SettingsRepository.keyOfflineMode,
+            true,
+          );
+          expect(await buildAdapter().execute('app', 'getConnectivity', {}), {
+            'isOfflineMode': true,
+            'hasNetwork': false,
+            'isOnline': false,
+          });
+        },
+      );
+    });
+
     test('app.openUrl דוחה סכמה לא מאושרת', () async {
       await expectLater(
         adapter.execute('app', 'openUrl', {'url': 'ms-settings:privacy'}),
