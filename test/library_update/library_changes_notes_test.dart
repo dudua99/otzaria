@@ -277,6 +277,8 @@ void main() {
 
   test('במצב מנותק מוצגות הערות מהמעדכן הלא-מקוון ללא הורדה', () async {
     await store.writePending('v34', '# חדש');
+    // תג בתור: הורדה הייתה פונה ל-clientFactory, והשגיאה הייתה מונעת הצגה.
+    await store.writeFetchQueue({'v35': DateTime.now()});
     final shown = <String>[];
     final notes = LibraryChangesNotes(
       store: store,
