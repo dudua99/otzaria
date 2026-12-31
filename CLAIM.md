@@ -9,3 +9,6 @@ done so far:
 - 31 PRs (search API open author:dudua99 = 38 minus 8436-list); each alone vs dev: merge-tree clean 31/31
 - conflicts: 8640, 8649, 8661 each with 8510 in talmud_daf_view.dart; resolved by applying the PR's talmud_daf_view hunks to talmud_daf_pager.dart (applied cleanly). Diffs = git diff dev...pr/N -- talmud_daf_view.dart with path renamed
 next: flutter 3.50.1 setup, pub get, analyze union, full suite -j 2 union and dev
+heartbeat: 2026-12-31T23:18:19Z
+done so far: flutter analyze on union e57065cf0: No issues found (110s)
+running: full suite on union: cd union33 && flutter test -j 2 --file-reporter json:/tmp/u33/union.json (log /tmp/u33/union.log); then failing files on dev 0cb9cc1b4
