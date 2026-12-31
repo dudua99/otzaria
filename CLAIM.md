@@ -15,3 +15,5 @@ done so far:
 - widget test (test/library/view/library_hebrewbooks_second_phase_test.dart on wip) PASSES on dev: no loader, rows same position + same State; mutation (key by category identity) makes it FAIL -> test is sensitive.
 - adding bloc test of real two-phase LoadLibrary (running)
 next: finish bloc test, verdict NOT READY / ALREADY FIXED 5acf9a271 with proof
+
+done: prbody/lib7050-fix cd3b5968d (NOT READY, ALREADY FIXED 5acf9a271; tests branch test/library-hebrewbooks-second-phase-7050b @ e45e8051b)
