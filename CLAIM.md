@@ -15,3 +15,5 @@ heartbeat: 2026-12-31T12:49:57Z
 - related suites (list in wip notes): branch +1523 ~13 -1, dev +1522 ~13 -2 (shared fail semantic_models_test, root)
 - merge-tree dev clean; open PRs #8046/#8156 (mmichaelush) one-line adjacent conflict at _buildBook count/leading (also with the original head)
 next: real shots (SHOTS.md + 7686a recipe: v41 DB, qa491 model+vectors, catalog harness) — setup running in /tmp/sh; if blocked by ~14:45Z push prbody/7948-shots FAILED and finish
+heartbeat: 2026-12-31T12:51:35Z
+- shots env: WPE SDK + lunar libs installed, v41 index extracted, DB re-downloading, model/vectors downloading; harness integration_test/shots_7948_test.dart (local); flutter build linux --debug (before = dev aa70ad07f) running
