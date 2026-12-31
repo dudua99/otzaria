@@ -186,7 +186,8 @@ void main() {
     final library = await DataRepository.instance.library;
     final books = library.getAllBooks().whereType<TextBook>().toList();
     _log('books=${books.map((b) => b.title).join('|')}');
-    final handle = tester.ensureSemantics();
+    // בלי ensureSemantics: שאילתת MSAA הראשונה מדליקה את הסמנטיקה במנוע,
+    // והמנוע מקבל את העץ המלא (אחרת הגשר שלו ריק).
 
     await _safe('home', () async {
       await _stage(tester, 'home');
@@ -238,7 +239,6 @@ void main() {
     });
 
     File(p.join(_io.path, 'req-done.json')).writeAsStringSync('{}');
-    handle.dispose();
     _log('done');
   });
 }

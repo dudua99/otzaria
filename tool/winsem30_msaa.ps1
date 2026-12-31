@@ -41,7 +41,16 @@ while ((Get-Date) -lt $deadline) {
       $req = Get-Content $rf.FullName -Raw -Encoding UTF8 | ConvertFrom-Json
       $hwnd = [WF]::Find([uint32]$req.pid)
       "req $($req.seq) $($req.stage) pid=$($req.pid) hwnd=$hwnd" | Out-File -Append "$io\dumper.log"
-      $out = if ($hwnd -ne [IntPtr]::Zero) { [M]::Walk($hwnd, 20000) } else { "# no window" }
+      $out = "# no window"
+      if ($hwnd -ne [IntPtr]::Zero) {
+        for ($try = 1; $try -le 6; $try++) {
+          $out = [M]::Walk($hwnd, 20000)
+          $n = [int](($out -split "# nodes=")[-1].Trim())
+          "  try $try nodes=$n" | Out-File -Append "$io\dumper.log"
+          if ($n -gt 40) { break }
+          Start-Sleep -Milliseconds 2500
+        }
+      }
       [IO.File]::WriteAllText("$io\msaa-$($req.seq)-$($req.stage).tsv", $out, [Text.Encoding]::UTF8)
     } catch { "ERR $_" | Out-File -Append "$io\dumper.log" }
     New-Item "$io\ack-$($req.seq).txt" -ItemType File -Force | Out-Null
