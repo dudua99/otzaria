@@ -17,3 +17,4 @@ heartbeat: 2026-12-31T23:24:47Z
 done so far: probe 3 runs each (40,000 lines, letters of שולחן): per letter dev 38 row builds / 1,923 elements, branch 19 / 1,393 (identical x3). Next-result 2 rows both, close 15 elements both. merge-tree vs 73 open PRs: no new conflict; #8440 #7939 touch the file, not the row builder.
 running: /tmp/runtests.sh = 36 related test files -j 1 branch (/home/user/dev) then dev (/home/user/base, with the new test copied)
 next: compare, analyze/format/ui_lint, TABLE/BODY/VERDICT -> prbody/speed40-fix
+done: prbody/speed40-fix dd2a19696 (READY, perf/inbook-3112 @ 236722638) 2026-12-31T23:39:34Z
