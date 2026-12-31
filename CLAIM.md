@@ -18,3 +18,4 @@ running: CI run 52978245491 (branch) vs 52972018728 (dev).
 next: compare CI job results + test counts, push refactor/split31-d + prbody/split31d-fix, delete tmp/split31d-probe
 
 done: prbody/split31d-fix 315ac4144486e25dc408d5957c90e7449ccf32a7, branch refactor/split31-d f9768896c5 (2026-12-31T14:30:43Z). Note: tmp/split31d-probe (= f9768896c5, CI probe) could not be deleted from here (push --delete refused 403); the coordinator may delete it.
+update 2026-12-31T14:39:43Z: prbody/split31d-fix now 55d37acb9 (VERDICT corrected: one new adjacent-line conflict with #8156 in tool/ui_lint/baseline.json; the first merge-tree check had not run)
