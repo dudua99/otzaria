@@ -123,7 +123,7 @@ List<ProbeAction> _actions(int n) => [
     'p$n thumbnails open',
     setup: (c) async {
       final tab = await _open(c, n);
-      tab.showLeftPane.value = true;
+      if (!tab.showLeftPane.value) tab.toggleNavPaneNotifier.value++;
       await c.waitFor(() => _pagesTab().evaluate().isNotEmpty, 'pane');
       await c.settle();
     },
@@ -138,8 +138,10 @@ List<ProbeAction> _actions(int n) => [
     'p$n thumbnails scroll 40 steps',
     setup: (c) async {
       final tab = await _open(c, n);
-      tab.showLeftPane.value = true;
+      if (!tab.showLeftPane.value) tab.toggleNavPaneNotifier.value++;
       await c.waitFor(() => _pagesTab().evaluate().isNotEmpty, 'pane');
+      await c.settle();
+      await c.tester.pump(const Duration(milliseconds: 800));
       await c.tap(_pagesTab().first);
       await c.waitFor(
         () => find.byType(ThumbnailsView).evaluate().isNotEmpty,
@@ -161,7 +163,7 @@ List<ProbeAction> _actions(int n) => [
     'p$n search inside',
     setup: (c) async {
       await _open(c, n);
-      await c.tap(find.byTooltip(RegExp(r'^חיפוש')).first);
+      await c.tap(find.byTooltip(RegExp(r'^חיפוש$')).first);
       await c.waitFor(
         () => find.byType(PdfBookSearchView).evaluate().isNotEmpty,
         'search view',
