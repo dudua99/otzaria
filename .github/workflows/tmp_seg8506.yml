@@ -1,0 +1,66 @@
+name: tmp-seg8506
+on:
+  push:
+    branches: ['tmp/seg8506-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - label: before
+            src: aa70ad07f
+          - label: after
+            src: 575d87442
+    runs-on: windows-2025
+    timeout-minutes: 90
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 0}
+      - name: app code of ${{ matrix.label }}
+        shell: pwsh
+        run: |
+          git restore --source=${{ matrix.src }} --worktree -- lib windows
+          git status --short | Select-Object -First 20
+          Test-Path lib/theme/windows_contrast_theme.dart
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --mode debug --with-sentry
+      - name: probe ${{ matrix.label }}
+        shell: pwsh
+        continue-on-error: true
+        timeout-minutes: 45
+        run: |
+          New-Item -ItemType Directory -Force D:\seg\out | Out-Null
+          flutter drive -d windows --no-pub --driver=test_driver/integration_test.dart --target=integration_test/seg8506_probe_test.dart --dart-define=SEG_OUT=D:\seg\out --dart-define=SEG_LABEL=${{ matrix.label }} 2>&1 | Tee-Object -FilePath D:\seg\out\drive-${{ matrix.label }}.txt
+          Write-Output "RESULT exit=$LASTEXITCODE"
+      - name: push results
+        if: always()
+        shell: pwsh
+        env:
+          GIT_AUTHOR_NAME: qa-runner
+          GIT_AUTHOR_EMAIL: runner@users.noreply.github.com
+          GIT_COMMITTER_NAME: qa-runner
+          GIT_COMMITTER_EMAIL: runner@users.noreply.github.com
+        run: |
+                    Set-Location D:\seg\out
+          git init -q
+          git checkout -q --orphan out
+          git add -A
+          git commit -qm "seg8506 ${{ matrix.label }} run ${{ github.run_id }}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "HEAD:refs/heads/tmp/seg8506-out-${{ matrix.label }}-${{ github.run_id }}"
