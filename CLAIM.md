@@ -10,3 +10,4 @@ pushed to perf/side-3112: test + 1-line fix (210be76c61); sweep after fix: 0 hol
 running: related tests test/text_book + test/services/target_line_links_service_test.dart branch (/home/user/q36) vs dev (/home/user/base) -> /root/m/rel-*.txt
 next: compare counts, merge-tree, analyze/ui_lint, prbody/speed36-qa
 heartbeat: 2026-12-31T22:50:28Z (related tests running)
+heartbeat: 2026-12-31T23:00:30Z (related tests running)
