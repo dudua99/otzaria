@@ -26,3 +26,4 @@ wip: wip/fix-func32 84f719d339
 done so far: 3 commits (CfbFile.parse ab1acee2b, packDirectory 87ab7af3a, submit 84f719d33); related tests green; split_check: names 9->9, MISSING only renames skipDirs->_skipDirs etc, correction= -> return, // -> ///
 running: full flutter test on branch (/home/user/otzaria) and dev (/home/user/base); re-run: flutter test -j 2
 next: compare counts, flutter analyze, ui_lint, TABLE.tsv + prbody/func32-fix
+heartbeat: 2026-12-31T17:10:33Z suites running (branch ~5265 tests done, dev ~4616)
