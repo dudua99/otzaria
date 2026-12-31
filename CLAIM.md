@@ -416,3 +416,8 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes / dev-merge, as before); ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
 - Closed since 13:00Z: only #8612 #8618 (merged) → no skipped file freed. New open PRs #8619 #8620 #8621 #8623 #8625 #8627 (heads fetched): none touches a file of any test/audit-ta* branch.
 - Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
+
+## RUN T3 31.12 19:20Z–19:35Z — nothing to do. upstream/dev still 7c7efc06c (no test file changed since 16:20Z).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta10c/ta9/ta9b newer only by notes / dev-merge, as before); ta3e/ta4e NOT READY (#6319 still open), ta7 IN PROGRESS (T2). No QUEUE CLOSE line.
+- No PR closed since 16:00Z → no skipped file freed. New open PRs #8630 #8638 #8640 #8641 #8647–#8651 (heads fetched): overlap with group branches only #8650 ↔ test/audit-ta13e (release_index_builder_cli_test) and test/audit-ta7 (bookmark_bloc_test), #8640 ↔ test/audit-ta7 (talmud_daf_view_test); git merge-tree: no conflict in all three.
+- Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
