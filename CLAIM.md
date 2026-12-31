@@ -15,3 +15,4 @@ heartbeat: 2026-12-31T19:08:01Z (loop, full suite running)
 heartbeat: 2026-12-31T19:23:03Z (loop, full suite running)
 heartbeat: 2026-12-31T19:38:05Z (loop, full suite running)
 2026-12-31T19:48:26Z union full suite: 42549 pass / 450 skip / 27 fail. next: rerun the 15 failing files on dev 7c7efc06c and on union
+done: prbody/union32-qa 3ebe3a6 (READY; new conflict #8640 x #8510)
