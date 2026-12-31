@@ -10,3 +10,4 @@ next: highlight check (reader/PDF) of phrase alternative, related suites branch 
 2026-12-31T07:23:54Z progress: wip/fix-eng6351 f043abf0d (3 commits: test, fix, engine test test/search/seforim/phrase_alternative_test.dart 4/4). Finding: opened-book highlight (primed + fallback) does NOT paint a phrase alternative: engine per-word display matcher (SeforimSearchEngine otzaria/lib/otzaria_text_display.dart buildDisplayHighlight*/PreparedHighlightMatcher) -> Refs, not Fixes. Result snippets do mark it.
 RUNNING: related suites branch & base: /tmp/w/run_suite.sh <dir> <log> with dirs from suite.txt = test/search + importers of touched files.
 next: counts, ui_lint, merge-tree vs open PRs, BODY/VERDICT.
+heartbeat: 2026-12-31T07:38:55Z (loop)
