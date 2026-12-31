@@ -12,3 +12,7 @@ done: review: line natural key = sha1("CT:"+content) (IdAllocatorBindings.lineNa
 export: SefariaExport 2026-12-29_15-44-52533501504-1 downloaded (sha ok), 3 books extracted to /tmp/sx/ex
 running: :sefariasqlite:jvmTest on head (LC_ALL=C.UTF-8 needed: non-ASCII test class names)
 next: local dump harness (/tmp/sx/QaDump7988Test.kt) head vs base: line hashes/refs/headings; write BODY/VERDICT
+heartbeat: 2026-12-31T08:31:59Z
+done: head jvmTest 1456/0/0; real-export dump head vs base: line key hashes 0 diff of 10727, refs identical (10648), headings only added (5761+1613), 5 Tikkun part titles; findings: 2 non-headword entries ((א"ב Alef 27, [פפויא] Tet 37), app default TOC expands all Aruch entries. merge-tree vs SeforimLibrary PR 309: clean.
+running: base jvmTest count
+next: push prbody/lib7988b-qa (patches unchanged + BODY + VERDICT)
