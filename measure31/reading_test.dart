@@ -3,6 +3,11 @@
 // and content windows per scroll, next to the probe's frames / CPU / builds.
 // Run: tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reading_test.dart ...
 import 'dart:async';
+import 'dart:io';
+import 'dart:ui' show FramePhase, FrameTiming;
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/scheduler.dart';
 
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
@@ -113,4 +118,107 @@ ProbeAction _scroll(String title) => ProbeAction(
   },
 );
 
-void main() => runActionProbe([_scroll('ברכות'), _scroll('בראשית')]);
+void main() => runActionProbe([
+  _scroll('ברכות'),
+  _scroll('בראשית'),
+  _tail('ברכות'),
+]);
+
+// The seconds after a scroll: what draws, and which widgets build, per second.
+final List<FrameTiming> _tailFrames = [];
+void _onTimings(List<FrameTiming> t) => _tailFrames.addAll(t);
+
+Future<void> _scrollOnce(ProbeContext c) async {
+  final r = c.tester.getRect(_reader.first);
+  final at = Offset(r.center.dx, r.top + r.height * 0.4);
+  final pointer = TestPointer(1, PointerDeviceKind.mouse);
+  c.tester.binding.handlePointerEvent(pointer.hover(at));
+  for (var i = 0; i < 40; i++) {
+    c.tester.binding.handlePointerEvent(pointer.scroll(const Offset(0, 300)));
+    await Future<void>.delayed(const Duration(milliseconds: 16));
+  }
+}
+
+ProbeAction _tail(String title) => ProbeAction(
+  'after scroll $title',
+  setup: (c) async {
+    await _open(c, title);
+  },
+  act: (c) async {
+    _tailFrames.clear();
+    SchedulerBinding.instance.addTimingsCallback(_onTimings);
+    debugProfileBuildsEnabled = true;
+    FlutterTimeline.debugCollectionEnabled = true;
+    FlutterTimeline.debugReset();
+    final t0 = DateTime.now().microsecondsSinceEpoch;
+    final threads0 = _threadCpu();
+    await _scrollOnce(c);
+    for (var i = 1; i <= 15; i++) {
+      await Future<void>.delayed(const Duration(seconds: 1));
+      final now = _threadCpu();
+      final delta = <String, double>{
+        for (final e in now.entries)
+          if (e.value - (threads0[e.key] ?? 0) >= 20)
+            e.key: e.value - (threads0[e.key] ?? 0),
+      };
+      final top = delta.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value));
+      // ignore: avoid_print
+      print(
+        '[THREADS] $title sec=$i ${top.map((e) => '${e.key}=${e.value.round()}').join(', ')}',
+      );
+    }
+    final timings = FlutterTimeline.debugCollect();
+    FlutterTimeline.debugCollectionEnabled = false;
+    debugProfileBuildsEnabled = false;
+    SchedulerBinding.instance.removeTimingsCallback(_onTimings);
+    final stamps = _tailFrames
+        .map((f) => f.timestampInMicroseconds(FramePhase.buildStart))
+        .toList();
+    final first = stamps.isEmpty ? 0 : stamps.first;
+    final buckets = <int, int>{};
+    for (final s in stamps) {
+      final b = (s - first) ~/ 1000000;
+      buckets[b] = (buckets[b] ?? 0) + 1;
+    }
+    final phase = RegExp(r'^[A-Z _()]+$');
+    final firstBlock = timings.timedBlocks.isEmpty
+        ? 0
+        : timings.timedBlocks.first.start;
+    final perSec = <int, Map<String, int>>{};
+    for (final b in timings.timedBlocks) {
+      if (phase.hasMatch(b.name)) continue;
+      final sec = (b.start - firstBlock) ~/ 1000000;
+      final m = perSec.putIfAbsent(sec, () => {});
+      m[b.name] = (m[b.name] ?? 0) + 1;
+    }
+    // ignore: avoid_print
+    print('[TAIL] $title t0=$t0 frames=${stamps.length} perSecond=$buckets');
+    for (final e in perSec.entries) {
+      final top = e.value.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value));
+      // ignore: avoid_print
+      print(
+        '[TAIL] $title sec=${e.key} builds=${e.value.values.fold<int>(0, (a, b) => a + b)} '
+        '${top.take(25).map((x) => '${x.key}=${x.value}').join(', ')}',
+      );
+    }
+  },
+  expect: (c) => _reader,
+  reset: (c) => c.closeAllTabs(),
+);
+
+/// CPU of every thread of this process, by thread name (ms, since start).
+Map<String, double> _threadCpu() {
+  final out = <String, double>{};
+  for (final t in Directory('/proc/self/task').listSync()) {
+    try {
+      final name = File('${t.path}/comm').readAsStringSync().trim();
+      final stat = File('${t.path}/stat').readAsStringSync();
+      final f = stat.substring(stat.lastIndexOf(')') + 2).split(' ');
+      final ms = (int.parse(f[11]) + int.parse(f[12])) * 10.0;
+      out[name] = (out[name] ?? 0) + ms;
+    } catch (_) {}
+  }
+  return out;
+}
