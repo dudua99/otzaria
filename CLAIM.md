@@ -2,3 +2,10 @@ claim: fix-ttl8633
 time: 2026-12-31T18:08:44Z
 worker: 00-C
 what: #8633 tab title on introductions in daf view (FIX.md + notes/dec31.md section ttl8633)
+instructions: FIX.md + notes/dec31.md section ttl8633 (+ rules for the five issues of 31.12 18:15Z)
+wip: wip/fix-ttl8633 (not yet)
+done so far:
+- root cause: TalmudDafIndexMap.labelForPage (80495f631) = "<toc heading> · <page stem>"; in Mikraot Gedolot the stem (יז, כ) reads as a verse; intro pages (א-טז) have no lines of the book -> bare stem
+- library v45 at ~/lib45/seforim.db (download v45-20261229144852 parts 000/001, zstd)
+next: titleForPages(pages, heRef) in TalmudDafIndexMap: heRef range of book lines on the visible pages, "הקדמות" before the first line; test first
+heartbeat: 2026-12-31T18:14:56Z
