@@ -23,3 +23,4 @@ done so far:
 running: related tests (test/find_ref + importers) branch and dev: /root/w/rt.sh <tree> <out>
 next: counts, ui_lint, build final branch fix/find-ref-part-only-8666 (test commit, fix commit), prbody/find8666-fix
 heartbeat: 2026-12-31T22:58:48Z (loop)
+done: prbody/find8666-fix 950d6949e (branch fix/find-ref-part-only-8666 @ 787fba879) 2026-12-31T23:03:15Z
