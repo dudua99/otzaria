@@ -1,6 +1,6 @@
-claim: fix-lib8644
-time: 2026-12-31T20:53:08Z
+claim: fix-speed35
+time: 2026-12-31T20:53:15Z
 worker: 00-F
-instructions: WORKER.md + FIX.md + notes/dec31.md section lib8644 + prbody/find8644-fix
-plan: SeforimLibrary generator: heRef "שער הציון, X, Y" for Shaar HaTziyun from the "(X)" line prefix + siman; tests; build one book before/after
-next: clone SeforimLibrary, check open PRs, find heRef default for non-Sefaria books
+instructions: WORKER.md + FIX.md + notes/dec31.md sections speed31 and speed35 + notes/round29.md perf29 rules
+plan: measure opening a book (click -> first text) on one core; find avoidable work; branch perf/open-3112
+next: read notes, setup flutter
