@@ -1,0 +1,187 @@
+// Scout #8652 (not for a PR): speed over time of the mouse wheel in the PDF
+// viewer (pdfrx physics delegate, app parameters) and in a text list
+// (SmoothWheelScroll), same notches, same 60 Hz frames.
+import 'dart:io';
+
+import 'package:flutter/gestures.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/pdf_book/utils/pdf_scroll_physics_provider.dart';
+import 'package:otzaria/widgets/misc/smooth_wheel_scroll.dart';
+import 'package:pdf/pdf.dart' show PdfPageFormat;
+import 'package:pdf/widgets.dart' as pw;
+import 'package:pdfrx/pdfrx.dart';
+
+import '../test_helpers/pdf_document_dispose.dart';
+
+const frameUs = 16667;
+const notch = 100.0; // Windows: 3 lines * 100/3 per WHEEL_DELTA
+const notches = 6;
+final out = StringBuffer();
+
+typedef Reader = double Function();
+
+Future<void> run(
+  WidgetTester tester,
+  String what,
+  int intervalMs,
+  Offset at,
+  Reader read, {
+  double frameJitterUs = 0,
+}) async {
+  final start = read();
+  var t = 0; // us
+  final events = [for (var i = 0; i < notches; i++) i * intervalMs * 1000];
+  var next = 0;
+  var last = start;
+  final rows = <String>[];
+  var frame = 0;
+  while (frame < 400) {
+    while (next < events.length && events[next] <= t) {
+      await tester.sendEventToBinding(
+        PointerScrollEvent(
+          position: at,
+          scrollDelta: const Offset(0, notch),
+          kind: PointerDeviceKind.mouse,
+        ),
+      );
+      next++;
+    }
+    await tester.pump(const Duration(microseconds: frameUs));
+    t += frameUs;
+    frame++;
+    final now = read();
+    final step = now - last;
+    last = now;
+    rows.add(
+      '$what\t$intervalMs\t$frame\t${(t / 1000).toStringAsFixed(1)}\t'
+      '${(now - start).toStringAsFixed(2)}\t${step.toStringAsFixed(2)}\t'
+      '${(step / frameUs * 1e6).toStringAsFixed(0)}',
+    );
+    if (next >= events.length && step.abs() < 1e-6 && frame > 3) {
+      // two quiet frames in a row = rest
+      if (rows.length >= 2 && rows[rows.length - 2].endsWith('\t0')) break;
+    }
+  }
+  out.writeAll(rows.map((r) => '$r\n'));
+  await tester.pump(const Duration(seconds: 1));
+}
+
+void main() {
+  late Directory dir;
+  late String pdfPath;
+
+  setUpAll(() async {
+    dir = await Directory.systemTemp.createTemp('wheel8652-');
+    final doc = pw.Document();
+    for (var p = 1; p <= 40; p++) {
+      doc.addPage(
+        pw.Page(
+          pageFormat: PdfPageFormat.a4,
+          build: (_) => pw.Column(
+            children: [
+              for (var l = 0; l < 40; l++) pw.Text('page $p line $l lorem'),
+            ],
+          ),
+        ),
+      );
+    }
+    pdfPath = '${dir.path}/t.pdf';
+    await File(pdfPath).writeAsBytes(await doc.save());
+    TestWidgetsFlutterBinding.ensureInitialized();
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => dir.path,
+        );
+    out.writeln(
+      'what\tinterval_ms\tframe\tt_ms\tmoved_px\tstep_px\tspeed_px_s',
+    );
+  });
+
+  tearDownAll(() async {
+    final f = File(
+      Platform.environment['WHEEL_OUT'] ?? '${dir.path}/wheel.tsv',
+    );
+    await f.writeAsString(out.toString());
+    // ignore: avoid_print
+    print('written ${f.path}');
+  });
+
+  for (final interval in [60, 120, 200]) {
+    testWidgets('text $interval', (tester) async {
+      await tester.binding.setSurfaceSize(const Size(800, 700));
+      final controller = ScrollController();
+      await tester.pumpWidget(
+        MaterialApp(
+          home: SmoothWheelScroll(
+            child: ListView.builder(
+              controller: controller,
+              itemExtent: 30,
+              itemCount: 5000,
+              itemBuilder: (_, i) => Text('line $i'),
+            ),
+          ),
+        ),
+      );
+      await run(
+        tester,
+        'text',
+        interval,
+        const Offset(400, 350),
+        () => controller.offset,
+      );
+    });
+
+    for (final cfg in const [
+      ('pdf', 1.0, 22.5),
+      ('pdf_097', 0.2, 12.0),
+    ]) {
+      testWidgets('${cfg.$1} $interval', (tester) async {
+        await tester.binding.setSurfaceSize(const Size(800, 700));
+        final controller = PdfViewerController();
+        final ref = PdfDocumentRefFile(pdfPath);
+        final listenable = ref.resolveListenable();
+        final release = listenable.addListener(() {});
+        await tester.runAsync(listenable.load);
+        await tester.pumpWidget(
+          MaterialApp(
+            home: PdfViewer(
+              ref,
+              controller: controller,
+              params: PdfViewerParams(
+                scrollByMouseWheel: cfg.$2,
+                panAxis: PanAxis.free,
+                interactionDelegateProvider: StoppablePdfScrollPhysicsProvider(
+                  inner: PdfViewerScrollInteractionDelegateProviderPhysics(
+                    panFriction: cfg.$3,
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        for (var i = 0; i < 50 && !controller.isReady; i++) {
+          await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 20)),
+          );
+          await tester.pump();
+        }
+        expect(controller.isReady, isTrue);
+        await tester.pump(const Duration(seconds: 1));
+        await run(
+          tester,
+          cfg.$1,
+          interval,
+          const Offset(400, 350),
+          () => -controller.value.getTranslation().y,
+        );
+        final loaded = listenable.document;
+        await tester.pumpWidget(const SizedBox.shrink());
+        release();
+        if (loaded != null) await disposePdfDocument(tester, loaded);
+      });
+    }
+  }
+}
