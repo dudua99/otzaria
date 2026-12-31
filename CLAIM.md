@@ -13,3 +13,4 @@ next: try CustomSingleChildLayout instead of LayoutBuilder in CalendarMainPanel.
 heartbeat: 2026-12-31T23:39:30Z
 wip: wip/fix-speed41 ad8b95165 (= perf/calendar-3112: test b68835523 fails on dev 42 vs 0, change ad8b95165 CustomSingleChildLayout in CalendarMainPanel)
 next: test/tools/calendar branch vs base, probe numbers 16ms frames 3 runs, analyze/format/ui_lint, merge-tree, prbody/speed41-fix with TABLE.tsv
+done: prbody/speed41-fix d069c7c80 (branch perf/calendar-3112 @ ad8b95165) 2026-12-31T23:46:34Z
