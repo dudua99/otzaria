@@ -10,3 +10,5 @@ done so far:
 - read prbody/a11y31-fix (VERDICT/BODY/TABLE), reviewed 3 diffs
 - flutter 3.50.1 in /root/flutter; worktree /tmp/w/b1 = branch 1
 next: pub get; nested-region test (AppSelectionArea wraps a region around lines that have their own region: does the inner action survive?); talmud_daf prepareMenu at centre; fail-on-base for 3 tests; related suites
+progress 2026-12-31T09:04:13Z: fail-on-base ok (13 new tests: base +3 -10). running suites: base (225 files /tmp/w/setbase.txt) and branch1 (121) with flutter test -j 1 -r json; then branch2 (146), branch3 (86)
+next: compare per-file counts; review heading/expanded in real views; shots for branch 3 if time
