@@ -9,3 +9,4 @@ done so far:
 - 30 loaded runs with both: 0 failures (before: 6/30)
 next: acceptance 30 runs again, test/plugins -j 1 branch vs base, analyze/format, result
 heartbeat: 2026-12-31T11:53:59Z running test/plugins -j 1 on branch (/home/user/otzaria) and base 0f8cc07af (../base7883); acceptance 60/60 runs clean
+done: prbody/close7883f-fix 4db8e4fe0 (branch fix/close-disabled-plugin-tabs-7883-v5 @ d0c441596) 2026-12-31T12:00:28Z
