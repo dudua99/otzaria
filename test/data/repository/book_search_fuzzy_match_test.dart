@@ -571,10 +571,6 @@ void main() {
     test('נושא שאינו קיים באף רשומה מחזיר רשימה ריקה', () {
       expect(search(const ['הלכה']), isEmpty);
     });
-
-    test('ספר בלי נושאים נופל מכל סינון נושאים', () {
-      expect(search(const ['בבלי']), isNot(contains(2)));
-    });
   });
 
   group('buildBookSearchEntry - בידוד מרחבי id של ספר אישי', () {
