@@ -27,3 +27,8 @@ branch: perf/screens-3112 @ c301c78bd (test 999d59a3d, fix 044009073, comment c3
 weak dev numbers in wip speed34/weak-dev.tsv. after-run builds: expand top 3,823->1,643, expand large 12,950->6,593, collapse 8,131->3,225.
 running: after-normal (5 launches) /root/m/after-normal.tsv
 next: before-normal with dev library_panel.dart (git show 7c7efc06c:lib/library/view/library_panel.dart > file, rebuild), compare; then profile System tab 55 ms UI run (vm_profile_actions.py from wip/fix-speed31 measure31); TABLE.tsv, BODY, VERDICT
+
+update: 2026-12-31T20:40:24Z
+done so far: A/B done (wip speed34/NOTES.md): builds -57/-49/-60% on expand top/large/collapse, real ui_cpu small; arrow key harness 1,171->184 builds, 25->9 ms per press.
+running: VM CPU profile of 'settings tab system' (lag_run ~55 ms on normal and weak) /root/m/prof
+next: decide on System tab; then BODY.md/TABLE.tsv/VERDICT.md -> prbody/speed34-fix
