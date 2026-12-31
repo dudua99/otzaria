@@ -9,3 +9,4 @@ done so far (2026-12-31T22:36:50Z):
 next: related tests branch vs base, analyze, ui_lint, merge-tree open PRs, then look at opening the notes tab (double read in service.loadNotes)
 heartbeat 2026-12-31T22:59:12Z: branch related tests (303 files, -j2) +4483 ~4 -1 (plugin_bridge_adapter 'כשל באמצע הכתיבה', known on dev as root); base running in /home/user/base; ui_lint 0 new; merge-tree 0 new conflicts with 73 open PRs; analyze+format clean. Candidate 2 (double read on open in service.loadNotes) rejected: import batch raises revision only at the end.
 next: base counts, then prbody/speed39-fix (TABLE.tsv, dev1.tsv, branch1.tsv in /tmp/w/out)
+done: prbody/speed39-fix f4c984493 (branch perf/notes-3112 @ cf7cb016d) 2026-12-31T23:07:19Z
