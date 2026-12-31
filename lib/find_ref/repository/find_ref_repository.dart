@@ -993,7 +993,10 @@ class FindRefRepository {
       final list = <AltTocFlatEntry>[];
       for (final r in rows) {
         final reference = r['reference'] as String;
-        final refTokens = findRefHeadingTokens(reference, wholePath: true);
+        final refTokens = withParashaWordOf(
+          r,
+          findRefHeadingTokens(reference, wholePath: true),
+        );
         list.add(
           AltTocFlatEntry(
             bookId: r['bookId'] as int,
@@ -2447,7 +2450,12 @@ class FindRefRepository {
           remainingByHit[hit]!.isEmpty &&
           queryTokens.any((t) => _isTractateInitials(t, hit.titleTokens)),
     );
-    if (!perBookHasSpecificMatch && !namedWithTractateInitials) {
+    // "פרשת" לבדה מזהה רק ספרים שהמילה בכינוי שלהם ("העמק דבר פרשת שמות"),
+    // והפרשה המבוקשת נמצאת גם בשאר הספרים (#8617).
+    final parashaWordOnly =
+        detection.phraseTokenCount == 1 && queryTokens.first == 'פרשת';
+    if ((!perBookHasSpecificMatch || parashaWordOnly) &&
+        !namedWithTractateInitials) {
       final start = results.length;
       await _awaitCurrent(
         _addGlobalAltTocMatches(
@@ -3103,8 +3111,9 @@ class FindRefRepository {
       final ref = entry['reference'] as String;
       // כל טוקני הזנב בערך — אחרת ספר שהותאם ברפיון ("נחל שורק" מול "נח")
       // מחזיר את "הפטרת נח" עבור "נח עליה ב".
-      final refTokens = _collapseSmallSeif(
-        findRefHeadingTokens(ref, wholePath: true),
+      final refTokens = withParashaWordOf(
+        entry,
+        _collapseSmallSeif(findRefHeadingTokens(ref, wholePath: true)),
       );
       if (!matchesAll(remainingTokens, refTokens) &&
           (identical(altTocNumeralTokens, remainingTokens) ||

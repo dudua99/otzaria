@@ -47,6 +47,7 @@ final class AltTocFlatIndex {
     required this._bookStarts,
     required this._bookEntries,
     this._chapterOfText = const {},
+    this._parashaTexts = const {},
   });
 
   static final AltTocFlatIndex empty = AltTocFlatIndex._(
@@ -104,6 +105,18 @@ final class AltTocFlatIndex {
       if (_chapterOfText[_textOf[i]] case final chapter?) return chapter;
     }
     return null;
+  }
+
+  /// טקסטים של כותרות פרשה שטוקניהם כוללים "פרשת" ([withParashaWord]).
+  final Set<int> _parashaTexts;
+
+  /// הנתיב עובר בכותרת פרשה — הטוקנים שלו כוללים "פרשת" שאינה בכותרת.
+  bool _hasParashaWord(int i) {
+    if (_parashaTexts.isEmpty) return false;
+    for (; i >= 0; i = _parents[i]) {
+      if (_parashaTexts.contains(_textOf[i])) return true;
+    }
+    return false;
   }
 
   int get length => _ids.length;
@@ -197,6 +210,7 @@ final class AltTocFlatIndex {
       'level': _levels[i],
       'dbLineId': _lineIds[i],
       'chapter': ?_chapterOf(i),
+      if (_hasParashaWord(i)) 'parasha': true,
     };
   }
 
@@ -213,6 +227,7 @@ final class AltTocFlatIndex {
     'level': _levels[i],
     'dbLineId': _lineIds[i],
     'chapter': ?_chapterOf(i),
+    if (_hasParashaWord(i)) 'parasha': true,
   };
 
   List<int> _entriesOfBook(int bookId) {
@@ -306,10 +321,12 @@ class AltTocFlatIndexBuild {
   final List<List<String>> _textTokens = [];
   Int64List _textMasks = Int64List(0);
 
-  /// ערכי פרק בעלי אותו טקסט ומספר חולקים מפתח חיפוש.
+  /// ערכי פרק בעלי אותו טקסט ומספר חולקים מפתח חיפוש, וכך גם כותרות פרשה.
   bool _numbered = false;
-  final Map<int, int> _chapterSlotOfEntry = {};
+  final Map<int, int> _keySlotOfEntry = {};
   final Map<int, int> _chapterOfSlot = {};
+  final Set<int> _parashaStructures = {};
+  final Set<int> _parashaSlots = {};
 
   /// לכל טקסט: הטוקן שאחרי ה-"דף" האחרון בו (ראו [AltTocFlatIndex.dafNumberOf])
   /// והטוקן הראשון — שניהם כאינדקס ב-[_dafTokens].
@@ -402,10 +419,17 @@ class AltTocFlatIndexBuild {
     _lineIds = Int32List(capacity);
     _segments = Int32List(capacity);
 
-    for (final row in _db.select('SELECT id, bookId FROM alt_toc_structure')) {
+    final hasKey = caps.hasColumn('alt_toc_structure', 'key');
+    for (final row in _db.select(
+      'SELECT id, bookId, ${hasKey ? 'key' : 'NULL'} AS key '
+      'FROM alt_toc_structure',
+    )) {
       final bookId = row['bookId'] as int;
       _bookIdByStructure[row['id'] as int] = bookId;
       _altBookIds.add(bookId);
+      if (row['key'] == altTocParashaStructureKey) {
+        _parashaStructures.add(row['id'] as int);
+      }
     }
     for (final row in _db.select(
       'SELECT id, title, orderIndex FROM book '
@@ -461,6 +485,7 @@ class AltTocFlatIndexBuild {
     if (_cursor < _pendingTextIds.length) return;
     _pendingTextIds = const [];
     if (_numbered) _addChapterSlots();
+    if (_parashaStructures.isNotEmpty) _addParashaSlots();
     _cursor = _firstEntryId;
     _textMasks = Int64List(_texts.length);
     _textDaf = Int32List(_texts.length);
@@ -482,7 +507,7 @@ class AltTocFlatIndexBuild {
       final textSlot = _textSlots[row[2] as int];
       if (textSlot == null) continue;
       final number = row[1] as int;
-      _chapterSlotOfEntry[row[0] as int] = slotsByTextAndNumber.putIfAbsent(
+      _keySlotOfEntry[row[0] as int] = slotsByTextAndNumber.putIfAbsent(
         (textSlot, number),
         () {
           final slot = _texts.length;
@@ -494,13 +519,44 @@ class AltTocFlatIndexBuild {
     }
   }
 
+  /// כותרת שורש במבנה הפרשות מקבלת עותק שטוקניו כוללים "פרשת".
+  void _addParashaSlots() {
+    final slotOfBase = <int, int>{};
+    for (final row
+        in _db
+            .select(
+              'SELECT id, structureId, textId FROM alt_toc_entry '
+              'WHERE parentId IS NULL',
+            )
+            .rows) {
+      if (!_parashaStructures.contains(row[1] as int)) continue;
+      final entryId = row[0] as int;
+      final base = _keySlotOfEntry[entryId] ?? _textSlots[row[2] as int];
+      if (base == null) continue;
+      _keySlotOfEntry[entryId] = slotOfBase.putIfAbsent(base, () {
+        final slot = _texts.length;
+        _parashaSlots.add(slot);
+        if (_chapterOfSlot[base] case final number?) {
+          _chapterOfSlot[slot] = number;
+        }
+        _texts.add(_texts[base]);
+        return slot;
+      });
+    }
+  }
+
   void _tokenizeTexts() {
     final end = math.min(_textTokens.length + _textsPerStep, _texts.length);
     for (var slot = _textTokens.length; slot < end; slot++) {
-      final tokens = withChapterNumber(
+      var tokens = withChapterNumber(
         _tokens.tokensOf(_texts[slot]),
         _chapterOfSlot[slot],
       );
+      if (_parashaSlots.contains(slot)) {
+        final keyed = withParashaWord(tokens);
+        if (identical(keyed, tokens)) _parashaSlots.remove(slot);
+        tokens = keyed;
+      }
       _textTokens.add(tokens);
       _textMasks[slot] = altTocTokenMask(tokens);
       final dafAt = tokens.lastIndexOf(_dafToken);
@@ -531,8 +587,7 @@ class AltTocFlatIndexBuild {
     );
     for (final r in rows.rows) {
       final bookSlot = _bookSlots[_bookIdByStructure[r[1] as int]];
-      final textSlot =
-          _chapterSlotOfEntry[r[0] as int] ?? _textSlots[r[2] as int];
+      final textSlot = _keySlotOfEntry[r[0] as int] ?? _textSlots[r[2] as int];
       // כמו ה-JOIN הפנימי: ערך בלי מבנה, ספר או טקסט אינו בקאש.
       if (bookSlot == null || textSlot == null) continue;
       final n = _count++;
@@ -680,11 +735,12 @@ class AltTocFlatIndexBuild {
       if (parent >= 0) resolve(parent);
       final text = _textOf[i];
       masks[i] = (parent < 0 ? 0 : masks[parent]) | _textMasks[text];
-      // מפתח הפרק אינו נספר במגבלת הטוקנים של החיפוש הגלובלי.
+      // מפתח הפרק ו"פרשת" אינם נספרים במגבלת הטוקנים של החיפוש הגלובלי.
       counts[i] =
           (parent < 0 ? 0 : counts[parent]) +
           _textTokens[text].length -
-          (_chapterOfSlot.containsKey(text) ? 2 : 0);
+          (_chapterOfSlot.containsKey(text) ? 2 : 0) -
+          (_parashaSlots.contains(text) ? 1 : 0);
       final own = _textDaf[text];
       final inherited = parent < 0 ? _noDafNumber : dafNumbers[parent];
       dafNumbers[i] = own != _noDafNumber
@@ -732,9 +788,12 @@ class AltTocFlatIndexBuild {
       bookStarts: starts,
       bookEntries: bookEntries,
       chapterOfText: _chapterOfSlot,
+      parashaTexts: Set.of(_parashaSlots),
     )..bookTitleMasks;
     _textSlots.clear();
-    _chapterSlotOfEntry.clear();
+    _keySlotOfEntry.clear();
+    _parashaStructures.clear();
+    _parashaSlots.clear();
     _bookIdByStructure.clear();
     _phase = _AltTocIndexPhase.done;
   }

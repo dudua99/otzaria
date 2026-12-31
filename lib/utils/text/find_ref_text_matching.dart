@@ -163,6 +163,19 @@ List<String> withBookHeadingUnitAlias(
 const _altTocChapterPrefix = '\u0000פרק';
 String _altTocChapterToken(int number) => '$_altTocChapterPrefix$number';
 
+/// מפתח מבנה הפרשות בספרייה; כותרות השורש בו הן שם הפרשה לבדו ("בשלח").
+const altTocParashaStructureKey = 'Parasha';
+
+/// "פרשת" לכותרת שורש במבנה הפרשות, כדי ש"פרשת בשלח" ימצא אותה (#8617).
+List<String> withParashaWord(List<String> tokens) =>
+    tokens.isEmpty || tokens.contains('פרשת') || tokens.contains('פרשה')
+    ? tokens
+    : [...tokens, 'פרשת'];
+
+/// [withParashaWord] לטוקני הנתיב של שורת AltToc שסומנה `parasha`.
+List<String> withParashaWordOf(Map<String, dynamic> row, List<String> tokens) =>
+    row['parasha'] == true ? withParashaWord(tokens) : tokens;
+
 /// מפתח למספר פרק שנשמר לצד הכותרת בספרייה.
 List<String> withChapterNumber(List<String> tokens, int? number) =>
     number == null || number < 1
