@@ -11,3 +11,4 @@ next: split_check.py, name counts, flutter analyze whole, ui_lint, Xvfb start, o
 progress 2026-12-31T12:57:46Z: proofs 1-3 done: split_check OK (MISSING 0, ADDED code 0, names 17->17), ref counts equal (22 names), flutter analyze whole clean, format clean, ui_lint exit 0. TABLE.tsv drafted. Linux env ready (apt+WPE+lunar libs+libjpeg62, library v41 hashes ok). App start harness /home/user/app/integration_test/start_split31a_test.dart (local only: app.main + findRefs on 7 queries).
 running: full suites (/tmp/full_b.log, /tmp/full_a.log), app build+run (/tmp/claude-0/env/run.log)
 next: compare suite counts, check run log (0 FLUTTER ERROR), open PR conflict re-check, write prbody/split31a-fix
+heartbeat: 2026-12-31T12:59:59Z (loop)
