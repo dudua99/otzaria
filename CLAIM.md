@@ -14,3 +14,7 @@ next: related tests branch vs base (test/navigation, tabs), analyze, ui_lint, me
 heartbeat: 2026-12-31T15:32:03Z (loop, real shots build running)
 takeover: 2026-12-31T16:47:27Z from 0b1327172 (worker 00-E run 16:46Z)
 next: related tests, analyze, ui_lint, merge-tree, real shots
+heartbeat: 2026-12-31T16:55:23Z
+done so far (takeover run):
+- flutter 3.50.1 + gtk libs installed; faded_tab_title_test: 10/10 pass on db707b445, new test fails on 673f4d925 lib (book 20 > 10.01)
+next: test/navigation + tab tests branch vs 673f4d925, analyze/format/ui_lint, merge-tree, real shots
