@@ -13,3 +13,4 @@ own 416 queries v45: only the 9 Tur rows changed (all correct)
 heartbeat: 2026-12-31T23:32:20Z
 done: v45 35,048 aliases: 10 rows changed (Tur x7, בית אהרן, ירושלמי x2), saved wip/qa-find8666; own 416: 9 Tur rows; QA commit 8a8e1c18d (doc comment) local
 running: flutter test -j 1 test/find_ref + importers on qa and base
+done: prbody/find8666-qa 703aa89d0 (2026-12-31T23:42:14Z), branch fix/find-ref-part-only-8666 @ 8a8e1c18d
