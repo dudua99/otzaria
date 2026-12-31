@@ -20,3 +20,6 @@ done so far: flutter 3.50.1 in /root/flutter; setup_linux_probe_env from perf/ac
 next: harness test (uncommitted) running LibraryIndexJob.runHere on real v44 for N books with timers: bookLines read, beforeBook, engine; + main-isolate cost per commit (_syncNow/openLibraryIndexNeeds, getIndexedFilePaths)
 progress 2026-12-31T17:19:01Z: harness test/zzprobe/index_probe_test.dart (local, will be pushed to wip/fix-speed32c). Full v44 (8372 books, 8.07M lines): read 64.6 s = sql 21.2 + app zstd 12.8 + rest (utf8/objects, engine pkg); layout total 82.5 s. Build job running now.
 next: build total + progress event rate; decide candidates (progress events per book -> UI; zstd copies)
+progress 2026-12-31T17:39:54Z: branch perf/indexing-3112 @ 3de7069c6 (also wip/fix-speed32c): 8924cbeab count test (LibraryIndexJob.progressInterval=1h -> 2 progress msgs; dev: 6 / does not compile), 3de7069c6 throttle progress to first/last/<=1 per 100ms, flush held on pause. Full build probe (runHere, dev code): 463 s, 8372 progress events, median 20/s, max 503/s, 1176 if 1/100ms. Rejected: codec output copy (view+utf8 slower: 967 vs 935 ms/222k frames). Tests seforim+indexing: branch +722 ~1 -2, dev +721 ~1 -2 (same 2 failures).
+running: real isolate job full v44 dev vs branch (/root/work/job_*.log) -> counts
+next: analyze/format/ui_lint, merge-tree, prbody with TABLE.tsv
