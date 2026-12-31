@@ -6,3 +6,4 @@ next: setup, read prbody, verify move-only, tests
 heartbeat: 2026-12-31T14:45:16Z
 done so far: token diff old vs 4 new files = only part/extension headers/doc/3 commas; no equality-sensitive tear-offs; analyze clean; format clean; merge with dev df9820af5 clean
 next: 39 test files importing the dispatcher, branch a6fbefbb3 vs aa70ad07f (worktree ../base2)
+done: prbody/split31b-qa 099ab82 READY 2026-12-31T14:55:10Z
