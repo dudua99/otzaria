@@ -1,0 +1,311 @@
+lib=/root/.local/share/otzaria/books mode=profile
+connected isolates=[main, find_ref_db_worker, Closure: ([String?]) => SystemFontScanResult from Function '_scanSystemFonts@2369479083': static., Closure: (String) => ({List<AramaicDictionaryEntry> entries, List<({String normalized, List<String> words})> index, Map<String, List<int>> positionsByTerm, Set<String> terms}) from Function 'decodeAramaicIndex': static., Closure: ((String, String)) => ({Map<String, List<String>> byKey, Map<String, List<String>> numberVariantsByKey, Map<String, String> originalByKey, List<String> sortedKeys}), _RemoteRunner._remoteExecute, UserStateRead]
+launch rss=929.1 MB (RssAnon:552944kB RssFile:388440kB) mainHeap=169.8 mainExt=0.0 allHeap=365.9 allExt=0.1 isolates=3
+launch at 16s
+books open=10
+books10_open rss=1143.2 MB (RssAnon:715376kB RssFile:445240kB) mainHeap=237.1 mainExt=0.1 allHeap=729.4 allExt=0.4 isolates=4
+after close tabs=0 recentlyClosed=10
+books10_closed rss=1081.4 MB (RssAnon:652048kB RssFile:445240kB) mainHeap=173.4 mainExt=0.0 allHeap=594.7 allExt=0.1 isolates=4
+[books10_closed] classes above launch: 81
+  ABOVE _TwoByteString@dart:core n+24385 +2138 KB (dart:core)
+  ABOVE _List@dart:core n+6559 +1594 KB (dart:core)
+  ABOVE _OneByteString@dart:core n+12000 +639 KB (dart:core)
+  ABOVE _Uint32List@dart:typed_data n+454 +373 KB (dart:typed_data)
+  ABOVE _Record@dart:core n+7009 +342 KB (dart:core)
+  ABOVE TextStyle@text_style.dart n+986 +215 KB (package:flutter/src/painting/text_style.dart)
+  ABOVE _ImmutableList@dart:core n+675 +167 KB (dart:core)
+  ABOVE RenderSettings@render_settings.dart n+352 +82 KB (package:otzaria/widgets/smart_text/render_settings.dart)
+  ABOVE Link@links.dart n+324 +60 KB (package:otzaria/models/links.dart)
+  ABOVE TocEntry@books.dart n+700 +32 KB (package:otzaria/models/books.dart)
+  ABOVE InlineRun@inline_html_document.dart n+649 +30 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE _RenderCacheKey@text_renderer_service.dart n+352 +16 KB (package:otzaria/widgets/smart_text/text_renderer_service.dart)
+  ABOVE InlineHtmlDocument@inline_html_document.dart n+331 +15 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE InlineHtmlLine@inline_html_document.dart n+331 +15 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE LinkAnchorSpan@links.dart n+192 +6 KB (package:otzaria/models/links.dart)
+  ABOVE TextBookTab@text_tab.dart n+12 +5 KB (package:otzaria/tabs/models/text_tab.dart)
+  ABOVE TextBookInitial@text_book_state.dart n+12 +2 KB (package:otzaria/text_book/bloc/text_book_state.dart)
+  ABOVE LineScrollController@line_scroll_controller.dart n+12 +2 KB (package:otzaria/text_book/view/reading_viewport/line_scroll_controller.dart)
+  ABOVE LinkAnchorVariant@link_anchor_variants.dart n+42 +1 KB (package:otzaria/book_common/utils/link_anchor_variants.dart)
+  ABOVE BookOpenAttempt@recent_book_opens.dart n+10 +1 KB (package:otzaria/app_report/services/recent_book_opens.dart)
+  ABOVE _Target@line_scroll_controller.dart n+11 +0 KB (package:otzaria/text_book/view/reading_viewport/line_scroll_controller.dart)
+  ABOVE ReadingPosition@reading_position.dart n+12 +0 KB (package:otzaria/text_book/utils/reading_position.dart)
+  ABOVE TabPageShapeLayout@tab_page_shape_layout.dart n+12 +0 KB (package:otzaria/tabs/models/tab_page_shape_layout.dart)
+  ABOVE TourInteraction@live_tip.dart n+20 +0 KB (package:otzaria/tour/models/live_tip.dart)
+  ABOVE TextBookBloc@text_book_bloc.dart n+1 +0 KB (package:otzaria/text_book/bloc/text_book_bloc.dart)
+  ABOVE TextBookLoaded@text_book_state.dart n+1 +0 KB (package:otzaria/text_book/bloc/text_book_state.dart)
+  ABOVE MyDatabase@database.dart n+2 +0 KB (package:otzaria/migration/database/daos/database.dart)
+  ABOVE JumpAwareItemScrollController@jump_aware_item_scroll_controller.dart n+12 +0 KB (package:otzaria/widgets/lists/jump_aware_item_scroll_controller.dart)
+  ABOVE ReadingSegment@reading_segments.dart n+8 +0 KB (package:otzaria/text_book/utils/reading_segments.dart)
+  ABOVE PageShapePluginController@page_shape_plugin_api.dart n+12 +0 KB (package:otzaria/text_book/view/page_shape/utils/page_shape_plugin_api.dart)
+  ABOVE DivineNameSpans@divine_name_spans.dart n+12 +0 KB (package:otzaria/divine_names/models/divine_name_spans.dart)
+  ABOVE CommentatorGroup@commentator_group.dart n+7 +0 KB (package:otzaria/book_common/models/commentator_group.dart)
+  ABOVE _ClosedTabEntry@tabs_bloc.dart n+10 +0 KB (package:otzaria/tabs/bloc/tabs_bloc.dart)
+  ABOVE SeforimRepository@seforim_repository.dart n+2 +0 KB (package:otzaria/migration/database/repository/seforim_repository.dart)
+  ABOVE ReadingLineRange@reading_segments.dart n+8 +0 KB (package:otzaria/text_book/utils/reading_segments.dart)
+  ABOVE TextBook@books.dart n+1 +0 KB (package:otzaria/models/books.dart)
+  ABOVE ReaderItemBoxes@reader_line_render.dart n+12 +0 KB (package:otzaria/text_book/view/reader_line/reader_line_render.dart)
+  ABOVE ShamorZachorDataProvider@shamor_zachor_data_provider.dart n+1 +0 KB (package:otzaria/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart)
+  ABOVE _RenderWindowCaptionRegion@window_caption_hit_test.dart n+1 +0 KB (package:otzaria/core/windowing/window_caption_hit_test.dart)
+  ABOVE InlineLink@inline_html_document.dart n+5 +0 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  RETAIN RenderSettings@render_settings.dart (user global): RenderSettings <- _RenderCacheKey.settings <- _Map{key} <- FieldRef
+  RETAIN Link@links.dart (user global): Link <- _ImmutableList.1[1] <- _Map{key} <- _LinksByLineMap._memo@3085494773 <- TextBookLoaded.linksByLine <- TextBookBloc._state@270502097 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- RawGestureDetectorState._element@69042623 <- _Closure <- RenderPointerListener.onPointerPanZoomStart <- RenderSemanticsAnnotations._child@56266271 <- _Closure <- Context.0[0] <- _Closure <- _Map{key} <- SemanticsConfiguration._actions@62082469 <- _SemanticsConfigurationProvider._effectiveConfiguration@56266271 <- _RenderObjectSemantics.configProvider <- _GrowableList.3[3] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _RenderObjectSemantics.firstAncestorNodeWithCleanGeometry
+  RETAIN TocEntry@books.dart (user global): TocEntry <- _GrowableList.0[0] <- _Record.toc <- TextBookRepository._lastToc@419037077 <- TextBookBloc.repository <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- RawGestureDetectorState._element@69042623 <- _Closure <- RenderPointerListener.onPointerPanZoomStart <- RenderSemanticsAnnotations._child@56266271 <- _Closure <- Context.0[0] <- _Closure <- _Map{key} <- SemanticsConfiguration._actions@62082469 <- _SemanticsConfigurationProvider._effectiveConfiguration@56266271 <- _RenderObjectSemantics.configProvider <- _GrowableList.3[3] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _RenderObjectSemantics.firstAncestorNodeWithCleanGeometry <- _RenderInkFeatures._semantics@56266271
+  RETAIN InlineRun@inline_html_document.dart (user global): InlineRun <- _ImmutableList.0[0] <- InlineHtmlDocument.runs <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+  RETAIN _RenderCacheKey@text_renderer_service.dart (user global): _RenderCacheKey <- _Map{key} <- FieldRef
+  RETAIN InlineHtmlDocument@inline_html_document.dart (user global): InlineHtmlDocument <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+books10_closed_cleared rss=1088.8 MB (RssAnon:659696kB RssFile:445240kB) mainHeap=163.9 mainExt=0.0 allHeap=472.1 allExt=0.1 isolates=4
+[books10_closed_cleared] classes above launch: 79
+  ABOVE _TwoByteString@dart:core n+24385 +2138 KB (dart:core)
+  ABOVE _List@dart:core n+6553 +1598 KB (dart:core)
+  ABOVE _OneByteString@dart:core n+12000 +639 KB (dart:core)
+  ABOVE _Uint32List@dart:typed_data n+454 +373 KB (dart:typed_data)
+  ABOVE _Record@dart:core n+6998 +341 KB (dart:core)
+  ABOVE TextStyle@text_style.dart n+986 +215 KB (package:flutter/src/painting/text_style.dart)
+  ABOVE _ImmutableList@dart:core n+675 +167 KB (dart:core)
+  ABOVE RenderSettings@render_settings.dart n+352 +82 KB (package:otzaria/widgets/smart_text/render_settings.dart)
+  ABOVE Link@links.dart n+324 +60 KB (package:otzaria/models/links.dart)
+  ABOVE TocEntry@books.dart n+700 +32 KB (package:otzaria/models/books.dart)
+  ABOVE InlineRun@inline_html_document.dart n+649 +30 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE _RenderCacheKey@text_renderer_service.dart n+352 +16 KB (package:otzaria/widgets/smart_text/text_renderer_service.dart)
+  ABOVE InlineHtmlDocument@inline_html_document.dart n+331 +15 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE InlineHtmlLine@inline_html_document.dart n+331 +15 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE LinkAnchorSpan@links.dart n+192 +6 KB (package:otzaria/models/links.dart)
+  ABOVE LinkAnchorVariant@link_anchor_variants.dart n+42 +1 KB (package:otzaria/book_common/utils/link_anchor_variants.dart)
+  ABOVE BookOpenAttempt@recent_book_opens.dart n+10 +1 KB (package:otzaria/app_report/services/recent_book_opens.dart)
+  ABOVE TourInteraction@live_tip.dart n+20 +0 KB (package:otzaria/tour/models/live_tip.dart)
+  ABOVE TextBookBloc@text_book_bloc.dart n+1 +0 KB (package:otzaria/text_book/bloc/text_book_bloc.dart)
+  ABOVE TextBookLoaded@text_book_state.dart n+1 +0 KB (package:otzaria/text_book/bloc/text_book_state.dart)
+  ABOVE MyDatabase@database.dart n+2 +0 KB (package:otzaria/migration/database/daos/database.dart)
+  ABOVE TextBookTab@text_tab.dart n+1 +0 KB (package:otzaria/tabs/models/text_tab.dart)
+  ABOVE ReadingSegment@reading_segments.dart n+8 +0 KB (package:otzaria/text_book/utils/reading_segments.dart)
+  ABOVE DivineNameSpans@divine_name_spans.dart n+12 +0 KB (package:otzaria/divine_names/models/divine_name_spans.dart)
+  ABOVE CommentatorGroup@commentator_group.dart n+7 +0 KB (package:otzaria/book_common/models/commentator_group.dart)
+  ABOVE SeforimRepository@seforim_repository.dart n+2 +0 KB (package:otzaria/migration/database/repository/seforim_repository.dart)
+  ABOVE ReadingLineRange@reading_segments.dart n+8 +0 KB (package:otzaria/text_book/utils/reading_segments.dart)
+  ABOVE TextBook@books.dart n+1 +0 KB (package:otzaria/models/books.dart)
+  ABOVE TextBookInitial@text_book_state.dart n+1 +0 KB (package:otzaria/text_book/bloc/text_book_state.dart)
+  ABOVE LineScrollController@line_scroll_controller.dart n+1 +0 KB (package:otzaria/text_book/view/reading_viewport/line_scroll_controller.dart)
+  ABOVE ShamorZachorDataProvider@shamor_zachor_data_provider.dart n+1 +0 KB (package:otzaria/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart)
+  ABOVE _RenderWindowCaptionRegion@window_caption_hit_test.dart n+1 +0 KB (package:otzaria/core/windowing/window_caption_hit_test.dart)
+  ABOVE UserStateListRepository@user_state_list_repository.dart n+2 +0 KB (package:otzaria/data/repository/user_state_list_repository.dart)
+  ABOVE InlineLink@inline_html_document.dart n+5 +0 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE DbReadWorker@db_read_worker.dart n+1 +0 KB (package:otzaria/data/data_providers/db_read_worker.dart)
+  ABOVE PluginHighlightRegistry@plugin_highlight_registry.dart n+1 +0 KB (package:otzaria/plugins/services/plugin_highlight_registry.dart)
+  ABOVE PluginCorrectionSessionService@plugin_correction_session_service.dart n+1 +0 KB (package:otzaria/plugins/services/plugin_correction_session_service.dart)
+  ABOVE ReadingSegments@reading_segments.dart n+1 +0 KB (package:otzaria/text_book/utils/reading_segments.dart)
+  ABOVE BiographiesRepository@biographies_repository.dart n+1 +0 KB (package:otzaria/tools/biographies/repository/biographies_repository.dart)
+  ABOVE BookmarkBloc@bookmark_bloc.dart n+1 +0 KB (package:otzaria/bookmarks/bloc/bookmark_bloc.dart)
+  RETAIN RenderSettings@render_settings.dart (user global): RenderSettings <- _RenderCacheKey.settings <- _Map{key} <- FieldRef
+  RETAIN Link@links.dart (user global): Link <- _ImmutableList.1[1] <- _Map{key} <- _LinksByLineMap._memo@3085494773 <- TextBookLoaded.linksByLine <- TextBookBloc._state@270502097 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- RawGestureDetectorState._element@69042623 <- _Closure <- RenderPointerListener.onPointerPanZoomStart <- RenderSemanticsAnnotations._child@56266271 <- _Closure <- Context.0[0] <- _Closure <- _Map{key} <- SemanticsConfiguration._actions@62082469 <- _SemanticsConfigurationProvider._effectiveConfiguration@56266271 <- _RenderObjectSemantics.configProvider <- _GrowableList.3[3] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _RenderObjectSemantics.firstAncestorNodeWithCleanGeometry
+  RETAIN TocEntry@books.dart (user global): TocEntry <- _GrowableList.0[0] <- _Record.toc <- TextBookRepository._lastToc@419037077 <- TextBookBloc.repository <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- RawGestureDetectorState._element@69042623 <- _Closure <- RenderPointerListener.onPointerPanZoomStart <- RenderSemanticsAnnotations._child@56266271 <- _Closure <- Context.0[0] <- _Closure <- _Map{key} <- SemanticsConfiguration._actions@62082469 <- _SemanticsConfigurationProvider._effectiveConfiguration@56266271 <- _RenderObjectSemantics.configProvider <- _GrowableList.3[3] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _GrowableList.0[0] <- _RenderObjectSemantics._childrenInSemanticsTree@56266271 <- _RenderObjectSemantics.firstAncestorNodeWithCleanGeometry <- _RenderInkFeatures._semantics@56266271
+  RETAIN InlineRun@inline_html_document.dart (user global): InlineRun <- _ImmutableList.0[0] <- InlineHtmlDocument.runs <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+  RETAIN _RenderCacheKey@text_renderer_service.dart (user global): _RenderCacheKey <- _Map{key} <- FieldRef
+  RETAIN InlineHtmlDocument@inline_html_document.dart (user global): InlineHtmlDocument <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+search "אברהם אבינו" results=10620 loading=false after 1250ms
+search "תפילין" results=31124 loading=false after 1250ms
+search "בית המקדש" results=16521 loading=false after 1250ms
+search "ויאמר משה" results=3815 loading=false after 1250ms
+search "שבת" results=260838 loading=false after 1250ms
+search5_open rss=1202.6 MB (RssAnon:758844kB RssFile:462544kB) mainHeap=214.4 mainExt=0.1 allHeap=663.8 allExt=0.3 isolates=4
+search5_closed rss=1205.7 MB (RssAnon:762040kB RssFile:462608kB) mainHeap=206.3 mainExt=0.0 allHeap=606.5 allExt=0.2 isolates=4
+[search5_closed] classes above launch: 225
+  ABOVE _TwoByteString@dart:core n+43605 +5025 KB (dart:core)
+  ABOVE _List@dart:core n+16630 +4861 KB (dart:core)
+  ABOVE SemanticsConfiguration@semantics.dart n+10045 +3766 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _Map@dart:_compact_hash n+32280 +2017 KB (dart:_compact_hash)
+  ABOVE _OneByteString@dart:core n+54177 +1970 KB (dart:core)
+  ABOVE _Uint32List@dart:typed_data n+3231 +1625 KB (dart:typed_data)
+  ABOVE AttributedString@semantics.dart n+50269 +1570 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _GrowableList@dart:core n+49513 +1547 KB (dart:core)
+  ABOVE _RenderObjectSemantics@object.dart n+10050 +1413 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _Int32List@dart:typed_data n+118 +1331 KB (dart:typed_data)
+  ABOVE SingleChildRenderObjectElement@framework.dart n+8592 +1208 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE SemanticsProperties@semantics.dart n+1742 +1088 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _Closure@dart:core n+14105 +679 KB (dart:core)
+  ABOVE StatefulElement@framework.dart n+4755 +668 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _SemanticsConfigurationProvider@object.dart n+10050 +471 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _LayoutCacheStorage@box.dart n+10003 +468 KB (package:flutter/src/rendering/box.dart)
+  ABOVE StatelessElement@framework.dart n+3495 +436 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE RenderSemanticsAnnotations@proxy_box.dart n+1742 +435 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE _Record@dart:core n+7417 +364 KB (dart:core)
+  ABOVE TextStyle@text_style.dart n+1598 +349 KB (package:flutter/src/painting/text_style.dart)
+  ABOVE LayerHandle@layer.dart n+10585 +330 KB (package:flutter/src/rendering/layer.dart)
+  ABOVE TextPainter@text_painter.dart n+2107 +296 KB (package:flutter/src/painting/text_painter.dart)
+  ABOVE InheritedElement@framework.dart n+2190 +273 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _Int64List@dart:typed_data n+847 +234 KB (dart:typed_data)
+  ABOVE RenderConstrainedBox@proxy_box.dart n+1358 +233 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE BoxConstraints@box.dart n+4293 +201 KB (package:flutter/src/rendering/box.dart)
+  ABOVE _ImmutableList@dart:core n+698 +171 KB (dart:core)
+  ABOVE RenderParagraph@paragraph.dart n+574 +170 KB (package:flutter/src/rendering/paragraph.dart)
+  ABOVE RenderPointerListener@proxy_box.dart n+706 +165 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE GestureDetector@gesture_detector.dart n+309 +164 KB (package:flutter/src/widgets/gesture_detector.dart)
+  ABOVE MultiChildRenderObjectElement@framework.dart n+1082 +152 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE Context@ n+3481 +149 KB ()
+  ABOVE RenderPadding@shifted_box.dart n+781 +146 KB (package:flutter/src/rendering/shifted_box.dart)
+  ABOVE SemanticsFlags@dart:ui n+662 +134 KB (dart:ui)
+  ABOVE RenderSettings@render_settings.dart n+352 +82 KB (package:otzaria/widgets/smart_text/render_settings.dart)
+  ABOVE Link@links.dart n+324 +60 KB (package:otzaria/models/links.dart)
+  ABOVE SearchResult@search_engine_types.dart n+500 +46 KB (package:otzaria/search/models/search_engine_types.dart)
+  ABOVE TocEntry@books.dart n+700 +32 KB (package:otzaria/models/books.dart)
+  ABOVE InlineRun@inline_html_document.dart n+649 +30 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE _RenderCacheKey@text_renderer_service.dart n+352 +16 KB (package:otzaria/widgets/smart_text/text_renderer_service.dart)
+  RETAIN RenderSettings@render_settings.dart (user global): RenderSettings <- _RenderCacheKey.settings <- _Map{key} <- FieldRef
+  RETAIN Link@links.dart (user global): Link <- _ImmutableList.1[1] <- _Map{key} <- _LinksByLineMap._memo@3085494773 <- TextBookLoaded.linksByLine <- TextBookBloc._state@270502097 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- MultiChildRenderObjectElement._ancestorRenderObjectElement@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _List.4[4] <- _HashMap._buckets@4220832 <- InheritedElement._dependents@69042623 <- StatefulElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _NotificationElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623
+  RETAIN SearchResult@search_engine_types.dart (user global): SearchResult <- _GrowableList.99[99] <- SearchState.results <- SearchBloc._state@270502097 <- BlocProvider._value@1115394996 <- BlocProvider._child@222485488 <- Context.0[0] <- _Closure <- _CreateInheritedProvider.dispose <- _CreateInheritedProviderState._previousWidget@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _InheritedProviderElement._child@69042623 <- SingleChildStatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _List.1[1] <- MultiChildRenderObjectElement._children@69042623 <- StatelessElement._child@69042623 <- SingleChildStatefulElement._child@69042623 <- StatefulElement._child@69042623 <- _GrowableList.0[0] <- BuildScope._dirtyElements@69042623 <- _LayoutBuilderElement._buildScope@199188862 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623
+  RETAIN TocEntry@books.dart (user global): TocEntry <- _GrowableList.0[0] <- _Record.toc <- TextBookRepository._lastToc@419037077 <- TextBookBloc.repository <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- MultiChildRenderObjectElement._ancestorRenderObjectElement@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _List.4[4] <- _HashMap._buckets@4220832 <- InheritedElement._dependents@69042623 <- StatefulElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _NotificationElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623
+  RETAIN InlineRun@inline_html_document.dart (user global): InlineRun <- _ImmutableList.0[0] <- InlineHtmlDocument.runs <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+  RETAIN _RenderCacheKey@text_renderer_service.dart (user global): _RenderCacheKey <- _Map{key} <- FieldRef
+search5_closed_cleared rss=1200.6 MB (RssAnon:756764kB RssFile:462608kB) mainHeap=197.5 mainExt=0.0 allHeap=602.7 allExt=0.2 isolates=4
+[search5_closed_cleared] classes above launch: 224
+  ABOVE _TwoByteString@dart:core n+43600 +5025 KB (dart:core)
+  ABOVE _List@dart:core n+16480 +4854 KB (dart:core)
+  ABOVE SemanticsConfiguration@semantics.dart n+10045 +3766 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _Map@dart:_compact_hash n+32190 +2011 KB (dart:_compact_hash)
+  ABOVE _OneByteString@dart:core n+54172 +1970 KB (dart:core)
+  ABOVE _Uint32List@dart:typed_data n+3231 +1625 KB (dart:typed_data)
+  ABOVE AttributedString@semantics.dart n+50269 +1570 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _GrowableList@dart:core n+49353 +1542 KB (dart:core)
+  ABOVE _RenderObjectSemantics@object.dart n+10050 +1413 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _Int32List@dart:typed_data n+118 +1331 KB (dart:typed_data)
+  ABOVE SingleChildRenderObjectElement@framework.dart n+8592 +1208 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE SemanticsProperties@semantics.dart n+1742 +1088 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE StatefulElement@framework.dart n+4755 +668 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _Closure@dart:core n+11915 +569 KB (dart:core)
+  ABOVE _SemanticsConfigurationProvider@object.dart n+10050 +471 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _LayoutCacheStorage@box.dart n+10003 +468 KB (package:flutter/src/rendering/box.dart)
+  ABOVE StatelessElement@framework.dart n+3495 +436 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE RenderSemanticsAnnotations@proxy_box.dart n+1742 +435 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE _Record@dart:core n+7417 +364 KB (dart:core)
+  ABOVE TextStyle@text_style.dart n+1598 +349 KB (package:flutter/src/painting/text_style.dart)
+  ABOVE LayerHandle@layer.dart n+10585 +330 KB (package:flutter/src/rendering/layer.dart)
+  ABOVE TextPainter@text_painter.dart n+2107 +296 KB (package:flutter/src/painting/text_painter.dart)
+  ABOVE InheritedElement@framework.dart n+2190 +273 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _Int64List@dart:typed_data n+847 +234 KB (dart:typed_data)
+  ABOVE RenderConstrainedBox@proxy_box.dart n+1358 +233 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE BoxConstraints@box.dart n+4293 +201 KB (package:flutter/src/rendering/box.dart)
+  ABOVE _ImmutableList@dart:core n+698 +171 KB (dart:core)
+  ABOVE RenderParagraph@paragraph.dart n+574 +170 KB (package:flutter/src/rendering/paragraph.dart)
+  ABOVE RenderPointerListener@proxy_box.dart n+706 +165 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE GestureDetector@gesture_detector.dart n+309 +164 KB (package:flutter/src/widgets/gesture_detector.dart)
+  ABOVE MultiChildRenderObjectElement@framework.dart n+1082 +152 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE RenderPadding@shifted_box.dart n+781 +146 KB (package:flutter/src/rendering/shifted_box.dart)
+  ABOVE SemanticsFlags@dart:ui n+662 +134 KB (dart:ui)
+  ABOVE Context@ n+3041 +128 KB ()
+  ABOVE RenderSettings@render_settings.dart n+352 +82 KB (package:otzaria/widgets/smart_text/render_settings.dart)
+  ABOVE Link@links.dart n+324 +60 KB (package:otzaria/models/links.dart)
+  ABOVE SearchResult@search_engine_types.dart n+500 +46 KB (package:otzaria/search/models/search_engine_types.dart)
+  ABOVE TocEntry@books.dart n+700 +32 KB (package:otzaria/models/books.dart)
+  ABOVE InlineRun@inline_html_document.dart n+649 +30 KB (package:otzaria/widgets/smart_text/inline_html_document.dart)
+  ABOVE _RenderCacheKey@text_renderer_service.dart n+352 +16 KB (package:otzaria/widgets/smart_text/text_renderer_service.dart)
+  RETAIN RenderSettings@render_settings.dart (user global): RenderSettings <- _RenderCacheKey.settings <- _Map{key} <- FieldRef
+  RETAIN Link@links.dart (user global): Link <- _ImmutableList.1[1] <- _Map{key} <- _LinksByLineMap._memo@3085494773 <- TextBookLoaded.linksByLine <- TextBookBloc._state@270502097 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- MultiChildRenderObjectElement._ancestorRenderObjectElement@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _List.4[4] <- _HashMap._buckets@4220832 <- InheritedElement._dependents@69042623 <- StatefulElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _NotificationElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623
+  RETAIN SearchResult@search_engine_types.dart (user global): SearchResult <- _GrowableList.99[99] <- SearchState.results <- SearchBloc._state@270502097 <- BlocProvider._value@1115394996 <- BlocProvider._child@222485488 <- Context.0[0] <- _Closure <- _CreateInheritedProvider.dispose <- _CreateInheritedProviderState._previousWidget@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _InheritedProviderElement._child@69042623 <- SingleChildStatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _List.1[1] <- MultiChildRenderObjectElement._children@69042623 <- StatelessElement._child@69042623 <- SingleChildStatefulElement._child@69042623 <- StatefulElement._child@69042623 <- _GrowableList.0[0] <- BuildScope._dirtyElements@69042623 <- _LayoutBuilderElement._buildScope@199188862 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623
+  RETAIN TocEntry@books.dart (user global): TocEntry <- _GrowableList.0[0] <- _Record.toc <- TextBookRepository._lastToc@419037077 <- TextBookBloc.repository <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- SingleChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- MultiChildRenderObjectElement._ancestorRenderObjectElement@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _List.4[4] <- _HashMap._buckets@4220832 <- InheritedElement._dependents@69042623 <- StatefulElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _NotificationElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623
+  RETAIN InlineRun@inline_html_document.dart (user global): InlineRun <- _ImmutableList.0[0] <- InlineHtmlDocument.runs <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+  RETAIN _RenderCacheKey@text_renderer_service.dart (user global): _RenderCacheKey <- _Map{key} <- FieldRef
+pdf300_open rss=1350.1 MB (RssAnon:906116kB RssFile:466308kB) mainHeap=208.8 mainExt=0.0 allHeap=775.0 allExt=0.2 isolates=5
+pdf300_closed rss=1321.8 MB (RssAnon:877164kB RssFile:466308kB) mainHeap=207.8 mainExt=0.0 allHeap=775.2 allExt=0.2 isolates=5
+[pdf300_closed] classes above launch: 227
+  ABOVE _TwoByteString@dart:core n+45397 +5152 KB (dart:core)
+  ABOVE _List@dart:core n+16650 +5067 KB (dart:core)
+  ABOVE SemanticsConfiguration@semantics.dart n+10045 +3766 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _Map@dart:_compact_hash n+32208 +2013 KB (dart:_compact_hash)
+  ABOVE _OneByteString@dart:core n+54568 +1990 KB (dart:core)
+  ABOVE _Uint32List@dart:typed_data n+3257 +1630 KB (dart:typed_data)
+  ABOVE AttributedString@semantics.dart n+50269 +1570 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _GrowableList@dart:core n+49364 +1542 KB (dart:core)
+  ABOVE _RenderObjectSemantics@object.dart n+10050 +1413 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _Int32List@dart:typed_data n+118 +1331 KB (dart:typed_data)
+  ABOVE SingleChildRenderObjectElement@framework.dart n+8648 +1216 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE SemanticsProperties@semantics.dart n+1742 +1088 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _Uint8List@dart:typed_data n+95 +867 KB (dart:typed_data)
+  ABOVE StatefulElement@framework.dart n+4780 +672 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _Closure@dart:core n+11978 +572 KB (dart:core)
+  ABOVE _SemanticsConfigurationProvider@object.dart n+10050 +471 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _LayoutCacheStorage@box.dart n+10003 +468 KB (package:flutter/src/rendering/box.dart)
+  ABOVE StatelessElement@framework.dart n+3523 +440 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE RenderSemanticsAnnotations@proxy_box.dart n+1742 +435 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE _Record@dart:core n+7421 +365 KB (dart:core)
+  ABOVE TextStyle@text_style.dart n+1603 +350 KB (package:flutter/src/painting/text_style.dart)
+  ABOVE LayerHandle@layer.dart n+10585 +330 KB (package:flutter/src/rendering/layer.dart)
+  ABOVE TextPainter@text_painter.dart n+2107 +296 KB (package:flutter/src/painting/text_painter.dart)
+  ABOVE InheritedElement@framework.dart n+2209 +276 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _WeakProperty@dart:core n+8631 +269 KB (dart:core)
+  ABOVE _Int64List@dart:typed_data n+848 +234 KB (dart:typed_data)
+  ABOVE RenderConstrainedBox@proxy_box.dart n+1358 +233 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE BoxConstraints@box.dart n+4289 +201 KB (package:flutter/src/rendering/box.dart)
+  ABOVE _ImmutableList@dart:core n+701 +171 KB (dart:core)
+  ABOVE RenderParagraph@paragraph.dart n+574 +170 KB (package:flutter/src/rendering/paragraph.dart)
+  ABOVE RenderPointerListener@proxy_box.dart n+706 +165 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE GestureDetector@gesture_detector.dart n+309 +164 KB (package:flutter/src/widgets/gesture_detector.dart)
+  ABOVE MultiChildRenderObjectElement@framework.dart n+1092 +153 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE RenderPadding@shifted_box.dart n+781 +146 KB (package:flutter/src/rendering/shifted_box.dart)
+  ABOVE SemanticsFlags@dart:ui n+662 +134 KB (dart:ui)
+  ABOVE Context@ n+3091 +130 KB ()
+  ABOVE RenderSettings@render_settings.dart n+352 +82 KB (package:otzaria/widgets/smart_text/render_settings.dart)
+  ABOVE Link@links.dart n+324 +60 KB (package:otzaria/models/links.dart)
+  ABOVE SearchResult@search_engine_types.dart n+500 +46 KB (package:otzaria/search/models/search_engine_types.dart)
+  ABOVE TocEntry@books.dart n+700 +32 KB (package:otzaria/models/books.dart)
+  RETAIN RenderSettings@render_settings.dart (user global): RenderSettings <- _RenderCacheKey.settings <- _Map{key} <- FieldRef
+  RETAIN Link@links.dart (user global): Link <- _ImmutableList.1[1] <- _Map{key} <- _LinksByLineMap._memo@3085494773 <- TextBookLoaded.linksByLine <- TextBookBloc._state@270502097 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- StatelessElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- _MaterialState._element@69042623 <- _RenderInkFeatures.vsync <- RenderCustomPaint._child@56266271 <- RenderPhysicalShape._child@56266271 <- RenderConstrainedBox._child@56266271 <- _RenderInputPadding._child@56266271 <- RenderSemanticsAnnotations._child@56266271 <- RenderWrap._lastChild@56266271 <- RenderFlex._lastChild@56266271 <- RenderParagraph._parent@56266271 <- MultiChildRenderObjectElement._renderObject@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _HashMapEntry.next <- _List.31[31] <- _HashMap._buckets@4220832 <- InheritedModelElement._dependents@69042623
+  RETAIN SearchResult@search_engine_types.dart (user global): SearchResult <- _GrowableList.99[99] <- SearchState.results <- SearchBloc._state@270502097 <- BlocProvider._value@1115394996 <- BlocProvider._child@222485488 <- Context.0[0] <- _Closure <- _CreateInheritedProvider.dispose <- _CreateInheritedProviderState._previousWidget@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _InheritedProviderElement._child@69042623 <- SingleChildStatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _List.1[1] <- MultiChildRenderObjectElement._children@69042623 <- StatelessElement._child@69042623 <- SingleChildStatefulElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- _LayoutBuilderElement._child@199188862 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- InheritedElement._child@69042623
+  RETAIN TocEntry@books.dart (user global): TocEntry <- _GrowableList.0[0] <- _Record.toc <- TextBookRepository._lastToc@419037077 <- TextBookBloc.repository <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- StatelessElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- _MaterialState._element@69042623 <- _RenderInkFeatures.vsync <- RenderCustomPaint._child@56266271 <- RenderPhysicalShape._child@56266271 <- RenderConstrainedBox._child@56266271 <- _RenderInputPadding._child@56266271 <- RenderSemanticsAnnotations._child@56266271 <- RenderWrap._lastChild@56266271 <- RenderFlex._lastChild@56266271 <- RenderParagraph._parent@56266271 <- MultiChildRenderObjectElement._renderObject@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _HashMapEntry.next <- _List.31[31] <- _HashMap._buckets@4220832 <- InheritedModelElement._dependents@69042623 <- _HashSetEntry.key
+  RETAIN InlineRun@inline_html_document.dart (user global): InlineRun <- _ImmutableList.0[0] <- InlineHtmlDocument.runs <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+  RETAIN _RenderCacheKey@text_renderer_service.dart (user global): _RenderCacheKey <- _Map{key} <- FieldRef
+after_2min rss=1255.7 MB (RssAnon:809532kB RssFile:466308kB) mainHeap=206.9 mainExt=0.0 allHeap=776.1 allExt=0.2 isolates=5
+[after_wait] classes above launch: 227
+  ABOVE _TwoByteString@dart:core n+45397 +5152 KB (dart:core)
+  ABOVE _List@dart:core n+16659 +5070 KB (dart:core)
+  ABOVE SemanticsConfiguration@semantics.dart n+10045 +3766 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _Map@dart:_compact_hash n+32208 +2013 KB (dart:_compact_hash)
+  ABOVE _OneByteString@dart:core n+54568 +1991 KB (dart:core)
+  ABOVE _Uint32List@dart:typed_data n+3257 +1630 KB (dart:typed_data)
+  ABOVE AttributedString@semantics.dart n+50269 +1570 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _GrowableList@dart:core n+49364 +1542 KB (dart:core)
+  ABOVE _RenderObjectSemantics@object.dart n+10050 +1413 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _Int32List@dart:typed_data n+118 +1331 KB (dart:typed_data)
+  ABOVE SingleChildRenderObjectElement@framework.dart n+8648 +1216 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE SemanticsProperties@semantics.dart n+1742 +1088 KB (package:flutter/src/semantics/semantics.dart)
+  ABOVE _Uint8List@dart:typed_data n+95 +867 KB (dart:typed_data)
+  ABOVE StatefulElement@framework.dart n+4780 +672 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _Closure@dart:core n+11978 +572 KB (dart:core)
+  ABOVE _SemanticsConfigurationProvider@object.dart n+10050 +471 KB (package:flutter/src/rendering/object.dart)
+  ABOVE _LayoutCacheStorage@box.dart n+10003 +468 KB (package:flutter/src/rendering/box.dart)
+  ABOVE StatelessElement@framework.dart n+3523 +440 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE RenderSemanticsAnnotations@proxy_box.dart n+1742 +435 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE _Record@dart:core n+7421 +365 KB (dart:core)
+  ABOVE TextStyle@text_style.dart n+1603 +350 KB (package:flutter/src/painting/text_style.dart)
+  ABOVE LayerHandle@layer.dart n+10585 +330 KB (package:flutter/src/rendering/layer.dart)
+  ABOVE TextPainter@text_painter.dart n+2107 +296 KB (package:flutter/src/painting/text_painter.dart)
+  ABOVE InheritedElement@framework.dart n+2209 +276 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE _WeakProperty@dart:core n+8631 +269 KB (dart:core)
+  ABOVE _Int64List@dart:typed_data n+848 +234 KB (dart:typed_data)
+  ABOVE RenderConstrainedBox@proxy_box.dart n+1358 +233 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE BoxConstraints@box.dart n+4289 +201 KB (package:flutter/src/rendering/box.dart)
+  ABOVE _ImmutableList@dart:core n+701 +171 KB (dart:core)
+  ABOVE RenderParagraph@paragraph.dart n+574 +170 KB (package:flutter/src/rendering/paragraph.dart)
+  ABOVE RenderPointerListener@proxy_box.dart n+706 +165 KB (package:flutter/src/rendering/proxy_box.dart)
+  ABOVE GestureDetector@gesture_detector.dart n+309 +164 KB (package:flutter/src/widgets/gesture_detector.dart)
+  ABOVE MultiChildRenderObjectElement@framework.dart n+1092 +153 KB (package:flutter/src/widgets/framework.dart)
+  ABOVE RenderPadding@shifted_box.dart n+781 +146 KB (package:flutter/src/rendering/shifted_box.dart)
+  ABOVE SemanticsFlags@dart:ui n+662 +134 KB (dart:ui)
+  ABOVE Context@ n+3091 +130 KB ()
+  ABOVE RenderSettings@render_settings.dart n+352 +82 KB (package:otzaria/widgets/smart_text/render_settings.dart)
+  ABOVE Link@links.dart n+324 +60 KB (package:otzaria/models/links.dart)
+  ABOVE SearchResult@search_engine_types.dart n+500 +46 KB (package:otzaria/search/models/search_engine_types.dart)
+  ABOVE TocEntry@books.dart n+700 +32 KB (package:otzaria/models/books.dart)
+  RETAIN RenderSettings@render_settings.dart (user global): RenderSettings <- _RenderCacheKey.settings <- _Map{key} <- FieldRef
+  RETAIN Link@links.dart (user global): Link <- _ImmutableList.1[1] <- _Map{key} <- _LinksByLineMap._memo@3085494773 <- TextBookLoaded.linksByLine <- TextBookBloc._state@270502097 <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- StatelessElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- _MaterialState._element@69042623 <- _RenderInkFeatures.vsync <- RenderCustomPaint._child@56266271 <- RenderPhysicalShape._child@56266271 <- RenderConstrainedBox._child@56266271 <- _RenderInputPadding._child@56266271 <- RenderSemanticsAnnotations._child@56266271 <- RenderWrap._lastChild@56266271 <- RenderFlex._lastChild@56266271 <- RenderParagraph._parent@56266271 <- MultiChildRenderObjectElement._renderObject@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _HashMapEntry.next <- _List.31[31] <- _HashMap._buckets@4220832 <- InheritedModelElement._dependents@69042623
+  RETAIN SearchResult@search_engine_types.dart (user global): SearchResult <- _GrowableList.99[99] <- SearchState.results <- SearchBloc._state@270502097 <- BlocProvider._value@1115394996 <- BlocProvider._child@222485488 <- Context.0[0] <- _Closure <- _CreateInheritedProvider.dispose <- _CreateInheritedProviderState._previousWidget@257291839 <- _InheritedProviderScopeElement._delegateState@257291839 <- _InheritedProviderElement._child@69042623 <- SingleChildStatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- StatelessElement._child@69042623 <- InheritedElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _List.1[1] <- MultiChildRenderObjectElement._children@69042623 <- StatelessElement._child@69042623 <- SingleChildStatefulElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- _LayoutBuilderElement._child@199188862 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- _List.0[0] <- MultiChildRenderObjectElement._children@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- InheritedElement._child@69042623
+  RETAIN TocEntry@books.dart (user global): TocEntry <- _GrowableList.0[0] <- _Record.toc <- TextBookRepository._lastToc@419037077 <- TextBookBloc.repository <- TextBookTab._bloc@256346770 <- TabsState.rawActivePane <- _BlocListenerBaseState._previousState@1114099720 <- SingleChildStatefulElement._state@69042623 <- _NestedHookElement._child@69042623 <- _List.5[5] <- _Set <- _NestedElement.nodes <- StatefulElement._child@69042623 <- _UbiquitousInheritedElement._child@69042623 <- _HashSetEntry.key <- _List.3[3] <- _HashSet._buckets@4220832 <- StatelessElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatefulElement._child@69042623 <- _MaterialState._element@69042623 <- _RenderInkFeatures.vsync <- RenderCustomPaint._child@56266271 <- RenderPhysicalShape._child@56266271 <- RenderConstrainedBox._child@56266271 <- _RenderInputPadding._child@56266271 <- RenderSemanticsAnnotations._child@56266271 <- RenderWrap._lastChild@56266271 <- RenderFlex._lastChild@56266271 <- RenderParagraph._parent@56266271 <- MultiChildRenderObjectElement._renderObject@69042623 <- StatelessElement._child@69042623 <- _HashMapEntry.key <- _HashMapEntry.next <- _List.31[31] <- _HashMap._buckets@4220832 <- InheritedModelElement._dependents@69042623 <- _HashSetEntry.key
+  RETAIN InlineRun@inline_html_document.dart (user global): InlineRun <- _ImmutableList.0[0] <- InlineHtmlDocument.runs <- InlineHtmlLine.document <- _Record.0 <- _Map{key} <- FieldRef
+  RETAIN _RenderCacheKey@text_renderer_service.dart (user global): _RenderCacheKey <- _Map{key} <- FieldRef
+search_cycle_1 rss=1320.6 MB (RssAnon:875972kB RssFile:466308kB) mainHeap=231.5 mainExt=0.1 allHeap=967.5 allExt=0.4 isolates=5
+search_cycle_2 rss=1339.2 MB (RssAnon:895040kB RssFile:466308kB) mainHeap=253.9 mainExt=7.4 allHeap=972.3 allExt=0.4 isolates=5
+search_cycle_3 rss=1330.3 MB (RssAnon:885840kB RssFile:466308kB) mainHeap=228.0 mainExt=0.1 allHeap=971.9 allExt=0.4 isolates=5
+search_cycle_4 rss=1351.4 MB (RssAnon:907492kB RssFile:466308kB) mainHeap=253.7 mainExt=8.6 allHeap=972.5 allExt=0.4 isolates=5
+search_cycle_5 rss=1335.3 MB (RssAnon:891024kB RssFile:466308kB) mainHeap=236.1 mainExt=0.1 allHeap=972.7 allExt=0.4 isolates=5
+classes (package:*) growing >=1 instance/cycle between search cycle 1 and 5: 1
+  CYCLEGROW RoundedRectangleBorder@rounded_rectangle_border.dart cycle1=928 cycle5=932
+  RETAIN RoundedRectangleBorder@rounded_rectangle_border.dart (user global): RoundedRectangleBorder <- ShapeBorderTween.begin <- _MaterialInteriorState._border@139372823 <- StatefulElement._state@69042623 <- _HashMapEntry.key <- _List.8147[8147] <- _HashMap._buckets@4220832 <- InheritedElement._dependents@69042623 <- _HashSetEntry.key <- _List.6[6] <- _HashSet._buckets@4220832 <- MultiChildRenderObjectElement._dependencies@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- StatefulElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- InheritedElement._child@69042623 <- StatelessElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- SingleChildRenderObjectElement._child@69042623 <- _InheritedNotifierElement._child@69042623 <- StatefulElement._child@69042623 <- InheritedElement._child@69042623 <- StatefulElement._child@69042623 <- _ActionsState._element@69042623 <- _Closure <- _GrowableList.0[0] <- ObserverList._list@53023516 <- CallbackAction._listeners@115441002 <- _Map{key} <- _InkResponseState._actionMap@134059085 <- _Closure
+finished at 395s
