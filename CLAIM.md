@@ -13,3 +13,5 @@ running: full suites (/tmp/full_b.log, /tmp/full_a.log), app build+run (/tmp/cla
 next: compare suite counts, check run log (0 FLUTTER ERROR), open PR conflict re-check, write prbody/split31a-fix
 heartbeat: 2026-12-31T12:59:59Z (loop)
 heartbeat: 2026-12-31T13:15:01Z (loop)
+progress 2026-12-31T13:15:56Z: app start proof DONE (Linux Xvfb, library v41): branch ddc7a7977 and dev aa70ad07f same 7 find-ref results (ברכות ב 96, רמב"ם שבת פרק א 1, שו"ע או"ח סימן א 100, בראשית א א 21, רש"י ברכות ב. 3, משנה ברורה סימן א 100, שו"ת רעק"א סימן א 2), exit 0, 0 exceptions (first branch run had only post-teardown index-build errors, gone on rerun).
+full suite: parallel runs were too slow; first 513 files done on both with identical 7 failures (root/env). Running the remaining 2587 files on branch only: /tmp/chunk_0[0-3] -> /tmp/chunk_*.log, summary /tmp/chunks_summary.txt (script /tmp/claude-0/env/chunks.sh); then run the branch-failing files on dev.
