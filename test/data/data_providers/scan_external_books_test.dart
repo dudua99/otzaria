@@ -341,45 +341,10 @@ void main() {
 
   // ── PersonalBooksOperationQueue ──────────────────────────────────────────
   //
-  // בדיקות 10–12: תיאום פעולות — הגנה על מרוץ lifecycle.
-  //  10. פעולה שנייה מתחילה רק אחרי שהראשונה סיימה (serialization).
-  //  11. busyCount עולה מיד בהוספה לתור ויורד עם סיום הפעולה.
-  //  12. כישלון בפעולה לא חוסם פעולות עתידיות בתור.
+  // busyCount עולה מיד בהוספה לתור ויורד עם סיום הפעולה. הסדר הסריאלי
+  // וכישלון שאינו חוסם — ב-personal_books_operation_queue_test.dart.
 
   group('PersonalBooksOperationQueue', () {
-    test('10. פעולה שנייה מתחילה רק אחרי שהראשונה מסיימת', () async {
-      final queue = PersonalBooksOperationQueue();
-      final log = <String>[];
-      final gate = Completer<void>();
-
-      final f1 = queue.enqueue(() async {
-        log.add('op1_start');
-        await gate.future;
-        log.add('op1_end');
-      });
-
-      final f2 = queue.enqueue(() async {
-        log.add('op2_start');
-      });
-
-      // נותן ל-microtasks לרוץ כך ש-op1 מתחיל
-      await Future.microtask(() {});
-      expect(
-        log,
-        equals(['op1_start']),
-        reason: 'op2 לא אמורה להתחיל בעוד op1 עדיין רצה',
-      );
-
-      gate.complete();
-      await Future.wait([f1, f2]);
-
-      expect(
-        log,
-        equals(['op1_start', 'op1_end', 'op2_start']),
-        reason: 'op2 התחילה רק אחרי ש-op1 הסתיימה',
-      );
-    });
-
     test('11. busyCount עולה בהוספה ויורד עם סיום', () async {
       final queue = PersonalBooksOperationQueue();
       final gate = Completer<void>();
@@ -398,33 +363,6 @@ void main() {
 
       expect(queue.busyCount.value, 0);
       expect(queue.isBusy, isFalse);
-    });
-
-    test('12. כישלון בפעולה לא חוסם פעולות הבאות בתור', () async {
-      final queue = PersonalBooksOperationQueue();
-      final log = <String>[];
-
-      final f1 = queue.enqueue<void>(() async {
-        log.add('op1_start');
-        throw Exception('intentional failure');
-      });
-
-      final f2 = queue.enqueue(() async {
-        log.add('op2_start');
-      });
-
-      await Future.wait([f1.catchError((_) {}), f2]);
-
-      expect(
-        log,
-        equals(['op1_start', 'op2_start']),
-        reason: 'op2 רצה גם אחרי כישלון של op1',
-      );
-      expect(
-        queue.busyCount.value,
-        0,
-        reason: 'busyCount חוזר ל-0 גם אחרי כישלון',
-      );
     });
   });
 }
