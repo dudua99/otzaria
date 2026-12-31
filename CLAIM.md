@@ -11,3 +11,4 @@ running: related tests test/text_book + test/services/target_line_links_service_
 next: compare counts, merge-tree, analyze/ui_lint, prbody/speed36-qa
 heartbeat: 2026-12-31T22:50:28Z (related tests running)
 heartbeat: 2026-12-31T23:00:30Z (related tests running)
+done: prbody/speed36-qa 8968c4ae95 (READY, perf/side-3112 @ 210be76c6)
