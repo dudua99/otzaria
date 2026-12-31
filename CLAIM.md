@@ -5,3 +5,7 @@ progress 2026-12-31T15:21:29Z:
 done so far: diff reviewed (context.watch -> select of hiddenBuiltInToolIds + isOfflineMode). Checked every non-const tool page for settings read without a dependency in build: none (plugin page listens to the stream; calendar shortcuts in a handler; gematria settings via Settings.setValue, never via SettingsBloc). Author test fails on base, passes on branch. QA commit 201fba9de (test: offline toggle still rebuilds; mutation-checked). CI run dispatched on 037965104; dev baseline 52985300324 (df9820af5).
 running: related tests test/tools test/shamor_zachor test/plugins/view + plugin_keyboard_focus (branch vs /home/user/base df9820af5)
 next: compare, analyze, write prbody/speed31e-qa
+
+takeover: 2026-12-31T16:56:06Z from 7d9f95c7a (worker 00-B; no heartbeat 94 min)
+instructions: QA.md + notes/dec31.md speed31/speed31e + notes/btn.md section 0
+next: refetch branch, redo QA test (201fba9de was never pushed), related tests branch vs base, prbody/speed31e-qa
