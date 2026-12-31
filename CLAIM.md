@@ -8,3 +8,4 @@ wip: wip/fix-split31c cec4c071c (3 commits on upstream/dev aa70ad07f)
 done so far: files chosen = lib/search/seforim/seforim_backend.dart (1640->1252: book_catalog.dart real file + seforim_user_index_store.dart part) and lib/update/signature/openpgp.dart (1655->1512: openpgp_armor.dart real file, exported). No open PR (70 open, diffs vs merge-base) touches them. split_check OK (MISSING 0, ADDED code 0, names 78->78). analyze of folders clean.
 env: flutter 3.50.1 at /root/sdk/flutter
 next: ref counts, flutter analyze whole, ui_lint, related tests branch vs dev, full suite, Xvfb start, TABLE/BODY/VERDICT
+heartbeat: 2026-12-31T14:19:52Z (loop)
