@@ -3,3 +3,8 @@ will do: fix #8643 per FIX.md + notes/dec31.md section sync8643 (+ rules 18:15Z 
 instructions: FIX.md + notes/dec31.md sync8643
 wip: (none yet)
 next: read issue, get library v45 Peri Megadim + SA, reproduce
+heartbeat: 2026-12-31T19:20:44Z
+wip: wip/fix-sync8643 (measure.py)
+done so far: v45 at ~/lib45 (pre-release v45-20261229144852 schema8, sha ok). Data: SA->MZ SUPER_COMMENTARY prov2 3188 links, SA->AA 6316; Taz->MZ / MA->AA COMMENTARY prov2. measure.py: MZ lead: dev right seif 1060/3183, via SA 2784 (399 no AA on that seif); AA lead: dev 1060/6316, via SA 4374 (1942 none). 0fd1190d9 chose headings because older library had no SA links.
+plan: PMG pair -> base links with alternates (Taz/MA + SA), fallback siman only, stay if companion already in that siman
+next: failing test, fix in companion_books.dart + companion_book_sync.dart
