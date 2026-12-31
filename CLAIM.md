@@ -20,3 +20,4 @@ progress 2026-12-31T13:38:43Z: chunk_00 done (+9837 ~56 -6, all permission/root)
 next: chunks 01-03, then their failing files on dev, then push prbody/split31a-fix (BODY, VERDICT, TABLE.tsv)
 heartbeat: 2026-12-31T13:45:06Z (loop)
 heartbeat: 2026-12-31T14:00:09Z (loop)
+done: prbody/split31a-fix 4fb9c5d (branch refactor/split31-a @ ddc7a7977) 2026-12-31T14:09:12Z
