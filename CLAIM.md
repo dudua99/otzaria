@@ -1,5 +1,4 @@
-claim: fix-hang8547 by worker 00-A at 2026-12-31T05:53:32Z
-instructions: FIX.md + notes/dec31.md section hang8547
-plan: analyse PluginSystemBloc._endCorrectionSessions / _rejectEditDuringProcessQuit, measure, failing test + root fix or NOT READY with numbers
-wip: wip/fix-hang8547 (none yet)
-next: read code
+claim: qa-report8494b by worker 00-A at 2026-12-31T05:53:43Z
+instructions: QA.md for prbody/report8494b-fix (branch fix/report-target-in-menu-previews-8494-v2 @ 727226e8c) + real shots from its BODY
+wip: wip/qa-report8494b (none yet)
+next: read prbody/report8494b-fix
