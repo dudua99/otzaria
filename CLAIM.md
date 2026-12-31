@@ -11,3 +11,4 @@ heartbeat: 2026-12-31T00:17:07Z
 wip: wip/fix-report8494b-v2 727226e8c (test fixed: waited for worker load; verified it fails with the sibling fix reverted)
 running: related tests (218 files importing touched lib files) branch (/home/user/otzaria) vs base (../base) with flutter test -j 1, logs /tmp/w/rel-branch.log /tmp/w/rel-base.log
 next: compare counts, analyze/format/ui_lint, report-places table, merge-tree, prbody
+heartbeat: 2026-12-31T00:32:10Z (loop)
