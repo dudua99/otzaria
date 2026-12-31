@@ -27,3 +27,4 @@ done so far: 3 commits (CfbFile.parse ab1acee2b, packDirectory 87ab7af3a, submit
 running: full flutter test on branch (/home/user/otzaria) and dev (/home/user/base); re-run: flutter test -j 2
 next: compare counts, flutter analyze, ui_lint, TABLE.tsv + prbody/func32-fix
 heartbeat: 2026-12-31T17:10:33Z suites running (branch ~5265 tests done, dev ~4616)
+heartbeat: 2026-12-31T17:21:42Z suites running (~7300 tests each, -9 fails on both so far)
