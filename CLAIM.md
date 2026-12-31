@@ -12,3 +12,5 @@ heartbeat: 2026-12-31T23:06:56Z
 done so far: new test 'אות שאחרי תוצאות ישנות' FAILS on dev lib at line 1062 (rows rebuilt), then the file hangs 10 min in teardown (known); analyze/format clean; ui_lint no new; merge-tree clean vs dev 0cb9cc1b4 and no new conflict vs 73 open PRs. Code review: no user-visible change found (interactive/selected/checked all still rebuilt on flip; setState paths unchanged).
 running: flutter test -j 1 test/find_ref + 5 importer tests on /home/user/otzaria (branch) and /home/user/base (dev), logs /tmp/rel-*.log
 next: counts -> prbody/speed38-qa
+done: prbody/speed38-qa 14e6e96ad (READY, no commits added; branch perf/findref-3112 @ 6cb4753ef)
+time: 2026-12-31T23:17:17Z
