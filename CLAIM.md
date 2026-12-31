@@ -3,3 +3,7 @@ worker: 00-C
 what: independent QA per QA.md of prbody/sync8643-fix
 instructions: QA.md + notes/dec31.md sections "Five issues of 31.12 19:20Z", sync8643
 next: read verdict/body, setup, fail-on-base
+update: 2026-12-31T19:40:06Z
+done so far: v44 AND v45 both have SUPER_COMMENTARY SA->PM links (3183/3188 MZ, 6316 EA) so the fix also works on v44; code reviewed
+running: flutter test -j 1 on 45 test files mentioning companion, branch (/tmp/claude-0/qa) then dev worktree with the 2 new/changed test files copied
+next: counts, own scenarios (role swap, missing links, jump back), measure with wip/fix-sync8643 measure.py, merge-tree vs open PRs, prbody/sync8643-qa
