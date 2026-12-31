@@ -142,14 +142,12 @@ void main() {
       normalizedQuery: query,
     );
 
-    test('שאילתה בשם התיקייה מוצאת את הקובץ שבתוכה', () {
-      expect(search('שות פלוני'), contains(0));
-    });
-
-    test('התאמה בכותרת מדורגת לפני התאמה דרך הנתיב', () {
-      final results = search('שות פלוני');
-      expect(results.indexOf(1), lessThan(results.indexOf(0)));
-    });
+    test(
+      'שאילתה בשם התיקייה מוצאת את הקובץ שבתוכה, אחרי התאמה בכותרת',
+      () {
+        expect(search('שות פלוני'), [1, 0]);
+      },
+    );
 
     test('שאילתה שאינה בנתיב ואינה בכותרת אינה מותאמת', () {
       expect(search('שות אלמוני'), isEmpty);
@@ -200,10 +198,6 @@ void main() {
       normalizedQuery: query,
     );
 
-    test('שאילתה שתואמת רק כינוי מוצאת את הספר', () {
-      expect(search('מסכת קידושין'), contains(0));
-    });
-
     test('כינוי בכתיב אחר מהכותרת נמצא בשני הכתיבים', () {
       expect(search('ספר המידות'), contains(1));
       expect(search('ספר המדות'), contains(1));
@@ -213,7 +207,8 @@ void main() {
       expect(search('מסכת קדושין'), contains(0));
     });
 
-    test('התאמה מדויקת בכותרת מדורגת לפני התאמה בכינוי', () {
+    test('שאילתה שתואמת רק כינוי מוצאת את הספר, אחרי התאמה מדויקת בכותרת', () {
+      expect(search('מסכת קידושין'), [0]);
       const withTitleMatch = [
         ...entries,
         BookSearchEntry(
@@ -230,7 +225,7 @@ void main() {
         sortByRatio: true,
         normalizedQuery: 'מסכת קידושין',
       );
-      expect(results.indexOf(3), lessThan(results.indexOf(0)));
+      expect(results, [3, 0]);
     });
 
     test('ספר בלי כינויים לא מושפע', () {
