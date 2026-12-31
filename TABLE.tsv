@@ -1,0 +1,23 @@
+issue	list	state	evidence
+8276	1	still	plugin_bridge_handler.dart:205-238 openUrl not in hasOwnTimeout; PR 8292 closed; needs plugin log 387bc59f
+8234	1	still	no history menu on PDF back; fix ready fix/pdf-back-touch-targets-re8307 @5ce5ea96a waits Android check
+8041	1	decision	commentators_menu.dart:172-177 button still there
+8080	1	decision	text_book_repository.dart:786 single source line
+7867	1	decision	semantic_search_tab.dart:84 narrow = new search
+7689	1	decision	tab_visuals.dart keeps full location; overlaps twin8554n
+6695	1	decision	intentional data feature SeforimLibrary 6a4b7789
+8351	1	decision	pinch over commentary = source size, same as Ctrl+wheel
+7878	1	partial	#7941 merged 71d5eb138; general rule open
+8328	2	exists	sibling_commentaries_menu.dart:111 f8ca34e906; dup of #7794
+7976	2	partial-fixed	#8079 + #6697; item 1 open
+8333	2	fixed-app	#8349 merged; root in external tool
+8016	2	fixed-elsewhere	otzaria-plugins-store PR 9 open
+5303	3	needs-report	prbody/5303s-fix, gersh5303-fix
+5565	3	needs-report	prbody/5565-fix
+6272	3	needs-report	prbody/6272s-fix
+7318	3	needs-report	prbody/7318s14-fix
+8329	3	needs-report	prbody/8329-fix
+8332	3	needs-report	prbody/8332b-fix
+8284	3	not-a-bug	prbody/8284-fix
+8330	3	not-a-bug	prbody/8330-fix
+2877	3	library	prbody/2877s13-fix
