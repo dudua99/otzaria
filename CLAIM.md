@@ -19,3 +19,4 @@ progress 2026-12-31T17:42:51Z: split_check: MISSING/ADDED only the _queueDisk->s
  fork CI Flutter Tests: branch run 53009266673 (tmp/split32c-probe = 49f68f606), dev run 53003773424 (same dev 7c7efc06c, from split32b) success.
  running: related tests 152 files -j2 branch then dev (/tmp/claude-0/rel-{br,base}.log; cmd: flutter test -j 2 $(cat rel.txt)); env /opt/otzaria-probe-env.sh ready, library v41 sha OK. TABLE.tsv drafted.
 next: Xvfb start (integration_test/start_split32c_test.dart local only: opens 4 books, counts RaisedMarkerOverlay, lets indexing run 60s) branch then dev; compare CI; prbody
+heartbeat: 2026-12-31T17:54:36Z (loop)
