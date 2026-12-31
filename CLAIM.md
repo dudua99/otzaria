@@ -36,3 +36,8 @@ heartbeat: 2026-12-31T17:05:11Z
 heartbeat: 2026-12-31T17:14:40Z
 - FOUND (real app, dev, frame sequence of a 16x slowed turn, numeric diffs only): forward turn from the first page: the new right page ב appears in the empty right slot ~5 frames BEFORE the leaf animation starts (left slot unchanged). Cause: ColoredBox(readerBackground) is outside DafBookTurn's RepaintBoundary, so the snapshot of a single first page is transparent in the empty slot and the live new spread shows through. Back turn is smooth. The old wip fix (_applyFit) is a no-op for Shemot (scale identical) -> dropping it.
 - candidate: ColoredBox inside DafBookTurn child, local branch fix/book-view-first-turn-flash-8608 (not pushed yet), real-app check running (phase cand-v)
+heartbeat: 2026-12-31T17:23:28Z
+- NEW branch fix/book-view-first-turn-flash-8608 @ d2e8d36f9 (c2e74bc21 test fails on dev: 485570 transparent px; d2e8d36f9 fix: ColoredBox(readerBackground) inside DafBookTurn child). Pushed, also wip/fix-daf8608-3.
+- real app cand-v sequence: right slot unchanged until the leaf reaches it; first/last frames identical to dev. Frames in container /home/user/work/seq_*-v (to be pushed as qa-shots/8608-real).
+- running: /home/user/work/tests.sh (flutter test -j 1 test/tzurat_hadaf on branch /home/user/app and base /home/user/base)
+next: analyze/format/ui_lint, merge-tree vs open PRs, shots branch, prbody/daf8608-fix
