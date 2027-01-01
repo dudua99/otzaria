@@ -1,0 +1,79 @@
+0	start economy=false books=50 cpus=4
+84	prepared
+911	booksWritten
+927	progress	indexing	0	8270
+4387	booksWritten
+6021	progress	indexing	256	8270
+9841	booksWritten
+12276	progress	indexing	507	8270
+14843	booksWritten
+22409	booksWritten
+24826	progress	indexing	757	8270
+27753	booksWritten
+30691	progress	indexing	1011	8270
+34946	booksWritten
+37069	progress	indexing	1277	8270
+43069	booksWritten
+49884	booksWritten
+57287	booksWritten
+58799	progress	indexing	1531	8270
+60831	progress	indexing	1782	8270
+70759	booksWritten
+71215	progress	indexing	2034	8270
+76384	progress	indexing	2285	8270
+83192	booksWritten
+93649	booksWritten
+99150	booksWritten
+101506	progress	indexing	2536	8270
+104712	booksWritten
+109602	booksWritten
+117504	booksWritten
+119602	progress	indexing	2804	8270
+121239	progress	indexing	3063	8270
+133193	booksWritten
+133926	progress	indexing	3315	8270
+136285	progress	indexing	3566	8270
+138356	progress	indexing	3822	8270
+154836	booksWritten
+156813	progress	indexing	4074	8270
+167258	booksWritten
+170150	progress	indexing	4338	8270
+171558	progress	indexing	4590	8270
+183853	booksWritten
+185756	progress	indexing	4851	8270
+187148	progress	indexing	5113	8270
+187767	progress	indexing	5371	8270
+188172	progress	indexing	5621	8270
+188954	progress	indexing	5902	8270
+189565	progress	indexing	6226	8270
+241127	booksWritten
+247321	progress	indexing	6478	8270
+257540	booksWritten
+263440	booksWritten
+269331	booksWritten
+283310	booksWritten
+284811	progress	indexing	6730	8270
+295107	booksWritten
+304866	booksWritten
+311248	booksWritten
+314317	progress	indexing	6984	8270
+321675	booksWritten
+334725	booksWritten
+335275	progress	indexing	7234	8270
+350066	booksWritten
+354530	progress	indexing	7484	8270
+362552	booksWritten
+377889	booksWritten
+381734	progress	indexing	7734	8270
+396190	booksWritten
+405507	progress	indexing	7985	8270
+414346	booksWritten
+429425	booksWritten
+441509	booksWritten
+447979	booksWritten
+448273	progress	indexing	8247	8270
+449514	progress	indexing	8269	8270
+451754	booksWritten
+451758	committed
+451758	progress	merging	0	0
+566764	done
