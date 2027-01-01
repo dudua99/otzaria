@@ -17,3 +17,4 @@ done so far:
 - skipped: about_settings_tab (baseline pins the main widgets), error_reports_panel (rep8645 WAIT-MAINT on the edit code)
 running: flutter test -j 2 on the 56 related test files, branch (/tmp/s39) and round0101 (/tmp/s39base); logs /tmp/t39*.log
 next: compare counts, Xvfb app start, TABLE.tsv + BODY + VERDICT, push refactor/split39
+heartbeat: 2027-01-01T06:00:35Z (loop)
