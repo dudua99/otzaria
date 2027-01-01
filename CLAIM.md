@@ -12,3 +12,7 @@ progress 2027-01-01T19:03:05Z:
 - #8428: conflict only in CI_ENFORCEMENT.md; right resolution = dev doc + baseline 483, UIL-020 100, UIL-029 64 (allows 47, Flutter 3.50.4 line from dev); catalog test 5/5
 next: wait for /tmp/an/run.sh (analyze each merge), then write prbody/open0101-fix with TABLE.tsv
 heartbeat: 2027-01-01T19:07:55Z (loop: flutter analyze of each PR merged on dev, /tmp/an/run.sh)
+progress 2027-01-01T19:13:44Z:
+- flutter analyze (3.50.4) of dev + each of the 27 clean merges: all "No issues found" (logs not kept; re-run: merge-tree + flutter analyze --no-pub)
+- same-function proximity (blame ±12 lines around each PR hunk on dev): only #8733 sits next to #8606 code, and #8733 is based after #8606
+next: running each PR's own changed test files (87 files) on its merge with dev (/tmp/an/tests.sh), then prbody/open0101-fix
