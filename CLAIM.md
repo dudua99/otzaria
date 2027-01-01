@@ -8,3 +8,4 @@ done so far:
 - checked: settings search (entries cached), biographies (cached), aramaic (speed44), library changes (debounced), commentary filter (scoped ListenableBuilder)
 - search dialog: SearchDialogQuery.saveLastTyping = Hive put per letter (needed for draft restore)
 next: remaining fields (tab_search_menu, nav_panel_search, links_list_view, pdf_commentary filter, selection_dialog, hidden_books_picker, books_list_dialog, plugin_group_dialog, tools_launcher), then TABLE.tsv
+done: prbody/speed61-fix ab99d958b (DONE no change; wip/fix-speed61 @ e6d49802d) 2027-01-01T07:33:32Z
