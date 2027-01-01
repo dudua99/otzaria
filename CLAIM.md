@@ -12,3 +12,4 @@ next: commit fix, push wip/fix-speed74, related tests branch vs base, analyze, m
 2027-01-01T11:38:03Z running: related tests (461 files importing users of book_database_resolver, list /tmp/w/rel_tests.txt = grep of test/ for package imports of the 23 lib files that import book_database_resolver.dart) on branch bbcd34db7 and on base worktree ../base74 (f56d59296): flutter test -j 2 -r expanded $(cat list) > log. ~30-60 min.
 heartbeat: 2027-01-01T11:52:57Z (loop)
 heartbeat: 2027-01-01T12:07:59Z (loop)
+done: prbody/speed74-fix 08e385624 (2027-01-01T12:09:38Z); branch perf/bookreads-0101 @ bbcd34db7
