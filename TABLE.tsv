@@ -1,0 +1,121 @@
+issue	כותרת	סוג	milestone	מצב	ממתין ל	פירוט	מתחזק הגיב (לפי search commenter:)	עודכן
+8717	[תקיעה] התוכנה נתקעה	performance		EXCLUDED	-	קריסה/תקיעה: לפי 31.12 בלי עבודה חדשה		2027-01-01T12:51
+8716	[קריסה] Null check operator used on a null value	crash		EXCLUDED	-	קריסה/תקיעה: לפי 31.12 בלי עבודה חדשה		2027-01-01T12:49
+8715	[תקיעה] התוכנה נתקעה	performance		EXCLUDED	-	קריסה/תקיעה: לפי 31.12 בלי עבודה חדשה		2027-01-01T12:47
+8712	[קריסה] 0xc000001d	crash		EXCLUDED	-	קריסה/תקיעה: לפי 31.12 בלי עבודה חדשה		2027-01-01T11:52
+8706	כשרוצים לבחור תקייה בחיפוש, כל הספרים כבר וצריך להוריד מהש לא רלוונטי	bug		REPAIRED	מתאם (סגירה)	5acf9a271a (הפאנלים החדשים): בחירת תיקייה אחת בלחיצה אחת, שורת scope8706. לרשימת הסגירה		2027-01-01T09:07
+8705	קטגוריות מובחרות אישיות לחיפוש	suggestion		WAITS	מתחזק	הצעה (שמירת בחירה אישית), WAIT-MAINT לפי scope8706		2027-01-01T09:06
+8689	user-state.db without vacum	bug	0.9.99	WAITS	מתאם (דוח admin)	WAIT-REPORT(01.01 normal close removes both files; the report is needed)	palmoni5	2027-01-01T11:25
+8688	דפי הגמ' ברן על הריף	bug		WAITS	ספרייה	בקשה לעץ 'דפי הגמרא' בר"ן על הרי"ף. אין באפליקציה קוד שבונה עץ כזה לספר; העץ בא מנתוני הספרייה (1bdd555c2 של #5506 רק גולל לסמן). אין שורה בתור: צריך שורת בדיקת ספרייה על v45		2027-01-01T05:03
+8687	כווץ הכל בחלונית המפרשים	suggestion		WAITS	מתחזק	הצעה בלי milestone ובלי 'כן' (כלל 30.12). קשור ל-#8663 #8665		2027-01-01T05:03
+8683	טעמים נשמטים בהחלפת שם ה'	bug		WAITS	מתחזק	WAIT-MAINT(01.01 question in the issue)		2027-01-01T05:03
+8665	בחלונית מפרשים כשרוצים לדלג על מפרש ארוך אין אפשרות	suggestion		WAITS	מתחזק	WAIT-MAINT(31.12 suggestion, no decision: fold or skip a long commentary while reading it; near #8126 and #7096)		2026-12-31T22:08
+8663	למה אין את הכפתור הזה בפאנל המפרשים	bug		WAITS	מתחזק	WAIT-MAINT(31.12 the button exists, hidden only without a commentator; asked in the issue)		2026-12-31T21:24
+8658	אי פתיחת מפרש מסוים	bug		WAITS	מתחזק	WAIT-MAINT(31.12 no fault, kept per book; asked in the issue)		2026-12-31T21:01
+8652	גלילת PDF שמכיל טקסט זורמת בגלים ולא בצורה חלקה	bug		WAITS	מתחזק	WAIT-MAINT(31.12 no fault, same as the text; asked in the issue)		2026-12-31T21:01
+8646	איתור חזו"א	bug		REPAIRED	מתאם (סגירה)	תוקן בספרייה v45 (שורת התור 31.12). לרשימת הסגירה		2026-12-31T18:39
+8645	הסרטה וצילום מסך בעריכת דיווח	bug		WAITS	מתחזק	WAIT-MAINT(31.12 question in the issue)		2026-12-31T20:29
+8644	ניווט בשער הציון	bug		WAITS	ספרייה/שורה אחרת	WAIT(library data, see lib8644)		2026-12-31T18:35
+8642	שם כפול לפרי מגדים באיתור	bug		WAITS	ספרייה/שורה אחרת	WAIT(superseded by toc8642b)		2026-12-31T18:31
+8631	הגשת הצעה לתיקון מילה בטקסט במפרשי צורת הדף	bug		PR-OPEN	מתחזקים (סקירה)	PR פתוח: #8649		2026-12-31T19:01
+8628	הסדרת רישוי הגופנים המובנים ואימות תאימות ההפצה והטמעת PDF	documentation,area:install		WAITS	מתחזק	WAIT-MAINT(31.12 inventory ready in prbody/lic8628-fix; where to show licences is a decision)		2026-12-31T15:47
+8626	חסר מילים בפתיחת ר''ת	bug		WAITS	מדווח	שאלה ב-issue (01.01); #8662 ממשיך בשורה toldot8662		2027-01-01T01:02
+8605	ריחוף על הערה בצורת הדף	bug		PR-OPEN	מתחזקים (סקירה)	PR פתוח: #8620		2026-12-31T14:00
+8575	לא מובא חלק במהרש"א [חסר בספרים]	bug		WAITS	ספרייה (מקור)	ההערה חסרה ב-Sefaria עצמה, לא בבנייה שלנו		2026-12-30T22:59
+8574	הורדת ספרים	suggestion		WAITS	מתחזק	WAIT-MAINT		2026-12-30T22:59
+8565	תצוגת PDF בחומש כשהקבצים לא קיימים		0.9.99	PR-OPEN	מתחזקים (סקירה)	PR פתוח: #8660	palmoni5	2026-12-31T20:22
+8560	גרסת נסיון איטיות בתוצאות החיפוש	bug		WAITS	מתאם (PR מהירות מאוחד)	נמדד 31.12 בלי קוד; perf8419b + dialog8480b READY לPR מהירות מאוחד. Nathaniel-260 הגיב 30.12 20:20	Nathaniel-260	2026-12-30T20:20
+8559	גרסה נסיון מוגדר תוצאות חיפוש בכל הקטע	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT		2026-12-31T18:09
+8558	באיתור ב"י לא מופיע כבית יוסף	bug		WAITS	YMP112	Y-PLONI מסר ל-YMP112 (30.12). לא שלנו	Y-PLONI	2026-12-30T21:16
+8557	לעבור מהר לכותרת בספר בלי לפתוח חלונית הצד	suggestion		WAITS	מתחזק	הצעה, שאלה פתוחה (sweep0201)		2026-12-30T19:05
+8544	כיווץ לא נכון	bug		WAITS	מדווח	לא שוחזר ב-26 תרחישים, WAIT-REPORTER		2026-12-30T15:58
+8542	כמעט כל פעם שאני פותח משהו בשולחן עבודה אני מועבר לשולחן העבודה חברותא	bug		WAITS	מדווח	WAIT-REPORTER(30.12 no code cause; maintainer mailed the reporter)		2026-12-30T22:11
+8533	אנדקס הרבה יותר גדול כמו	bug		WAITS	מנוע (שחרור + pin)	WAIT-ENGINE(30.12 fixed in engine master 007abe70, not in v0.3.5; needs release + pin)		2026-12-30T12:15
+8532	דור רביעי לפי פירושים	bug		WAITS	ספרייה	WAIT-LIB(30.12 content)	Y-PLONI	2026-12-30T23:30
+8531	תוספים לא עובדים	bug		WAITS	מתחזק	WAIT-MAINT(30.12 not reproduced, no mechanism in the code; questions for the reporter in prbody/plug8531-fix)		2026-12-30T12:14
+8530	הגדרת מפרשים נפרדים לכל חלק בשו"ע	suggestion		WAITS	מתחזק	WAIT-MAINT(30.12 default commentators per part of Shulchan Aruch)		2026-12-30T12:14
+8527	גרירה בצורת הדף בטור לפי הסעיפים ולא הציונים	bug		WAITS	מתחזק	WAIT-MAINT(30.12 selection and scrolling of the Tur by seif; refused before as a big change in #7015)		2026-12-30T11:28
+8508	אני לא מצליח להוריד את הספריה זה נתקע באמצע	bug		WAITS	מדווח (דוח)	WAIT-INFO(30.12 NEEDS REPORT, no stall found)		2026-12-30T02:50
+8490	שיהיה אפשר להדגיש מילים שנבחרו מראש	suggestion		WAITS	מתחזק	WAIT-MAINT(29.12 new feature: colour a word list; related #8341)		2026-12-29T20:51
+8489	תיאור שונה בתחילת פרקים בתלמוד בבלי המובנה	bug		WAITS	מתחזק	WAIT-MAINT(29.12 library data: the marker at the start of chapters in the Bavli is not uniform; team decides add/remove)	Nathaniel-260	2026-12-30T18:11
+8487	אפשרות צמצום מפרשים פתוחים בחלון מפרשים	suggestion		WAITS	מתחזק	WAIT-MAINT(30.12 question posted: arrows open/close)		2026-12-29T22:55
+8483	שמירת סגנונות בהעתקה מספרים אישיים	suggestion		WAITS	מדווח (דוח)	WAIT-INFO(29.12 not reproduced on dev, all styles kept; need docx + where it was pasted)		2026-12-29T19:58
+8479	כדאי שיהיה אפשרות בספרים אישיים למחוק תיקיה שלימה	bug		WAITS	מדווח	WAIT-USER(29.12 scout done: options A/B store a new list in the folder record)		2026-12-29T19:45
+8475	יצירת קישורים	bug		WAITS	מתחזק	WAIT-MAINT(shorten m to the first words when a range exists? display name when copying to Word?)		2026-12-29T18:47
+8474	סדר שו"ת הרשב"א	bug		WAITS	ספרייה	WAIT-LIB(v44: Rashba responsa parts 1-3 have orderIndex 999. Library repo 21fb6365 gave 1/2/3; df475737 stopped packaging parts 2-3, corrupted text; part 1 keeps 1. Check in the official v45, then one closing line)		2026-12-29T18:33
+8468	ראשי תיבות בספר פרי מגדים אורח חיים	bug		WAITS	מדווח	WAIT-USER(not reproduced, needs font name and what is missing from the reporter)		2026-12-29T17:37
+8455	חוסר אחידות בין הש"ך לט"ז	bug		WAITS	מתחזק	WAIT-MAINT(#8454: what to do with a one-verse edition; #8455: link sub-titles)		2026-12-29T13:09
+8454	ספר otzaria://open/book/3259, לוקה בחסר...	bug		WAITS	מתחזק	WAIT-MAINT(#8454: what to do with a one-verse edition; #8455: link sub-titles)		2026-12-29T13:08
+8450	חזרה לתוצאה האחרונה בעת פתיחה מחודשת של התוכנה	suggestion		WAITS	מתחזק	תלוי בהחלטה של #7874		2026-12-29T12:33
+8449	גופנים מסוימים באותיות מסוימות לא מוצגים טוב	bug		WAITS	מתחזק	WAIT-MAINT(NOT OURS: HarfBuzz composes the letter in fonts without mark positioning; options for the maintainers)		2026-12-29T12:24
+8442	תקלה בקיצורי המקשים	bug		WAITS	מדווח	WAIT-USER(not reproduced with a real plugin WebView2 either, needs the plugin of the reporter)		2026-12-29T11:44
+8422	כפתור תצוגת קריאה חסר	bug		WAITS	מתחזק	WAIT-MAINT(30.12 by design #7139, question asked)		2026-12-30T13:59
+8414	העתקה מהירה	bug		WAITS	מתחזק	משאלות (01.01 WAIT-MAINT)		2026-12-28T21:29
+8413	גלילה קשה בPDF	bug	0.9.99	PR-OPEN	מתחזקים (סקירה)	PR פתוח: #8676		2027-01-01T11:25
+8412	פתיחה של חלון דרך חלונית המפרשים כשהקטע 'נבחר'	bug		REPAIRED	מתאם (סגירה)	PR #8461 מוזג 30.12 (7dbddcb0f + 4ff314ac0). המתאם השאיר פתוח: חלקי/לא הוכח		2026-12-28T21:21
+8408	סגירת חלונות	bug		WAITS	מדווח	WAIT-USER(no such setting exists, the wish is a new setting)		2026-12-28T20:30
+8404	שתהיה אפשרות להגדיר, שתמיד יוצגו כל המפרשים בכל הספרים.	suggestion		WAITS	בעלים	חלק 2 = הגדרה חדשה (OWNER DECISION); חלק 1 תוקן. המלצה: לסגור		2026-12-28T17:32
+8399	בשולחן ערוך אורח חיים אין לי ציונים של המפרשים בתוך הספר	bug		WAITS	מתאם (דוח admin)	WAIT-REPORT(no app bug; which commentators were open; Gra on OC has no anchors in the library)		2026-12-28T16:25
+8398	שמירת חיפוש כקובץ	suggestion		WAITS	מתחזק	הצעה (ייצוא Word), שאלה פתוחה		2026-12-28T14:25
+8380	החיפוש החכם לא עובד	bug		WAITS	מדווח	אין כשל שקט ב-dev; צריך את הדוח/צעדים		2026-12-28T07:08
+8377	באג בקישורים למאגר של יאיר דניאל	bug		WAITS	ספרייה	שלושתם נתונים		2026-12-28T06:17
+8374	English UI	suggestion	0.9.99	WAITS	מתחזק	ממשק אנגלי: שאלה RTL/LTR פתוחה		2026-12-30T18:02
+8371	Transfer from one computer to another	bug		WAITS	מתחזק	ייבוא מול שחזור: החלטת מתחזק		2026-12-28T04:11
+8370	Convert english into hebrew	bug		WAITS	מתחזק	תיקון + QA מוכנים (8373s); #8370 עצמו החלטת מתחזק		2026-12-28T04:10
+8367	מקום בזמן אינדוקס	bug		WAITS	מדווח	צריך רשימת תיקיות מהמדווח; אינדקס הספרייה נקי (8367b)		2026-12-31T00:10
+8366	כשעושים חיפוש ומצמצמים את התוצאות נגיד לתלמוד בבלי הוא מביא כולל כל הפ	bug		WAITS	מתחזק	משאלות (01.01 WAIT-MAINT)		2026-12-27T22:36
+8365	תצוגת שני דפים - בתלמוד בבלי	suggestion		WAITS	מתחזק	הצעה, שאלה פתוחה		2026-12-27T22:31
+8363	בהמשך לדיון בפורום	suggestion		WAITS	מתחזק	sug30: החלטת מתחזקים. Nathaniel-260 הגיב 28.12	Nathaniel-260	2026-12-28T10:26
+8360	רבינו חננאל שבת במפרשים	bug		WAITS	מדווח	WAIT-REPORTER(27.12 checked on dev d9be5e5e5 with window_manager#10: button in / button out from normal, maximized, normal again, another app open behind, and Ctrl+L exit: window and FLUTTERVIEW rects restored exactly, pixels 0.0-0.5%. Not reproduced; stay open)		2026-12-27T20:42
+8355	אין קישור לספרים	bug		WAITS	ספרייה	נתונים; PR toldot-gedolei-yisrael#14		2026-12-27T19:07
+8353	סימון עם מגע	bug		WAITS	מתחזק	צריך שכבת ידיות משלנו: החלטת מתחזק		2026-12-27T18:05
+8352	הערות באוצריא	bug		WAITS	מתחזק	משאלות (01.01 WAIT-MAINT)		2026-12-27T17:30
+8351	צביטה מגדילה ומקטינה את המקור גם כשעומדים בפרשנים	bug		WAITS	מתחזק	כמו Ctrl+גלגלת: החלטת מתחזק		2026-12-27T17:16
+8348	סדר בספרים	suggestion		WAITS	מתחזק	WAIT-MAINT(28.12: a suggestion, show the author on the folder of a book with commentators; no maintainer decision)		2026-12-27T14:44
+8341	אין אפשרות להדגיש קטע בתוך הספר?	bug		WAITS	מתחזק	WAIT-MAINT(29.12 new feature: colour a word list; related #8341)		2026-12-27T13:07
+8333	מסדים מרובים	bug		WAITS	מתחזקים (סקירה)	PR נפתח 27.12 (8333a)		2026-12-27T11:41
+8330	בחיפוש הוא מראה סימני הערות	bug		NOT-A-BUG	מתאם (סגירה)	טקסט הספר, לא תקלה		2026-12-27T11:24
+8329	גרירה מונפשת	bug		WAITS	מתאם (Windows)	prbody/8329-fix: אין סיבה שלנו ב-dev; WINDOWS-LOCAL-CHECK + הסרטת הדוח c9b35d8a		2026-12-27T11:14
+8328	מעבר ממפרש למקור שעליו	bug		WAITS	מתאם	לענות עם דרך הלחיצה הימנית; חלונית צד = WAIT-MAINT. המלצה: לסגור		2026-12-27T11:12
+8327	איתור מתקדם בחלונית צד כמו באיתור	bug		WAITS	מתחזק	WAIT-MAINT(asked Nathaniel-260 on 29.12: connect the side pane to line_ref for Shulchan Aruch, or close)	Nathaniel-260	2026-12-29T18:55
+8326	מעבר בין שולחנות עבודה	suggestion		WAITS	מתחזק	הצעה, שאלה פתוחה		2026-12-27T11:09
+8290	חיפוש בשני ספרים באמצעות @ ו /	suggestion		WAITS	מתאם	לענות עם תחביר @a@b ולסגור		2026-12-27T10:45
+8289	העתקה כטקסט רציף	suggestion		WAITS	בעלים	הגדרה חדשה		2026-12-26T21:28
+8284	ניקוד בחיפוש	bug		NOT-A-BUG	מתחזק	ניקוד לא שובר חיפוש; עזר הקלדה = הצעה		2026-12-26T21:05
+8276	הודעות סותרות בפתיחת קישור בתוספים	bug		WAITS	מדווח	WAIT-REPORTER(31.12 the message comes from the plugin itself; text for its author in prbody/off8276-fix)		2026-12-26T20:34
+8275	פתיחת חלונות של תוכנות אחרות דרך גרירת טקסט	bug		WAITS	מדווח	WAIT-USER(26.12: needs the video of the report)		2026-12-26T20:32
+8274	לשפר את האיתור בשביל ספרים אישיים	suggestion	1.1.0	WAITS	מתחזק	1.1.0, הצעה בלי אישור; קיים בחלקו (_fetchUserBookTocs)		2026-12-26T20:28
+8237	הוספת איתור סימניות בקבצי PDF	suggestion	0.9.99	WAITS	מדווח	WAIT-REPORTER(31.12 QA NOT READY: dev already reads the PDF outline into user_books.db; fails only for books without TOC rows; needs the data of report 0636ae7c)	palmoni5	2026-12-25T12:14
+8234	היסטוריית מיקומים בPDF	bug	0.9.99	IN-QUEUE	עובד (android8234b)	שורה פעילה android8234b (בדיקה אחרונה לפני PR חדש)		2026-12-28T21:14
+8231	פתח באמצעות לקבצי התוספים לאנדרואיד	suggestion	0.9.99	WAITS	מתאם (בדיקה מקומית)	WAIT-LOCAL(26.12: QA READY fix/plugin-open-with-android-8231; Android build + check, then PR)		2026-12-25T12:22
+8228	פאנל המפרשים	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT		2026-12-25T12:19
+8210	מקום ההקשה הניתן עבור פתיחת הספר המבוקש בשורת האיתור - מצומצם מידי	bug	0.9.99	WAITS	מתאם (בדיקה מקומית)	WAIT-LOCAL		2026-12-25T12:24
+8204	לא נפתח לי חלון דיווח תיקון טעות	bug	0.9.99	WAITS	מתאם (בדיקה מקומית)	WAIT-LOCAL		2026-12-25T12:25
+8201	חיפוש בדברי הרי"ף והנו"כ	suggestion	0.9.99	WAITS	ספרייה	WAIT-LIB(26.12: alias belongs to SeforimAcronymizer)		2026-12-25T12:27
+8188	הסרת הקישור לחיפוש מקורב	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT		2026-12-25T12:41
+8186	הרבה קישורים כפולים	bug	0.9.99	WAITS	מתאם (בדיקה מקומית)	WAIT-LOCAL		2026-12-25T12:41
+8177	בחירת המקור המדויק במקום הצעת יעד מדויק לקישור	suggestion	0.9.99	WAITS	מתאם	ממתין ל-#8079, אחר כך עבודה גדולה		2026-12-26T17:37
+8170	אפשרות להסתיר את 'הרחבות'	bug	0.9.99	PR-OPEN	מתחזקים (סקירה)	PR פתוח: #8611		2026-12-26T17:47
+8168	טקסט נפתח איטי - יותר לאט מPDF!	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT(27.12: question posted on #8168: separate worker for the opened book vs priority queue; owner approved)		2026-12-27T01:13
+8166	מפרשים שמקושרים לפסוק לא נכון	bug	0.9.99	WAITS	מתחזק	WAIT-DECISION(27.12: with at most 1% real homes demoted only Gur Aryeh is left and the example of the report is not fixed; do not take)	palmoni5	2026-12-26T17:47
+8159	לאפשר חיפוש של התוכנה גם בספרי היברו בוקס אישיים	suggestion	0.9.99	WAITS	מתחזק	הצעה, שאלה פתוחה. Y-PLONI ו-palmoni5 הגיבו 26.12	Y-PLONI palmoni5	2026-12-26T17:36
+8152	english	suggestion	0.9.99	WAITS	מתאם	כמו #8374: לסגור כמכוסה		2026-12-25T12:28
+8137	הקדמות שנכתבו בדרך שיר	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT(24.12 question on #8137: which layout for the two poems)	Y-PLONI Nathaniel-260	2026-12-29T19:10
+8136	חסר קישור	performance,linker,area:library	0.9.99	WAITS	ספרייה (לינקר)	הוכח מ-v44: שתי הפניות לא מקושרות		2026-12-31T01:03
+8132	הצגת מקורות אחרים לספרים	suggestion	0.9.99	WAITS	מתחזק	WAIT-MAINT	Y-PLONI	2026-12-25T12:00
+8080	תיקון ל'פתיחת מפרשים נוספים'	bug	0.9.99	WAITS	מתחזק	sug30: החלטת מתחזקים		2026-12-23T08:21
+8077	חיפוש בתלמוד בבלי	bug	0.9.99	WAITS	מדווח	WAIT-USER(23.12 12:15 IL — the worker finished (no fault found in DB v44/code; needs the reporter)		2026-12-23T12:20
+8067	אפשרות גרירת מפרשים לתצוגת צורת הדף	suggestion	1.1.0	WAITS	מתחזק	1.1.0, הצעה בלי אישור		2026-12-23T12:33
+8066	מעבר קטע מקפיץ את הפרשנים לתחילת הרשימה	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT(23.12 proposal in the issue: open the pane at the START of the commentator that was being read, else the top (#846)	Nathaniel-260	2026-12-30T07:46
+8060	צורת הדף נפרדת למפרשים שבאים עם צורת הדף	bug	0.9.99	WAITS	מדווח	WAIT-USER(23.12 facts + options posted on #8060)		2026-12-23T08:45
+8043	סעיף קטן בחוו"ד שאין לו אות ציון בשו"ע	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT(23.12 counts + question to Y-PLONI on #8043: where are the markers created)		2026-12-24T18:35
+8041	'בחר מפרשים מרובים' בתפריט הימני	bug	0.9.99	WAITS	מתחזק	שאלה: להסיר מהתפריט? המלצה: לא, ולסגור		2026-12-30T07:46
+8039	טעות בקישור פנימי	bug	0.9.99	WAITS	ספרייה (לינקר)	'י"א' = 'יש אומרים' קושר כסימן י"א		2026-12-30T01:03
+8006	בקשה: שקובץ מיזוג יוכל להציג ספר של אוצריא בתוך תיקייה מהקובץ	suggestion	0.9.99	WAITS	מתחזק	sug30: החלטת מתחזקים. palmoni5 הגיב 23.12	palmoni5	2026-12-23T12:52
+7988	ספר הערוך: הפיכת כל הערכים לכותרות	suggestion	0.9.99	WAITS	מתחזק	WAIT-MAINT(22.12 patch ready, prbody/lib7988-fix; owners decide, commented + unassigned)		2026-12-27T13:25
+7979	איחוד לחצני תצוגת הטקסט	suggestion	0.9.99	WAITS	מתחזק	WAIT-MAINT(21.12 Nathaniel-260 18:12Z "פחות חשוב"; palmoni5 17:51Z "לא ממש הבנתי, אבל זה עלול לבלבל" @Nathaniel-260; settings-model change — no new settings)	palmoni5 Nathaniel-260	2026-12-24T18:26
+7976	פרשנים לפי פיסקא	bug	0.9.99	REPAIRED	מתאם	PR #8079 ועוד Otzaria_Website#416 #417; issue פתוח: לבדוק מה נשאר		2026-12-29T01:08
+7975	חידושי הר"ן והריטב"א על שבת	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT(22.12 owner rule: no work, no self-assign until the library owners decide. LIBRARY: פאץ' לשדה המחבר ב-otzaria-library metadata.json מוכן; צריך אישור בעלי הספרייה)	Y-PLONI	2026-12-28T09:34
+7947	בספרי יוסף בן מתתיהו חסר הרבה	bug	0.9.99	WAITS	מתחזק	WAIT-MAINT(21.12 library CONTENT — Josephus Antiquities mostly missing; palmoni5 tagged Y-PLONI; library repo = owner OK only)	Y-PLONI	2026-12-29T17:51
+7944	גלילה במחשב נייד על ידי מגע בשתי אצבעות במסך עכבר, (לא טא'צ)	bug	0.9.99	WAITS	מדווח	WAIT-REPORTER(22.12 not reproduced, emailed 22.12)		2026-12-29T01:08
+7942	פתיחת מיקום של הספר בסייר הקבצים שבתוך התוכנה	suggestion	0.9.99	WAITS	מתחזק	WAIT-MAINT(21.12 palmoni5 unsure, tagged Y-PLONI + Nathaniel-260: "open location" in the library browser — wording/decision)	Y-PLONI palmoni5 Nathaniel-260	2026-12-24T18:26
