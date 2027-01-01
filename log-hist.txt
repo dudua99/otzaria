@@ -1,0 +1,100 @@
+mode=hist lib=/work/home/.local/share/otzaria/books index=/work/home/.local/share/otzaria/index errors=/work/home/.local/share/otzaria/logs/errors.txt size0=1011
+TEXT t=1s: בראשית
+TEXT t=1s: ברכות
+TEXT t=1s: משנה ברכות
+TEXT t=1s: ספרייה
+TEXT t=1s: איתור
+TEXT t=1s: עיון
+TEXT t=1s: חיפוש
+TEXT t=1s: כלים
+TEXT t=1s: הגדרות
+TEXT t=1s: משנה ברכות,
+TEXT t=1s: פרק ב
+TEXT t=1s: ניווט
+TEXT t=1s: כותרות
+TEXT t=1s: פרק א
+TEXT t=1s: פרק ג
+TEXT t=1s: פרק ד
+TEXT t=1s: פרק ה
+TEXT t=1s: פרק ו
+TEXT t=1s: פרק ז
+TEXT t=1s: פרק ח
+TEXT t=1s: פרק ט
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=2s: תוסף בדיקה
+TEXT t=2s: 
+indexing=IndexingComplete
+SETTING key-dark-mode = true
+SETTING key-font-size = 31.0
+SETTING key-show-teamim = false
+SETTING key-default-nikud = false
+SETTING key-copy-with-headers = none
+SETTING key-pin-sidebar = true
+SETTING key-library-view-mode = grid
+SETTING key-library-show-preview = false
+SETTING key-restore-all-windows = false
+SETTING key-talmud-bavli-open-format = pdf
+SETTING tour_status = skipped
+TABS n=3 current=2
+TAB TextBookTab "בראשית" index=5
+TAB TextBookTab "ברכות" index=8
+TAB TextBookTab "משנה ברכות" index=11
+WORKSPACE "שולחן עבודה 1" tabs=[] active=0
+WORKSPACE "שולחן בדיקה" tabs=[בראשית, ברכות] active=1
+BOOKMARKS n=0 groups=0
+HISTORY state=HistoryLoaded n=4
+HISTORY-ITEM "משנה ברכות, ב, ד" book="משנה ברכות" index=11
+HISTORY-ITEM "רש"י על בראשית היסטוריה 4" book="רש"י על בראשית" index=23
+HISTORY-ITEM "ברכות היסטוריה 2" book="ברכות" index=21
+HISTORY-ITEM "בראשית היסטוריה 1" book="בראשית" index=20
+NOTES books=2
+NOTE בראשית line=3 "הערה 1 מגרסה ישנה"
+NOTE ברכות line=4 "הערה 2 מגרסה ישנה"
+PLUGIN test.firstup v=1.0.0 enabled=true rail=true
+ERRORS-ADDED 872 bytes:
+=== Library Update Error (checkForUpdate) 2027-01-01T17:38:43.132820 ===
+Version: 0.9.98+99803
+Exception: שגיאה בקבלת רשימת ה-releases: 403
+
+Stack:
+#0      GithubLibraryReleaseClient.fetchReleases (package:seforim_library_updater/src/services/github_library_release_client.dart:61:9)
+<asynchronous suspension>
+#1      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#2      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:286:20)
+<asynchronous suspension>
+#3      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:253:20)
+<asynchronous suspension>
+#4      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+
+
+DONE

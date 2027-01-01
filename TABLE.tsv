@@ -1,0 +1,20 @@
+what	0.9.98.3 (3rd start, report)	dev b4e720777 on the same folder	verdict	note
+settings: dark mode, font size 31, teamim off, nikud off, copy-with-headers none	kept	kept	OK	
+settings: key-pin-sidebar=true	true	removed; key-default-sidebar-open=true	OK	_migratePinSidebar (0fda72ce5)
+settings: library-view-mode, library-show-preview	used	value stays in the file, not read	BY DESIGN	5acf9a271 (library as a side panel)
+settings: restore-all-windows=false	used	not read, all windows always restored	BY DESIGN	98b43d0f7 #5853
+settings: talmud-bavli-open-format=pdf	used	not read	BY DESIGN	d249af7b9 (bundled Bavli PDF retired)
+tour status skipped	skipped	skipped, no tour	OK	
+open tabs (3) + current tab	3, current 2	3, current 2, same indexes	OK	
+workspaces (2, one with 2 tabs)	2	2, same tabs	OK	name shows because there are 2 (#8587)
+bookmarks (3, one label)	3	3, same ref/index/label	OK	
+history (4)	4	4, same order	OK	
+personal notes (2 books)	2	2, same line and text	OK	
+plugin from a local file, pinned to the rail	enabled, rail	enabled, rail, shown in the rail	OK	
+files of the data folder	-	nothing removed; logs/last_context.json added	OK	
+old index (old engine, 2.4G, 8270 books)	searchable	deleted at the first start, full rebuild	BY DESIGN	SeforimBackend.removeForeignIndex (e34af2750)
+search during the rebuild	-	works on the books built so far, banner "אינדקס החיפוש בתהליך עדכון..."	OK	check4: 54 results after 302/8270 books
+length of the rebuild	299 s (0.9.98.3 built the same library here)	1470 s, Resources: mode=automatic reason=lowCpu cpu=4	INFO	not a fault by itself; 4 cores, Xvfb
+errors.txt after the rebuild	Processed: 8270/8270, Indexed: 8270	Processed: 0/0, Indexed: 0, Duration 1495 s	FAULT 1	wip/firstup-1 @ 600d6665b
+errors.txt otherwise	-	only "Library Update Error (checkForUpdate) ... 403"	ENV	the proxy of this machine blocks the releases list
+messages at start (all texts of the first 20 s)	-	no dialog, no snackbar, no false text; the indexing toast and later the tip "הידעת?"	OK	
