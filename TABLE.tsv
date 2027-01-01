@@ -1,0 +1,3 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/plugins/database/plugin_database_service.dart	1086	845	lib/plugins/database/plugin_database_query_worker.dart	248	ה-isolate שמריץ שאילתה של תוסף על המסד: בקשת השאילתה, ההודעה ל-isolate, ההפעלה עם זמן קצוב, הביצוע עצמו והערכת גודל ערך. שלושה שמות פרטיים הפכו לגלויים בתוך התיקייה	25a8b4725d
+lib/find_ref/repository/alt_toc_flat_entry.dart	875	376	lib/find_ref/repository/global_alt_toc_selection.dart	511	בחירת התוצאות של החיפוש הגלובלי ב-AltToc כשאין שם ספר: הבקשה ל-worker, התקרות לכל ספר, הדירוג והגיזום של צאצאים, וקידוד מפתח התוצאה. הקובץ הישן מייצא את השמות שעברו	50889c9ab7
