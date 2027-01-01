@@ -11,3 +11,7 @@ next: code read of TabsBloc._onOpenOrFocusTab / bookmark_screen._openBook / hist
 2027-01-01T03:40:44Z progress
 wip: wip/fix-speed52 725434dc1 (test 4591f623a fails on dev 2!=1, fix 725434dc1: TabsBloc._resolveTextTabLocationTitle goes through TextBookTab.ensureLocationTitle -> one breadcrumb read instead of two when the same book is already open: link / find-ref). tabs_bloc_test 166/166
 next: related tests (test/tabs test/history test/navigation test/bookmarks test/find_ref test/text_book) branch vs base worktree /home/user/base, analyze, ui_lint, merge-tree vs open PRs, prbody with TABLE.tsv
+2027-01-01T03:45:08Z progress
+final branch: perf/openbook-0101 @ 7d5c0d53a (test moved to NEW file test/tabs/bloc/tabs_bloc_location_title_reads_test.dart, because open PR #8342 splits tabs_bloc_test.dart and conflicted); merge-tree vs 65 open PRs: no new conflict
+running: related tests -j 1 (test/tabs history navigation bookmarks find_ref text_book + 23 files that use OpenOrFocusTab/ensureLocationTitle) branch=/home/user/otzaria (same lib) log /tmp/w/branch.log, base=/home/user/base log /tmp/w/base.log; script /tmp/w/run.sh <dir> <log>
+next: compare counts, prbody/speed52-fix with TABLE.tsv
