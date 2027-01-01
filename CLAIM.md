@@ -11,3 +11,7 @@ done so far:
 - candidate: simple_text_viewer.dart onSecondaryTapDown (~line 4071) setState of 3 fields that no build reads -> measuring
 next: probe page-shape column right-click (harness simple_text_viewer_context_menu_test), then daf, PDF, library, TOC
 heartbeat: 2027-01-01T09:35:57Z
+- WIN 1 pushed (perf/menus-0101 + wip/fix-speed69 @ 49f1bcbcb): test ea0b50be1 (simple_text_viewer_context_menu_test 'לחיצה ימנית אינה בונה מחדש את שורות הטור', 40 -> 0) + fix 49f1bcbcb (simple_text_viewer onSecondaryTapDown setState -> assignments). Probe: right-click page-shape column 843 old elements rebuilt -> 24 (main and commentary column)
+- note: a right-click that clears an existing selection still rebuilds (via _handleSelectionChange, _savedSelectedText is read in build) = needed
+next: probe daf (talmud_daf_view), PDF (pdf_book_screen), library (library_panel), TOC, reader popups (AppPopupMenuButton in text_book_screen)
+heartbeat: 2027-01-01T09:41:23Z
