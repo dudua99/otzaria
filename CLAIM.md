@@ -2,3 +2,7 @@ claim: 2027-01-01T21:23:12Z worker 00-B
 item: oldvectors0101 (text for old-format vectors folder)
 instructions: FIX.md + notes/jan01.md oldvectors0101 + prbody/firstup0101b-fix
 next: read firstup0101b, find text, failing test
+2027-01-01T21:29:28Z progress:
+- branch fix/old-vectors-text-0101 on upstream/dev d568bacbf, flutter 3.50.4 ready
+- texts: settings/panels/semantic_data_panel.dart needsDownload + semantic_search/view/semantic_mode_panel.dart; engine SemanticEngine.vectorsFormat returns 'oxv' for old set
+next: flag in SemanticAvailability from RoutingSemanticBackend format check, failing widget test
