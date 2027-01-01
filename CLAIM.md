@@ -3,3 +3,9 @@ item: speed68 perf — idle work with ten open tabs and a second window
 instructions: FIX.md + notes/jan01.md section speed68 + notes/round29.md perf29 rules
 wip: wip/fix-speed68 (none yet)
 next: read notes, measure idle frames/timers on dev
+heartbeat: 2027-01-01T09:26:09Z
+done so far:
+- read prbody speed45/idle32/perf29-idle (all: nothing to remove at rest; measured 15 tabs one window, and two windows with one book each, never 10 tabs + 2nd window)
+- static grep of Timer.periodic/Stream.periodic on dev 32216a1b2: no per-tab or per-window periodic timer found (cross_window_tab_drag only during a drag)
+- env setup (/work/setup.sh: flutter 3.50.1, WPE, lib v44) running; scripts from wip/fix-speed45 (measure/)
+next: profile build of dev (plain + Zone counters), scenario: window1 = 10 tabs (books with commentators, daf, PDF, search, calendar), window2 = 2 books; launch 90 s, idle 600 s, hidden 180 s, one core
