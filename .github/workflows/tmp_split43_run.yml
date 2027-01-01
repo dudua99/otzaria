@@ -1,0 +1,130 @@
+name: tmp split43 app start
+on:
+  push:
+    branches: [tmp/split43-run]
+jobs:
+  build_linux:
+    name: Build (Linux)
+    runs-on: ubuntu-26.04
+    # ה-SDK של WPE נבנה ומופץ עבור Debian Bookworm. זהה את סביבת הבנייה
+    # לבדיקת ההפצה: על Ubuntu 24.04 ה-try_compile של WPEPlatform נכשל אף
+    # שה-PC modules נמצאים, ולכן אינו מייצג build נתמך של המוצר.
+    container:
+      image: debian:bookworm-slim
+    timeout-minutes: 50
+    defaults:
+      run:
+        shell: bash
+    env:
+      RUSTUP_HOME: ${{ github.workspace }}/.rustup
+      CARGO_HOME: ${{ github.workspace }}/.cargo
+      WPE_SDK: /opt/wpe-sdk
+      PKG_CONFIG_PATH: /opt/wpe-sdk/lib/pkgconfig
+      LD_LIBRARY_PATH: /opt/wpe-sdk/lib
+      LIBRARY_PATH: /opt/wpe-sdk/lib
+      # התוסף jni מפעיל FindJNI בזמן CMake; בקונטיינר אין JAVA_HOME ברירת מחדל.
+      JAVA_HOME: /usr/lib/jvm/java-17-openjdk-amd64
+      # Flutter בוחר clang++ עבור Linux. Clang 14 של Bookworm אינו מכיר
+      # דגל אזהרה אופציונלי של nlohmann/json, לכן רק diagnostic זה אינו -Werror.
+      CC: clang
+      CXX: clang++
+      CFLAGS: -Wno-error=unknown-warning-option
+      CXXFLAGS: -Wno-error=unknown-warning-option
+
+    steps:
+      # הפעולה חייבת לרוץ לפני checkout: הקונטיינר המינימלי לא כולל git,
+      # curl, unzip או zstd, הנדרשים ל-actions ול-SDK.
+      - name: Prepare Linux build container
+        run: |
+          set -euo pipefail
+          apt-get update -y
+          apt-get install -y ca-certificates curl git jq unzip xz-utils zstd
+          # ה-Flutter SDK מוזרק מה-runner בבעלות משתמש אחר. זהו קונטיינר
+          # חד-פעמי של CI, וכל עץ git בו מגיע מה-workflow עצמו.
+          git config --global --add safe.directory '*'
+
+      - name: Checkout code
+        uses: actions/checkout@v7.0.1
+
+      - name: Setup Flutter
+        uses: ./.github/actions/setup-flutter
+        with:
+          # ה-cache של הקונטיינר נשמר על ענף הבסיס ב-warm_flutter_cache.yml.
+          flutter-version: 3.50.1
+
+      - name: Install Linux build dependencies
+        run: |
+          set -euo pipefail
+          apt-get update -y
+          apt-get install -y build-essential clang-14 cmake \
+            libblkid1 libcurl4-openssl-dev libglib2.0-dev libgtk-3-dev \
+            liblzma5 liblzma-dev libsecret-1-dev libsoup-3.0-dev \
+            libwebkit2gtk-4.1-dev libxkbcommon-dev ninja-build \
+            openjdk-17-jdk-headless pkg-config xvfb xauth
+          update-alternatives --install /usr/bin/clang clang /usr/bin/clang-14 100
+          update-alternatives --install /usr/bin/clang++ clang++ /usr/bin/clang++-14 100
+
+      # Bookworm-slim has no rustup. Unpublished crate hashes fall back to
+      # building the Git-pinned engine from source in its build hook.
+      - name: Install Rust for native source fallback
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Verify native Rust toolchain
+        run: |
+          echo "$CARGO_HOME/bin" >> "$GITHUB_PATH"
+          rustc -Vv
+          cargo -V
+          rustup show
+
+      - name: Download prebuilt WPE runtime SDK
+        env:
+          WPE_RUNTIME_SHA256: aba3c8995830b2f8cd715a9c2d22ff92ecaf4df751fd7721150cc83020e82340
+          WPE_RUNTIME_VERSION: 2.48.7
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          asset="wpe-runtime-${WPE_RUNTIME_VERSION}-linux-x86_64.tar.zst"
+          bash tool/ci/download_verified_wpe_sdk.sh \
+            x86_64 "$WPE_RUNTIME_VERSION" "$WPE_RUNTIME_SHA256" "/tmp/$asset"
+          mkdir -p /opt
+          tar -C /opt -I zstd -xf "/tmp/$asset"
+          test -f "$WPE_SDK/lib/pkgconfig/wpe-webkit-2.0.pc"
+          pkg-config --print-errors --exists \
+            wpe-webkit-2.0 wpe-platform-2.0 wpe-platform-headless-2.0 wpe-1.0
+
+      - name: Install dependencies
+        run: flutter pub get --enforce-lockfile
+
+      - name: Search engine from source (pinned commit)
+        uses: ./.github/actions/seforim-engine-from-source
+
+      - name: Test fractional scaling policy
+        run: linux/runner/test/run_fractional_scaling_test.sh
+
+      - name: Test splash timeline
+        run: native/splash/test/run_splash_timeline_test.sh
+
+      - name: Prepare verified native build dependencies
+        run: |
+          python3 -m unittest tool.ci.test_prepare_native_build_dependencies -v
+          python3 tool/ci/prepare_native_build_dependencies.py --platform linux --arch x64
+
+      - name: Build Linux (debug)
+        run: flutter build linux --debug --verbose
+
+      - name: Start the app under Xvfb (80 s)
+        run: |
+          set -uo pipefail
+          apt-get install -y locales openbox dbus-x11 fonts-noto-core libgl1-mesa-dri libegl1 >/dev/null
+          sed -i "s/^# *he_IL.UTF-8/he_IL.UTF-8/" /etc/locale.gen && locale-gen >/dev/null
+          export LANG=he_IL.UTF-8 LC_ALL=he_IL.UTF-8 LANGUAGE=he HOME=/tmp/apphome
+          mkdir -p $HOME
+          timeout 80 xvfb-run -a -s "-screen 0 1400x900x24" dbus-run-session -- build/linux/x64/debug/bundle/otzaria > /tmp/app.log 2>&1; echo "exit $?"
+          wc -l /tmp/app.log; tail -60 /tmp/app.log
+          echo "FLUTTER ERROR lines: $(grep -c "FLUTTER ERROR\|EXCEPTION CAUGHT\|Unhandled Exception" /tmp/app.log)"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: app-log
+          path: /tmp/app.log
