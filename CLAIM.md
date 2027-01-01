@@ -11,3 +11,4 @@ done so far:
 - slice C (link menus, commentators) reviewed here
 next: collect findings, push wip/freshg-<n>, BODY/VERDICT
 heartbeat: 2027-01-01T08:13:13Z slice C read, no provable fault: b6c1e6c13 #6619 (reduce on group cannot be empty: sections are never keys of lastSectionsByCoveringRange), b90b8713e #6501, 6cf4be221 #6654 (__ALL__ guarded by loadsAll before loadBaseNames). waiting for helpers A/B
+heartbeat: 2027-01-01T08:17:57Z slice B done: no provable fault in 14 merges (801403170 e5a627b44 a74614a8c e38098af9 0cfd2d2b7 e72c6399b 240005ed0 d2f21db50 3296b7e3b 6d8826d76 3f2a90507 b5dd91f8f 201f33d83 2aae3cbce). waiting for slice A
