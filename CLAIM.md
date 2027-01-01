@@ -16,3 +16,4 @@ done so far: fix = SelectedResultAnchorWidth (RenderProxyBox reports width to Se
 running: flutter test -j 1 test/search test/semantic_search test/design_system/responsive/search_tools_responsive_test.dart on /home/user/s49 and /home/user/base (dev) -> /tmp/w/t_*.log (re-run: /tmp/w/run.sh <dir> <log>)
 next: compare counts, analyze+format+ui_lint, merge-tree vs open PRs touching these files, final clean branch perf/results-0101 (2 commits), prbody/speed49-fix
 heartbeat: 2027-01-01T02:38:05Z (loop)
+done: prbody/speed49-fix 9bbca1a (READY, perf/results-0101 @ 4d9af8059) 2027-01-01T02:43:40Z
