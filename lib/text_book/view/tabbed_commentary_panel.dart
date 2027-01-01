@@ -230,6 +230,7 @@ class _TabbedCommentaryPanelState extends State<TabbedCommentaryPanel>
                     widget.commentaryContent!
                   else if (widget.showSplitView)
                     BlocBuilder<SettingsBloc, SettingsState>(
+                      buildWhen: SettingsState.changedForReader,
                       builder: (context, settingsState) => CommentaryListBase(
                         key: const ValueKey('commentary_list_tabbed'),
                         openBookCallback: widget.openBookCallback,
