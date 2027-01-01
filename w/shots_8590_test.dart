@@ -78,7 +78,10 @@ int _analyze(String name) {
     final box = c.renderObject as RenderBox?;
     final size = box?.size;
     final paras = find
-        .descendant(of: find.byElementPredicate((e) => e == c), matching: find.byType(RichText))
+        .descendant(
+          of: find.byElementPredicate((e) => e == c),
+          matching: find.byType(RichText),
+        )
         .evaluate();
     final parts = <String>[];
     for (final e in paras) {
@@ -86,32 +89,37 @@ int _analyze(String name) {
       if (p == null || !p.attached || !p.hasSize) continue;
       final text = p.text.toPlainText();
       if (text.trim().isEmpty) continue;
-      final tops = <int>{};
-      // A word is split when the y of two neighbouring non-space characters differs.
+      // A new line starts where the top of a glyph box jumps by more than half
+      // a line; a word is split when that happens between two non-space
+      // characters. (Glyphs of fallback fonts, e.g. the gershayim, differ by a
+      // few pixels only.)
+      var rows = 1;
       var split = false;
-      double? prevY;
+      double? rowTop;
       for (var i = 0; i < text.length; i++) {
         final boxes = p.getBoxesForSelection(
           TextSelection(baseOffset: i, extentOffset: i + 1),
         );
-        if (boxes.isEmpty) {
-          prevY = null;
+        if (boxes.isEmpty) continue;
+        final b = boxes.first;
+        final h = b.bottom - b.top;
+        if (rowTop == null) {
+          rowTop = b.top;
           continue;
         }
-        final y = boxes.first.top;
-        tops.add(y.round());
-        if (prevY != null &&
-            (y - prevY).abs() > 1 &&
-            !_isSpace(text.codeUnitAt(i)) &&
-            !_isSpace(text.codeUnitAt(i - 1))) {
-          split = true;
+        if (b.top - rowTop > h / 2) {
+          rows++;
+          rowTop = b.top;
+          if (!_isSpace(text.codeUnitAt(i)) &&
+              !_isSpace(text.codeUnitAt(i - 1))) {
+            split = true;
+          }
         }
-        prevY = y;
       }
       final cut = p.didExceedMaxLines;
       if (split || cut) broken++;
       parts.add(
-        '"$text" lines=${tops.length} w=${p.size.width.toStringAsFixed(0)}'
+        '"$text" lines=$rows w=${p.size.width.toStringAsFixed(0)}'
         '${split ? ' WORD-SPLIT' : ''}${cut ? ' CUT' : ''}',
       );
     }
@@ -192,7 +200,9 @@ void main() {
     await windowManager.setPosition(Offset.zero);
     await _pumpFor(tester, const Duration(seconds: 1));
     _note(
-      'rail ${[for (final l in ['ספרייה', 'חיפוש', 'הגדרות', 'Library', 'Settings']) '$l=${find.text(l).evaluate().length}']}',
+      'rail ${[
+        for (final l in ['ספרייה', 'חיפוש', 'הגדרות', 'Library', 'Settings']) '$l=${find.text(l).evaluate().length}',
+      ]}',
     );
     final library = await DataRepository.instance.library;
     final books = [
@@ -211,83 +221,90 @@ void main() {
     const line =
         '<b>בראשית</b> ברא אלהים את השמים ואת הארץ. והארץ היתה תהו ובהו וחשך על פני תהום ורוח אלהים מרחפת על פני המים.';
 
-    for (final scale in [1.0, 1.3]) {
-      binding.platformDispatcher.textScaleFactorTestValue = scale;
-      await _pumpFor(tester, const Duration(seconds: 1));
-      final s = 'x${scale.toStringAsFixed(1)}';
-      final nav = navigatorKey.currentContext!;
-
-      unawaited(showCrashPromptOnNavigator(candidate));
-      await _pumpFor(tester, const Duration(seconds: 3));
-      _note('crash $s title=${find.text(CrashPromptDialog.title).evaluate().length}');
-      _analyze('crash_$s');
-      await _shot(tester, 'crash_$s');
-      await _closeDialog(tester);
-
-      unawaited(
-        showDialogUntilTornDown<PersonalNoteLinkTarget>(
-          context: nav,
-          builder: (_) =>
-              const PersonalNoteLinkDialog(bookId: 'shots-book', notes: []),
-        ),
-      );
-      await _pumpFor(tester, const Duration(seconds: 2));
-      _analyze('notelink_$s');
-      await _shot(tester, 'notelink_$s');
-      await _closeDialog(tester);
-
-      unawaited(
-        showTikkunExportDialog(
-          context: nav,
-          columnCount: 245,
-          currentColumn: 3,
-          verseDomain: const {1: 31, 2: 25, 3: 24, 4: 26, 5: 32, 6: 22},
-          parashaName: 'בראשית',
-          parashaRange: (from: 0, to: 9),
-          isTorah: true,
-        ),
-      );
-      await _pumpFor(tester, const Duration(seconds: 2));
-      _analyze('tikkun_pages_$s');
-      await _shot(tester, 'tikkun_pages_$s');
-      final flow = find.text('זרימה רציפה');
-      _note('  flow label=${flow.evaluate().length}');
-      if (flow.evaluate().isNotEmpty) {
-        await tester.tap(flow.first);
+    for (final win in const [Size(1280, 800), Size(800, 700)])
+      for (final scale in [1.0, 1.3]) {
+        await windowManager.setSize(win);
+        await windowManager.setPosition(Offset.zero);
+        binding.platformDispatcher.textScaleFactorTestValue = scale;
         await _pumpFor(tester, const Duration(seconds: 1));
-      }
-      _analyze('tikkun_flow_$s');
-      await _shot(tester, 'tikkun_flow_$s');
-      await _closeDialog(tester);
+        final s = 'w${win.width.round()}_x${scale.toStringAsFixed(1)}';
+        final nav = navigatorKey.currentContext!;
 
-      unawaited(showBooksListDialog(context: nav, books: books));
-      await _pumpFor(tester, const Duration(seconds: 3));
-      _analyze('bookslist_$s');
-      await _shot(tester, 'bookslist_$s');
-      await _closeDialog(tester);
+        unawaited(showCrashPromptOnNavigator(candidate));
+        await _pumpFor(tester, const Duration(seconds: 3));
+        _note(
+          'crash $s title=${find.text(CrashPromptDialog.title).evaluate().length}',
+        );
+        _analyze('crash_$s');
+        await _shot(tester, 'crash_$s');
+        await _closeDialog(tester);
 
-      unawaited(
-        showDialogUntilTornDown<ReportDialogResult>(
-          context: nav,
-          builder: reportDialogBuilder(
-            nav,
-            (_) => TabbedReportDialog(
-              selectedText: 'ברא אלהים',
-              fontSize: 20,
-              bookTitle: 'בראשית',
-              currentLineNumber: 1,
-              directReportTargetLabel: 'אוצריא',
-              correctionTemplate: buildCorrectionTemplate(line, 'ברא אלהים'),
+        unawaited(
+          showDialogUntilTornDown<PersonalNoteLinkTarget>(
+            context: nav,
+            builder: (_) =>
+                const PersonalNoteLinkDialog(bookId: 'shots-book', notes: []),
+          ),
+        );
+        await _pumpFor(tester, const Duration(seconds: 2));
+        _analyze('notelink_$s');
+        await _shot(tester, 'notelink_$s');
+        await _closeDialog(tester);
+
+        unawaited(
+          showTikkunExportDialog(
+            context: nav,
+            columnCount: 245,
+            currentColumn: 3,
+            verseDomain: const {1: 31, 2: 25, 3: 24, 4: 26, 5: 32, 6: 22},
+            parashaName: 'בראשית',
+            parashaRange: (from: 0, to: 9),
+            isTorah: true,
+          ),
+        );
+        await _pumpFor(tester, const Duration(seconds: 2));
+        _analyze('tikkun_pages_$s');
+        await _shot(tester, 'tikkun_pages_$s');
+        final flow = find.text('זרימה רציפה');
+        _note('  flow label=${flow.evaluate().length}');
+        if (flow.evaluate().isNotEmpty) {
+          await tester.tap(flow.first);
+          await _pumpFor(tester, const Duration(seconds: 1));
+        }
+        _analyze('tikkun_flow_$s');
+        await _shot(tester, 'tikkun_flow_$s');
+        await _closeDialog(tester);
+
+        unawaited(showBooksListDialog(context: nav, books: books));
+        await _pumpFor(tester, const Duration(seconds: 3));
+        _analyze('bookslist_$s');
+        await _shot(tester, 'bookslist_$s');
+        await _closeDialog(tester);
+
+        unawaited(
+          showDialogUntilTornDown<ReportDialogResult>(
+            context: nav,
+            builder: reportDialogBuilder(
+              nav,
+              (_) => TabbedReportDialog(
+                selectedText: 'ברא אלהים',
+                fontSize: 20,
+                bookTitle: 'בראשית',
+                currentLineNumber: 1,
+                directReportTargetLabel: 'אוצריא',
+                correctionTemplate: buildCorrectionTemplate(line, 'ברא אלהים'),
+              ),
             ),
           ),
-        ),
-      );
-      await _pumpFor(tester, const Duration(seconds: 3));
-      _note('  correction editor=${find.byType(TextCorrectionEditor).evaluate().length}');
-      _analyze('correction_$s');
-      await _shot(tester, 'correction_$s');
-      await _closeDialog(tester);
-    }
+        );
+        await _pumpFor(tester, const Duration(seconds: 3));
+        _note(
+          '  correction editor=${find.byType(TextCorrectionEditor).evaluate().length}',
+        );
+        _analyze('correction_$s');
+        await _shot(tester, 'correction_$s');
+        await _closeDialog(tester);
+      }
     binding.platformDispatcher.clearTextScaleFactorTestValue();
     _note('finished');
     File('$_dir/finished.txt').writeAsStringSync('ok');
