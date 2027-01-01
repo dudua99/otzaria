@@ -254,3 +254,13 @@ Rules of speed43 to speed45; older TABLE.tsv first; and 11:10Z above.
 ## 11:25Z
 - #8510, #8641, #8693: Y-PLONI answered "do not open, do not close". They stay as they are, nobody pushes to them.
 - #8701, #8613 are merged. palmoni5 answers issues again: an issue assigned to palmoni5 is not ours.
+
+## re8697
+#8697 (head be4a86ccb8, branch fix/plugin-uploads-private-temp) was closed at 11:27Z. Read the comment of Y-PLONI there. His findings: a UID in the name separates names, but does not set the permissions and does not check the owner; an existing folder is taken as it is; when /proc can not be read the code goes back in silence to the shared names. What he asks: passing folders use the private creation that the repository has already (find it: otzaria_update, otzaria_small_update, Directory.systemTemp.createTemp).
+New branch from the newest dev. Only otzaria_plugin_uploads, otzaria_plugin_remote_files, otzaria_font_faces. No UID, no /proc, no user_temp_name.dart. Check before: who relies on one fixed name over two processes of the same user or over two runs (second window, clean up after a crash, the remote file cache between runs)? If a folder must be stable, it belongs in the application data folder of the user and not in /tmp; say which and why. No folders left behind: a run that ended and a run that crashed are both cleaned, without touching a folder of another user. Tests: mode is 0700, a folder that somebody else made before is never used, two real users. Keep the diff small. Title and BODY new, with one line: in place of #8697, the DB backup is not in it.
+
+## dbbackup0101
+No code. otzaria_db_backup: a backup that is found again after a crash, so it needs a stable and private place, and a safe passage for backups that older versions left in /tmp (owner, type, symlink). Write the possibilities (next to the library, application data folder, ...) with the space they need, what happens when the disk is another one (rename against copy), and what the old versions left. At most one page, with a recommendation.
+
+## 11:40Z
+#8656 was closed by a maintainer (not planned), #8671 and #8709 answered by palmoni5, #8689 "not sure that this is a problem" (palmoni5): none of them is ours.
