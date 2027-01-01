@@ -38,6 +38,7 @@ import 'package:otzaria/shortcuts/catalog/shortcut_catalog.dart';
 import 'package:otzaria/shortcuts/shortcut_preferences.dart';
 import 'package:otzaria/shortcuts/view/shortcut_recorder.dart';
 import 'package:otzaria/tour/models/tour_steps.dart';
+import 'package:otzaria/widgets/controls/app_icon_button.dart';
 import 'package:window_manager/window_manager.dart';
 
 const _out = String.fromEnvironment('OUT');
@@ -253,10 +254,21 @@ void main() {
       return out;
     }
 
-    List<String> snackTexts() => [
-      for (final e in find.descendant(of: find.byType(SnackBar), matching: find.byType(Text)).evaluate())
-        ((e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText() ?? ''),
-    ];
+    // UiSnack is an overlay toast, not a SnackBar: every text in the tree
+    // that reads like a toast.
+    List<String> snackTexts() {
+      final re = RegExp('נשמר|עבר ל|בוטל|אופסו|כמו בברירת המחדל|הוחזר|Saved|moved to|undone|were reset|at their defaults|restored|Restored');
+      final out = <String>{};
+      for (final e in find.byType(Text).evaluate()) {
+        final s = (e.widget as Text).data ?? (e.widget as Text).textSpan?.toPlainText() ?? '';
+        if (re.hasMatch(s)) out.add(s);
+      }
+      for (final e in find.byType(RichText).evaluate()) {
+        final s = (e.widget as RichText).text.toPlainText();
+        if (re.hasMatch(s)) out.add(s);
+      }
+      return out.toList();
+    }
 
     Future<void> drainSnack() async {
       await _pumpFor(tester, const Duration(seconds: 9));
@@ -406,6 +418,34 @@ void main() {
       });
     }
 
+    if (_phase == 'E') {
+      await guard('E kept after restart', () async {
+        _res('E English record kept', state()[_history] == 'ctrl+alt+q', 'history=${state()[_history]} after restart');
+        await expectEffect('E history ctrl+alt+q', 'ctrl+alt+q', LogicalKeyboardKey.keyQ, [_ctrl, _alt], 'flyout:history');
+      });
+      await guard('E English reset one', () async {
+        sb.add(const UpdateSettingsLanguageCode('en'));
+        await _pumpFor(tester, const Duration(seconds: 2));
+        await openTab();
+        await showRow(_history);
+        final buttons = find.descendant(of: rowOf(_history), matching: find.byType(AppIconButton));
+        final tips = [for (final e in buttons.evaluate()) (e.widget as AppIconButton).tooltip];
+        _note('  row tooltips=$tips');
+        final btn = find.descendant(of: rowOf(_history), matching: find.byWidgetPredicate((w) => w is AppIconButton && w.tooltip.contains('default')));
+        await tester.tap(btn.first);
+        await _pumpFor(tester, const Duration(seconds: 1));
+        _note('  reset one toast=${snackTexts()}');
+        _res('E English reset one', state()[_history] == 'ctrl+h' && tips.any((m) => m.contains('default') && !_hasHebrew(m)), 'history=${state()[_history]} tooltip=${tips.where((m) => m.contains('default')).toList()}');
+        await drainSnack();
+        await expectEffect('E en history default works', 'ctrl+h', LogicalKeyboardKey.keyH, [_ctrl], 'flyout:history');
+        await expectEffect('E en old ctrl+alt+q', 'ctrl+alt+q', LogicalKeyboardKey.keyQ, [_ctrl, _alt], 'nothing');
+        _note('  v1=${stored()}');
+      });
+      sb.add(const UpdateSettingsLanguageCode('he'));
+      await _pumpFor(tester, const Duration(seconds: 2));
+      _note('  language back to ${sb.state.settingsLanguageCode}');
+    }
+
     if (_phase == 'D') {
       await guard('D defaults kept after restart', () async {
         final s = state();
@@ -414,6 +454,25 @@ void main() {
         _res('D defaults kept after restart', bad.isEmpty, bad.isEmpty ? 'reset survives a restart, old values did not come back' : 'differs: $bad');
         await expectEffect('D history', 'ctrl+h', LogicalKeyboardKey.keyH, [_ctrl], 'flyout:history');
         await expectEffect('D library', 'ctrl+l', LogicalKeyboardKey.keyL, [_ctrl], 'panel:library');
+      });
+      await guard('D Hebrew record + undo', () async {
+        await openTab();
+        await record(_history);
+        await press(LogicalKeyboardKey.keyW, [_ctrl, _alt]);
+        final saved = snackTexts();
+        _note('  he saved toast=$saved');
+        final ok1 = state()[_history] == 'ctrl+alt+w' && saved.any((s) => s.contains('נשמר'));
+        final undo = find.text('בטל');
+        _note('  undo buttons=${undo.evaluate().length}');
+        await tester.tap(undo.last);
+        await _pumpFor(tester, const Duration(seconds: 1));
+        final undone = snackTexts();
+        _note('  he undo toast=$undone');
+        _res('D Hebrew record toast', ok1, 'history=ctrl+alt+w, toast $saved');
+        _res('D Hebrew undo', state()[_history] == 'ctrl+h' && undone.any((s) => s.contains('בוטל')) && !ShortcutPreferences.read().containsKey(_history), 'history=${state()[_history]} toast=$undone storedHistory=${ShortcutPreferences.read()[_history]}');
+        await drainSnack();
+        await expectEffect('D after undo history', 'ctrl+h', LogicalKeyboardKey.keyH, [_ctrl], 'flyout:history');
+        await expectEffect('D after undo ctrl+alt+w', 'ctrl+alt+w', LogicalKeyboardKey.keyW, [_ctrl, _alt], 'nothing');
       });
       await guard('D English tab', () async {
         sb.add(const UpdateSettingsLanguageCode('en'));
@@ -452,10 +511,10 @@ void main() {
         await expectEffect('D en history works', 'ctrl+alt+q', LogicalKeyboardKey.keyQ, [_ctrl, _alt], 'flyout:history');
         await openTab();
         await showRow(_history);
-        final reset = find.descendant(of: rowOf(_history), matching: find.byTooltip(RegExp('.*')));
-        final tips = [for (final e in reset.evaluate()) (e.widget as Tooltip).message ?? ''];
+        final buttons = find.descendant(of: rowOf(_history), matching: find.byType(AppIconButton));
+        final tips = [for (final e in buttons.evaluate()) (e.widget as AppIconButton).tooltip];
         _note('  row tooltips=$tips');
-        final btn = find.descendant(of: rowOf(_history), matching: find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').contains('default')));
+        final btn = find.descendant(of: rowOf(_history), matching: find.byWidgetPredicate((w) => w is AppIconButton && w.tooltip.contains('default')));
         await tester.tap(btn.first);
         await _pumpFor(tester, const Duration(seconds: 1));
         _note('  reset one snack=${snackTexts()}');
