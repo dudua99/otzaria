@@ -12,6 +12,7 @@ import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/text_book/view/selection/selected_text_copy.dart';
 import 'package:otzaria/text_display/text_display_exports.dart';
 import 'package:otzaria/widgets/smart_text/render_settings.dart';
+import 'package:otzaria/utils/text/copy_utils.dart';
 
 const _words = [
   'בְּרֵאשִׁית', 'בָּרָא', 'אֱלֹהִים', 'אֵת', 'הַשָּׁמַיִם', 'וְאֵת', 'הָאָרֶץ',
@@ -134,6 +135,15 @@ void main() {
         times.add(sw.elapsedMilliseconds);
       }
       times.sort();
+      final pt = <int>[];
+      for (var r = 0; r < 15; r++) {
+        final sw = Stopwatch()..start();
+        CopyUtils.applyCopyPreferencesForClipboard(plainText: first!.plainText, htmlText: first.htmlText, replaceHolyNames: true, profile: s.displayProfile(target: TextTarget.body, channel: TextChannel.copy));
+        pt.add(sw.elapsedMicroseconds);
+      }
+      pt.sort();
+      // ignore: avoid_print
+      print('PREFS ${Platform.environment['TAG']} $name n=$lines median=${pt[7] / 1000}ms');
       // ignore: avoid_print
       print('BENCH ${Platform.environment['TAG']} $name n=$lines median=${times[3]}ms all=$times html=${first!.htmlText.length} plain=${first.plainText.length}');
     });
