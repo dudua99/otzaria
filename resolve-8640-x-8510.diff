@@ -1,0 +1,23 @@
+diff --git a/lib/tzurat_hadaf/view/talmud_daf_pager.dart b/lib/tzurat_hadaf/view/talmud_daf_pager.dart
+index 65992f4ca..d3e6e7aae 100644
+--- a/lib/tzurat_hadaf/view/talmud_daf_pager.dart
++++ b/lib/tzurat_hadaf/view/talmud_daf_pager.dart
+@@ -1966,9 +1966,15 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
+                               edge: Theme.of(context)
+                                   .colorScheme
+                                   .outlineVariant,
+-                              child: SelectedTextDragRegion.customSelection(
+-                                capture: _captureSelectedTextDrag,
+-                                child: _menuArea(_buildScene()),
++                              // הרקע בתוך התמונה של ההנפשה: משבצת ריקה (ליד
++                              // העמוד הראשון) שקופה בה, והעמוד החדש נראה דרכה
++                              // לפני שהדף מתהפך (#8608).
++                              child: ColoredBox(
++                                color: AppSurfaces.readerBackground(context),
++                                child: SelectedTextDragRegion.customSelection(
++                                  capture: _captureSelectedTextDrag,
++                                  child: _menuArea(_buildScene()),
++                                ),
+                               ),
+                             ),
+                           ),
