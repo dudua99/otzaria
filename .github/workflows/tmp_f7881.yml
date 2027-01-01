@@ -44,10 +44,10 @@ jobs:
           git clone -q https://github.com/Otzaria/window_manager C:\wm
           git -C C:\wm checkout -q ${{ matrix.wmref }}
           flutter create --platforms=windows --project-name probe C:\probe
-          Copy-Item -Force probe\lib\main.dart C:\probe\lib\main.dart
-          python probe\tool\patch.py ${{ matrix.variant }} C:\probe C:\wm | Tee-Object -Append C:\f81out\build.txt
+          Copy-Item -Force lib\main.dart C:\probe\lib\main.dart
+          python tool\patch.py ${{ matrix.variant }} C:\probe C:\wm | Tee-Object -Append C:\f81out\build.txt
           New-Item -ItemType Directory -Force C:\f81tool | Out-Null
-          Copy-Item probe\tool\shot.ps1 C:\f81tool\shot.ps1
+          Copy-Item tool\shot.ps1 C:\f81tool\shot.ps1
           Set-Location C:\probe
           flutter pub get
           flutter build windows --release ${{ matrix.defs }} --dart-define=OUT=C:\f81out 2>&1 | Select-Object -Last 30
