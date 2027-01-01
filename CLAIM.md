@@ -21,3 +21,4 @@ done so far (re-verified by 00-C): targeted tests 107/107 pass at a35db2dbd; ana
 next: related tests branch vs 6584a7626, verify tests fail without fix, merge-tree, BODY/VERDICT -> prbody/grip8467f-fix
 heartbeat: 2027-01-01T00:24:49Z verified: new tests fail on 6584a7626 lib (+99 -8, the 8 new autoscroll/wheel/id tests), pass on a35db2dbd (107/107). Running related tests (163 files from /tmp/relt.txt = test files importing lib/widgets/lists or lib/workspaces) branch (/root/g) and base 6584a7626 (/root/b), flutter test -j 2.
 done: prbody/grip8467f-fix 43e72aba5 (READY, branch feat/workspaces-drag-autoscroll-8467 @ a35db2dbd) 2027-01-01T00:39:04Z
+heartbeat: 2027-01-01T00:39:52Z (loop) related tests running
