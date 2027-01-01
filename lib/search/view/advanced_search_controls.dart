@@ -507,7 +507,10 @@ class _AdvancedSearchControlsState extends State<AdvancedSearchControls> {
                 decoration: InputDecoration(
                   labelText: 'מילה חילופית',
                   hintText: 'הקלד מילה...',
-                  errorText: _alternativeError,
+                  errorText: switch (_alternativeError) {
+                    final error? => context.settingsText(error),
+                    null => null,
+                  },
                   contentPadding: const EdgeInsets.symmetric(
                     horizontal: 12,
                     vertical: 8,
