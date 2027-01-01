@@ -13,3 +13,4 @@ heartbeat: 2027-01-01T23:32:54Z
 - run A0 (release, normal, dev d568bacbf + own probe): indexing 403 s; bloc goes fin=true -> IndexingComplete within 0.1 s at 405 s, but merge_thread* keep ~0.95 core and llvmpipe ~2.8 cores AFTER IndexingComplete (the indexing work item is removed then). So the spinning thing during the merge is NOT the isFinalizing item -> finding to verify.
 - run A (same + widget-tree probe listing every indeterminate ProgressIndicator every 2 s) running; tools in /work (qrun.sh, ana.py, probe-qa.patch) -> will push to wip/qa-idxapp0101
 next: identify the spinner from states.tsv SPINNERS lines; then runs B/C on the right widget
+heartbeat: 2027-01-01T23:33:43Z (loop)
