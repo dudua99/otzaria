@@ -8,3 +8,8 @@ done so far:
 - list: 95 of our merges 20.12-29.12 on upstream/dev 1c6c0fe91 not read by fresh0101c (134 - 39 read); 7 CI-only dropped -> 88, split into 4 groups, read by 4 parallel read-only reviews
 next: verify each candidate with a failing test on dev 1c6c0fe91, push wip/freshd-<n>, then prbody/fresh0101d-fix
 heartbeat: 2027-01-01T05:37:21Z
+progress 2027-01-01T05:45:07Z:
+- 4 reviews done: 1 candidate worth a test: #8239 fbd06500e semantic_data_panel ready+offline button needs stagedDataFound, _hasStagedUpdate ignores the keyed (vectorsUpdate) prepared mirror; test added to test/semantic_search/semantic_keyed_update_test.dart, running on dev 1c6c0fe91 (needs apt libgtk-3-dev pkg-config for super_native_extensions)
+- weak/dropped: #7884 companion _headingsOf without title root (data: DB TOCs have a root), #7858 links_list_view marker, #7999 stale _menuForClearedSelection, #8106 same-section category fallback
+next: push wip/freshd-1 if it fails on dev; prbody/fresh0101d-fix
+heartbeat: 2027-01-01T05:45:07Z
