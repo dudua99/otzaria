@@ -14,3 +14,4 @@ next: counts, BODY.md + VERDICT.md + TABLE.tsv -> prbody/tests0101-fix
 progress 2027-01-01T03:04:08Z: wip/tests-0101 63b272ff7 (5 test-only commits). Added: download_verify_progress_test (download file /tmp/otzaria_seforim-schema7.db.zst + lock shared; IOOverrides like library_release_network_failure_test), library_setup_dialog_test group "קובצי מסייע ההורדה" (no tempRootOverride). Each proven: dev fails with the lock held by python, branch passes.
 running: flutter test -j 1 test/empty_library test/settings/dialogs, branch then dev, logs /tmp/t01-{br,base}-rel2.log
 next: merge-tree vs open PRs, prbody/tests0101-fix (BODY, VERDICT, TABLE.tsv, RECIPE.md)
+done: prbody/tests0101-fix 7b72b6ef9 (2027-01-01T03:11:06Z) READY, branch wip/tests-0101 @ 63b272ff7
