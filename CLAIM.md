@@ -485,3 +485,4 @@ test/navigation/side_panels/side_panel_host_test.dart | skipped(open PR #8621) |
 test/settings/l10n/settings_variable_labels_test.dart | skipped(open PR #8528 #8621) | T1 01.01
 test/settings/panels/tools_management_panel_test.dart | skipped(open PR #3036) | T1 01.01
 T1 01.01: ta8 done for dev 8bd2d6a12; no commits.
+CLAIM T1 01.01 18:52Z (dev 8bd2d6a12 → 0f5df3b1c, #8621): test/navigation/find_ref_selection_keep_test.dart, test/navigation/main_window_selection_keep_test.dart (path under navigation/), test/navigation/side_panels/side_panel_host_test.dart, test/settings/l10n/settings_screen_language_test.dart, test/settings/services/safer_mode_guard_test.dart, test/settings/settings_screen_test.dart — auditing now. (custom_title_bar #8707, small_screens_bottom_bar #8397, settings_variable_labels #8528: open PRs, skipped)
