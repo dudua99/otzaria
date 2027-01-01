@@ -594,24 +594,9 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
         );
         return;
       }
-      // בלי ספרייה אין במה לחפש: אומרים זאת, בלי יומן שגיאות ובלי הודעה צפה.
-      final libraryMissing = !await DatabaseConstants.databaseExists();
-      if (requestId != _searchRequestId) return;
-      if (!libraryMissing) {
-        // שגיאת החיפוש מוצגת בהודעה וב-state כדי שלא תיראה כ"0 תוצאות".
-        debugPrint('❌ Search failed: $e\n$stackTrace');
-        // בלי רישום ליומן, כשל חיפוש (כמו אחרי יציאה משינה, issue #1012)
-        // אינו משאיר עקבות לאבחון — errors.txt נשאר ריק.
-        try {
-          ErrorLogFile.appendInBackground(
-            title: 'כשל חיפוש',
-            error: e,
-            stackTrace: stackTrace,
-            details: {'query': state.searchQuery},
-          );
-        } catch (_) {}
-        UiSnack.showError(LibraryMessages.searchError);
-      }
+      final libraryMissing = e is LibraryMissingError;
+      // שגיאת החיפוש מוצגת בהודעה וב-state כדי שלא תיראה כ"0 תוצאות".
+      if (!libraryMissing) _reportSearchFailure(e, stackTrace);
       emit(
         state.copyWith(
           results: [],
@@ -636,6 +621,22 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
       }
       if (!firstResultFrame.isCompleted) firstResultFrame.complete();
     }
+  }
+
+  /// כשל אמיתי של החיפוש: הודעה צפה ורישום ביומן.
+  void _reportSearchFailure(Object e, StackTrace stackTrace) {
+    debugPrint('❌ Search failed: $e\n$stackTrace');
+    // בלי רישום ליומן, כשל חיפוש (כמו אחרי יציאה משינה, issue #1012)
+    // אינו משאיר עקבות לאבחון — errors.txt נשאר ריק.
+    try {
+      ErrorLogFile.appendInBackground(
+        title: 'כשל חיפוש',
+        error: e,
+        stackTrace: stackTrace,
+        details: {'query': state.searchQuery},
+      );
+    } catch (_) {}
+    UiSnack.showError(LibraryMessages.searchError);
   }
 
   /// מודיע למאזינים שהחיפוש [requestId] הסתיים. נקרא רק מהמסלול המוצלח של

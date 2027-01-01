@@ -1,4 +1,5 @@
 import 'package:otzaria/core/messages/common_messages.dart';
+import 'package:otzaria/data/constants/database_constants.dart';
 
 /// Enumeration of possible error types in Shamor Zachor
 enum ShamorZachorErrorType {
@@ -138,6 +139,9 @@ class ShamorZachorError {
 
 /// Infer error type from exception
 ShamorZachorErrorType _inferErrorType(Object exception) {
+  if (exception is LibraryMissingError) {
+    return ShamorZachorErrorType.libraryMissing;
+  }
   final exceptionString = exception.toString().toLowerCase();
 
   if (exceptionString.contains('asset') || exceptionString.contains('file')) {

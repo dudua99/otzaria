@@ -256,6 +256,7 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
       _searchResults = [];
       _lastGematriaValue = targetGimatria;
       _hasSearched = true;
+      _libraryMissing = false;
       _activeParams = activeParams;
     });
 
@@ -294,8 +295,6 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
         bookTitles: bookTitlesToSearch,
       );
 
-      final libraryMissing =
-          allResults.isEmpty && !await DatabaseConstants.databaseExists();
       if (!mounted || !isLatestSearch(searchId, _latestSearchId)) return;
 
       // בדיקה אם יש יותר תוצאות מהמקסימום
@@ -318,7 +317,6 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
 
       // המרת התוצאות לפורמט של המסך
       setState(() {
-        _libraryMissing = libraryMissing;
         _hasMoreResults = hasMoreResults;
         _searchResults = finalResults.map((result) {
           // חילוץ שם הקובץ
@@ -366,7 +364,9 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
       setState(() {
         _isSearching = false;
         _searchResults = [];
+        _libraryMissing = e is LibraryMissingError;
       });
+      if (e is LibraryMissingError) return;
       UiSnack.showError(ToolsMessages.gematriaSearchError(e));
     }
   }

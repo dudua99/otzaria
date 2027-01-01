@@ -127,8 +127,7 @@ class DatabaseConstants {
     return _buildDbPath(libraryPath, folderName);
   }
 
-  /// "אין ספרייה": seforim.db לא נמצא בנתיב הנוכחי (התקנה חדשה). מצב ולא
-  /// שגיאה — האיתור, החיפוש והכלים אומרים זאת למשתמש, ונפתחים כשהספרייה מגיעה.
+  /// false: "אין ספרייה" — seforim.db לא נמצא בנתיב הנוכחי (התקנה חדשה).
   static Future<bool> databaseExists() => File(getDatabasePath()).exists();
 
   /// Gets the directory that contains the main database file.
@@ -326,4 +325,11 @@ class DatabaseConstants {
 
   /// Private constructor to prevent instantiation
   DatabaseConstants._();
+}
+
+/// אין ספרייה: seforim.db לא קיים. מצב ולא תקלה — החיפוש והכלים מציגים
+/// [CommonMessages.libraryMissing] בלי יומן שגיאות, כמו האיתור (8c909eaa0),
+/// ופועלים כרגיל כשהספרייה מותקנת.
+class LibraryMissingError extends StateError {
+  LibraryMissingError() : super('seforim.db not found');
 }

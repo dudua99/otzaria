@@ -479,7 +479,6 @@ class _ShamorZachorMainScreenState extends State<ShamorZachorMainScreen>
                     final failed =
                         dataProvider.error != null ||
                         progressProvider.error != null;
-                    // בלי ספרייה "נסה שוב" לא יעזור; הנתונים נטענים כשהיא מגיעה.
                     final libraryMissing =
                         dataProvider.error?.type ==
                         ShamorZachorErrorType.libraryMissing;
@@ -506,19 +505,17 @@ class _ShamorZachorMainScreenState extends State<ShamorZachorMainScreen>
                                 : failed
                                 ? 'שגיאה בטעינת הנתונים'
                                 : null,
-                            onRetry: libraryMissing
-                                ? null
-                                : () async {
-                                    if (dataProvider.error != null) {
-                                      await dataProvider.loadAllData();
-                                    }
-                                    if (!context.mounted) {
-                                      return;
-                                    }
-                                    if (progressProvider.error != null) {
-                                      await progressProvider.retry();
-                                    }
-                                  },
+                            onRetry: () async {
+                              if (dataProvider.error != null) {
+                                await dataProvider.loadAllData();
+                              }
+                              if (!context.mounted) {
+                                return;
+                              }
+                              if (progressProvider.error != null) {
+                                await progressProvider.retry();
+                              }
+                            },
                             topBar: AppTopBar(
                               leadingItems: [
                                 AppTopBarItem(

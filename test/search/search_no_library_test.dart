@@ -1,54 +1,48 @@
 import 'dart:async';
-import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/data/constants/database_constants.dart';
 import 'package:otzaria/search/bloc/search_bloc.dart';
 import 'package:otzaria/search/bloc/search_event.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/models/search_engine_types.dart';
 import 'package:otzaria/search/search_repository.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
-import 'package:otzaria/settings/engine/settings_repository.dart';
 
 import '../test_helpers/memory_cache_provider.dart';
 
-/// החיפוש כפי שהוא נראה בהתקנה חדשה, לפני שיש ספרייה: המנוע זורק את מה
-/// ש-SeforimBackend._openNow זורק כשאין seforim.db.
-class _NoLibraryRepository extends SearchRepository {
+/// מנוע שנכשל ב-[failure]. בהתקנה חדשה, לפני שיש ספרייה, זה מה ש-
+/// SeforimBackend._openNow זורק כשאין seforim.db.
+class _FailingRepository extends SearchRepository {
+  _FailingRepository(this.failure);
+
+  final Object failure;
+
   @override
   Stream<SearchStreamUpdate> searchTextsStreamWithCounts(
     SearchEngineRequest request, {
     int chunkSize = 50,
-  }) => Stream.error(StateError('seforim.db not found'));
+  }) => Stream.error(failure);
 
   @override
   Future<List<SearchResult>> searchTexts(SearchEngineRequest request) async =>
-      throw StateError('seforim.db not found');
+      throw failure;
 }
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  late Directory library;
-
   setUp(() async {
-    library = await Directory.systemTemp.createTemp('search_no_library_');
     await Settings.init(cacheProvider: MemoryCacheProvider());
-    await Settings.setValue<String>(
-      SettingsRepository.keyLibraryPath,
-      library.path,
-    );
   });
 
-  tearDown(() => library.delete(recursive: true));
-
-  Future<String?> failedSearchMessage() async {
+  Future<String?> failedSearchMessage(Object failure) async {
     final bloc = SearchBloc(
       initialConfiguration: SearchConfiguration(
         currentFacets: const ['/'],
         searchScopeFacets: const ['/'],
       ),
-      repository: _NoLibraryRepository(),
+      repository: _FailingRepository(failure),
     );
     addTearDown(bloc.close);
 
@@ -61,7 +55,7 @@ void main() {
   test(
     'בלי ספרייה החיפוש אומר שאין ספרייה, ולא "אירעה שגיאה בעת החיפוש" (firstrun0101)',
     () async {
-      final message = await failedSearchMessage();
+      final message = await failedSearchMessage(LibraryMissingError());
 
       expect(message, isNotNull);
       expect(
@@ -73,9 +67,10 @@ void main() {
     },
   );
 
-  test('עם ספרייה, כשל של המנוע עדיין מוצג כשגיאה (nolib0101)', () async {
-    await File('${library.path}/seforim.db').writeAsString('');
-
-    expect(await failedSearchMessage(), 'אירעה שגיאה בעת החיפוש');
+  test('כשל אחר של המנוע עדיין מוצג כשגיאה (nolib0101)', () async {
+    expect(
+      await failedSearchMessage(StateError('engine failed')),
+      'אירעה שגיאה בעת החיפוש',
+    );
   });
 }

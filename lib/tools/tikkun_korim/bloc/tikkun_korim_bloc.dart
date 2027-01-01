@@ -160,13 +160,11 @@ class TikkunKorimBloc extends Bloc<TikkunKorimEvent, TikkunKorimState> {
           await _loadReading(emit, target, requestId);
       }
     } catch (error) {
-      // בלי ספרייה אין ממה לטעון: אומרים זאת, בלי טקסט החריגה.
-      final libraryMissing = !await DatabaseConstants.databaseExists();
       if (requestId != _requestId || emit.isDone) return;
       emit(
         state.copyWith(
           isLoading: false,
-          error: libraryMissing
+          error: error is LibraryMissingError
               ? CommonMessages.libraryMissing
               : ToolsMessages.tikkunLoadError(error),
           pages: const [],
