@@ -1,0 +1,2 @@
+READY
+pairs0101: 39 open PRs of dudua99, 741 pairs, dev 1eb40eb62. Two real PR-vs-PR conflicts: 8661 x 8510 and 8649 x 8510 (lib/tzurat_hadaf/view/talmud_daf_view.dart) -> 8661 and 8649 first, then 8510 redoes its move. 8620 conflicts with dev itself (5 files) and needs a rebase first. All 24 clean pairs that share a lib file: merge + flutter analyze = no new issue vs dev. No push to any PR branch.

@@ -1,0 +1,132 @@
+pair	conflict	shared_files	analyze_after_merge	goes_first	note
+8701 x 8700	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8699	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8698	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8697	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8696	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8693	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8692	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8678	no	lib/pdf_book/view/pdf_book_screen.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	8701	clean both ways; the small fix first, the big/move PR absorbs it
+8701 x 8676	no	lib/pdf_book/view/pdf_book_screen.dart 	no new issue vs dev	any	
+8701 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8701 x 8620	dev-conflict	lib/pdf_book/view/pdf_book_screen.dart 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8701 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8699	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8698	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8697	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8696	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8693	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8692	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8700 x 8510	no	lib/semantic_search/repository/semantic_search_repository.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	8700	clean both ways; the small fix first, the big/move PR absorbs it
+8699 x 8698	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8697	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8696	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8693	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8692	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8699 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8697	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8696	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8693	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8692	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8698 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8696	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8693	no	lib/plugins/services/plugin_file_server.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	8697	clean both ways; the small fix first, the big/move PR absorbs it
+8697 x 8692	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8697 x 8510	no	lib/empty_library/bloc/empty_library_bloc.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	8697	clean both ways; the small fix first, the big/move PR absorbs it
+8696 x 8693	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8692	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8696 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8693 x 8692	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8693 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8693 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8693 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8693 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8693 x 8678	no	lib/tools/gematria/gematria_search_screen.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	any	both large, clean both ways
+8693 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8693 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8692 x 8691	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8692 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8692 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8692 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8692 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8692 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8692 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8691 x 8686	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8691 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8691 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8691 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8691 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8691 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8686 x 8685	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8686 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8686 x 8678	no	lib/settings/panels/tools_management_panel.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	8686	clean both ways; the small fix first, the big/move PR absorbs it
+8686 x 8677	no	lib/settings/panels/tools_management_panel.dart 	no new issue vs dev	any	
+8686 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8686 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8685 x 8684	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8685 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8685 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8685 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8684 x 8678	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8684 x 8649	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8684 x 8510	no	test/tzurat_hadaf/daf_selection_actions_test.dart 	test only, not needed	any	same one-line dev repair (DafBookLayout.cover), identical blob
+8678 x 8677	no	lib/settings/panels/tools_management_panel.dart 	no new issue vs dev	8677	clean both ways; the small fix first, the big/move PR absorbs it
+8678 x 8676	no	lib/pdf_book/view/pdf_book_screen.dart 	no new issue vs dev	8676	clean both ways; the small fix first, the big/move PR absorbs it
+8678 x 8661	no	lib/text_book/view/text_book_screen.dart 	no new issue vs dev	8661	clean both ways; the small fix first, the big/move PR absorbs it
+8678 x 8649	no	lib/tzurat_hadaf/view/talmud_daf_strategy.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	8649	clean both ways; the small fix first, the big/move PR absorbs it
+8678 x 8620	dev-conflict	lib/pdf_book/view/pdf_book_screen.dart lib/text_book/view/text_book_screen.dart lib/tzurat_hadaf/view/talmud_daf_strategy.dart 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8678 x 8588	no	lib/services/target_line_links_service.dart test/services/target_line_links_service_test.dart 	no new issue vs dev	8588	clean both ways; the small fix first, the big/move PR absorbs it
+8678 x 8510	no	lib/tools/dictionary/repository/dictionary_lookup_repository.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	no new issue vs dev	any	both large, clean both ways
+8678 x 8440	no	lib/text_book/view/text_book_search_screen.dart 	no new issue vs dev	8440	clean both ways; the small fix first, the big/move PR absorbs it
+8678 x 8322	no	lib/text_book/bloc/text_book_bloc.dart 	no new issue vs dev	8322	clean both ways; the small fix first, the big/move PR absorbs it
+8678 x 7939	no	lib/text_book/bloc/text_book_bloc.dart lib/text_book/view/text_book_search_screen.dart 	no new issue vs dev	7939	clean both ways; the small fix first, the big/move PR absorbs it
+8676 x 8620	dev-conflict	lib/pdf_book/view/pdf_book_screen.dart 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8661 x 8649	no	lib/tzurat_hadaf/models/daf_reader_actions.dart lib/tzurat_hadaf/view/talmud_daf_view.dart 	no new issue vs dev	any	
+8661 x 8620	dev-conflict	lib/text_book/view/text_book_screen.dart lib/tzurat_hadaf/models/daf_reader_actions.dart lib/tzurat_hadaf/view/talmud_daf_view.dart test/text_book/view/text_book_toolbar_overflow_test.dart test/tzurat_hadaf/talmud_daf_view_test.dart 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8661 x 8510	YES	lib/tzurat_hadaf/view/talmud_daf_view.dart 	-	8661	8510 moves TalmudDafPagerState out of talmud_daf_view.dart; 8661 edits it. 8661 first (approved for testing, small); then 8510 redoes the move
+8660 x 8620	dev-conflict	test/text_book/view/text_book_screen_actions_test.dart 	test only, not needed	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8649 x 8620	dev-conflict	lib/tzurat_hadaf/models/daf_reader_actions.dart lib/tzurat_hadaf/view/talmud_daf_strategy.dart lib/tzurat_hadaf/view/talmud_daf_view.dart 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8649 x 8510	YES	lib/tzurat_hadaf/view/talmud_daf_view.dart test/tzurat_hadaf/daf_selection_actions_test.dart 	-	8649	8510 moves TalmudDafPagerState out of talmud_daf_view.dart; 8649 edits it. 8649 first (approved for testing, small); then 8510 redoes the move
+8620 x 8613	dev-conflict	lib/settings/l10n/settings_catalogs.g.dart lib/settings/l10n/settings_en.arb 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8620 x 8510	dev-conflict	lib/tzurat_hadaf/view/talmud_daf_view.dart 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8620 x 8144	dev-conflict	lib/text_book/view/splited_view/splited_view_screen.dart lib/text_book/view/tabbed_commentary_panel.dart 	-	8620 after rebase	8620 conflicts with dev itself; recheck after its rebase
+8594 x 8428	no	lib/widgets/lists/compact_list_row.dart 	no new issue vs dev	any	
+8588 x 8144	no	lib/text_book/view/combined_view/combined_book_screen.dart 	no new issue vs dev	any	
+8588 x 7939	no	lib/data/repository/text_book_repository.dart lib/text_book/view/combined_view/combined_book_screen.dart lib/text_book/view/page_shape/simple_text_viewer.dart 	no new issue vs dev	any	
+8440 x 7939	no	lib/text_book/view/text_book_search_screen.dart 	no new issue vs dev	any	
+8322 x 7939	no	lib/text_book/bloc/text_book_bloc.dart 	no new issue vs dev	any	
+8144 x 7939	no	lib/text_book/view/combined_view/combined_book_screen.dart 	no new issue vs dev	any	
