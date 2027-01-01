@@ -109,6 +109,25 @@ Map<String, int> _typesLike(List<String> parts) {
   return out;
 }
 
+List<String> _textsUnder(String typeName, {int max = 12}) {
+  final roots = find.byWidgetPredicate((w) => w.runtimeType.toString() == typeName).evaluate();
+  if (roots.isEmpty) return const ['<none>'];
+  final out = <String>[];
+  void visit(Element e) {
+    if (out.length >= max) return;
+    final w = e.widget;
+    String? t;
+    if (w is Text) t = w.data ?? w.textSpan?.toPlainText();
+    if (w is RichText) t = w.text.toPlainText();
+    if (t != null && t.trim().isNotEmpty) {
+      out.add(t.length > 60 ? t.substring(0, 60) : t);
+    }
+    e.visitChildren(visit);
+  }
+  visit(roots.first);
+  return out;
+}
+
 void main() {
   final binding = IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   binding.framePolicy = LiveTestWidgetsFlutterBindingFramePolicy.fullyLive;
@@ -206,7 +225,9 @@ void main() {
         await _pumpFor(tester, const Duration(seconds: 12));
         final t = _types(paneTypes);
         final like = _typesLike(['Daf', 'FixedPage', 'PageShape', 'Commentary']);
-        final rashi = find.textContaining('רש"י').evaluate().length;
+        final paneTexts = _textsUnder('ReaderCommentaryPane', max: 40);
+        final rashi = paneTexts.where((t) => RegExp('רש.י').hasMatch(t)).length;
+        _note('  $mode: commentators=${tab.commentators} paneTexts=${paneTexts.take(10).toList()}');
         final texts = find.textContaining('בראשית').evaluate().length;
         _note('  $mode: types=$t like=$like rashiTexts=$rashi genesisTexts=$texts tabs=${tabs.state.tabs.length}');
         final ok = switch (mode) {
@@ -222,7 +243,7 @@ void main() {
             if (c == null) throw StateError('no commentaryPane');
             open ? c.open() : c.close();
             await _pumpFor(tester, const Duration(seconds: 2));
-            _note('  $mode setOpen($open): ${_types(paneTypes)} rashiTexts=${find.textContaining('רש"י').evaluate().length}');
+            _note('  $mode setOpen($open): ${_types(paneTypes)} paneTexts=${_textsUnder('ReaderCommentaryPane', max: 6)}');
           }
         }
       });
@@ -254,50 +275,53 @@ void main() {
     });
 
     // ---------- #8611: tools and extensions screen ----------
-    await guard('#8611', () async {
-      await closeAll();
-      Finder? rail;
-      for (final l in ['הרחבות', 'כלים']) {
-        final f = find.text(l);
-        if (f.evaluate().isNotEmpty) {
-          rail = f.first;
-          break;
-        }
-      }
-      if (rail == null) throw StateError('no rail item');
-      await tester.tap(rail);
-      await _pumpFor(tester, const Duration(seconds: 4));
-      final like = _typesLike(['ToolsLauncher', 'ContextOverlay', 'ToolTile']);
-      final groups = {
-        for (final l in ['כלים', 'תוספים', 'תוספים מאושרים', 'תוספים שלא אושרו', 'לוח שנה', 'גימטריה']) l: find.text(l).evaluate().length,
-      };
-      _note('  tools panel: $like groups=$groups');
-      _res('#8611', like.keys.any((k) => k.contains('ToolsLauncher')) && groups['לוח שנה']! + groups['גימטריה']! > 0, 'tools panel opens with its sections');
-      for (final tool in ['לוח שנה', 'גימטריה']) {
-        final f = find.text(tool);
-        if (f.evaluate().isEmpty) {
-          _res('#8678 $tool', null, 'not in the panel');
-          continue;
-        }
-        final e0 = _flutterErrors;
-        await tester.tap(f.first);
-        await _pumpFor(tester, const Duration(seconds: 5));
-        _note('  opened $tool: tabs=${tabs.state.tabs.length} ${_typesLike(['Calendar', 'Gematria'])}');
-        _res('#8678 $tool', _flutterErrors == e0, 'opens from the tools panel');
-        for (var i = 0; i < 2; i++) {
-          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-          await _pumpFor(tester, const Duration(milliseconds: 500));
-        }
-        final again = find.text('הרחבות').evaluate().isNotEmpty ? find.text('הרחבות') : find.text('כלים');
-        if (find.text(tool).evaluate().isEmpty && again.evaluate().isNotEmpty) {
-          await tester.tap(again.first);
-          await _pumpFor(tester, const Duration(seconds: 3));
-        }
-      }
+    Future<void> escapes() async {
       for (var i = 0; i < 2; i++) {
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await _pumpFor(tester, const Duration(milliseconds: 500));
       }
+    }
+
+    Future<List<String>> openRail(String label) async {
+      await tester.tap(find.text(label).first);
+      await _pumpFor(tester, const Duration(seconds: 4));
+      final t = _textsUnder('ToolsLauncherPanel', max: 60);
+      _note('  rail "$label": panels=${_types(['ToolsLauncherPanel'])} texts=$t');
+      return t;
+    }
+
+    await guard('#8611 tools', () async {
+      await closeAll();
+      final t = await openRail('כלים');
+      _res('#8611 tools', t.contains('לוח שנה') && t.contains('גימטריה'), 'tools panel lists the built-in tools');
+      await escapes();
+    });
+    for (final tool in ['לוח שנה', 'גימטריה', 'מילון ארמי-עברי']) {
+      await guard('#8678 $tool', () async {
+        await closeAll();
+        final t = await openRail('כלים');
+        if (!t.contains(tool)) {
+          _res('#8678 $tool', false, 'not in the tools panel');
+          await escapes();
+          return;
+        }
+        final inPanel = find.descendant(
+          of: find.byWidgetPredicate((w) => w.runtimeType.toString() == 'ToolsLauncherPanel'),
+          matching: find.text(tool),
+        );
+        await tester.tap(inPanel.first);
+        await _pumpFor(tester, const Duration(seconds: 6));
+        final n = tabs.state.tabs.length;
+        final cur = n == 0 ? null : tabs.state.tabs[tabs.state.currentTabIndex];
+        _note('  opened $tool: tabs=$n current=${cur?.runtimeType} title=${cur?.title} ${_typesLike(['Calendar', 'Gematria', 'Dictionary', 'Aramaic'])}');
+        _res('#8678 $tool', n == 1, 'opens as a tab from the tools panel');
+      });
+    }
+    await guard('#8611 extensions', () async {
+      await closeAll();
+      final t = await openRail('הרחבות');
+      _res('#8611 extensions', _types(['ToolsLauncherPanel'])['ToolsLauncherPanel']! > 0, 'extensions panel opens (texts: ${t.take(8).toList()})');
+      await escapes();
     });
 
     // ---------- a PDF with a personal note ----------
@@ -336,7 +360,16 @@ void main() {
       tab.jumpToPage(2);
       await _pumpFor(tester, const Duration(seconds: 3));
       final p2 = tab.pdfViewerController.isReady ? tab.pdfViewerController.pageNumber : null;
-      _note('  pdf jump 5 -> $p5, back 2 -> $p2; ${_typesLike(['NoteMarker', 'PersonalNote'])}');
+      final marker = find.byKey(ValueKey('pdf-note-${notes.first.id}'));
+      final markers = marker.evaluate().length;
+      _note('  pdf jump 5 -> $p5, back 2 -> $p2; marker=$markers');
+      if (markers > 0) {
+        await tester.tap(marker.first, warnIfMissed: false);
+        await _pumpFor(tester, const Duration(seconds: 3));
+      }
+      final shown = find.textContaining('הערת עשן').evaluate().length;
+      _note('  after tapping the marker: note text shown=$shown');
+      _res('pdf note marker', markers == 1 && shown > 0, 'note marker on page 2, a tap shows the note');
       _res('pdf+note', like.keys.any((k) => k.contains('PdfViewer')) && p5 == 5 && p2 == 2, 'PDF with a note opens and jumps');
       for (final n in notes) {
         await _await(tester, repo.deleteNote(bookId: key, noteId: n.id));
