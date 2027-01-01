@@ -11,3 +11,4 @@ next: probe test (pane open, 3 turns, rebuild counts) in test/zz_local
 wip: wip/fix-speed71 998e6f9 (probe/speed71_probe_test.dart -> test/zz_local/, TSV counts)
 done so far: probe counts 3 page turns: pane closed 747, pane open 2656; without talmud_daf_strategy.dart:545 (_refreshCommentary in page scope) 819. Open PR #8606 (Y-PLONI) rewrites exactly these lines (DafCommentaryScope.showPageLines + ListenableBuilder in DafCommentaryContent) -> covered, held.
 next: write prbody/speed71-fix (NOT READY, covered by #8606) + TABLE.tsv
+2027-01-01T10:49:23Z done: prbody/speed71-fix a190106 (NOT READY / SCOUT DONE: covered by #8606)
