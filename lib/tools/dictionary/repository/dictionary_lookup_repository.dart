@@ -491,6 +491,9 @@ class DictionaryLookupRepository {
   // מקביל ל-_aramaicEntries: הנרמול נעשה פעם אחת בטעינה ולא בכל תפריט הקשר.
   List<({String normalized, List<String> words})> _aramaicIndex = const [];
 
+  /// ראו [getAramaicHebrewPlain]. נבנה בפעם הראשונה שנדרש ומתאפס בכל טעינה.
+  List<String>? _aramaicHebrewPlain;
+
   /// מפתח מנורמל ← מיקומי הערכים. נבנה בפעם הראשונה שנדרש ומתאפס בכל טעינה.
   Map<String, List<int>>? _aramaicPositionsByKey;
 
@@ -587,6 +590,19 @@ class DictionaryLookupRepository {
   List<String> getAramaicNormalizedKeys() => List<String>.unmodifiable([
     for (final indexed in _aramaicIndex) indexed.normalized,
   ]);
+
+  /// הפירושים העבריים של [getAllAramaicEntries] בלי ניקוד, באותו סדר, לחיפוש
+  /// עברית→ארמית. הפירוק יקר (כל הערכים), ולכן נעשה פעם אחת לכל טעינה ולא בכל
+  /// פתיחה של הכלי.
+  List<String> getAramaicHebrewPlain() =>
+      _aramaicHebrewPlain ??= List<String>.unmodifiable([
+        for (final entry in _aramaicEntries)
+          utils.removeVolwels(
+            AramaicDictionaryEntryPresentation.parse(
+              entry.hebrew,
+            ).meanings.map((meaning) => meaning.hebrewText).join(' '),
+          ),
+      ]);
 
   /// מחזיר את כל רשומות המילון הארמי-עברי, מכל המילונים ובסדר הקובץ.
   List<AramaicDictionaryEntry> getAllAramaicEntries() {
@@ -940,6 +956,7 @@ class DictionaryLookupRepository {
       loaded.entries.map((entry) => entry.dictionary).toSet(),
     );
     _aramaicIndex = loaded.index;
+    _aramaicHebrewPlain = null;
     _aramaicPositionsByKey = null;
     _aramaicPhraseStarts = null;
   }
@@ -1209,6 +1226,7 @@ class DictionaryLookupRepository {
     _aramaicPositionsByTerm = const {};
     _aramaicDictionaryNames = const <String>[];
     _aramaicIndex = const [];
+    _aramaicHebrewPlain = null;
     _aramaicPositionsByKey = null;
     _aramaicPhraseStarts = null;
   }
