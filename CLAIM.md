@@ -17,3 +17,4 @@ done so far:
 - bench (SA OC real data, median of 7): 200 lines markers shown 82->69 ms; 1000 lines 440->409 (one core 577->464); markers hidden = noise
 running: related tests (31 files) branch vs base, logs /tmp/lib/rel_*.log (re-run: flutter test -j 2 <files importing copy_utils/selected_text_copy/...>)
 next: analyze/format/ui_lint, merge-tree vs open PRs, TABLE.tsv + BODY/VERDICT, prbody/speed66-fix
+done: prbody/speed66-fix 93b96d73e (READY, branch perf/copy-0101 @ 4b23fa158, wip 9b425c440) 2027-01-01T09:04:38Z
