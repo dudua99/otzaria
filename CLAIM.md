@@ -12,3 +12,4 @@ heartbeat: 2027-01-01T23:38:56Z
 wip: wip/fix-speed96 07602d6d9 (test e5ba68623 fails on dev 5 vs 3, passes on branch; change 07602d6d9)
 running: /tmp/w/suite.sh = flutter test -j 2 test/tabs test/history + main_window_selection_keep + find_ref_selection_keep, branch then dev
 next: measurement test (local, test/zz/measure_save_test.dart: real sqlite, 200 history, 15 tabs), merge-tree vs open PRs, analyze, prbody
+done: prbody/speed96-fix 914c9e6, branch perf/saveinactive-0102 @ 07602d6d9 (2027-01-01T23:52:49Z)
