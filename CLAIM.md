@@ -447,3 +447,10 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Closed since 04:00Z: only #8681 (settings; its dev file text_display_settings_section_test already kept in claim/ta8, settings_row_alignment_test not on dev) → no skipped file freed. Blockers #8337 #3036 #8582 #8428 #8322 #8678 #8621 #6319 #6283 #8224 #6220 all still open.
 - New open PRs #8684–#8699 (heads fetched): overlap with unmerged group branches only #8690 ↔ test/audit-ta7 (talmud_daf_view_test) and #8691 ↔ test/audit-ta8c (library_setup_dialog_test): merge-tree clean. All 52 unmerged test/audit-ta* branches merge-tree clean with 1c6c0fe91.
 - Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
+
+## RUN T3 01.01 10:20Z–10:45Z — nothing to do in ta11–ta14. upstream/dev 1c6c0fe91 → 672cd162e (#8638 #8661 #8667). 81 open PRs (search API, heads fetched).
+- Changed test files: text_book_toolbar_overflow_test (ta1), measurement_converter_screen_test (ta4), talmud_daf_view_test + daf_selection_actions_test (ta7; the last kept by T1 09:40Z). The first three are still touched by open PRs #8620 / #8623 → recorded skipped in claim/ta1, ta4, ta7. No ta11–ta14 file changed.
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa; ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
+- Closed since 07:00Z: #8638 #8661 #8667 (merged), #8690 #8695 #8702 (unmerged) → no skipped file freed (their files still blocked by #8620/#8584/#8623).
+- All 52 unmerged test/audit-ta* branches merge-tree clean with 672cd162e. New open PRs #8700 #8701 #8703 #8704 #8707 #8710: overlap only #8700 ↔ test/audit-ta13e (semantic_keyed_update_test) and #8707 ↔ test/audit-ta11b (window_persistence_test): merge-tree clean.
+- No commits on group branches.
