@@ -513,3 +513,6 @@ test/search/search_results_jump_view_test.dart | kept | T3 31.12 read fully (new
 test/search/seforim/first_row_of_facet_test.dart | kept | T3 31.12 read fully (new; the empty skipped case is the engine-missing skip marker, same pattern as engine_request_test)
 test/search/snippet_taamim_font_test.dart | kept | T3 31.12 read fully (new, #8469, 9 cases over 3 span builders)
 T3 31.12: no commits (all kept).
+
+## RUN T1 01.01 00:21Z (helping) — upstream/dev b4d907044 → 6bc207ac2 (#8603)
+CLAIM T1 01.01 00:55Z (dev 6bc207ac2): test/search/merged_siblings_expanded_semantics_test.dart test/search/semantic_merged_siblings_keyboard_test.dart (new, #8603 a11y31) — auditing now.
