@@ -7,3 +7,4 @@ next: read older TABLE.tsv files, inventory periodic work in lib/
 heartbeat: 2027-01-01T00:42:18Z wip: wip/fix-speed45 6e1d97c (scripts). Env ready (WPE SDK, clang-14), library v44 downloaded; profile build of dev ca66bd5a2 running in /root/wdev (measure/build.sh); instrumented copy /root/winstr next.
 next: runs with current tab calendar/book/pdf, 10 min visible + 3 min hidden; static inventory of calendar timers (calendar_alerts_owner daily timer, calendar_cubit today refresh/plugin refresh).
 heartbeat: 2027-01-01T01:05:47Z (loop) idle runs in /root/res (measure/run_idle3.sh)
+heartbeat: 2027-01-01T01:20:49Z (loop) idle runs in /root/res (measure/run_idle3.sh)
