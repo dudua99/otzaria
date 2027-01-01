@@ -12,3 +12,4 @@ heartbeat: 2027-01-01T04:32:42Z (loop, related tests running: /tmp/run.sh <dir> 
 
 done: prbody/speed53-qa fa8e1d2 (2027-01-01T04:45:11Z) READY, no new commits on perf/textsize-0101 @ 60f2c5b920
 heartbeat: 2027-01-01T04:47:45Z (loop, related tests running: /tmp/run.sh <dir> <log> on 611 files)
+done (final, the heartbeat line above was a leftover loop, now stopped): prbody/speed53-qa fa8e1d2
