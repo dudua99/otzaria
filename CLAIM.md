@@ -6,3 +6,4 @@ instructions: WORKER.md + QA.md + notes/dec31.md split31d/split32/split* rows + 
 wip: none (QA)
 done so far: -
 next: read diff, split_check, tests branch vs dev, analyze, merge-tree
+done: prbody/split38-qa e2e2e194d (READY, no code change, branch refactor/split38 @ be0b4ff47a)
