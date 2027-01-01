@@ -544,3 +544,5 @@ test/search/seforim/library_index_life_test.dart | kept | T3 01.01 diff read (#8
 
 ## RUN T2 01.01 18:47Z — upstream/dev b4e720777 → 0f5df3b1c
 CLAIM T2 01.01 19:05Z: test/search/search_results_width_rebuild_test.dart (new) — no open PR head (62) touches it; auditing now. Any change → NEW group test/audit-ta6c.
+test/search/search_results_width_rebuild_test.dart | kept | T2 01.01 full read (new, #8678, 1): preview pane opens/closes (40 frames each) → card width shrinks gradually (>3 distinct widths) and returns exactly, EngineResultCard builds 0. search_result_book_display_rebuild_test counts builds on book load, not on width — different trigger. Green on dev 0f5df3b1c.
+T2 01.01: no commits in ta6.
