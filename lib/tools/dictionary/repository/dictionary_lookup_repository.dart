@@ -352,7 +352,15 @@ class AramaicDictionaryEntryPresentation {
     return AramaicDictionaryEntryPresentation(meanings: kept);
   }
 
+  /// נקרא בכל [parse] (בבדיקות בלבד), כדי לספור כמה ערכים מפורקים.
+  @visibleForTesting
+  static void Function()? debugOnParse;
+
   static AramaicDictionaryEntryPresentation parse(String raw) {
+    assert(() {
+      debugOnParse?.call();
+      return true;
+    }());
     final parts = raw
         .split(_meaningSeparator)
         .map((part) => part.trim())
