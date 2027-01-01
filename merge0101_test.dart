@@ -27,6 +27,7 @@ import 'package:otzaria/plugins/services/plugin_usage_tracker.dart';
 import 'package:otzaria/plugins/bloc/plugin_system_state.dart';
 import 'package:otzaria/plugins/models/installed_plugin.dart';
 import 'package:otzaria/settings/panels/tools_management_panel.dart';
+import 'package:otzaria/plugins/services/plugin_packager.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -408,46 +409,57 @@ void main() {
     if (_want('pdf')) {
       final pdf = bookWhere<PdfBook>((b) => b.title == 'ברכות');
       _note('pdf: ברכות=${pdf?.path}');
-      await guard('#8696', () async {
+      Future<void> outlineCase(String name, Duration settleBeforeCollapse) async {
         if (pdf == null) throw StateError('no ברכות pdf');
         final tab = PdfBookTab(book: pdf, pageNumber: 5, openLeftPane: true);
+        var outlineChanges = 0;
+        tab.outline.addListener(() => outlineChanges++);
         tabs.add(AddTab(tab));
         await _waitUntil(tester, () => tab.pdfViewerController.isReady, timeout: const Duration(minutes: 2));
-        await _pumpFor(tester, const Duration(seconds: 4));
+        await _pumpFor(tester, settleBeforeCollapse);
+        final c = tab.pdfViewerController;
         List<String> rows() => [
           for (final e in find.descendant(of: find.byType(OutlineView), matching: find.byType(Text)).evaluate())
             (e.widget as Text).data ?? '',
-        ].where((t) => t.isNotEmpty).toList();
+        ].where((t) => t.isNotEmpty && t != 'חיפוש סימניה...').toList();
+        int ident() => identityHashCode((tester.widget(find.byType(OutlineView)) as OutlineView).outline);
+        String st() => 'page=${c.pageNumber} rows=${rows().length} expandAll=${find.byTooltip('הרחב הכל').evaluate().length} collapseAll=${find.byTooltip('כווץ הכל').evaluate().length} outlineId=${ident()} tabOutlineChanges=$outlineChanges';
         final outline = tab.outline.value;
         int depth(List<PdfOutlineNode>? n) => n == null || n.isEmpty ? 0 : 1 + n.map((c) => depth(c.children)).reduce(math.max);
-        _note('pdf #8696 outline top=${outline?.length} depth=${depth(outline)} first=${outline?.take(3).map((n) => '${n.title}[${n.children.length}]').toList()}');
-        _note('pdf #8696 rows at open (${rows().length}): ${rows().take(14).toList()}');
-        final collapse = find.byTooltip('כווץ הכל');
-        _note('pdf #8696 collapse buttons=${collapse.evaluate().length}');
-        await tester.tap(collapse.first);
-        await _pumpFor(tester, const Duration(seconds: 2));
-        final r0 = rows();
-        _note('pdf #8696 after collapse (${r0.length}): ${r0.take(14).toList()}');
-        final seq = <String>[];
-        for (final p in [6, 7]) {
-          tab.jumpToPage(p);
-          await _pumpFor(tester, const Duration(seconds: 3));
-          seq.add('page ${tab.pdfViewerController.pageNumber}: ${rows().length} rows, expandAll=${find.byTooltip('הרחב הכל').evaluate().length}');
-        }
-        tab.jumpToPage(60);
+        _note('pdf #8696[$name] tab outline top=${outline?.length} depth=${depth(outline)}; view outline top=${(tester.widget(find.byType(OutlineView)) as OutlineView).outline?.length} depth=${depth((tester.widget(find.byType(OutlineView)) as OutlineView).outline)}');
+        _note('pdf #8696[$name] open: ${st()} ${rows().take(8).toList()}');
+        await tester.tap(find.byTooltip('כווץ הכל').first);
+        await tester.pump(const Duration(milliseconds: 100));
+        final t100 = '${st()} ${rows().take(6).toList()}';
+        await _pumpFor(tester, const Duration(seconds: 1));
+        final t1 = '${st()} ${rows().take(6).toList()}';
         await _pumpFor(tester, const Duration(seconds: 3));
-        final far = rows();
-        seq.add('page ${tab.pdfViewerController.pageNumber}: ${far.length} rows');
-        _note('pdf #8696 paging: $seq');
-        _note('pdf #8696 rows at far page: ${far.take(14).toList()}');
-        final kept = seq.take(2).every((s) => s.contains(': ${r0.length} rows'));
-        _res('#8696', kept && far.length > r0.length,
-            'ברכות PDF outline (depth ${depth(outline)}): "כווץ הכל" kept while paging 5->6->7 (${r0.length} rows), a far page (60) opens its chain (${far.length} rows)');
-
-        // #8676 touchpad: a short pan moves with the fingers and is not thrown
+        final t4 = '${st()} ${rows().take(6).toList()}';
+        _note('pdf #8696[$name] collapse +100ms: $t100');
+        _note('pdf #8696[$name] collapse +1s: $t1');
+        _note('pdf #8696[$name] collapse +4s: $t4');
+        final collapsedRows = rows().length;
+        final seq = <String>[];
+        for (final p in [6, 7, 8]) {
+          await wait(c.goToPage(pageNumber: p));
+          await _pumpFor(tester, const Duration(seconds: 3));
+          seq.add(st());
+        }
+        await wait(c.goToPage(pageNumber: 60));
+        await _pumpFor(tester, const Duration(seconds: 3));
+        final farRows = rows();
+        seq.add(st());
+        _note('pdf #8696[$name] paging: $seq');
+        _note('pdf #8696[$name] far rows: ${farRows.take(10).toList()}');
+        final kept = seq.take(3).every((x) => x.contains('rows=$collapsedRows ') && x.contains('expandAll=1'));
+        _res('#8696', collapsedRows <= 4 && kept && farRows.length > collapsedRows,
+            '[$name] ברכות PDF outline: after "כווץ הכל" $collapsedRows rows; kept while paging 5->6->7->8: $kept; far page 60 opens its chain (${farRows.length} rows)');
         tabs.add(RemoveTab(tab));
         await _pumpFor(tester, const Duration(seconds: 2));
-      });
+      }
+
+      await guard('#8696', () => outlineCase('settled 12s', const Duration(seconds: 12)));
+      await guard('#8696', () => outlineCase('early 2s', const Duration(seconds: 2)));
       await guard('#8676', () async {
         if (pdf == null) throw StateError('no ברכות pdf');
         final tab = PdfBookTab(book: pdf, pageNumber: 10);
@@ -494,6 +506,31 @@ void main() {
         final pb = ctx.read<PluginSystemBloc>();
         List<InstalledPlugin> plist(PluginSystemState s) => s is PluginSystemLoaded ? s.plugins : const [];
         await _waitUntil(tester, () => plist(pb.state).isNotEmpty, timeout: const Duration(seconds: 60), throwOnTimeout: false);
+        final work = Directory('$_out/plugins')..createSync(recursive: true);
+        for (final id in ['merge0101.a', 'merge0101.b']) {
+          if (plist(pb.state).any((p) => p.pluginId == id)) continue;
+          final dir = Directory('${work.path}/$id')..createSync(recursive: true);
+          File('${dir.path}/manifest.json').writeAsStringSync(jsonEncode({
+            'schemaVersion': 1,
+            'id': id,
+            'name': 'בדיקה $id',
+            'version': '1.0.0',
+            'entrypoint': 'index.html',
+            'permissions': [],
+          }));
+          File('${dir.path}/index.html').writeAsStringSync('<html><body>merge0101</body></html>');
+          final pack = await wait(PluginPackager.packDirectory(directoryPath: dir.path, outputPath: '${work.path}/$id.otzplugin', force: true));
+          pb.add(InstallPluginRequested(pack.outputPath, isUserInitiated: true));
+          await _waitUntil(tester, () => pb.state is PluginSystemInstallRequiresPermissions || plist(pb.state).any((p) => p.pluginId == id),
+              timeout: const Duration(seconds: 60));
+          final s0 = pb.state;
+          if (s0 is PluginSystemInstallRequiresPermissions) {
+            pb.add(ConfirmPluginInstall(s0.tempDirPath, s0.manifest, const {}));
+          }
+          await _waitUntil(tester, () => plist(pb.state).any((p) => p.pluginId == id), timeout: const Duration(seconds: 60));
+          _note('plugins: installed $id (${pb.state.runtimeType})');
+        }
+        await _pumpFor(tester, const Duration(seconds: 2));
         final all = plist(pb.state);
         _note('plugins: ${all.map((p) => '${p.pluginId} enabled=${p.enabled} dev=${p.isDevelopment} measurable=${isPluginUseMeasurable(p)} required=${isPluginRequiredByApp(p.pluginId)}').toList()}');
         final cand = all.where((p) => p.enabled && !p.isDevelopment && isPluginUseMeasurable(p) && !isPluginRequiredByApp(p.pluginId)).toList();
