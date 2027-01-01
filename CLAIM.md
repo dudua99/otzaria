@@ -16,3 +16,4 @@ running: flutter test -j 1 test/search on branch then on base (worktree ../base 
 next: counts to VERDICT, analyze/format/ui_lint, merge-tree vs open PRs, TABLE.tsv, prbody/speed76-fix
 heartbeat: 2027-01-01T12:35:09Z
 heartbeat: 2027-01-01T12:50:09Z (loop, test/search suite running: /tmp/runsuite.sh)
+done: prbody/speed76-fix a7aba91e6 (branch perf/results2-0101 @ d0c59e305) 2027-01-01T13:02:12Z
