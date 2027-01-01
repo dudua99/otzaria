@@ -92,6 +92,16 @@ Future<void> _realDrag(Offset fromGlobal, Offset toGlobal, double dpr) async {
   await wait(const Duration(milliseconds: 800));
 }
 
+Future<void> _realClick(Offset g, double dpr, {bool right = false}) async {
+  final p = _viewOrigin() + g * dpr;
+  _setCursorPos(p.dx.round(), p.dy.round());
+  await wait(const Duration(milliseconds: 300));
+  _mouseEvent(right ? 0x0008 : 0x0002, 0, 0, 0, 0);
+  await wait(const Duration(milliseconds: 100));
+  _mouseEvent(right ? 0x0010 : 0x0004, 0, 0, 0, 0);
+  await wait(const Duration(milliseconds: 500));
+}
+
 Future<void> _syntheticDrag(Offset a, Offset b, int viewId) async {
   const p = 900;
   GestureBinding.instance.handlePointerEvent(
@@ -281,19 +291,54 @@ void main() => runGuarded(() async {
   note('B RESULT selection how=$how has=$has text="${plain(sel)}"');
   await shot('${phase}_B3_selection');
   await Clipboard.setData(const ClipboardData(text: 'empty'));
+  await foreground(runnerWindows().first);
   await tapKey(0x43, ctrl: true);
   await wait(const Duration(seconds: 1));
-  final clip = await Clipboard.getData(Clipboard.kTextPlain);
-  note('B RESULT ctrl_c clipboard="${plain(clip?.text ?? '')}"');
-  // לחיצה בלי גרירה מנקה את הבחירה.
-  await _realDrag(
-    docToGlobalOr(ctl, docPt(300, 400)),
-    docToGlobalOr(ctl, docPt(300, 400)),
-    view.devicePixelRatio,
-  );
+  var clip = await Clipboard.getData(Clipboard.kTextPlain);
   note(
-    'B RESULT click clears selection: has=${ctl.textSelectionDelegate.hasSelectedText}',
+    'B RESULT ctrl_c clipboard="${plain(clip?.text ?? '')}" '
+    'has=${ctl.textSelectionDelegate.hasSelectedText}',
   );
+  // העתקה מתפריט ההקשר (לחיצה ימנית אמיתית על הבחירה).
+  await Clipboard.setData(const ClipboardData(text: 'empty'));
+  await _realClick(
+    docToGlobalOr(ctl, docPt(150, 82)),
+    view.devicePixelRatio,
+    right: true,
+  );
+  await wait(const Duration(seconds: 1));
+  note(
+    'B context menu texts=${texts().where((t) => t.length < 30).take(60).toList()}',
+  );
+  await shot('${phase}_B3_context_menu');
+  final copyItem = find.text('העתק');
+  if (copyItem.evaluate().isNotEmpty) {
+    await tapFinder(copyItem.last);
+    await wait(const Duration(seconds: 1));
+    clip = await Clipboard.getData(Clipboard.kTextPlain);
+    note('B RESULT menu_copy clipboard="${plain(clip?.text ?? '')}"');
+  } else {
+    note('B RESULT menu_copy: no "העתק" item');
+    await tapKey(0x1B);
+  }
+  await wait(const Duration(seconds: 1));
+  // לחיצה אחת בלי גרירה במקום אחר בעמוד: 3 פעמים, בחירה חדשה בכל פעם.
+  for (var i = 1; i <= 3; i++) {
+    if (!ctl.textSelectionDelegate.hasSelectedText) {
+      await _realDrag(from, to, view.devicePixelRatio);
+    }
+    final before = ctl.textSelectionDelegate.hasSelectedText;
+    await _realClick(
+      docToGlobalOr(ctl, docPt(300, 400)),
+      view.devicePixelRatio,
+    );
+    await wait(const Duration(seconds: 1));
+    note(
+      'B RESULT click_clears #$i before=$before '
+      'after=${ctl.textSelectionDelegate.hasSelectedText}',
+    );
+  }
+  await _realClick(docToGlobalOr(ctl, docPt(300, 400)), view.devicePixelRatio);
 
   // ---------- B4: מסך ההדפסה ----------
   try {
@@ -308,10 +353,22 @@ void main() => runGuarded(() async {
     (w) => w is Icon && w.icon == FluentIcons.print_24_regular,
   );
   final sw = Stopwatch()..start();
+  final more = find.descendant(
+    of: find.byKey(const ValueKey('pdf_actions')),
+    matching: find.byWidgetPredicate(
+      (w) => w is Icon && w.icon == FluentIcons.more_vertical_24_regular,
+    ),
+  );
   if (printIcon.evaluate().isNotEmpty) {
     await tapFinder(printIcon.first);
+  } else if (more.evaluate().isNotEmpty) {
+    note('B print is in the overflow menu');
+    await tapFinder(more.first);
+    await wait(const Duration(seconds: 2));
+    await shot('${phase}_B4_overflow_menu');
+    await tapFinder(find.text('הדפס').last);
   } else {
-    note('B no print icon, Ctrl+P');
+    note('B no print icon and no overflow, Ctrl+P');
     await tapKey(0x50, ctrl: true);
   }
   await waitUntil(
