@@ -1,0 +1,8 @@
+claim: qa-speed75
+time: 2027-01-01T12:48:13Z
+worker: 00-E
+what: independent QA of prbody/speed75-fix (perf/scrollcomm-0101 @ c035bc16b)
+instructions: WORKER.md + QA.md + notes/jan01.md speed75 + notes/round29.md perf rules
+wip: wip/qa-speed75 (not yet)
+done so far: -
+next: setup flutter, read notes, check test fails on base
