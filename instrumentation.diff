@@ -1,0 +1,108 @@
+diff --git a/lib/text_book/view/combined_view/combined_book_screen.dart b/lib/text_book/view/combined_view/combined_book_screen.dart
+index 922a12935..1f5cac265 100644
+--- a/lib/text_book/view/combined_view/combined_book_screen.dart
++++ b/lib/text_book/view/combined_view/combined_book_screen.dart
+@@ -126,6 +126,13 @@ import 'package:otzaria/text_book/view/widgets/reading_extent_estimation.dart';
+ import 'package:otzaria/text_book/utils/per_book_display_settings.dart';
+ import 'package:otzaria/theme/theme_exports.dart';
+ 
++int zzSelMs = 0;
++final zzSeg = <String,int>{};
++final zzPrefetch = <int>[];
++final zzLens = <String>[];
++final zzT = Stopwatch()..start();
++void zzMark(String k, int t0) { zzSeg[k] = (zzSeg[k] ?? 0) + zzT.elapsedMicroseconds - t0; }
++int zzSelCalls = 0;
+ class CombinedView extends StatefulWidget {
+   const CombinedView({
+     super.key,
+@@ -2528,7 +2535,12 @@ class _CombinedViewState extends State<CombinedView> {
+             _viewportHeight = constraints.maxHeight;
+ 
+             // בחירה מהמצביע (עכבר, אצבע) וגם מסיום גרירת עט (PenSelectionGestures).
++            void Function(SelectedContent?)? zzInner;
+             void onSelectionChanged(SelectedContent? selection) {
++              final zzsw = Stopwatch()..start();
++              try { zzLens.add('${selection?.plainText.length}:${StackTrace.current.toString().split("\n").skip(1).take(12).map((l)=>l.replaceAll(RegExp(r" +")," ")).join(" <- ")}'); zzInner!(selection); } finally { zzSelMs += zzsw.elapsedMicroseconds; zzSelCalls++; }
++            }
++            void onSelectionChanged0(SelectedContent? selection) {
+               final plain = selection?.plainText;
+               // עדכון מעקב כיוון הגרירה (ל-RtlSelectionShortcuts).
+               trackRtlSelection(plain);
+@@ -2573,11 +2585,13 @@ class _CombinedViewState extends State<CombinedView> {
+ 
+               if (loadedState != null) {
+                 final settingsState = context.read<SettingsBloc>().state;
++                var zz0 = zzT.elapsedMicroseconds;
+                 final (:window, :lineAt, :paragraphs) = _buildSelectionWindow(
+                   loadedState,
+                   settingsState,
+                   plain!.length,
+                 );
++                zzMark('window', zz0); zz0 = zzT.elapsedMicroseconds;
+                 final baseIndex = window.baseIndex;
+                 final visibleLines = window.lines;
+                 final previousIndex = sessionSelectionIndex(
+@@ -2592,6 +2606,7 @@ class _CombinedViewState extends State<CombinedView> {
+                       : previousIndex - baseIndex,
+                   paragraphs: paragraphs,
+                 );
++                zzMark('restore', zz0); zz0 = zzT.elapsedMicroseconds;
+                 _copyMatchingLineCount = restored.maxMatchingLineCount;
+                 fixedPlain = restored.text;
+ 
+@@ -2638,10 +2653,12 @@ class _CombinedViewState extends State<CombinedView> {
+                     startColumn: startColumn,
+                   );
+                 }
++                zzMark('locate+strip', zz0);
+                 if (!_isSelectionPointerDown) {
+                   _selectionLineCache.clear();
+                 }
+               }
++              final zz1 = zzT.elapsedMicroseconds;
+ 
+               final source = SourceSelection.resolve(
+                 sourceSelection,
+@@ -2653,11 +2670,13 @@ class _CombinedViewState extends State<CombinedView> {
+                 _sourceSelection = sourceSelection;
+                 _savedSelectedIndex.value = foundIndex;
+                 _currentSelectedIndex.value = foundIndex;
++                final zz3 = zzT.elapsedMicroseconds;
+                 widget.onSelectedTextChanged?.call(
+                   source.text,
+                   foundIndex,
+                   source.column,
+                 );
++                zzMark('parentCallback', zz3);
+ 
+                 // שליחת event לפלאגינים עם ה-index המדויק
+                 final selectionText = limitTextToCopySegments(
+@@ -2699,9 +2718,14 @@ class _CombinedViewState extends State<CombinedView> {
+                   );
+                 }
+               }
++              zzMark('notify+plugin', zz1);
++              final zz2 = zzT.elapsedMicroseconds;
+               _prefetchDictionaryLookups(source.text);
++              zzMark('prefetch', zz2);
++              zzPrefetch.add(zzT.elapsedMicroseconds - zz2);
+             }
+ 
++            zzInner = onSelectionChanged0;
+             // יירוט Ctrl+C ממוקם *מעל* ה-SelectionArea — שם מנגנון ה-override
+             // של CopySelectionTextIntent מאתר אותו. מתחתיו הוא בלתי-נראה, ואז
+             // רצה העתקת ברירת המחדל של Flutter: בלחיצה בודדת הבחירה מתכווצת
+diff --git a/test/test_helpers/reader_screen_rig.dart b/test/test_helpers/reader_screen_rig.dart
+index b81e87232..ff9bb7842 100644
+--- a/test/test_helpers/reader_screen_rig.dart
++++ b/test/test_helpers/reader_screen_rig.dart
+@@ -101,7 +101,7 @@ class ReaderRig {
+         searchMode: SearchMode.exact,
+       ),
+     };
+-    final bloc = StubTextBookBloc(state);
++    final bloc = EmittingStubTextBookBloc(state);
+     final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
+     final tabsBloc = StubTabsBloc(TabsState(tabs: [tab], currentTabIndex: 0));
+     return ReaderRig._(book, bloc, tab, tabsBloc);
