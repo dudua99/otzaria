@@ -5,3 +5,4 @@ done so far: flutter 3.50.1 at ~/flutter, dev worktree /home/user/dev (pub get o
 next: list merges into upstream/dev since 30.12, read diffs, look for faults provable by a failing test
 heartbeat: 2027-01-01T02:06:15Z
 heartbeat: 2027-01-01T02:07:55Z group B (external small) = no provable fault
+done: prbody/fresh0101-fix 30765db50 (wip/fresh-1 b9f70d230, wip/fresh-2 bbdcf22f2, wip/fresh-3 b7f1bf749) 2027-01-01T02:15:07Z
