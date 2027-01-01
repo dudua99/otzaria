@@ -18,3 +18,5 @@ heartbeat: 2027-01-01T01:47:07Z
 heartbeat: 2027-01-01T02:00:20Z (series s1 running: run48.sh N/R/T x3, ~16 min)
 heartbeat: 2027-01-01T02:08:51Z
 heartbeat: 2027-01-01T02:23:16Z
+
+done: prbody/speed48-fix 0662f3e90 (NOT READY / SCOUT DONE, no code change; data wip/fix-speed48 @ f8a121826)
