@@ -1,0 +1,6 @@
+powershell 11617 ms
+powershell 177 ms
+powershell 162 ms
+whoami 71 ms
+whoami 45 ms
+whoami 32 ms
