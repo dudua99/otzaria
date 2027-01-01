@@ -14,3 +14,5 @@ heartbeat: 2027-01-01T20:33:45Z (loop, waiting on actions run 53193905097)
 - run2 53196087975 pushed (print via overflow, context-menu copy, click-clears x3)
 next: read run2 outputs, write prbody/winpdfrx0101-fix; delete tmp/winpdfrx0101-* at the end
 heartbeat: 2027-01-01T20:48:48Z (loop, waiting on actions run 53193905097)
+2027-01-01T20:58:28Z progress: wip/fix-winpdfrx0101 114a29a74; run2 53196087975: same on both sides (click clears 3/3, preview 1 sheet ~4.8 s, context menu 'העתקה'); native dialog not handled -> run3 53198672297
+next: read run3 outputs (tmp/winpdfrx0101-out-53198672297-*), write prbody
