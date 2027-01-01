@@ -356,3 +356,7 @@ T1 31.12: no commits (kept). Port: nothing (3a done; ta1/ta2/ta4/ta5 merged). QA
 
 ## RUN T2 01.01 00:56Z (helping) — upstream/dev b4d907044 → ca66bd5a2
 test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake repository now mixes in the shared test helper (#8650 writes moved to the worker isolate) (InlineBookmarkRemoval); bodies unchanged.
+
+## RUN T1 01.01 — upstream/dev ca66bd5a2 → 1c6c0fe91
+test/plugins/view/plugin_group_dialog_test.dart | skipped(open PR #8611) | T1 01.01 changed on dev (#8595) but open PR #8611 edits it.
+T1 01.01: ta2 nothing else changed; ta5 (test/utils) unchanged ca66bd5a2 → 1c6c0fe91.
