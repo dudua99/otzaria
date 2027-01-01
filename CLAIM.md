@@ -14,3 +14,4 @@ heartbeat: 2027-01-01T21:40:09Z (loop, full suite on /work/stack)
 running: rerun of the 16 files on stack and on dev 0f5df3b1c (-j 2)
 next: compare, write prbody/stack0101b-fix
 heartbeat: 2027-01-01T21:55:12Z (loop, full suite on /work/stack)
+done: prbody/stack0101b-fix a4f8ce2 (2027-01-01T21:55:33Z)
