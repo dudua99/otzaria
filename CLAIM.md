@@ -9,3 +9,4 @@ done so far: read speed45/speed48/speed68/idle32/perf30-first2 verdicts (idle st
 next: flutter build linux --profile (plain + Zone-counter instrumented copy), then measure the first 180 s after start with no input: timers, isolates, DB/file reads.
 heartbeat: 2027-01-01T17:33:39Z (loop)
 heartbeat: 2027-01-01T17:48:42Z (loop)
+2027-01-01T17:50:44Z done: prbody/speed82-fix 2200eac49 (SCOUT DONE, no code; wip/speed82 @ 010dd37cc)
