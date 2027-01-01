@@ -9,3 +9,4 @@ done so far:
 - test 286dcaa04 (test/pdf_book/pdf_point_notes_rebuild_test.dart) fails on base, fix: listEquals guard in _loadPdfPointNotes; open 3755 -> 3027
 next: test/pdf_book -j2 branch vs base worktree, ui_lint, merge-tree open PRs, prbody
 2027-01-01T11:10:14Z done: prbody/speed70-fix a1f7a6ecb (branch perf/pdfopen-0101 @ c1361f2ea, READY)
+2027-01-01T11:11:01Z done (final): prbody/speed70-fix 91958c88c
