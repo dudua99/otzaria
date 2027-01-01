@@ -21,3 +21,4 @@ heartbeat: 2027-01-01T21:49:46Z (loop)
 - running: /tmp/w/allmeasure.sh (dev/fix x visible/minimized, IDXW END lines in /tmp/w/out/app-*.log)
 next: collect numbers, push tools to wip, write prbody/idxwait0101-fix
 heartbeat: 2027-01-01T22:04:49Z (loop)
+done: prbody/idxwait0101-fix a248778 (2027-01-01T22:19:12Z); branch perf/index-wait-0101 @ 4ef8efb61
