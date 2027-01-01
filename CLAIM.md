@@ -9,3 +9,7 @@ done so far:
 - static grep of Timer.periodic/Stream.periodic on dev 32216a1b2: no per-tab or per-window periodic timer found (cross_window_tab_drag only during a drag)
 - env setup (/work/setup.sh: flutter 3.50.1, WPE, lib v44) running; scripts from wip/fix-speed45 (measure/)
 next: profile build of dev (plain + Zone counters), scenario: window1 = 10 tabs (books with commentators, daf, PDF, search, calendar), window2 = 2 books; launch 90 s, idle 600 s, hidden 180 s, one core
+heartbeat: 2027-01-01T09:32:18Z
+- wip: wip/fix-speed68 56c3de8 (scripts, NOTES.md)
+- dev profile bundle built (/work/dev); running: plain-ten (launch 90, idle 600, hidden 180, core 3) + instrumented build
+next: instr-ten run with Zone counters; compare with idle32 two-windows and perf29-idle 15 tabs
