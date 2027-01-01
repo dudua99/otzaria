@@ -150,100 +150,143 @@ Future<void> _extractAsset(
     case RawAssetFormat.directory:
       await _copyDirectory(asset.directoryPath!, target, budget, onBytes);
     case RawAssetFormat.plain:
-      final out = File(target).openSync(mode: FileMode.write);
-      try {
-        await _streamParts(
-          asset,
-          (chunk) => budget.write(_asBytes(chunk), out.writeFrom),
-          onBytes,
-          isCancelled,
-        );
-        await out.flush();
-        budget.checkCancelled();
-      } finally {
-        out.closeSync();
-      }
+      await _extractPlain(asset, target, onBytes, budget, isCancelled);
     case RawAssetFormat.zstd:
-      final decoder = ZstdStreamDecoder(zstd());
-      var reportedInput = 0;
-      void reportInput() {
-        final consumed = decoder.inputBytesConsumed;
-        final delta = consumed - reportedInput;
-        reportedInput = consumed;
-        if (delta > 0) onBytes(delta);
-        budget.checkCancelled();
-      }
-      RandomAccessFile? out;
-      try {
-        final output = out = await File(target).open(mode: FileMode.write);
-        await _streamParts(
-          asset,
-          (chunk) async {
-            await decoder.add(chunk, (bytes) async {
-              await budget.write(bytes, output.writeFrom);
-              reportInput();
-            });
-            reportInput();
-          },
-          onBytes,
-          isCancelled,
-          reportedInputBytes: () => reportedInput,
-        );
-        decoder.close();
-        await output.flush();
-        budget.checkCancelled();
-      } finally {
-        decoder.dispose();
-        await out?.close();
-      }
+      await _extractZstd(asset, target, zstd, onBytes, budget, isCancelled);
     case RawAssetFormat.tarZstd:
-      final decoder = ZstdStreamDecoder(zstd());
-      var reportedInput = 0;
-      void reportInput() {
-        final consumed = decoder.inputBytesConsumed;
-        final delta = consumed - reportedInput;
-        reportedInput = consumed;
-        if (delta > 0) onBytes(delta);
-        budget.checkCancelled();
-      }
-      final decodedBudget = LibraryExtractionBudget(
-        budget.maxOutputBytes,
-        isCancelled: isCancelled,
-      );
-      final tar = TarStreamExtractor(
+      await _extractTarZstd(
+        asset,
         destination,
-        rootFolder: asset.targetName,
-        maxOutputBytes: budget.maxOutputBytes,
-        checkCancelled: budget.checkCancelled,
-        onWrite: budget.reserve,
+        target,
+        zstd,
+        onBytes,
+        budget,
+        isCancelled,
       );
-      try {
-        final digest = await _streamParts(
-          asset,
-          (chunk) async {
-            await decoder.add(chunk, (bytes) async {
-              await decodedBudget.write(bytes, tar.add);
-              reportInput();
-            });
-            reportInput();
-          },
-          onBytes,
-          isCancelled,
-          wholeDigest: true,
-          reportedInputBytes: () => reportedInput,
-        );
-        decoder.close();
-        budget.checkCancelled();
-        tar.close();
-        // בדיקת העדכונים משווה את ה-digest מול ה-release.
-        await File(
-          DatabaseConstants.talmudBavliVersionFilePath(target),
-        ).writeAsString(digest!);
-        budget.checkCancelled();
-      } finally {
-        tar.abort();
-        decoder.dispose();
-      }
+  }
+}
+
+Future<void> _extractPlain(
+  RawLibraryAsset asset,
+  String target,
+  void Function(int bytes) onBytes,
+  LibraryExtractionBudget budget,
+  bool Function()? isCancelled,
+) async {
+  final out = File(target).openSync(mode: FileMode.write);
+  try {
+    await _streamParts(
+      asset,
+      (chunk) => budget.write(_asBytes(chunk), out.writeFrom),
+      onBytes,
+      isCancelled,
+    );
+    await out.flush();
+    budget.checkCancelled();
+  } finally {
+    out.closeSync();
+  }
+}
+
+Future<void> _extractZstd(
+  RawLibraryAsset asset,
+  String target,
+  DynamicLibrary Function() zstd,
+  void Function(int bytes) onBytes,
+  LibraryExtractionBudget budget,
+  bool Function()? isCancelled,
+) async {
+  final decoder = ZstdStreamDecoder(zstd());
+  var reportedInput = 0;
+  void reportInput() {
+    final consumed = decoder.inputBytesConsumed;
+    final delta = consumed - reportedInput;
+    reportedInput = consumed;
+    if (delta > 0) onBytes(delta);
+    budget.checkCancelled();
+  }
+
+  RandomAccessFile? out;
+  try {
+    final output = out = await File(target).open(mode: FileMode.write);
+    await _streamParts(
+      asset,
+      (chunk) async {
+        await decoder.add(chunk, (bytes) async {
+          await budget.write(bytes, output.writeFrom);
+          reportInput();
+        });
+        reportInput();
+      },
+      onBytes,
+      isCancelled,
+      reportedInputBytes: () => reportedInput,
+    );
+    decoder.close();
+    await output.flush();
+    budget.checkCancelled();
+  } finally {
+    decoder.dispose();
+    await out?.close();
+  }
+}
+
+Future<void> _extractTarZstd(
+  RawLibraryAsset asset,
+  String destination,
+  String target,
+  DynamicLibrary Function() zstd,
+  void Function(int bytes) onBytes,
+  LibraryExtractionBudget budget,
+  bool Function()? isCancelled,
+) async {
+  final decoder = ZstdStreamDecoder(zstd());
+  var reportedInput = 0;
+  void reportInput() {
+    final consumed = decoder.inputBytesConsumed;
+    final delta = consumed - reportedInput;
+    reportedInput = consumed;
+    if (delta > 0) onBytes(delta);
+    budget.checkCancelled();
+  }
+
+  final decodedBudget = LibraryExtractionBudget(
+    budget.maxOutputBytes,
+    isCancelled: isCancelled,
+  );
+  final tar = TarStreamExtractor(
+    destination,
+    rootFolder: asset.targetName,
+    maxOutputBytes: budget.maxOutputBytes,
+    checkCancelled: budget.checkCancelled,
+    onWrite: budget.reserve,
+  );
+  try {
+    final digest = await _streamParts(
+      asset,
+      (chunk) async {
+        await decoder.add(chunk, (bytes) async {
+          await decodedBudget.write(bytes, tar.add);
+          reportInput();
+        });
+        reportInput();
+      },
+      onBytes,
+      isCancelled,
+      wholeDigest: true,
+      reportedInputBytes: () => reportedInput,
+    );
+    decoder.close();
+    budget.checkCancelled();
+    tar.close();
+    // בדיקת העדכונים משווה את ה-digest מול ה-release.
+    await File(
+      DatabaseConstants.talmudBavliVersionFilePath(target),
+    ).writeAsString(digest!);
+    budget.checkCancelled();
+  } finally {
+    tar.abort();
+    decoder.dispose();
   }
 }
 
