@@ -16,3 +16,4 @@ next: probe diff, linux debug build, MODE=v44 index build (~27 min), then MODE=u
 - running: run89.sh v44 (linux debug build + index build on v44, ~30 min); data root /root/.local/share/otzaria, clean v44 copy /tmp/w/lib/v44-20261218123905/books
 - candidate from the code: resetLibraryRuntimeState clears _lastSuccessfulLibrary, so LibraryBloc._runRefresh's snapshot may be null -> every book "new" (probe libbloc.snapshotNull)
 next: snapshot data root after v44, run89.sh upd, read /tmp/w/out/p89-60s.json
+heartbeat: 2027-01-01T20:46:51Z (loop)
