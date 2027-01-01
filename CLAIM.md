@@ -21,3 +21,8 @@ done so far (add):
 - 7876: delta route is hash-verified (patch_applier toContentHash / per-table hashes), so a patched v42->v44 cannot lose links vs full v44; disappearance stays unexplained except Moreh Nevuchim data
 - 7881: real Windows probe running: branch tmp/rr7881-run1 @ 23ede7214 (workflow tmp_rr7881.yml, integration_test/rr7881_windows_test.dart, tool/rr7881_rects.ps1), run 53130828144; results are pushed to tmp/rr7881-out-<run id>. Re-run: push the same commit to tmp/rr7881-run2.
 next: read tmp/rr7881-out-53130828144 rects.txt, then TABLE.tsv + BODY + prbody/rerepro0101-fix; delete tmp/rr7881-* branches at the end
+2027-01-01T11:29:12Z progress
+- 7881 REPRODUCED on windows-2025 (run 53130828144, out tmp/rr7881-out-53130828144 @ 69e6fa06f): bare app + dev runner + window_manager, FullscreenHelper sequence. Slow enter/leave: clean. Enter then leave at once: the frame is drawn scaled with black bars right/bottom (shot_04, shot_10: red 60x60 marker painted 48x50 / 36x40); maximized: content shifted 8,8 and clipped (shot_08). Window bounds and flutter view size unchanged; a resize clears it.
+- side: PowerShell EnumWindows scriptblock output is lost -> hwnd_rects.ps1 of prbody/7881z-fix prints nothing
+- run 2 (delays 0..2000 ms, child rects fixed): tmp/rr7881-run2
+next: read run 2 output, finish TABLE/BODY, push prbody/rerepro0101-fix, delete tmp/rr7881-run1/run2 (keep out branches for the coordinator)
