@@ -10,3 +10,4 @@ done so far:
 - library tab: default-path setState coalesces with other loads in test; no measurable gain -> dropped
 - FOUND: system tab open -> BackupService.analyzeBackupStatus decodes whole latest backup (Isolate.run json) + compares settings/workspaces/plugins/notes DB/bookmarks when backup age >24h, but hasSignificantChanges is read only when age inDays > 7 (system_settings_tab.dart _buildAutoBackupSubtitle). Fix: early return at inDays <= 7.
 next: count test (fails on base), fix, timing of analyze with a realistic backup, related tests
+done: prbody/speed79-fix b546a3e (scout, no change; wip/fix-speed79 10c4a88) 2027-01-01T14:31:30Z
