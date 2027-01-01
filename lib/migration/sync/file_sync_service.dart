@@ -461,6 +461,7 @@ class FileSyncService {
     required DatabaseGenerator generator,
     Set<String>? validBookKeys,
     _FolderScanCaches? caches,
+    List<File>? listedFiles,
   }) async {
     int addedBooks = 0;
     int updatedBooks = 0;
@@ -473,7 +474,11 @@ class FileSyncService {
         .where((filePath) => _isPathInsideFolder(filePath, rootPath))
         .toList();
     final unlistedFailures = folderFailures.map(_normalizeFolderPath).toSet();
-    final newFiles = await _findNewFiles(rootPath, unlistedFailures);
+    final newFiles = await _findNewFiles(
+      rootPath,
+      unlistedFailures,
+      listedFiles,
+    );
     for (final filePath in folderFailures) {
       if (unlistedFailures.contains(_normalizeFolderPath(filePath))) {
         scanFailures.set(filePath, null);
@@ -763,6 +768,7 @@ class FileSyncService {
 
           final categoryPrefix = ['ספרים אישיים', folder.name];
           final folderValidKeys = <String>{};
+          final folderFiles = <File>[];
           final result = await _scanAndImportPath(
             rootPath: folder.path,
             categoryPrefix: categoryPrefix,
@@ -772,6 +778,7 @@ class FileSyncService {
             generator: customFoldersGenerator,
             validBookKeys: folderValidKeys,
             caches: sharedCaches,
+            listedFiles: folderFiles,
           );
 
           addedBooks += result.addedBooks;
@@ -787,6 +794,7 @@ class FileSyncService {
               await UserSidecarSync.applyForFolder(
                 userDb: _customFoldersRepo.database,
                 folderPath: folder.path,
+                files: folderFiles,
                 officialRepository: _repository,
                 attachedLibraries: attachedLibraries,
                 storedBookCategoryPath: (filePath) => [
@@ -900,14 +908,18 @@ class FileSyncService {
 
   /// Find new or updated files to sync to the database
   /// Returns all supported files - the processing logic will determine if they should be added or updated
+  /// [listedFiles] מקבל את כל הקבצים שבעץ, כדי שהקבצים הנלווים לא יסרקו
+  /// את אותו עץ שוב.
   Future<List<String>> _findNewFiles(
     String basePath,
-    Set<String> unlistedFailures,
-  ) async {
+    Set<String> unlistedFailures, [
+    List<File>? listedFiles,
+  ]) async {
     final newFiles = <String>[];
     final dir = Directory(basePath);
     await for (final entity in dir.list(recursive: true)) {
       if (entity is File) {
+        listedFiles?.add(entity);
         if (unlistedFailures.isNotEmpty) {
           unlistedFailures.remove(_normalizeFolderPath(entity.path));
         }

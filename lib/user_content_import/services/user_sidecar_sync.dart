@@ -32,9 +32,11 @@ const _perBookHeadingSuffixes = ['.כותרות.csv', '.headings.csv'];
 class UserSidecarSync {
   /// מיישם את כל הקבצים הנלווים שתחת [folderPath]. מחזיר שגיאות לתצוגה
   /// למשתמש; לעולם אינו זורק. ב-isolate חובה להעביר [attachedLibraries].
+  /// [files] הם כל הקבצים שתחת התיקייה, כשהקורא כבר עבר עליה.
   static Future<List<String>> applyForFolder({
     required MyDatabase userDb,
     required String folderPath,
+    Iterable<File>? files,
     SeforimRepository? officialRepository,
     Exception? officialError,
     List<AttachedLinkLibrary>? attachedLibraries,
@@ -58,8 +60,11 @@ class UserSidecarSync {
 
     try {
       final dir = Directory(folderPath);
-      if (await dir.exists()) {
-        await for (final entity in dir.list(recursive: true)) {
+      if (files != null || await dir.exists()) {
+        final entities = files == null
+            ? dir.list(recursive: true)
+            : Stream.fromIterable(files);
+        await for (final entity in entities) {
           if (entity is! File) continue;
           final name = p.basename(entity.path);
           final kind = _kindOf(name);
