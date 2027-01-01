@@ -5,14 +5,20 @@ AppName=probe8485
 AppVersion=1
 CreateAppDir=no
 OutputDir=.
-OutputBaseFilename=probe8485
+#ifndef OutName
+  #define OutName "probe8485"
+#endif
+OutputBaseFilename={#OutName}
 PrivilegesRequired=lowest
 Uninstallable=no
 DisableWelcomePage=yes
 
 [Code]
 #include "..\..\installer\preserve_semantic_model.iss"
-#include "..\..\installer\library_staging_cleanup.iss"
+#ifndef CleanupInc
+  #define CleanupInc "..\..\installer\library_staging_cleanup.iss"
+#endif
+#include CleanupInc
 
 function Swap(const LibraryRoot: String): String;
 var

@@ -28,7 +28,8 @@ begin
       if (FindRec.Name <> '.') and (FindRec.Name <> '..') then
         Log('D85 entry "' + FindRec.Name + '" len=' + IntToStr(Length(FindRec.Name)) +
           ' lower="' + Lowercase(FindRec.Name) + '" managed=' + IntToStr(Ord(IsManagedLibraryEntry(FindRec.Name))) +
-          ' equalsLiteral=' + IntToStr(Ord(FindRec.Name = Lit)));
+          ' equalsLiteral=' + IntToStr(Ord(FindRec.Name = Lit)) +
+          ' ansiLower="' + AnsiLowercase(FindRec.Name) + '" posRaw=' + IntToStr(Pos('|' + FindRec.Name + '|', '|תלמוד בבלי|')));
     until not FindNext(FindRec);
   finally
     FindClose(FindRec);

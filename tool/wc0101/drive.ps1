@@ -5,8 +5,8 @@ New-Item -ItemType Directory -Force $out | Out-Null
 $report = Join-Path $out 'drive.txt'
 function W($s) { "[{0:HH:mm:ss}] {1}" -f (Get-Date), $s | Tee-Object -FilePath $report -Append }
 Add-Type -AssemblyName System.Drawing, System.Windows.Forms, UIAutomationClient, UIAutomationTypes
-Add-Type -ReferencedAssemblies System.Drawing @"
-using System; using System.Text; using System.Drawing; using System.Collections.Generic; using System.Runtime.InteropServices;
+Add-Type @"
+using System; using System.Text; using System.Collections.Generic; using System.Runtime.InteropServices;
 public static class U {
   public delegate bool EnumProc(IntPtr h, IntPtr p);
   [StructLayout(LayoutKind.Sequential)] public struct RECT { public int L, T, R, B; }
@@ -77,24 +77,13 @@ public static class U {
   public static string Cls(IntPtr h) { var c = new StringBuilder(256); GetClassName(h, c, 256); return c.ToString(); }
   public static int Area(IntPtr h) { RECT r; GetWindowRect(h, out r); return (r.R - r.L) * (r.B - r.T); }
   public static bool Responds(IntPtr h, uint ms) { IntPtr res; return SendMessageTimeout(h, 0, IntPtr.Zero, IntPtr.Zero, 2, ms, out res) != IntPtr.Zero; }
-  public static Bitmap Shot(IntPtr h) {
-    RECT r; GetWindowRect(h, out r); int w = Math.Max(1, r.R - r.L), ht = Math.Max(1, r.B - r.T);
-    var b = new Bitmap(w, ht); using (var g = Graphics.FromImage(b)) g.CopyFromScreen(r.L, r.T, 0, 0, new Size(w, ht)); return b;
-  }
-  public static string Stats(Bitmap b) {
-    var colors = new HashSet<int>(); int black = 0, n = 0;
-    for (int y = 0; y < b.Height; y += 5) for (int x = 0; x < b.Width; x += 5) { var c = b.GetPixel(x, y); colors.Add(c.ToArgb()); n++; if (c.R < 8 && c.G < 8 && c.B < 8) black++; }
-    return "colors=" + colors.Count + " black=" + (100.0 * black / Math.Max(1, n)).ToString("0.0") + "%";
-  }
-  public static string Diff(Bitmap a, Bitmap b) {
-    if (a.Width != b.Width || a.Height != b.Height) return "size " + a.Width + "x" + a.Height + " vs " + b.Width + "x" + b.Height;
-    int d = 0, n = 0;
-    for (int y = 0; y < a.Height; y += 5) for (int x = 0; x < a.Width; x += 5) { var p = a.GetPixel(x, y); var q = b.GetPixel(x, y); n++; if (Math.Abs(p.R - q.R) + Math.Abs(p.G - q.G) + Math.Abs(p.B - q.B) > 45) d++; }
-    return "differ=" + (100.0 * d / Math.Max(1, n)).ToString("0.00") + "%";
-  }
 }
 "@
 [U]::SetProcessDPIAware() | Out-Null
+
+function Shot($h) { $r = New-Object U+RECT; [U]::GetWindowRect($h, [ref]$r) | Out-Null; $w = [Math]::Max(1, $r.R - $r.L); $ht = [Math]::Max(1, $r.B - $r.T); $b = New-Object System.Drawing.Bitmap $w, $ht; $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($r.L, $r.T, 0, 0, (New-Object System.Drawing.Size $w, $ht)); $g.Dispose(); $b }
+function Stats($b) { $set = @{}; $black = 0; $n = 0; for ($y = 0; $y -lt $b.Height; $y += 8) { for ($x = 0; $x -lt $b.Width; $x += 8) { $c = $b.GetPixel($x, $y); $set[$c.ToArgb()] = 1; $n++; if ($c.R -lt 8 -and $c.G -lt 8 -and $c.B -lt 8) { $black++ } } }; "colors={0} black={1:0.0}%" -f $set.Count, (100.0 * $black / [Math]::Max(1, $n)) }
+function Diff($a, $b) { if ($a.Width -ne $b.Width -or $a.Height -ne $b.Height) { return "size $($a.Width)x$($a.Height) vs $($b.Width)x$($b.Height)" }; $d = 0; $n = 0; for ($y = 0; $y -lt $a.Height; $y += 8) { for ($x = 0; $x -lt $a.Width; $x += 8) { $p = $a.GetPixel($x, $y); $q = $b.GetPixel($x, $y); $n++; if ([Math]::Abs($p.R - $q.R) + [Math]::Abs($p.G - $q.G) + [Math]::Abs($p.B - $q.B) -gt 45) { $d++ } } }; "differ={0:0.00}%" -f (100.0 * $d / [Math]::Max(1, $n)) }
 $log = Join-Path $env:APPDATA 'otzaria\logs\errors.txt'
 function ErrLen { if (Test-Path -LiteralPath $log) { (Get-Item -LiteralPath $log).Length } else { 0 } }
 function ErrSince($pos) { if (-not (Test-Path -LiteralPath $log)) { return '' }; $b = [IO.File]::ReadAllBytes($log); if ($b.Length -le $pos) { return '' }; [Text.Encoding]::UTF8.GetString($b, $pos, $b.Length - $pos) }
@@ -112,7 +101,7 @@ $h = [IntPtr]::Zero
 for ($i = 0; $i -lt 90; $i++) { Start-Sleep 1; $h = Main $p.Id; if ($h -and [U]::Area($h) -gt 40000) { break } }
 W "after wait: main=$h exited=$($p.HasExited) MainWindowHandle=$($p.MainWindowHandle)"
 [U]::AllWindows($p.Id) | ForEach-Object { W ("all-window " + [U]::Describe($_)) }
-[System.Windows.Forms.Screen]::PrimaryScreen.Bounds | ForEach-Object { W "screen $($_.Width)x$($_.Height)"; $b = New-Object System.Drawing.Bitmap $_.Width, $_.Height; $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($_.Location, [System.Drawing.Point]::Empty, $_.Size); $b.Save((Join-Path $out 's0-screen.png')); W "screen stats $([U]::Stats($b))" }
+[System.Windows.Forms.Screen]::PrimaryScreen.Bounds | ForEach-Object { W "screen $($_.Width)x$($_.Height)"; $b = New-Object System.Drawing.Bitmap $_.Width, $_.Height; $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($_.Location, [System.Drawing.Point]::Empty, $_.Size); $b.Save((Join-Path $out 's0-screen.png')); W "screen stats $(Stats $b)" }
 if (-not $h -or [U]::Area($h) -le 40000) {
   $cand = [U]::AllWindows($p.Id) | Sort-Object { -[U]::Area($_) } | Select-Object -First 1
   if ($cand) { W "using the largest window even if hidden: $([U]::Describe($cand))"; [U]::ShowWindow($cand, 5) | Out-Null; Start-Sleep 3; $h = $cand }
@@ -122,7 +111,7 @@ Start-Sleep 25
 $h2 = Main $p.Id; if ($h2 -and [U]::Area($h2) -gt 40000) { $h = $h2 }
 [U]::Windows($p.Id) | ForEach-Object { W ("window " + [U]::Describe($_)) }
 Front $h
-$s0 = [U]::Shot($h); $s0.Save((Join-Path $out 's0-start.png')); W "start shot $([U]::Stats($s0)) foreground=$([U]::GetForegroundWindow() -eq $h)"
+$s0 = Shot($h); $s0.Save((Join-Path $out 's0-start.png')); W "start shot $(Stats $s0) foreground=$([U]::GetForegroundWindow() -eq $h)"
 
 # ---------- #8536: מזעור ----------
 W '=== #8536 minimise'
@@ -134,8 +123,8 @@ for ($round = 1; $round -le 5; $round++) {
   $iconic = [U]::IsIconic($h)
   if ($round -le 3) { [U]::PostMessage($h, 0x112, [IntPtr]0xF120, [IntPtr]::Zero) | Out-Null } else { [U]::ShowWindow($h, 9) | Out-Null }
   Start-Sleep 3; Front $h; Start-Sleep 1
-  $s = [U]::Shot($h); $s.Save((Join-Path $out "s1-restore$round.png"))
-  W ("round {0} ({1}): iconic={2} cpu minimised 10s={3:0} ms; restored responds={4} {5} vs start {6} iconic_after={7}" -f $round, $(if ($round -le 3) { 'SC_MINIMIZE/SC_RESTORE' } else { 'ShowWindow' }), $iconic, $min, [U]::Responds($h, 3000), [U]::Stats($s), [U]::Diff($s0, $s), [U]::IsIconic($h))
+  $s = Shot($h); $s.Save((Join-Path $out "s1-restore$round.png"))
+  W ("round {0} ({1}): iconic={2} cpu minimised 10s={3:0} ms; restored responds={4} {5} vs start {6} iconic_after={7}" -f $round, $(if ($round -le 3) { 'SC_MINIMIZE/SC_RESTORE' } else { 'ShowWindow' }), $iconic, $min, [U]::Responds($h, 3000), (Stats $s), (Diff $s0 $s), [U]::IsIconic($h))
 }
 W "errors.txt new after minimise: $(ErrSince $err0)"
 
@@ -188,7 +177,7 @@ if ($edits) {
   W "edit '$($edits[0].Current.Name)' at $cx,$cy"
   [U]::SetCursorPos($cx, $cy) | Out-Null; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 3
   W "after MOUSE click: focused=$($edits[0].Current.HasKeyboardFocus) keyboards: $((Keyboards) -join ' ; ')"
-  $s = [U]::Shot($h); $s.Save((Join-Path $out 's2-mouse.png'))
+  $s = Shot($h); $s.Save((Join-Path $out 's2-mouse.png'))
   [U]::SetCursorPos($cx, $cy + 200) | Out-Null; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 2
   W "TOUCH tap: $([U]::Tap($cx, $cy))"; Start-Sleep 4
   W "after TOUCH tap: focused=$($edits[0].Current.HasKeyboardFocus) keyboards: $((Keyboards) -join ' ; ')"

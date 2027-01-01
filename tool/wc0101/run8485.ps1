@@ -1,5 +1,5 @@
 # זמני (wincheck0101): תרחישים אמיתיים על NTFS עבור probe8485.exe.
-param([string]$probe, [string]$out)
+param([string]$probe, [string]$out, [string]$tag = '')
 $ErrorActionPreference = 'Continue'
 New-Item -ItemType Directory -Force $out | Out-Null
 $report = Join-Path $out 'p8485.txt'
@@ -28,40 +28,40 @@ function NewLib($root) {
 }
 function Tree($root) { Get-ChildItem -LiteralPath $root -Recurse -Force -ErrorAction SilentlyContinue | ForEach-Object { '  ' + $_.FullName.Substring($root.Length) + $(if ($_.PSIsContainer) { '\' } else { " = " + (Get-Content -LiteralPath $_.FullName -Raw -ErrorAction SilentlyContinue).Trim() }) } }
 function Run($name, $root) {
-  $log = Join-Path $out "$name.inno.log"
+  $log = Join-Path $out "$name$tag.inno.log"
   $p = Start-Process $probe -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/ROOT=`"$root`"","/LOG=`"$log`"" -Wait -PassThru
-  W "== $name exit=$($p.ExitCode) outcome: $(Get-Content -LiteralPath "$root\outcome.txt" -Raw -ErrorAction SilentlyContinue)"
+  W "== $name$tag exit=$($p.ExitCode) outcome: $(Get-Content -LiteralPath "$root\outcome.txt" -Raw -ErrorAction SilentlyContinue)"
   Select-String -LiteralPath $log -Pattern 'P85|keeping|Could not|User files' | ForEach-Object { W "  log: $($_.Line)" }
   W (Tree $root | Out-String)
 }
 # S1: רגיל
-$r = 'C:\p85\s1 עברית'; OldLib $r; NewLib $r; Run 's1-normal' $r
+$r = "C:\p85$tag\s1 עברית"; OldLib $r; NewLib $r; Run 's1-normal' $r
 # S2: קובץ משתמש נעול ע"י תהליך אחר
-$r = 'C:\p85\s2'; OldLib $r; NewLib $r
+$r = "C:\p85$tag\s2"; OldLib $r; NewLib $r
 $lock = Start-Process powershell -ArgumentList '-NoProfile','-Command',"`$f=[IO.File]::Open('$r\books\הספרים שלי\ספר א.txt','Open','Read','None'); Start-Sleep 40; `$f.Close()" -PassThru
 Start-Sleep 3
 Run 's2-locked-dir-child' $r
 $lock | Stop-Process -ErrorAction SilentlyContinue
 # S3: קובץ משתמש נעול בשורש
-$r = 'C:\p85\s3'; OldLib $r; NewLib $r
+$r = "C:\p85$tag\s3"; OldLib $r; NewLib $r
 $lock = Start-Process powershell -ArgumentList '-NoProfile','-Command',"`$f=[IO.File]::Open('$r\books\readonly.txt','Open','Read','None'); Start-Sleep 40; `$f.Close()" -PassThru
 Start-Sleep 3
 Run 's3-locked-root-file' $r
 $lock | Stop-Process -ErrorAction SilentlyContinue
 # S4: PDF בשורש שקיים גם בחבילה החדשה
-$r = 'C:\p85\s4'; OldLib $r; NewLib $r; Mk "$r\staging\books\notes.pdf" 'package pdf'; Run 's4-pdf-collision' $r
+$r = "C:\p85$tag\s4"; OldLib $r; NewLib $r; Mk "$r\staging\books\notes.pdf" 'package pdf'; Run 's4-pdf-collision' $r
 # S5: תיקיית משתמש בשם שקיים גם בחבילה החדשה
-$r = 'C:\p85\s5'; OldLib $r; NewLib $r; Mk "$r\staging\books\הספרים שלי\חדש.txt" 'package'; Run 's5-dir-collision' $r
+$r = "C:\p85$tag\s5"; OldLib $r; NewLib $r; Mk "$r\staging\books\הספרים שלי\חדש.txt" 'package'; Run 's5-dir-collision' $r
 # S6: books הוא junction לתיקייה אחרת
-$r = 'C:\p85\s6'; $real = 'C:\p85\s6-real'; OldLib $real; Move-Item "$real\books" "$real\data"; New-Item -ItemType Directory -Force $r | Out-Null
+$r = "C:\p85$tag\s6"; $real = "C:\p85$tag\s6-real"; OldLib $real; Move-Item "$real\books" "$real\data"; New-Item -ItemType Directory -Force $r | Out-Null
 cmd /c mklink /J "$r\books" "$real\data" | Out-Null; NewLib $r; Run 's6-junction' $r
 W "== s6 real target after:"; W (Tree $real | Out-String)
 # S7: גיבוי קודם באותו שם כבר קיים
-$r = 'C:\p85\s7'; OldLib $r; NewLib $r; Mk "$r\.otzaria-books-backup\old.txt" 'previous backup'; Run 's7-existing-backup' $r
+$r = "C:\p85$tag\s7"; OldLib $r; NewLib $r; Mk "$r\.otzaria-books-backup\old.txt" 'previous backup'; Run 's7-existing-backup' $r
 
 # אבחון: אילו פריטים נחשבים "של התוכנה"
 $diag = Join-Path (Split-Path $probe) 'diag8485.exe'
-$r = 'C:\p85\d1'; OldLib $r
-$log = Join-Path $out 'diag.inno.log'
+$r = "C:\p85$tag\d1"; OldLib $r
+$log = Join-Path $out "diag$tag.inno.log"
 Start-Process $diag -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/ROOT=`"$r\books`"","/LOG=`"$log`"" -Wait | Out-Null
 Select-String -LiteralPath $log -Pattern 'D85' | ForEach-Object { W "  diag: $($_.Line)" }
