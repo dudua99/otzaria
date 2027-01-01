@@ -198,3 +198,6 @@ Rules of speed43 to speed45. From the click to the first frame of the menu: text
 
 ## split43 / func46
 Files and methods not touched by an open PR or by split42 / func45.
+
+## 09:35Z, split rows: the baseline
+The CI job "ui_lint baseline growth" fails when a record moves to another file in tool/ui_lint/baseline.json, even if the sum is the same. Code that has a record there STAYS in its file. The split of app_info_dialog.dart (7ff16c3916) was reverted in #8693, now at bcb90552c1. split42, split43: base = bcb90552c1, do not change baseline.json, and check before the READY: `git diff <dev> HEAD -- tool/ui_lint/baseline.json` is empty.
