@@ -10,3 +10,6 @@ done so far:
   matrix: closed-8307 (git show 1fc83f6cff -- lib | git apply -R) and branch
 running: fork Actions run on tmp/android8234
 next: read the artifacts (summary.txt), related tests branch vs dev, BODY/VERDICT, delete tmp/android8234
+heartbeat: 2027-01-01T08:11:59Z
+- Y-PLONI's 2nd complaint (notes/new29.md re8307 qa: stale pick moves the PageDown target) REPRODUCED on the branch (Expected 2, Actual 6): test 10e5cda452, fix d5fade15e1 (PdfLocationHistory.hasPreviousAt checked in the list's go before _travelToLocation). Pushed to fix/pdf-back-touch-targets-8234.
+running: Actions run 53111116223 (tmp/android8234, both matrix jobs building), related tests branch vs dev (local)
