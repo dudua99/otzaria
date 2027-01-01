@@ -1,0 +1,24 @@
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=0 only="daf,pdf"
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+books=8359 pdf=38
+daf: book=בראשית supports=true
+daf: start layout=DafBookLayout.single hasDafPages=false shown=[בראשית, פרק א · יז] title="בראשית, א, א"
+daf #8651 pages=[בראשית, פרק א · יז, בראשית יח, בראשית יט, בראשית, פרק א · כ, בראשית כא, בראשית כב, בראשית כג] titles=[בראשית, א, א, בראשית, א, א, בראשית, א, א, בראשית, א, א–ב, בראשית, א, ב, בראשית, א, ב, בראשית, א, ב]
+RESULT	#8651	PASS	fixed page Genesis: 7 pages one by one, title never empty, 3 titles for 7 pages
+daf #8640 layout=DafBookLayout.cover first=[בראשית א] during=[בראשית א] after=[בראשית ב, בראשית ג]
+RESULT	#8640	PASS	book view: turning from the first page shows the next spread
+daf #8661 hasDafPages=false before=[בראשית ב, בראשית ג] nextDaf=[בראשית ד, בראשית ה] previousDaf=[בראשית ב, בראשית ג]
+RESULT	#8661	PASS	chumash book view: next daf turns the spread, previous daf returns
+word #8648 files=[[Content_Types].xml, _rels/.rels, docProps/app.xml, docProps/core.xml, word/document.xml, word/styles.xml, word/numbering.xml, word/footnotes.xml, word/header1.xml, word/footer1.xml, word/_rels/document.xml.rels] footerRuns=13 rtl=13 bidi=true fields=[PAGE, NUMPAGES]
+RESULT	#8648	PASS	Word export of Genesis: every footer run rtl, paragraph bidi, PAGE before NUMPAGES
+pdf: ברכות=/root/.local/share/otzaria/books/תלמוד בבלי/ברכות.pdf
+pdf #8457 ready pages=125 page=5 zoom=2.302191071054598 zoomBars=0
+RESULT	#8457	PASS	ברכות PDF opens at page 5 (125 pages), first page shown, no error
+pdf #8701 zoom 2.302191071054598 -> 3.453286606581897 zoomBars=1
+RESULT	#8701	PASS	first zoom right after opening (no scroll before) shows the zoom bar
+pdf #8701b wheel: zoom 2.302191071054598 -> 2.302191071054598 page=5 zoomBars=0
+RESULT	#8701	PASS	a plain wheel scroll right after opening shows no zoom bar
+pdf #8439 tab="מפרשים | ברכות" rashiTexts 0->2 richTexts=57 long=[שליא — וישטידור"א לבוש, ובהשאלה – [veste, ספרייה תורנית דיגיטלית חינמית ופתוחה. הא]
+RESULT	#8439	PASS	PDF commentators tab of ברכות opens with רש"י / תוספות (smoke)
+errors.txt size 0 -> 0
+RESULT	errors.txt	PASS	no new line in errors.txt during the session

@@ -121,6 +121,12 @@ void main() {
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await _pumpFor(tester, const Duration(milliseconds: 400));
     }
+    final skip = find.text('דלג — אגלה לבד');
+    _note('tour skip buttons: ${skip.evaluate().length}');
+    if (skip.evaluate().isNotEmpty) {
+      await tester.tap(skip.first);
+      await _pumpFor(tester, const Duration(seconds: 2));
+    }
     await windowManager.setSize(const Size(1600, 1000));
     await _pumpFor(tester, const Duration(seconds: 1));
     _note(
@@ -337,6 +343,7 @@ void main() {
         ];
         final rashi = find.textContaining('רש"י').evaluate().length;
         final rich = find.byType(RichText).evaluate().length;
+        _note('pdf #8439 active=${src.activeCommentators}');
         _note('pdf #8439 tab="${ctab.title}" rashiTexts $texts0->$rashi richTexts=$rich long=${longTexts.take(6).toList()}');
         _res('#8439', rashi > texts0, 'PDF commentators tab of ברכות opens with רש"י / תוספות (smoke)');
         tabs.add(RemoveTab(ctab));
@@ -361,12 +368,30 @@ void main() {
         _note('search: cats torah=${torah?.getAllBooks().length} moed=${moed?.getAllBooks().length}');
         final small = Library(categories: [?torah, ?moed]);
         final indexing = ctx.read<IndexingBloc>();
+        _note('search: indexing at start ${indexing.state.runtimeType} ${indexing.state.booksProcessed}/${indexing.state.totalBooks}');
+        // the app starts its own full-library run on an empty index: stop it,
+        // then index only the small library.
+        await _waitUntil(tester, () => indexing.state is IndexingInProgress,
+            timeout: const Duration(seconds: 90), throwOnTimeout: false);
+        _note('search: startup run ${indexing.state.runtimeType} ${indexing.state.booksProcessed}/${indexing.state.totalBooks}');
+        indexing.add(CancelIndexing());
+        await _pumpFor(tester, const Duration(seconds: 5));
+        await _waitUntil(tester, () => indexing.state is! IndexingInProgress, timeout: const Duration(minutes: 3));
+        _note('search: after cancel ${indexing.state.runtimeType}');
+        final smallBooks = small.getAllBooks();
         final t0 = DateTime.now();
-        indexing.add(StartIndexing(small));
+        var lastLog = DateTime.now();
+        indexing.add(RunIndexing(library, books: smallBooks));
         await _pumpFor(tester, const Duration(seconds: 5));
         await _waitUntil(
           tester,
-          () => indexing.state is! IndexingInProgress,
+          () {
+            if (DateTime.now().difference(lastLog).inSeconds > 30) {
+              lastLog = DateTime.now();
+              _note('  indexing ${indexing.state.runtimeType} ${indexing.state.booksProcessed}/${indexing.state.totalBooks}');
+            }
+            return indexing.state is! IndexingInProgress;
+          },
           timeout: const Duration(minutes: 40),
         );
         _note('search: indexing ${indexing.state.runtimeType} after ${DateTime.now().difference(t0).inSeconds}s');
