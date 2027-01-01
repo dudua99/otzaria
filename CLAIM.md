@@ -6,3 +6,8 @@ instructions: notes/jan01.md section bm8237 + prbody/rerepro0101-fix
 wip: wip/fix-bm8237 (not yet)
 done so far: -
 next: read rerepro0101 findings
+2027-01-01T12:17:43Z heartbeat
+done so far:
+- rerepro0101 finding: personal PDF bookmark "סי' שא" not found by "סימן שא"; reversed visual order not found (p8237_test.dart)
+- real PDFs of the library = talmud_bavli_latest.tar.zst (Otzaria/otzaria-library releases/latest, 470MB); HB catalog = Otzaria/otzar-HB_catalog
+next: download, count outline titles with abbreviations (סי', ס', סעי') and reversed visual order (pdfium via python)
