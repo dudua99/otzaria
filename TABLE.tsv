@@ -1,0 +1,70 @@
+PR	issue	what	action in the real app (Linux, Xvfb; v44 = smoke0101, v45 = smokepdf0101)	result	note
+#8627	#8327	TOC filter, comma query	loadBookToc + filterTocEntriesForSearch on real books: ירושלמי ברכות "א, ב"; ביאור הגר"א או"ח "כא, ב" and "סימן כא, סעיף"	PASS	first leaf פרק א, הלכה ב / סימן כא, סעיף ב only; partial "סימן כא, סעיף" gives 4 leaves of סימן כא
+#8625	#8617	find-ref "פרשת X"	buildFindRefRepository().findRefs (same factory as the window)	PASS	"פרשת בשלח" 20 results, first שמות בשלח; "רש"י פרשת בשלח" = רש"י על שמות בשלח
+#8511	#8486	find-ref תשובה/סימן	findRefs "תשובות הרשבא תשובה קלג"	PASS	11 results: חלקים ד-ז (תשובה) and חלקים א, ב, ג (סימן קלג)
+#8459	#8411	find-ref deciding word	findRefs "שבת כג ב בגמרא" / "שבת כג ב במשנה"	PASS	גמרא: first שבת דף כג:, no משנה; משנה: only משנה שבת, כג, ב
+#8437	#8138	find-ref tractate initials	findRefs "שיעורי רבי דוד פוברסקי ב"ק"	PASS	one result: ... על בבא קמא
+#8432	#8424	find-ref "על" before host	findRefs "חידושי הר"ן על פסחים"	PASS	2 results in קובץ שיטות קמאי על פסחים
+#8431	#8423	find-ref name not doubled	findRefs "בית מאיר יורה דעה קי"	PASS	"בית מאיר על שולחן ערוך יורה דעה הלכות תערובות סימן קי", no doubled name
+#8385	#8379	find-ref missing daf	findRefs "צל"ח מעילה דף קמח", "פסקי הרא"ש על בבא מציעא דף כה", "מסכת שקלים דף יח"	PASS	0 / the book itself as partial / 0 (no מאירי)
+#8299	#8277	library search shelf order	LibraryBloc UpdateSearchQuery('פלא') + SearchBooks, displayedLibraryResults	PASS	shelves=[] ; books: פלא יועץ first; הפלאה in folders
+#8587	#8526	workspace name only with several	WorkspaceBloc: 1 workspace -> name not in the title bar; AddWorkspace -> name shown; removed again	PASS	textShown 0 -> 1
+#8480	#8418	dialog does not rebuild books	open בראשית (TabsBloc AddTab), showDialog over it, close	PASS	book text still shown, no FLUTTER ERROR
+#8540	#8533	old engine book-order files	3 files put in <data>/index before start; IndexingBloc StartIndexing (as the button); 25 s	PASS	all 3 removed once the run started (IndexingInProgress); without a run they stay (by design: removal is at build start or when our index is ready)
+#8538	-	perf: font size / workspaces no rebuild	open book, add/remove workspace (above)	PASS (smoke only)	no error; rebuild counts not measured here
+#8599	-	perf: library arrow / dialog	dialog over open book (above)	PASS (smoke only)	
+#8518	-	perf: library results per letter	library search (above)	PASS (smoke only)	
+#8650	-	perf round	whole session: start, library, find-ref, book, workspaces	PASS (smoke only)	no FLUTTER ERROR
+#8630	-	cleanup (dead code)	whole session	PASS (smoke only)	no FLUTTER ERROR
+#8457	#8456	PDF with a non-embedded font	PdfBookTab ברכות.pdf (talmud_bavli_latest.tar.zst of otzaria-library, 38 PDFs) at page 5 (Linux, Xvfb, v45)	PASS (smoke)	125 pages, viewer ready, zoom 2.30 = fit, no zoom bar, no error. The Talmud PDFs have embedded fonts, so the missing-font path itself did not run
+#8701	-	PDF zoom bar	same PDF: setZoom x1.5 at once after opening; new tab: two plain wheel scrolls (Linux, Xvfb, v45)	PASS	zoom bar 1 after the first zoom; after the wheel scrolls zoom unchanged (2.302) and no zoom bar
+#8439	#8403	PDF commentators tab	PdfCommentatorsTab on ברכות PDF, page 5, active רש"י + תוספות (Linux, Xvfb, v45)	PASS (smoke)	tab "מפרשים | ברכות" opens and shows commentary text, no error. The Link.index1 range itself was not compared line by line
+#8661	#8632	daf arrows in chumash page shape	same book view: nextDaf / previousDaf in an edition without daf pages (hasDafPages=false) (Linux, Xvfb, v45)	PASS	[ב,ג] -> [ד,ה] -> back to [ב,ג]
+#8651	#8633	chumash daf tab title	Genesis (v45) in the fixed page view, nextPage x6 (DafReaderCommands of the tab) (Linux, Xvfb, v45)	PASS	7 pages, tab title never empty and follows the pages: "א, א" on the commentary pages יח-יט (the verse before them), "א, א–ב" on כ, "א, ב" after
+#8640	#8608	book view first turn	fixed page Genesis, first page, book view (cover), nextPage once (Linux, Xvfb, v45)	PASS	first=[בראשית א] -> [בראשית ב, בראשית ג]
+#8591	#8552	in-book search final letter	אסתר, in-book search "מלך" on line 68 (has המלכה, no מלך) (Linux, Xvfb, v45)	NOT CHECKED	the reader paints search highlights in its own layer (TextRendererService.visitSearchHighlights); the text spans carry no background, so the widget tree does not show them (0 of 126 spans, also for the many המלך lines). Needs a screenshot check
+#8481	#8469	snippets with taamim font	full index (built here, see note), SearchingTab "ויאמר אלהים" (Linux, Xvfb, v45)	PASS (font: look only)	3563 results, 26 of the first 100 snippets carry taamim, no FLUTTER ERROR. The font family of the snippet was not checked (no image viewing)
+#8445	#7625	results tree click scrolls	same index, "אמר רב" (98,407 results), JumpToFacet to the last deep category (Linux, Xvfb, v45)	PASS	jump to /תלמוד בבלי/ראשונים/רא״ש/מפרשים: row 50062, window starts at 50062, first row = דברי חמודות על ברכות, no filter set
+#8466	#8451	foundational scope	- (Linux, Xvfb, v45)	NOT CHECKED	possible now (index exists) but needs the search scope menu UI; not done in this run
+#8614	#7948	smart search tree counts	- (Linux, Xvfb, v45)	NOT POSSIBLE HERE	smart search needs the semantic model, not available in this environment
+#8603	a11y	results counter semantics	-	LOOK ONLY / NOT CHECKED	accessibility, no search index
+#8659	#8643	פרי מגדים companion sync	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8613	#8581	report draft notice	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8570	#8507	link report origin	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8079	#7976	link report kinds	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8427	#8421	reports counter refresh	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8433	#8425	biography source label	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8114	#8054	preview title opens commentator	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8461	#8412	double click selects segment	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8504	#8496	heading under injected headings	open בראשית (above)	PASS (smoke only)	spacing not measured
+#8503	#8488	notes of visible text	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8502	#8484	selection over Word highlight	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8499	#8478	Ctrl+Enter in note link dialog	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8506	#8493	segmented control two rows	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8471	#8402	attached DB commentators off UI	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8465	#8453	report screenshot keeps lists	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8444	#8429	hebrewbooks local file	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8438	#8401	arrow hold without KeyUp	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8434	#8305	user import "כותרות" structure	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8384	#8372	punctuation after Hebrew name in English UI	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8382	#8357	popup scroll pixel snap	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8311	-	long submenu lazy rows	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8607	#8546	work status panel steady	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8513	#8508	download verify text	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8592	#8555	plugin typing shortcuts	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8548	#8537	plugin reply size log	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8568	#5994	alt TOC lazy list keeps branch	-	NOT CHECKED	not in this run (needs UI driving; no v45/index/PDF need)
+#8648	#8639	Word export footer order	WordExportService.createWordDocument on the first 12 Genesis lines of the open tab, unzip (Linux, Xvfb, v45)	PASS	word/footer1.xml: 13 of 13 runs <w:rtl/>, paragraph <w:bidi/>, fields PAGE then NUMPAGES
+#8576	-	Windows reduced motion	-	NOT ON LINUX	Windows only
+#8516	#6563	Windows touch keyboard	-	NOT ON LINUX	Windows only
+#8536	-	minimised window stops painting	-	NOT ON LINUX	windows/runner only
+#8464	#8458	hang diagnostics	-	NOT ON LINUX	windows/runner only
+#8485	-	installer keeps user files	-	NOT ON LINUX	Inno Setup installer only
+#8601	a11y	context menu action	-	LOOK ONLY	accessibility: no change by rule
+#8595	a11y	switch rows state	-	LOOK ONLY	accessibility
+#8602	a11y	heading semantics	-	LOOK ONLY	accessibility
+#8596	a11y	commentaries handle node	-	LOOK ONLY	accessibility
+#8597	a11y	nav toggle name	-	LOOK ONLY	accessibility
+#8604	#5216	test only	-	NO APP CHANGE	test files only
+#8460	#5216	test only	-	NO APP CHANGE	test files only
+errors.txt		no new line	3 sessions (daf+pdf, full index + search, in-book search): errors.txt before/after	PASS (env + info only)	new entries: checkForUpdate 403 (proxy of this environment); "Indexing run" = the slow-run record (1521 s, Completed true, Failures 0); one "Library changes notes ... Bad state: No element" from _tourFinished when the test closed the app while the tour was still active (teardown only)
