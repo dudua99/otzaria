@@ -1,0 +1,98 @@
+
+MISSING code: 12
+  x1 final version = json['version'];
+  x1 final triggers = _stringList(json['triggers'], 'program.triggers');
+  x1 final commandJson = _requiredMap(
+  x1 'program.commands[$index]',
+  x1 CompiledDeclarativeCommand(
+  x1 final rawOutputs = _requiredMap(json['outputs'], 'program.outputs');
+  x1 SemanticModelFile file(Object? value) {
+  x1 final graph = file(json['graph']);
+  x1 final tokenizer = file(json['tokenizer']);
+  x1 final identityFile = file(json['identity']);
+  x1 final license = file(json['license']);
+  x1 final notice = json['notice'] == null ? null : file(json['notice']);
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 74
+  x1 final version = _requiredVersion(json['version']);
+  x1 final triggers = _requiredTriggers(json['triggers']);
+  x1 _compileCommand(
+  x1 index,
+  x2 outputsByCommand,
+  x2 budget,
+  x1 requiredPermissions,
+  x1 final rawOutputs = _validatedOutputs(
+  x1 json['outputs'],
+  x1 int _requiredVersion(Object? version) {
+  x1 return version;
+  x1 List<String> _requiredTriggers(Object? value) {
+  x1 final triggers = _stringList(value, 'program.triggers');
+  x1 return triggers;
+  x1 CompiledDeclarativeCommand _compileCommand(
+  x1 Object? rawCommand,
+  x1 int index,
+  x2 Map<String, DeclarativeCommandDefinition> outputsByCommand,
+  x4 _ValueBudget budget,
+  x1 Set<String> requiredPermissions,
+  x5 ) {
+  x1 final commandJson = _requiredMap(rawCommand, 'program.commands[$index]');
+  x1 final command = CompiledDeclarativeCommand(
+  x1 return command;
+  x1 Map<String, dynamic> _validatedOutputs(
+  x1 Object? value,
+  x1 final rawOutputs = _requiredMap(value, 'program.outputs');
+  x1 return rawOutputs;
+  x2 Map<String, dynamic> args,
+  x2 Map<String, DeclarativeCommandDefinition> previousCommands,
+  x1 _validateMapArgs(args, previousCommands, budget);
+  x1 _validateResolveBooksArgs(args, previousCommands, budget);
+  x1 void _validateMapArgs(
+  x1 void _validateResolveBooksArgs(
+  x1 final queryPackage = _supportedQueryPackage(identity, raw);
+  x1 _checkArtifactOrigin(baseUrl);
+  x1 final graph = _catalogFile(json['graph']);
+  x1 final tokenizer = _catalogFile(json['tokenizer']);
+  x1 final identityFile = _catalogFile(json['identity']);
+  x1 final license = _catalogFile(json['license']);
+  x1 final notice = json['notice'] == null ? null : _catalogFile(json['notice']);
+  x1 static SemanticQueryPackage _supportedQueryPackage(
+  x1 SemanticModelIdentity identity,
+  x1 String raw,
+  x1 return queryPackage;
+  x1 static void _checkArtifactOrigin(Object? baseUrl) {
+  x1 static SemanticModelFile _catalogFile(Object? value) {
+  x2 Function(double progress, String message)? onProgress,
+  x1 Future<bool> Function()? onAskDeleteZip,
+  x1 final zipFiles = await _findZipFiles(directory);
+  x1 await _extractZip(zipFile, targetDir, onProgress);
+  x1 await _deleteZipIfAllowed(zipFile, onProgress, onAskDeleteZip);
+  x1 static Future<List<File>> _findZipFiles(Directory directory) async {
+  x1 return zipFiles;
+  x1 static Future<void> _extractZip(
+  x2 File zipFile,
+  x1 String targetDir,
+  x2 ) async {
+  x1 static Future<void> _deleteZipIfAllowed(
+
+ADDED imports/parts/extensions/comments/brackets: 16
+  x1 );
+  x11 }
+  x1 /// מאמת פקודה אחת, רושם את ההרשאה שלה ואת הפלט שלה, ומחזיר אותה מקומפלת.
+  x1 /// The model must be new to the app and follow a text recipe that this
+  x1 /// version knows. Returns the int8 query package.
+  x1 /// מוחק את קובץ ה-ZIP המקורי אם המשתמש הסכים. כישלון במחיקה לא מכשיל את החילוץ.
+
+RUNS
+
+NAMES top-level: 8 -> 8
+  gone: []
+  new: []
+
+SIZES
+  lib/plugins/declarative/compiler/declarative_program_compiler.dart: 815 -> 868
+  lib/semantic_search/models/semantic_model_catalog.dart: 238 -> 252
+  lib/utils/file/zip_extractor_service.dart: 279 -> 301
+
+RESULT: CHECK: something is missing

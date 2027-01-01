@@ -1,0 +1,12 @@
+קובץ	מתודה	שורות לפני	שורות אחרי	מתודות חדשות (שורות)	מה עבר לשם	commit
+lib/plugins/declarative/compiler/declarative_program_compiler.dart	DeclarativeProgramCompiler.compile	138	54	_requiredVersion (9), _requiredTriggers (19), _compileCommand (65), _validatedOutputs (24)	בדיקת program.version, בדיקת ה-triggers (ייחודיים ומוכרים), גוף הלולאה של פקודה אחת (מפתחות, id כפול, phase, הרשאה, args) ובדיקת program.outputs. אותן שגיאות באותו סדר; outputsByCommand ו-requiredPermissions עוברים כפרמטרים ומתעדכנים באותו שלב	0e7f9164ed
+lib/plugins/declarative/compiler/declarative_program_compiler.dart	DeclarativeProgramCompiler._validateCommandArgs	137	84	_validateMapArgs (29), _validateResolveBooksArgs (38)	שני ה-case הארוכים של ה-switch: data.map ו-library.resolveBooks, עם אותן שגיאות באותו סדר	eff3e17a07
+lib/semantic_search/models/semantic_model_catalog.dart	SemanticCatalogProfile.parse	139	71	_supportedQueryPackage (40), _checkArtifactOrigin (20), _catalogFile (19)	בדיקת חוזה המודל (משפחה שאינה מובנית, מתכון טקסט מוכר, חבילת int8 קיימת) מחזירה את החבילה; בדיקת כתובת ההורדה; הפונקציה המקומית file הפכה למתודה סטטית פרטית. סדר הבדיקות וה-FormatException זהים	0b94b4d602
+lib/utils/file/zip_extractor_service.dart	ZipExtractorService.checkAndExtractZipIfNeeded	124	76	_findZipFiles (9), _extractZip (32), _deleteZipIfAllowed (26)	איסוף קבצי ה-ZIP; גוף ה-try של החילוץ (גודל, חילוץ בזרימה ומסלול חלופי) - ה-try/catch עצמו נשאר בקורא; כל ה-try/catch של המחיקה (כולל onProgress 0.98), כך שכישלון בשאלה או במחיקה עדיין לא מכשיל את החילוץ	e65c3d60a6
+lib/plugins/declarative/compiler/declarative_program_compiler.dart	DeclarativeProgramCompiler._validateValue	108	108	—	לא בסבב הזה: מועמד לסבב הבא (switch על סוגי ערך, לא עץ וידג'טים); כבר שני commits על הקובץ הזה	—
+lib/pdf_book/utils/pdf_font_fallback.dart	PdfFontFallback.documentRef	128	128	—	לא בסבב הזה: מועמד לסבב הבא	—
+lib/tzurat_hadaf/utils/talmud_daf_locator.dart	locateTalmudDaf	120	120	—	לא בסבב הזה: מועמד לסבב הבא	—
+lib/search/models/personal_notes_query_plan.dart	planPersonalNotesQuery	117	117	—	לא בסבב הזה: מועמד לסבב הבא	—
+lib/utils/file/native_sha256.dart	_bcrypt	120	120	—	לא נגעתי: קריאות FFI רצופות עם ניקוי משאבים ב-finally; פיצול יעביר מצביעים בין פונקציות	—
+lib/app_report/view/app_report_dialog.dart	_AppReportDialogState._buildForm / showAppReportDialog	149/145	—	—	לא נגעתי: עץ וידג'טים	—
+lib/utils/file/legacy_word_to_otzaria.dart	_Fib.parse / legacyWordToText	120/106	—	—	לא נגעתי: split39 (00-C) עובד עכשיו על קבצי legacy_word	—
