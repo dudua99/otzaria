@@ -1,0 +1,9 @@
+action	what is built / read (dev d568bacbf, debug widget test)	cost	removable without new state?	decision
+open the shortcuts tab	873 builds; 270 setting reads (one ShortcutListModel.read = one ShortcutTable.read)	model 0.23 ms	no: one read, every built widget is on screen	keep
+open a topic (accordion)	1436 builds (the rows that appear); 270 reads (model read again, nothing changed)	0.23 ms of a frame that builds 1436 widgets (<2%)	only by holding the model across the setState of _openId (new state)	keep
+typing a letter in the search (ShortcutSearchResults)	699-1709 builds (visible result rows get the new query for the highlight); 270 reads; all row texts normalized again (late per model)	frame 40-50 ms; model+search 1.6 ms, of it 1.4 ms normalization (~4%)	only by caching the model or the normalized texts (new state); under the 20% bar	keep
+start recording in a row	187 builds, 0 reads (the row only)	-	no	keep
+a modifier key while recording	102 builds (the key box shows the held keys); 0 reads	-	no, visible	keep
+first key press after a tap (test only)	382 builds: every InkWell, FocusHighlightMode touch->traditional	-	Flutter, and does not happen after a mouse click in the real app (checked with alwaysTraditional: 102)	not ours
+saving one shortcut (ctrl+J)	1400 builds: every row of the open topic + "changed" summary get the new model; 953 reads = recorder assess + takenNow + assign + model read	each table read 0.05-0.2 ms	rows: a save can change isChanged/conflicts of any row, skipping would need a row comparison (11:10Z). reads: the fresh reads before the write are the "taken meanwhile" check of #8679 (another window), on purpose	keep
+other listeners of state.shortcuts (title bar, mac menu, tab search menu, calendar, tikkun)	rebuild once per save, they show shortcut labels	-	no, they show the new keys	keep

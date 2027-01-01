@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -10,6 +11,11 @@ import 'package:otzaria/settings/l10n/settings_l10n_exports.dart';
 import 'package:otzaria/settings/shortcuts/shortcut_search_results.dart';
 import 'package:otzaria/settings/shortcuts/shortcut_row_tile.dart';
 
+import 'package:otzaria/shortcuts/shortcut_helper.dart';
+import 'package:otzaria/shortcuts/shortcut_undo_history.dart';
+import 'package:otzaria/shortcuts/shortcut_validator.dart';
+import 'package:otzaria/shortcuts/dynamic/dynamic_shortcut_registry.dart';
+import 'package:otzaria/shortcuts/view/shortcut_recorder.dart';
 import '../helpers/memory_settings_cache.dart';
 import '../helpers/shortcuts_tab_harness.dart';
 
@@ -34,9 +40,13 @@ void main() {
   late _Cache cache;
   late SettingsBloc settings;
   setUp(() async {
+    ShortcutUndoHistory.clear();
+    ShortcutHelper.isMacForTesting = false;
     cache = _Cache();
     await Settings.init(cacheProvider: cache);
-    settings = SettingsBloc(repository: SettingsRepository());
+    DynamicShortcutRegistry.instance.replaceAll(const []);
+    ShortcutValidator.registerPluginShortcutKeys(const {});
+    ShortcutValidator.registerPluginShortcuts(const {});
     debugOnRebuildDirtyWidget = (e, _) {
       final n = e.widget.runtimeType.toString();
       _builds[n] = (_builds[n] ?? 0) + 1;
@@ -44,11 +54,12 @@ void main() {
   });
   tearDown(() async {
     debugOnRebuildDirtyWidget = null;
-    await settings.close();
+    unawaited(settings.close());
   });
 
   testWidgets('probe: open, toggle, record', (tester) async {
-    tester.view.physicalSize = const Size(1400, 1000);
+    settings = SettingsBloc(repository: SettingsRepository());
+    tester.view.physicalSize = const Size(900, 700);
     tester.view.devicePixelRatio = 1;
     _reset();
     cache.reads = 0;
@@ -64,43 +75,29 @@ void main() {
     await tester.pumpAndSettle();
     debugPrint('PROBE toggle: builds=$_total reads=${cache.reads} | ${_top()}');
 
-    final id = tester
-        .widgetList<ShortcutRowTile>(find.byType(ShortcutRowTile))
-        .firstWhere((t) => t.row.fixed == null && t.row.combo.isNotEmpty)
-        .row
-        .id;
+    const id = 'key-shortcut-open-history';
     _reset();
     cache.reads = 0;
     await openShortcutRecorder(tester, id);
     debugPrint('PROBE start-record($id): builds=$_total reads=${cache.reads} | ${_top()}');
     _reset();
     cache.reads = 0;
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.controlLeft);
-    await tester.pumpAndSettle();
-    debugPrint('PROBE ctrl-down: builds=$_total reads=${cache.reads} | ${_top()}');
-    _reset();
-    cache.reads = 0;
-    await tester.sendKeyDownEvent(LogicalKeyboardKey.altLeft);
-    await tester.pumpAndSettle();
-    debugPrint('PROBE alt-down: builds=$_total reads=${cache.reads} | ${_top()}');
-    _reset();
-    cache.reads = 0;
-    await tester.sendKeyEvent(LogicalKeyboardKey.keyJ);
-    await tester.pumpAndSettle();
-    debugPrint('PROBE J: builds=$_total reads=${cache.reads} | ${_top()}');
-    _reset();
-    cache.reads = 0;
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.altLeft);
-    await tester.sendKeyUpEvent(LogicalKeyboardKey.controlLeft);
-    await tester.pumpAndSettle();
+    await pressShortcut(
+      tester,
+      LogicalKeyboardKey.keyJ,
+      modifiers: [LogicalKeyboardKey.controlLeft],
+    );
     debugPrint('PROBE release: builds=$_total reads=${cache.reads} | ${_top()}');
     await tester.pump(const Duration(seconds: 8));
     await tester.pumpAndSettle();
+    debugPrint('PROBE rec texts: ${find.descendant(of: find.byType(ShortcutRecorder), matching: find.byType(Text)).evaluate().map((e) => (e.widget as Text).data).toList()}');
+    debugPrint('PROBE value: ${settings.state.shortcuts[id]} recorder=${find.byType(ShortcutRowTile).evaluate().length} texts=${find.textContaining("F11").evaluate().map((e) => (e.widget as Text).data).toList()}');
     debugPrint('PROBE after: builds=$_total reads=${cache.reads} | ${_top()}');
   });
 
   testWidgets('probe: typing in search', (tester) async {
-    tester.view.physicalSize = const Size(1400, 1000);
+    settings = SettingsBloc(repository: SettingsRepository());
+    tester.view.physicalSize = const Size(900, 700);
     tester.view.devicePixelRatio = 1;
     Widget app(String q) => MaterialApp(
       home: Scaffold(
@@ -120,13 +117,16 @@ void main() {
     await tester.pumpWidget(app(''));
     await tester.pumpAndSettle();
     var q = '';
-    for (final ch in 'הדפסה'.split('')) {
-      q += ch;
+    for (final ch in 'הדפסה'.split('') + ['X', 'X', 'X']) {
+      q = ch == 'X' ? (q == 'הדפסה' ? 'הדפס' : 'הדפסה') : q + ch;
       _reset();
       cache.reads = 0;
+      final sw = Stopwatch()..start();
       await tester.pumpWidget(app(q));
+      final ms = sw.elapsedMicroseconds;
       await tester.pumpAndSettle();
-      debugPrint('PROBE type "$q": builds=$_total reads=${cache.reads} | ${_top()}');
+      debugPrint('PROBE type "$q": frame=${ms}us builds=$_total reads=${cache.reads} | ${_top()}');
     }
   });
 }
+
