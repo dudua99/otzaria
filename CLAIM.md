@@ -493,3 +493,6 @@ test/settings/l10n/settings_screen_language_test.dart | kept | T1 01.01 diff rea
 test/settings/services/safer_mode_guard_test.dart | kept | T1 01.01 diff read (+2): from the lock screen after cancel, back to reading at 1200 (text) and 400 (tooltip) — the guard screen, not the settings screen.
 test/settings/settings_screen_test.dart | kept | T1 01.01 diff read (#8621): desktop back item aligned with the tabs (2 sizes, exact rects + NavigateToScreen), mobile Esc/Backspace do not leave (verifyNever), tab → menu back arrow; the removed 'low window' test was replaced upstream by the 844×390 case.
 T1 01.01: ta8 done for dev 0f5df3b1c; no commits. Green on dev 0f5df3b1c: 6 files 64/0/0.
+
+## RUN T1 01.01 21:21Z (helping; T1 list has 2 files only) — upstream/dev 0f5df3b1c → d568bacbf (#8679 shortcuts topics)
+CLAIM T1 01.01 21:26Z (dev d568bacbf): every test/settings/, test/shortcuts/, test/design_system/ file changed or new in #8679 (28 files incl. settings/engine/shortcut_preferences_test, settings/tabs/shortcuts_settings_tab_test, shortcuts/shortcut_recorder_test, shortcut_change_test …) — auditing now. Skipped (open PRs): settings/shortcuts_settings_search_test + shortcuts/shortcut_validator_test (#3036), design_system/responsive/settings_plugins_responsive_test (#8072). Any change → NEW group test/audit-ta8h.
