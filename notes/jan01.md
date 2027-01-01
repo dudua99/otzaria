@@ -482,3 +482,30 @@ refs/pull/N/head of 8726 8729 8730 8731 8732 8733 8734 8735 8736 8737 8738 8739 
 
 ## flaky0101 (addition 20:20Z)
 Seen on 01.01 in "CI Automation Tests" (run 53191914014, attempt 1, green on attempt 2): .github/scripts/pr-label-rerun.test.cjs:272 "a run that never finishes cancellation is not rerun", 24.3 s, the status of the child process is null (killed by its time limit under load). Look at the time limit of the helper at line 155.
+
+## 21:10Z
+dev is d568bacbfc (#8679: shortcuts by topics, recording in the row; counts of ui_lint moved). New PRs: 8744, otzaria-library 3208. 8428 merged with dev again. Limits as in 18:25Z.
+
+## railtap0101
+prbody/raillabel0101-fix. One tap area for the whole item (icon and word), onTap once only, tour keys and MergeSemantics stay, the tooltip stays on the icon. Failing test first: tap on the word. Check the second rail (workspaces, tools) if it uses the same widget. This is a bug and not accessibility work: nothing else there. Real shots are not needed if nothing looks different at rest; say how the hover looks.
+
+## idxwait0101
+prbody/libupd0101-fix finding 2, wip/libupd-2 @ 50025fa8f. Measure in the real app first: how much of the 210 s is there without the integration test binding. Then take away the wait for a book that the batch already did. No new state, no second comparison. Overlaps #8742 and #8719.
+
+## oldvectors0101
+prbody/firstup0101b-fix. Only the text: a folder with a set of the old format must not say "הנתונים עוד לא הורדו". Hebrew and English, in the style of the texts next to it. No automatic download (decision of the maintainers), no new setting. No change in the engine.
+
+## idxapp0101
+prbody/idxtime0101-fix, last part: two runs of the app, normal and economy, and where the time goes (opening again after each of 40 commits, the order of the catalog, the UI). Table, no code.
+
+## tourclose0101
+prbody/libupd0101-fix finding 3, wip/libupd-3 @ 01297098a: _tourFinished in main_window_screen.dart. First: can a user meet it in the real app? If not: NO CHANGE. Root cause, not a try/catch and not firstOrNull without a reason.
+
+## speed90
+Opening the page, typing in its search, recording one shortcut: what is built and read. Rules of speed81, older TABLE.tsv first.
+
+## speed91
+didChangeAppLifecycleState and window focus listeners all over lib (git grep): which setState or read runs when the user only moves to another program and back. Only changes that remove work without new state or a second comparison (finding in prbody/speed87-fix). Take care: crashes and hangs are not our work.
+
+## smoke0101d
+Like smoke0101c: record, clear, a shortcut that is taken, reset, restart, shortcuts really work afterwards, also those that were set before #8679. English too. errors.txt must stay empty.
