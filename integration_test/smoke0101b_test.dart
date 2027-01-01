@@ -230,9 +230,16 @@ void main() {
         final paneTexts = [
           ..._textsUnder('CommentaryListBase', max: 30),
           if (mode == 'below') ..._textsUnder('TabbedCommentaryPanel', max: 30),
+          if (mode == 'below')
+            for (final e in find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().take(3))
+              'רש"י inline: ${e.widget.runtimeType}',
           if (mode == 'fixed') ..._textsUnder('TalmudDafView', max: 80),
         ];
         final rashi = paneTexts.where((t) => RegExp('רש.י').hasMatch(t)).length;
+        if (mode == 'below') {
+          final inline = find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().length;
+          _note('  below: רש"י text (רבי יצחק) shown inline in the reader: $inline');
+        }
         _note('  $mode: commentators=${tab.commentators} paneTexts=${paneTexts.take(10).toList()}');
         final texts = find.textContaining('בראשית').evaluate().length;
         _note('  $mode: types=$t like=$like rashiTexts=$rashi genesisTexts=$texts tabs=${tabs.state.tabs.length}');
@@ -414,7 +421,10 @@ void main() {
     for (final l in added.split('\n').where((l) => l.trim().isNotEmpty).take(40)) {
       _note('  ERRLINE ${l.length > 300 ? l.substring(0, 300) : l}');
     }
-    _res('errors.txt', errEnd == errStart, 'no new line in errors.txt during the session');
+    final entries = added.split('=== ').where((e) => e.trim().isNotEmpty).toList();
+    final other = entries.where((e) => !(e.startsWith('Library Update Error (checkForUpdate)') && e.contains('releases: 403'))).toList();
+    _note('errors.txt entries=${entries.length} otherThanProxy403=${other.length}');
+    _res('errors.txt', other.isEmpty, 'no new errors.txt entry except the library update check that the proxy blocks (403)');
     File('$_out/finished.txt').writeAsStringSync('ok');
   });
 }
