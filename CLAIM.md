@@ -353,3 +353,6 @@ T1 31.12: test/plugins/view on aa70ad07f without/with the change 731/0/4 = 731/0
 ## RUN T1 31.12 21:21Z — upstream/dev 7c7efc06c → b4d907044 (#8619 #8596 #8586 #8607 #8625 #8592 #8602)
 test/plugins/view/plugin_host_shortcut_script_test.dart | kept | T1 31.12 diff read (+group issue #8555, 4 cases: single-key / Shift+key shortcuts typed in input/textarea/contenteditable fire nothing and are not prevented — every forwarded setting key, exact empty list; outside a field a bare key, F4 in a field and Ctrl+Tab still forwarded, exact call list. Distinct from #1336 (Ctrl+K edit keys stay) — bare-key-in-field path only here. isNotNull on out = node guard before out!)
 T1 31.12: no commits (kept). Port: nothing (3a done; ta1/ta2/ta4/ta5 merged). QA: every READY -g-fix has a -g-qa (ta12e-g-qa by T2 19:05Z); ta4e NOT READY waits #6319; ta7 IN PROGRESS (T2). T1 31.12 run on dev b4d907044: green (182/0/0 for all 17 changed test files of this dev range).
+
+## RUN T2 01.01 00:56Z (helping) — upstream/dev b4d907044 → ca66bd5a2
+test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake repository now mixes in the shared test helper (#8650 writes moved to the worker isolate) (InlineBookmarkRemoval); bodies unchanged.
