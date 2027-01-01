@@ -460,3 +460,5 @@ T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
 
 ## RUN T2 01.01 00:50Z (helping) — upstream/dev b4d907044 → ca66bd5a2
 CLAIM T2 01.01 00:52Z: test/indexing/services/release_index_builder_cli_test.dart (+35, #8650 progress log) — auditing now.
+test/indexing/services/release_index_builder_cli_test.dart | kept | T2 01.01 read the new case 'the progress log keeps a line per 500 books when the job sends fewer counts' (#8650, releaseProgressLines, only caller release_index_builder_cli.dart:205): exact line lists for sparse counts (0,1,137,499,503,…,2000 + updating/merging stages) and for a count per book (0/500/1000). Only test of releaseProgressLines (git grep). Kept. (Gap, not a weakness of this test: the done == total exception at :34 is not exercised.)
+T2 01.01: no commits (kept).
