@@ -1,5 +1,8 @@
-claim: fix-pdfctrlc0101 by worker 00-C at 2027-01-01T22:09:08Z
+claim: fix-pdfctrlc0101 by worker 00-C, started 2027-01-01T22:09Z
 instructions: WORKER.md + FIX.md + notes/jan01.md section pdfctrlc0101
-plan: on dev only, reuse harness wip/fix-winpdfrx0101, send Ctrl+F / Ctrl+C / Ctrl+P via SendInput with scan codes on windows-latest (time-limited job), report. No code.
-wip: wip/fix-pdfctrlc0101 (not yet)
-next: build harness variant
+wip: wip/fix-pdfctrlc0101 c36a70f6d (harness integration_test/wpdfctrl, workflow .github/workflows/tmp_pdfctrlc0101.yml)
+done so far:
+- harness: SendInput with scan codes (MapVirtualKeyW), HardwareKeyboard log of every key, Ctrl+F control first, Ctrl+C old (keybd_event scan 0) vs new, Ctrl+P
+- pushed tmp/pdfctrlc0101-run1 at 22:11Z (windows-latest, 75 min limit); results go to tmp/pdfctrlc0101-out-<run_id>
+next: wait for the run, read log.txt from the out branch, write prbody/pdfctrlc0101-fix; re-run: push wip head to tmp/pdfctrlc0101-runN
+heartbeat: 2027-01-01T22:11:37Z
