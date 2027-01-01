@@ -36,7 +36,7 @@ class UserSidecarSync {
   static Future<List<String>> applyForFolder({
     required MyDatabase userDb,
     required String folderPath,
-    Iterable<String>? files,
+    Iterable<File>? files,
     SeforimRepository? officialRepository,
     Exception? officialError,
     List<AttachedLinkLibrary>? attachedLibraries,
@@ -63,7 +63,7 @@ class UserSidecarSync {
       if (files != null || await dir.exists()) {
         final entities = files == null
             ? dir.list(recursive: true)
-            : Stream.fromIterable(files.map(File.new));
+            : Stream.fromIterable(files);
         await for (final entity in entities) {
           if (entity is! File) continue;
           final name = p.basename(entity.path);

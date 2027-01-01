@@ -461,7 +461,7 @@ class FileSyncService {
     required DatabaseGenerator generator,
     Set<String>? validBookKeys,
     _FolderScanCaches? caches,
-    List<String>? listedFiles,
+    List<File>? listedFiles,
   }) async {
     int addedBooks = 0;
     int updatedBooks = 0;
@@ -768,7 +768,7 @@ class FileSyncService {
 
           final categoryPrefix = ['ספרים אישיים', folder.name];
           final folderValidKeys = <String>{};
-          final folderFiles = <String>[];
+          final folderFiles = <File>[];
           final result = await _scanAndImportPath(
             rootPath: folder.path,
             categoryPrefix: categoryPrefix,
@@ -913,13 +913,13 @@ class FileSyncService {
   Future<List<String>> _findNewFiles(
     String basePath,
     Set<String> unlistedFailures, [
-    List<String>? listedFiles,
+    List<File>? listedFiles,
   ]) async {
     final newFiles = <String>[];
     final dir = Directory(basePath);
     await for (final entity in dir.list(recursive: true)) {
       if (entity is File) {
-        listedFiles?.add(entity.path);
+        listedFiles?.add(entity);
         if (unlistedFailures.isNotEmpty) {
           unlistedFailures.remove(_normalizeFolderPath(entity.path));
         }
