@@ -8,3 +8,4 @@ next: read prbody/fix8445-fix + notes
 progress 2027-01-01T03:49:02Z: own tests (failed page load, close while waiting, earlier page) added, file: branch +17, dev +13 -4. wip/qa-fix8445.
 running: flutter test -j 2 -r json test/search on branch (/root/s_br.json) and dev 1c6c0fe91 (/root/s_base.json)
 next: counts, analyze/format/ui_lint, merge-tree vs 65 open PRs, BODY/VERDICT -> prbody/fix8445-qa
+done: prbody/fix8445-qa 794c8be (READY; branch @ 92ea06a80) 2027-01-01T03:58:21Z
