@@ -465,3 +465,6 @@ T2 01.01: no commits (kept).
 test/find_ref/find_ref_open_result_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake HistoryRepository now mixes in the shared InlineWorkerMutation<Bookmark> (#8650 history writes moved to the worker isolate); test bodies unchanged — no re-audit.
 test/find_ref/find_ref_panel_view_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake HistoryRepository now mixes in the shared InlineWorkerMutation<Bookmark> (#8650 history writes moved to the worker isolate); test bodies unchanged — no re-audit.
 test/find_ref/helpers/find_ref_format_harness.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake HistoryRepository now mixes in the shared InlineWorkerMutation<Bookmark> (#8650 history writes moved to the worker isolate); test bodies unchanged — no re-audit. (helper)
+
+## RUN T3 01.01 01:20Z — upstream/dev ca66bd5a2 → 23f98fdfd (#8433 #8587 #8597 #8614 #8651)
+CLAIM T3 01.01 01:35Z: test/semantic_search/semantic_facet_tree_counts_test.dart (new, +127, #8614 issue #7948) — no open PR head (73) touches it; auditing now. Any change → NEW group test/audit-ta13f.
