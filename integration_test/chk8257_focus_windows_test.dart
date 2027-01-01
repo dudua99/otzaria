@@ -196,7 +196,7 @@ void main() {
     final dpr = tester.view.devicePixelRatio;
     final center = tester.getCenter(find.byKey(const ValueKey('web')));
     final x = rect[0] + (center.dx * dpr).round();
-    final y = rect[1] + ((center.dy - 80) * dpr).round();
+    final y = rect[1] + ((center.dy - 120) * dpr).round();
     // ignore: avoid_print
     print(
       'P8257 view rect ${rect[0]},${rect[1]}-${rect[2]},${rect[3]} click $x,$y dpr=$dpr',
