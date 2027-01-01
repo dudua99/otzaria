@@ -250,3 +250,7 @@ TABLE.tsv of prbody/fresh0101i-fix line 1. Was it dropped by decision in #8306 (
 
 ## speed72 / speed73 / speed74
 Rules of speed43 to speed45; older TABLE.tsv first; and 11:10Z above.
+
+## 11:25Z
+- #8510, #8641, #8693: Y-PLONI answered "do not open, do not close". They stay as they are, nobody pushes to them.
+- #8701, #8613 are merged. palmoni5 answers issues again: an issue assigned to palmoni5 is not ours.
