@@ -461,3 +461,5 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Closed since 10:00Z: merged #8613 #8615 #8701 #8704 #8627 #8674 #8667 #8661 #8369; unmerged #8621 #8156 #8046 #8697 #8679 #8677 #8673 #8702. #8621 freed nothing: custom_title_bar_test is now touched by open #8707. Every skipped-only file on dev is still touched by an open PR head (0 freed; every one of 3120 dev *_test.dart has a ledger line).
 - All 52 unmerged test/audit-ta* branches merge-tree clean with ce32edec4; overlaps with open PRs as before (no new one).
 - No commits on group branches.
+
+CLAIM T3 01.01 16:25Z: test/personal_notes/note_anchor_utils_test.dart test/personal_notes/personal_notes_anchor_note_test.dart test/personal_notes/personal_notes_file_backed_book_test.dart — changed on dev ce32edec4 → b4e720777 (#8692 #8698 #8699); auditing now. Any change → NEW group test/audit-ta14e.
