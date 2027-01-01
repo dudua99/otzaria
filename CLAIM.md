@@ -10,3 +10,4 @@ old next: fix: firstWhere orElse (window gone = its tour will not finish) + show
 heartbeat: 2027-01-01T21:44:47Z
 running: 133 related test files (git grep of main_window_screen/library_changes_notes/tour_cubit importers + test/library_update + test/tour), flutter test -j 1, on branch and on upstream/dev worktree
 next: compare counts, analyze/format/ui_lint, merge-tree with open PRs, prbody/tourclose0101-fix
+heartbeat: 2027-01-01T22:01:18Z (loop)
