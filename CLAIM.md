@@ -926,3 +926,6 @@ test/text_book/view/reader_workspace_rebuild_test.dart | kept | T3 31.12 read fu
 test/text_book/view/text_book_hidden_tab_settings_test.dart | kept | T3 31.12 read fully (new, 7)
 test/text_book/view/text_correction_editor_test.dart | kept | T3 31.12 diff read (+1 font by cantillation)
 T3 31.12: the "batch ta1-?" line above is batch ta1-21. NEW group test/audit-ta1f @ 3bb6c3c27 (1 commit on upstream/dev aa70ad07f). test/text_book/view (114 top-level files) base 1567/0 → branch 1566/0; coverage 45939 → 45992, no line of alt_toc_sidebar_view.dart lost (12 timing lines elsewhere); analyze/format clean. prbody/ta1f-g-fix READY 8815c05a8 — needs QA qa-ta1f-g (not T3).
+
+## RUN T1 01.01 00:21Z — upstream/dev b4d907044 → 6bc207ac2 (#8640 #8648 #8603 #8630 #8655)
+CLAIM T1 01.01 00:30Z (dev 6bc207ac2, #8630 shared test helpers): the 30 test/text_book files whose local fakes were replaced by test/test_helpers/{no_links_text_book_repository,fake_titles_library_provider}.dart / StubTextBookBloc — auditing now. Any change → NEW group test/audit-ta1g.
