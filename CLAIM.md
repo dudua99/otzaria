@@ -5,3 +5,4 @@ next: read SHOTS.md, build dev and branch linux
 2027-01-01T10:40:48Z wip: wip/fix-shots8590 d368272 (harness w/shots_8590_test.dart, env w/setup.sh)
 done so far: env (apt, WPE 2.48.7 sha aba3c899.., lunar libs, libjpeg62), library v44 at ~/.local/share/otzaria/books (sha ok), harness analyze clean
 next: prepare_native_build_dependencies + CMakeCache prefix, BEFORE run on dev 672cd162e, AFTER = cherry-pick 9 commits aa70ad07f..e25f43b7c
+heartbeat: 2027-01-01T10:56:00Z (loop)
