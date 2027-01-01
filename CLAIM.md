@@ -8,3 +8,4 @@ done so far:
 - 3 patches apply on otzaria-library main 6c068e6; 9 changes exactly, byte deltas +2/+4/-1, no other bytes
 - no open library PR (14) touches the 3 files; long-line gate cannot fire (max changed line 935 chars)
 next: check post_convert_fixes.tsv rule of library CLAUDE.md for MoreBooks, then write prbody/typos0101-qa
+done: prbody/typos0101-qa e787453 2027-01-01T20:35:56Z (READY; + post_convert_fixes.patch, 9 tsv rows)
