@@ -1,0 +1,7 @@
+איפה	מה המשתמש עושה	לפני	אחרי	מה השתנה	commit
+lib/pdf_book/view/pdf_book_screen.dart (_loadPdfPointNotes)	פותח ספר PDF שאין בו הערות אישיות עם נקודה (רוב הספרים)	כל המסך נבנה מחדש פעם נוספת אחרי שההערות נטענו: 728 ווידג'טים. כל הפתיחה: 3,755 ווידג'טים (בדיקת ווידג'ט, PDF של 30 עמודים, 3 הרצות זהות)	3,027 ווידג'טים בפתיחה (פחות 19.4%); המסך אינו נבנה בגלל ההערות	בונים מחדש רק כשרשימת הנקודות שונה מהקודמת (listEquals; ‏PersonalNote הוא Equatable)	c1361f2ea
+lib/pdf_book/view/pdf_book_screen.dart (_loadPdfPointNotes)	שומר או מוחק הערה רגילה (בלי נקודה) בספר PDF פתוח	כל המסך נבנה מחדש פעם אחת	0 בניות	אותו שינוי	c1361f2ea
+lib/pdf_book/view/pdf_book_screen.dart (מאזין ה-bloc, ‎:4995)	פתיחה: הנתיב של הקובץ התברר	בנייה אחת של המסך (618)	-	אין שינוי: כך הצפיין נכנס לעץ	-
+lib/pdf_book/view/pdf_book_screen.dart (_loadPdfHeadingsAndLinks, ‎:4277)	פתיחה: הכותרות והקישורים נטענו	בנייה אחת של המסך (618)	-	אין שינוי: _linksLoading ו-_hasCompanionTextBook משתנים, הכפתור "פתח כרטיסיית מפרשים" ופאנל המפרשים קוראים אותם	-
+lib/pdf_book/view/pdf_book_screen.dart (onViewerReady, ‎:1717)	פתיחה: הצפיין מוכן	בנייה אחת של המסך (כ-720, באותו פריים עם מעבר המיקוד)	-	אין שינוי: ה-textSearcher נכנס ל-pagePaintCallbacks ולחלונית החיפוש	-
+pdf_viewer (Otzaria/pdfrx), העמודים הראשונים	רינדור העמודים הראשונים	נמדד ב-speed32a: 4 רינדורים בפתיחה, אף אחד לא נזרק	-	לא נמדד שוב	-
