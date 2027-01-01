@@ -8,3 +8,4 @@ progress 2027-01-01T03:16:00Z: wip: wip/fix-fix8617 13afb7916 (test + fix). New 
 open item: "פרשת" in parent heading + name in child heading still fails in the per-heading indexes (alt_toc_flat_index, seforim_repository ownTokens); works in find_ref_repository (wholePath).
 running: flutter test test/find_ref + importers on branch and dev
 next: counts, analyze/format/ui_lint, merge-tree, prbody/fix8617-fix
+done: prbody/fix8617-fix 14b7fa75c (2027-01-01T03:26:07Z) READY, fix/find-ref-joined-portions-8617 @ 13afb7916
