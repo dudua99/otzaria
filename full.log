@@ -1,0 +1,508 @@
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+File modified during build. Build must be rerun.
+
+::group::✅ Passing tests
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: private directory is unpredictable, empty and owner-only
+[FLAKE]   currentUserSid 1683 ms
+[FLAKE]   restrictToOwner 21 ms
+[FLAKE]   currentUserSid 23 ms
+[FLAKE]   readSddl 512 ms
+[FLAKE]   currentUserSid 25 ms
+[FLAKE]   restrictToOwner 22 ms
+[FLAKE]   currentUserSid 25 ms
+[FLAKE]   readSddl 322 ms
+[FLAKE]   currentUserSid 24 ms
+[FLAKE]   readSddl 366 ms
+::endgroup::
+::group::⏭️ Skipped tests
+⏭️ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: a 0700 directory that cannot be written is not private (foreign owner) (skipped)
+Skip: POSIX permissions, not root
+::endgroup::
+::group::✅ Passing tests
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: VerifiedArtifact (TOCTOU) an untouched file passes and the action runs
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: VerifiedArtifact (TOCTOU) modified between verification and execution: refused, never run
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: VerifiedArtifact (TOCTOU) same length, one byte flipped
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: VerifiedArtifact (TOCTOU) truncated, deleted, replaced by a directory
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: downloadReleaseFile re-checks the file it extracts a zip changed after the first verification is deleted, not extracted
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: installer scripts check the signed digest at the boundary linux: root installs a private COPY after re-checking the digest
+::endgroup::
+::group::⏭️ Skipped tests
+⏭️ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: installer scripts check the signed digest at the boundary linux: a package changed after verification is not installed (skipped)
+Skip: needs GNU sha256sum (Linux CI)
+::endgroup::
+::group::✅ Passing tests
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: installer scripts check the signed digest at the boundary macOS: the script copies, hashes the copy and extracts the copy
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: self-updater plan digest a plan changed after it was written is refused
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: signed application files parse and compare
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: signed application files malformed manifests are refused
+✅ D:/a/otzaria/otzaria/test/update/signed_update_e2e_test.dart: file-list install (windows) signed patch is verified, applied and the result equals the new signed tree
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: signed application files the swap plan of an extracted full package is built from SIGNED hashes
+✅ D:/a/otzaria/otzaria/test/update/verified_artifact_test.dart: asset constraints per OS and CPU
+✅ D:/a/otzaria/otzaria/test/update/signed_update_e2e_test.dart: file-list install (windows) a package modified on the server is refused and the install is untouched
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: שמות הנכסים הלקוח והבונה מרכיבים את אותו שם בדיוק
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: שמות הנכסים שתי החבילות נבדלות בשם
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: שמות הנכסים נכס שאינו קיים ברשימה אינו מנוחש
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: זמינות המסלול כל תנאי חסר מבטל את המסלול
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: זמינות המסלול ארכיטקטורת ההתקנה נקבעת לפי התהליך ולא לפי המעבד
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: המסלול מקצה לקצה כל ה-patch מוחל — חבילת הקבצים המלאים אינה יורדת
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: המסלול מקצה לקצה קובץ מקומי שונה — הערך מושלם מחבילת הקבצים המלאים
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: המסלול מקצה לקצה חבילה חתומה אמיתית של גרסה אחרת שהוגשה תחת שם הגרסה הנכונה נדחית
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: המסלול מקצה לקצה אין חבילה לגרסה הזאת — אין מסלול מצומצם
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: חיווט הממשק כשל במסלול המצומצם נבלע ומחזיר null
+[Update] small update unavailable: SocketException: offline
+#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart:360:23)
+#1      tryPrepareDifferentialUpdate (package:otzaria/update/my_update_widget.dart:152:25)
+#2      main.<anonymous closure>.<anonymous closure> (file:///D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart:359:15)
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:25)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+[Update] small update unavailable: DifferentialUpdateUnavailable(environment): no zstd
+#0      main.<anonymous closure>.<anonymous closure>.<anonymous closure> (file:///D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart:366:23)
+#1      tryPrepareDifferentialUpdate (package:otzaria/update/my_update_widget.dart:152:25)
+#2      main.<anonymous closure>.<anonymous closure> (file:///D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart:365:15)
+<asynchronous suspension>
+#3      Declarer.test.<anonymous closure>.<anonymous closure> (package:test_api/src/backend/declarer.dart:253:15)
+<asynchronous suspension>
+#4      Declarer.test.<anonymous closure> (package:test_api/src/backend/declarer.dart:250:11)
+<asynchronous suspension>
+#5      Invoker._waitForOutstandingCallbacks.<anonymous closure> (package:test_api/src/backend/invoker.dart:318:9)
+<asynchronous suspension>
+
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: חיווט הממשק מסלול שאינו זמין מחזיר null בלי חריגה
+✅ D:/a/otzaria/otzaria/test/update/signed_update_e2e_test.dart: file-list install (windows) a release that is not newer than the installed one is refused (rollback)
+✅ D:/a/otzaria/otzaria/test/update/differential_update_service_test.dart: חיווט הממשק עדכון מצומצם מוכן מותקן ביציאה כמו מתקין שהורד
+✅ D:/a/otzaria/otzaria/test/update/signed_update_e2e_test.dart: the throw-away key verifies through the pure-Dart OpenPGP code
+✅ D:/a/otzaria/otzaria/test/update/download_verification_test.dart: without a verifier the behaviour is unchanged
+✅ D:/a/otzaria/otzaria/test/update/download_verification_test.dart: a passing verifier sees the downloaded bytes and the file is kept
+✅ D:/a/otzaria/otzaria/test/update/download_verification_test.dart: a refusing verifier leaves no installer file and no partial file
+✅ D:/a/otzaria/otzaria/test/update/download_verification_test.dart: a refused download does not replace an older good file with the same name
+✅ D:/a/otzaria/otzaria/test/update/download_verification_test.dart: a zip is not extracted when the verifier refuses it
+✅ D:/a/otzaria/otzaria/test/update/download_verification_test.dart: downloadVerifierFor takes the asset name from the URL (including a plus sign)
+✅ D:/a/otzaria/otzaria/test/update/portable_zip_update_test.dart: עדכון נייד ב-Windows מחבילת zip (issue #2009) ARM64 portable update retains its signed file list for retry
+✅ D:/a/otzaria/otzaria/test/update/portable_zip_update_test.dart: עדכון נייד ב-Windows מחבילת zip (issue #2009) an unsigned x64 fallback keeps the legacy portable path
+✅ D:/a/otzaria/otzaria/test/update/portable_zip_update_test.dart: עדכון נייד ב-Windows מחבילת zip (issue #2009) התוכנית כוללת רק קובצי אפליקציה שהשתנו, בלי נתוני משתמש (issue #2009)
+✅ D:/a/otzaria/otzaria/test/update/portable_zip_update_test.dart: עדכון נייד ב-Windows מחבילת zip (issue #2009) ההחלפה מעדכנת את התיקייה הניידת במקום ושומרת את נתוני המשתמש (issue #2009)
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: hash בזרימה נשאר נכון בגבול מקטע הקריאה ובקובץ ריק
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: החלפה מוצלחת כותבת את הקבצים החדשים ומסירה את המיושן
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: נתוני המשתמש בשורש ההתקנה אינם נוגעים בהחלפה
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: כשל באמצע ההחלפה משחזר את ההתקנה בית-בית
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: כשל גם בשחזור: corrupted, עם מניין הקבצים שכבר הוחלפו
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: ה-exe מוחלף אחרון, וההסרות קורות רק אחריו
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: כשל ברישום השחזור לכניסה הבאה מבטל לפני כל שינוי
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שורת השחזור בכניסה למערכת מריצה את העותק שמחוץ להתקנה
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: התקנה חלקית אינה מופעלת מחדש, והמשתמש מקבל את נתיב הגיבוי
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: קובץ להסרה שאינו זהה למניפסט עוצר לפני כל שינוי
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: קובץ staging שאינו תואם את התוכנית עוצר לפני כל שינוי
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: תיקיית גיבוי בתוך ההתקנה נדחית
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: קובץ נעול החלפה נדחית לפני כל שינוי כשקובץ יעד מוחזק
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: קובץ נעול קובץ שנועד להסרה ומוחזק דוחה אף הוא
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: קובץ נעול קובץ שמשתחרר זמן קצר אחרי יציאת אוצריא אינו מבטל את העדכון (issue #4317)
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: קובץ נעול ההמתנה לשחרור מוגבלת בזמן
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה קובץ שכבר הותקן מאומת פעם אחת בלבד בשחזור
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה קובץ מוחזק בידי תהליך חי — לא נוגעים, והגיבוי נשאר
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה ללא עדות להחלפה שנקטעה לא נוגעים בדבר
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה כל הקבצים זמינים — ההתקנה מושלמת לגרסה החדשה
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה קובץ staging חסר — ההתקנה חוזרת כולה לגרסה הישנה
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה קובץ חדש שאין לו גיבוי מוסר בביטול
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה נתוני המשתמש אינם נוגעים בביטול ההחלפה
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: שחזור החלפה שנקטעה כשל בשחזור אינו מוחק את הגיבוי
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: a failure in the middle of a swap leaves the plan and the backup, so the next update is blocked
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: a failure in the middle of a swap a new swap over a leftover backup changes nothing
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: a failure in the middle of a swap recovery finishes it, and only then can a new update start
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: a failure in the middle of a swap a give-up (plan without a backup) does not block a new update
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: a failure in the middle of a swap a failure with a working rollback restores the old tree
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: a failure inside recovery itself recovery can be re-run after a failure at any step
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: a failure inside recovery itself while recovery keeps failing, new updates stay blocked
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: two concurrent runs the second recovery is told busy, touches nothing, and runs after the first ends
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: two concurrent runs a swap started while recovery holds the lock is refused before any change
+✅ D:/a/otzaria/otzaria/test/update/swap_recovery_guard_test.dart: two concurrent runs the lock is released after a run, even a failed one
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) user, SYSTEM and Administrators only: private
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) the built-in Administrator (RID 500) is written as the alias LA
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) another user with modify rights: not private
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) Everyone, Users or Authenticated Users with write: not private
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) read-only entries for others do not matter
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) add-file and add-subdirectory rights count as write
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) a deny entry alone grants nothing
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) no DACL (null DACL = full access to everybody): not private
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) a foreign owner is not private even with a clean DACL
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) an unparsable rights field fails closed
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) an explicitly empty DACL grants no access
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) only complete descriptors with supported ACL structures pass
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) rights are fully parsed for trusted users and deny entries
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: windowsSddlIsPrivate (SDDL parsing) an unrecognized current user SID fails closed
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: isPrivateDirectory with an injected Windows ACL unreadable ACL or unknown user fails closed
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: isPrivateDirectory with an injected Windows ACL a directory whose DACL lets another user write is refused
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: isPrivateDirectory with an injected Windows ACL a restrictive DACL cannot replace proof of ownership
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: isPrivateDirectory with an injected Windows ACL a private DACL passes, a missing directory does not
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: isPrivateDirectory with an injected Windows ACL createPrivateDirectory hardens the new directory and verifies it
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: isPrivateDirectory with an injected Windows ACL createPrivateDirectory deletes the directory when it cannot be restricted
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: isOwnedByCurrentUser (injected POSIX owner) same uid is ours; another uid or unknown uid is not
+::endgroup::
+::group::⏭️ Skipped tests
+⏭️ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: real POSIX directory a 0700 directory of ours is private; a widened mode is not (skipped)
+Skip: POSIX only
+⏭️ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: real POSIX directory a 0700 directory owned by another uid is refused (skipped)
+Skip: POSIX only
+⏭️ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: real POSIX directory a 0700 directory really owned by another user is refused (skipped)
+Skip: POSIX only
+::endgroup::
+::group::✅ Passing tests
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: real Windows DACL the descriptor includes owner and DACL for a literal Unicode path
+[FLAKE]   readSddl 283 ms
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: real Windows DACL a directory created by createPrivateDirectory passes the real check
+[FLAKE]   currentUserSid 24 ms
+[FLAKE]   restrictToOwner 19 ms
+[FLAKE]   currentUserSid 24 ms
+[FLAKE]   readSddl 615 ms
+[FLAKE]   currentUserSid 24 ms
+[FLAKE]   readSddl 508 ms
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: מות התהליך בכל שלב ההתקנה אינה חסרה קובץ, והשחזור מסיים בגרסה אחת שלמה
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: real Windows DACL granting Everyone write access makes the real check fail
+[FLAKE]   currentUserSid 26 ms
+[FLAKE]   restrictToOwner 21 ms
+[FLAKE]   currentUserSid 25 ms
+[FLAKE]   readSddl 317 ms
+[FLAKE]   currentUserSid 24 ms
+[FLAKE]   readSddl 333 ms
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: מות התהליך בכל שלב staging שנעלם אחרי המוות — השחזור מחזיר לגרסה הישנה
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: חלון ההפעלה מחדש פתוח מיד אחרי היציאה, סגור אחרי שחלף
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: תוכנית ההחלפה round-trip שומר על כל השדות
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: תוכנית ההחלפה נתיב נתוני משתמש בתוכנית נדחה בקריאה
+✅ D:/a/otzaria/otzaria/test/update/updater_swap_test.dart: תוכנית ההחלפה נתיב מוחלט בתוכנית נדחה בקריאה
+✅ D:/a/otzaria/otzaria/test/update/private_directory_check_test.dart: real Windows DACL inherited entries from the parent are dropped by hardening
+[FLAKE]   currentUserSid 24 ms
+[FLAKE]   restrictToOwner 21 ms
+[FLAKE]   currentUserSid 29 ms
+[FLAKE]   readSddl 309 ms
+[FLAKE]   currentUserSid 28 ms
+[FLAKE]   readSddl 279 ms
+✅ D:/a/otzaria/otzaria/test/update/update_trust_regression_test.dart: hashing a verified file does not block the UI isolate assertUnchanged runs the file hasher on another isolate
+✅ D:/a/otzaria/otzaria/test/update/update_trust_regression_test.dart: hashing a verified file does not block the UI isolate a worker hash failure propagates to the caller
+✅ D:/a/otzaria/otzaria/test/update/update_trust_regression_test.dart: crash recovery keeps the fixed Windows work directory a new update does not erase the plan and backup of an interrupted swap
+✅ D:/a/otzaria/otzaria/test/update/update_trust_regression_test.dart: crash recovery keeps the fixed Windows work directory without an interrupted swap the directory is cleared as before
+✅ D:/a/otzaria/otzaria/test/update/update_trust_regression_test.dart: one manifest for the whole update the release read at check time is the one downloaded from
+[FLAKE] 0 ms start
+[FLAKE] 16 ms differential done (false)
+[FLAKE] 18 ms url
+[FLAKE] 20 ms verifier
+[FLAKE] 20 ms verifyRelease
+[FLAKE]   currentUserSid 34 ms
+[FLAKE]   readSddl 302 ms
+[FLAKE] 378 ms installer file + portable
+[Update] release signature verification is not configured; skipping otzaria-9.0.0-windows.exe
+[FLAKE] 399 ms download+verifyFile
+✅ D:/a/otzaria/otzaria/test/update/update_trust_regression_test.dart: one manifest for the whole update a new update does not start while a swap is unfinished
+⚠️ UiSnack: navigatorKey.currentContext is null
+✅ D:/a/otzaria/otzaria/test/update/signed_ready_to_install_reset_test.dart: an installer changed after it was verified stops being ready to install
+[FLAKE] 0 ms start
+[FLAKE] 16 ms differential done (false)
+[FLAKE] 18 ms url
+[FLAKE] 21 ms verifier
+[FLAKE] 118 ms verifyRelease
+[FLAKE]   currentUserSid 26 ms
+[FLAKE]   readSddl 262 ms
+[FLAKE] 437 ms installer file + portable
+[FLAKE] 482 ms download+verifyFile
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: baseline: the unmutated material verifies
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: armor parser mutated signature armor: only OpenPgpException, same signer when accepted
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: armor parser mutated key armor: only OpenPgpException, same signer when accepted
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: armor parser random garbage and random base64 bodies
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: armor parser size limits: input, lines, line length, headers and block count
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers mutated key packets: only OpenPgpException, same signer when accepted
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: who may sign: key flags and the primary key a certify-only primary never signs; the subkey does
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: who may sign: key flags and the primary key policy default: even a cert+sign primary may not sign releases
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: who may sign: key flags and the primary key allowPrimaryAsSigner: a cert+sign primary signs, a certify-only one still not
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: who may sign: key flags and the primary key a subkey whose flags do not include signing cannot sign
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: who may sign: key flags and the primary key key flags that sit only in the UNHASHED area are never trusted
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: who may sign: key flags and the primary key a direct-key signature (0x1F) can carry the primary key properties
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: hash algorithms, RSA size, quick check, signature type and version SHA-256/384/512 verify; MD5, SHA-1 and SHA-224 are refused as weak
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: hash algorithms, RSA size, quick check, signature type and version self-signatures made with SHA-1 do not count
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: hash algorithms, RSA size, quick check, signature type and version an RSA primary below 2048 bits is refused; a small subkey is ignored
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: hash algorithms, RSA size, quick check, signature type and version the 16-bit quick check must match
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: hash algorithms, RSA size, quick check, signature type and version only binary document signatures (0x00) are accepted
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: hash algorithms, RSA size, quick check, signature type and version v3 signatures and signatures of other public-key algorithms are unsupported
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: the hashed area is the only trusted area a creation time that is only in the unhashed area is not a creation time
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: the hashed area is the only trusted area an unhashed signature-expiration subpacket is ignored
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: the hashed area is the only trusted area the unhashed issuer cannot override a hashed issuer fingerprint
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: the hashed area is the only trusted area a wrong unhashed issuer id does not matter when the hashed fingerprint is right
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: the hashed area is the only trusted area a signature without any issuer is tried against the signing keys
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures clock skew: 23 hours ahead is fine, 25 hours ahead is the future
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures a signature older than its key is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures a binding signature dated in the future does not bind yet
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures an expiring SELF-CERTIFICATION leaves the primary key without a valid self-signature
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers every single-bit flip of the key bundle is rejected or neutral (same signer)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures subkey expiry counts at signing time AND now (release policy)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures historical policy: expired since, but valid when it signed, is accepted
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures primary key expiry counts at signing time too
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: time: creation, clock skew, expiry of keys and signatures a signature with its own validity period expires
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers mutated signature packets: never accepted unless neutral
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: revocation: release policy vs historical policy subkey revoked: the release policy rejects every signature, before or after
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: revocation: release policy vs historical policy subkey revoked: historical policy honours only SOFT reasons, only BEFORE the revocation
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers EVERY single-bit flip of the signature packet is rejected unless it is in the unhashed area
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers mutated signed DATA is always rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers trailing garbage after a key or a signature
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers duplicate and nested packets
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: revocation: release policy vs historical policy primary revoked: the release policy rejects every signature, before or after
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers unsupported versions and algorithms in key and signature packets
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: revocation: release policy vs historical policy primary revoked: historical policy honours only SOFT reasons, only BEFORE the revocation
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: revocation: release policy vs historical policy a revocation without any reason subpacket is hard
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers packet limits: count, body size, stream size, subpackets and subkeys
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: packet and key parsers signed data above the cap is refused without hashing it
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: MPI parsing the control key parses
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: MPI parsing lying bit counts, leading zeros, zero length, oversize and even values are refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: MPI parsing exponents 3, 17, 65537 and 2^32-1 are accepted
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: MPI parsing signature MPIs: zero, one, too large, lying or not below the modulus
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: revocation: release policy vs historical policy a forged revocation (bad signature) is ignored: it cannot be used to deny service
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: revocation: release policy vs historical policy revoking one subkey leaves the other usable
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the signing subkey both subkeys are in the bundle; the new one signs after the old one expired
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the signing subkey the retired (expired) subkey no longer installs updates
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the signing subkey during the overlap both subkeys sign
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the signing subkey historical policy still accepts the retired subkey for what it signed in its time
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the primary key (two pinned primaries, cross-signature) both primaries are found in one file
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the primary key (two pinned primaries, cross-signature) pinning only the OLD primary: the new primary's signature is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the primary key (two pinned primaries, cross-signature) pinning both (migration): either primary's subkey verifies
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the primary key (two pinned primaries, cross-signature) pinning only the NEW primary: the old subkey no longer verifies
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the primary key (two pinned primaries, cross-signature) the cross-signature is detected, one way only, and is NOT trust
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the primary key (two pinned primaries, cross-signature) no pinned primary in the file at all is a refusal, not a pass
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: rotation of the primary key (two pinned primaries, cross-signature) an attacker key block next to the real one changes nothing
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: merging key blocks and stale bundles a newer binding in a later block extends the subkey expiry
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: merging key blocks and stale bundles the NEWEST binding wins whatever the order of the blocks (a shortened expiry holds)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: merging key blocks and stale bundles updated is the newest self-signature; minimumKeyUpdate detects a stale copy
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: merging key blocks and stale bundles verifyDetachedPinned passes minimumKeyUpdate through
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: merging key blocks and stale bundles requireMinimumVersion and advanceMonotonic
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: keys and packets the verifier cannot use a subkey with an unsupported algorithm (ECDH, EdDSA, v5) is ignored, not fatal
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: keys and packets the verifier cannot use a primary key that is not RSA v4 is unsupported
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: keys and packets the verifier cannot use secret key material in a "public" block is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: keys and packets the verifier cannot use a stray non-revocation signature before any key is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: keys and packets the verifier cannot use unknown CRITICAL packet tags are refused, high (non-critical) tags are skipped
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: keys and packets the verifier cannot use old-format packet headers are understood
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_lifecycle_test.dart: keys and packets the verifier cannot use partial-length and indeterminate-length packets are unsupported
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: signature subpackets random subpacket areas: accepted exactly when well formed, no unknown critical, no duplicate singleton
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: signature subpackets overlong, zero-length and truncated subpacket lengths are refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: signature subpackets unknown critical subpacket in a key self-signature drops that signature only
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: the table was generated by gpg and has the expected breadth
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: the key made by the project key script is RSA-4096 with one signing subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-valid: release key made by the key script, signature by the signing subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-binary-sig: same, binary (non-armored) signature file
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-SHA384: signature with SHA384
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-SHA512: signature with SHA512
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-SHA1: signature with the weak digest SHA1
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-SHA224: signature with the weak digest SHA224
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-RIPEMD160: signature with the weak digest RIPEMD160
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-MD5: signature with the weak digest MD5
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-text-sig: text-mode signature (type 0x01)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-tampered-data: valid signature, data changed
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-expired-subkey: verified 400 days later: the 1 year signing subkey has expired
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-future-signature: verified one day BEFORE the signature was made
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-other-keys-signature: signature by a different (attacker) key, our key imported
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-bundle-other-first: two keys concatenated (attacker first), signature by ours
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-bundle-other-second: two keys concatenated (ours first), signature by ours
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-bundle-pin-other: attacker's signature, bundle holds both, we pin OUR key
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-bundle-pin-ours-sigs-other: our signature, bundle holds both, we pin the OTHER key
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-revoked-primary-cert: bundle + the script's pre-made revocation certificate in a 2nd armor block
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-revoked-subkey: signing subkey revoked (compromised) AFTER it signed
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-revoked-later-block: old key block, then the updated block with the subkey revocation
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) script-stale-bundle-before-revocation: stale copy of the key from BEFORE the revocation (undetectable without freshness)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-crlf: CRLF line endings
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-trailing-whitespace: trailing spaces on every line
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-no-crc: CRC-24 line removed
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-comment-headers: Comment and Version armor headers
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-leading-text: free text before the armor block
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-trailing-text: free text after the armor block
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-two-blocks-bad-second: valid signature block followed by a bad one
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-same-block-twice: the same signature block twice
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-blank-line-in-body: an extra blank line at the start of the base64 body
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-wrong-label: armor label is PGP MESSAGE
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-bad-crc: CRC-24 line replaced by a wrong value
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-key-crlf: public key block with CRLF line endings
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-key-no-crc: public key block without CRC line
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) armor-key-twice: the same public key block twice
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) rsa2048-subkey: RSA 2048 primary + RSA 2048 signing subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) rsa3072-subkey: RSA 3072 primary + RSA 3072 signing subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) rsa4096-subkey: RSA 4096 primary + RSA 4096 signing subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) multi-subkey-1: two UIDs, two signing subkeys + encryption subkey: signed by signing subkey 1
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) multi-subkey-2: two UIDs, two signing subkeys + encryption subkey: signed by signing subkey 2
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) primary-signs: the PRIMARY key (cert+sign) signs directly
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) gpgkey-SHA384: gpg key, SHA384 signature
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) gpgkey-SHA512: gpg key, SHA512 signature
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) gpgkey-SHA1: gpg key, SHA-1 signature
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-valid-before-expiry: subkey (20d) verified on day 10
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-expired: subkey (20d) verified on day 25
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) primary-expired: primary (30d) verified on day 40
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-expiry-extended: subkey expiry extended on day 15 (re-signed binding), verified on day 25
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) signature-in-the-future: signature made on day 300, verified on day 30
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) signature-expired: signature with a 2 day validity, verified on day 30
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) signature-before-key-creation: signature made on day 1, key verified on day -30
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-revoked-signed-before: subkey 1 revoked (compromised) on day 5, signature made on day 0
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-revoked-other-subkey-ok: same bundle, signature by the NOT revoked subkey 2
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-revoked-two-blocks: old block then the new block (with the revocation)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-revoked-stale-copy: only the OLD block (no revocation)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) subkey-revoked-superseded: subkey revoked as SUPERSEDED on day 5, signature made on day 0
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) primary-revoked-cert-block: primary revoked by a stand-alone revocation certificate (2nd block)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) migration-new-signs-pin-old: migration bundle (old + cross-signed new primary): signed by NEW, pinned OLD only
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) migration-new-signs-pin-new: same, pinned NEW
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) migration-old-signs-pin-old: same, signed by OLD, pinned OLD
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) alg-ed25519: primary and signing subkey are ed25519
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) alg-nistp256: primary and signing subkey are nistp256
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) alg-dsa2048: primary and signing subkey are dsa2048
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) rsa1024: RSA 1024 primary and subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) mixed-rsa-sub-signs: RSA primary, ed25519 + RSA signing subkeys, cv25519 encryption subkey: the RSA one signs
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: verdict table (gpg recorded vs Dart) mixed-ed25519-sub-signs: same bundle: the ed25519 subkey signs
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: summary of the table
+matrix: 66 cases, both accept 28, both reject 18, Dart stricter 20, Dart more permissive 0
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_fuzz_test.dart: live gpg oracle on neutral mutations and forged material the forged key and its signature are accepted by gpg, neutral mutations too, forged violations are not
+oracle critical unknown subpacket: Dart rejects, gpg invalid [NEWSIG KEY_CONSIDERED BADSIG FAILURE]
+oracle duplicate creation time: Dart rejects, gpg valid [NEWSIG KEY_CONSIDERED SIG_ID GOODSIG VALIDSIG TRUST_UNDEFINED]
+oracle SHA-1: Dart rejects, gpg valid [NEWSIG KEY_CONSIDERED SIG_ID GOODSIG VALIDSIG TRUST_UNDEFINED]
+oracle text signature type: Dart rejects, gpg invalid [NEWSIG KEY_CONSIDERED BADSIG FAILURE]
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: baseline: the forged key and signature verify
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: signature subpackets (RFC 4880 5.2.3.1) an unknown CRITICAL subpacket in the signature is a rejection
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: signature subpackets (RFC 4880 5.2.3.1) an unknown NON-critical subpacket is ignored
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: signature subpackets (RFC 4880 5.2.3.1) duplicate creation-time subpackets are ambiguous and rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: signature subpackets (RFC 4880 5.2.3.1) a subkey binding with an unknown critical subpacket does not bind
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: back-signature (primary key binding, type 0x19) a signing subkey without a back-signature is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: back-signature (primary key binding, type 0x19) a back-signature made by a DIFFERENT key is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: back-signature (primary key binding, type 0x19) a back-signature of the wrong type (0x00) is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: back-signature (primary key binding, type 0x19) a back-signature in the hashed area is accepted too
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: revocations are never silently dropped a subkey revocation signed with SHA-1 still revokes (fail safe)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: revocations are never silently dropped a primary revocation signed with SHA-1 still revokes
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: revocations are never silently dropped a primary revocation placed AFTER the user id still revokes
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: revocations are never silently dropped a revocation with an unknown critical subpacket still revokes
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: revocations are never silently dropped a stand-alone revocation certificate in a LATER armor block revokes
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: revocations are never silently dropped the same key repeated in a later block with a subkey revocation revokes
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: key validity rules a primary key without ANY valid self-signature is unusable
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: key validity rules an expired binding signature (signature-expiration subpacket) does not bind
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: key validity rules trailing bytes after the exponent of a key packet are refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: encodings a signature MPI with trailing bytes is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: encodings a signature MPI that lies about its bit length is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: encodings a signature MPI with a leading zero byte is refused (non-canonical)
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: armor garbage in the CRC line is an OpenPgpException, not a FormatException
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: armor a signature file with a second armor block is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_regression_test.dart: armor an oversized armored input is refused before it is decoded
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: armor decodes the real signature and checks the CRC
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: armor a damaged checksum line is rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: armor a damaged body is rejected by the CRC
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: armor wrong block type, missing end line, garbage and empty input are rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: public key the fingerprint is computed like gpg does
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: public key normalizeFingerprint accepts the common spellings and nothing else
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: public key a block without a key or with a truncated packet is an error
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: public key an unpinned primary is rejected before reading its signatures
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: public key a bound subkey still requires the primary certification
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: public key oversize RSA input is rejected before allocating its integer
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature an unknown critical signature subpacket is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature the release subkey signature verifies
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a binary (.sig) signature verifies too
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature one changed byte in the signed data is rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature appended data is rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a signature that does not match the bytes of ANOTHER document is rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a damaged signature body is rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature truncated, empty and trailing-garbage signatures are rejected
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature an attacker's own key signing the same bytes is not this key's signature
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a SHA-1 signature is refused even though the key is right
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a signature from the future is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature an expired signing subkey is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a revoked signing subkey is refused, even for a signature made before the revocation
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a duplicated subkey packet does not discard its revocation
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature a damaged embedded signature disables signing with the subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature rotation: a key with two signing subkeys accepts a signature by the newer one
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_test.dart: detached signature the signed assets manifest verifies and names its release tag
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: a good release with its files exits 0 and reports the files
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: the pins may come from the environment
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: NO pinned fingerprint is never "ok" (exit 12)
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: manifest rejects a locally revoked signing subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: manifest rejects a key bundle below the local minimum
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: sums only rejects a locally revoked signing subkey
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: sums only rejects a key bundle below the local minimum
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes attacker signature over the real sums
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes attacker's own key
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes old manifest replayed
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes wrong repository
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes wrong project
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes wrong tag
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes manifest disagrees with the sums
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes manifest names a file the sums do not list
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes a file that is not listed
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes rollback
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes a missing input file is exit 3
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: exit codes unknown option
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: a tampered part and a tampered legacy manifest are refused
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: architecture and platform constraints apply to --file
+✅ D:/a/otzaria/otzaria/test/update/signature/otzaria_verify_cli_test.dart: --list reads one path per line
+✅ D:/a/otzaria/otzaria/test/update/signature/openpgp_matrix_test.dart: live gpg every case Dart accepts is also accepted by the live gpg
+live gpg agreed with Dart on 28 accepted cases
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: baseline: the fixture release verifies
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: a signing subkey on the application revocation list never signs, although the key file itself shows no revocation
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: a signing subkey on the application revocation list the list is read as fingerprints (spaces and case do not matter)
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: a signing subkey on the application revocation list an unrelated entry changes nothing
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: minimum age of the key file a key file whose newest self-signature is older than the minimum is stale
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: minimum age of the key file a minimum in the past passes
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: a key file with several keys an attacker key block next to the real one changes nothing
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: a key file with several keys the attacker key alone is not pinned
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: a key file with several keys migration: pinning the old and the new key accepts either
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: the lists compiled into the application kRevokedReleaseSigningSubkeys equals the revokedSubkeys of the release key
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: the lists compiled into the application entries are well-formed v4 fingerprints, without duplicates
+✅ D:/a/otzaria/otzaria/test/update/signature/release_app_trust_test.dart: the lists compiled into the application a pinned primary key is never also on the revoked list
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: SHA256SUMS parser accepts the pipeline format
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: SHA256SUMS parser refuses every trap
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: signed assets manifest schema a valid manifest parses
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: signed assets manifest schema a manifest of another project or repository is the wrong release
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: signed assets manifest schema a fork can be accepted explicitly
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: signed assets manifest schema required fields and types
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: signed assets manifest schema not JSON, not an object, not UTF-8 and oversized input
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: release versions order
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: release versions garbage is not a version
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) the good release verifies
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) REPLAY: the manifest of an older release under a newer tag
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) ROLLBACK: a release that is not newer than the installed one
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) a validly signed manifest of another repository or product
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) the manifest and SHA256SUMS must agree
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) keys and signatures
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) the signature of one list does not cover the other
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: a whole signed release (real OpenPGP fixtures) WRONG ARCHITECTURE / PLATFORM / UNLISTED FILE
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: legacy manifest cross-check agrees with the signed sums
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: legacy manifest cross-check a digest that disagrees is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: legacy manifest cross-check another release, unknown schema, garbage
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: ReleaseVerifier: installed version and architecture an arm64 installer is refused when x64 is needed
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: ReleaseVerifier: installed version and architecture a rollback is refused before any file is looked at
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: ReleaseVerifier: installed version and architecture another VERSION of a signed file (same name, other bytes)
+✅ D:/a/otzaria/otzaria/test/update/signature/release_data_test.dart: ReleaseVerifier: installed version and architecture the verified identity carries the signed size
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: not configured (no pinned key yet) verification is a no-op and downloads nothing
+[Update] release signature verification is not configured; skipping otzaria-windows.exe
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a correctly signed release and file verify
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced the signed files are downloaded once for any number of files
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a file changed after signing is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a file that the signed list does not contain is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a file swapped for another listed file is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a deleted SHA256SUMS.asc cannot be used to skip verification
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced every missing signing asset blocks the update
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a changed SHA256SUMS no longer matches its signature
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a signature by an attacker key over the same bytes is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced an attacker's own key shipped with the release is not the pinned key
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced the right key but pinned to another fingerprint is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced the pinned fingerprint is what matters: during migration either of two works
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced signed files of an OLDER release replayed under a newer tag are refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced the release tag must match the signed manifest
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced an expired signing key is refused
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a network failure is reported as such, not as a silent pass
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: enforced a garbage key block is refused as untrusted
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: parseSums accepts sha256sum output
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: parseSums rejects malformed lines, path tricks and duplicates
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: fetchSmallFile returns the bytes, refuses oversize bodies and non-200 answers
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: sha256OfFile streams the right digest
+✅ D:/a/otzaria/otzaria/test/update/signature/release_verification_test.dart: OpenPgpException is not swallowed into a pass
+::endgroup::
+
+🎉 391 tests passed, 5 skipped.
