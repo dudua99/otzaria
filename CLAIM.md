@@ -14,3 +14,5 @@ wip: wip/fix-chk8257 ebc95730a (dev 8bd2d6a12 + integration_test/chk8257_focus_w
 done so far: probe written; run1 = actions run 53179951523 on tmp/chk8257-run1 (dev pins, then 7db7001 pins); results pushed to tmp/chk8257-out-53179951523
 next: read the P8257 lines of both steps; write prbody/chk8257-fix (FIXED/NOT per issue); delete tmp/chk8257-run1 and -out-* branches at the end
 heartbeat: 2027-01-01T18:38:39Z (loop, waiting on actions run 53179951523)
+2027-01-01T18:50:35Z progress: run1 53179951523 invalid (runner window hidden in a bare test app, click missed; results on tmp/chk8257-out-53179951523). run2 = 53183285669 on tmp/chk8257-run2 (wip @ a7d190e6b, ShowWindow first).
+next: read tmp/chk8257-out-53183285669 dev.log / before.log P8257 lines; write prbody/chk8257-fix; delete tmp/chk8257-* branches
