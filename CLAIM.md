@@ -8,3 +8,7 @@ done so far:
 - read older TABLE.tsv: speed32a (open/scroll/zoom/thumbnails real app: no app waste), speed37 + speed46 (in perf/round-0101, PR 8678: left-pane tab rebuild, commentary panel 3x, library filter) -> do not redo
 - code read: controller listener per frame (_onPdfViewerControllerUpdate), zoom bar buildWhen, state equality _ContentKey, thumbnails/outline/page number listeners: all already guarded
 next: rebuild-count probe widget test (real pdfium, like test/pdf_book/pdf_hidden_thumbnails_page_turn_test.dart) for wheel scroll, ctrl+wheel zoom, thumbnails tab; worktree /home/user/w56 branch perf/pdf-0101 on upstream/dev 1c6c0fe91
+heartbeat: 2027-01-01T04:41:10Z
+wip: wip/fix-speed56 cc8993cab (test 4433c3ad6 + fix cc8993cab: zoom bar rebuilt whole per zoom frame; counts zoomIn3 1164->359, ctrl+wheel10 3014->1024)
+probe (not committed): per-root rebuild attribution via debugOnRebuildDirtyWidget; scroll: only scrollbars + pdfrx StreamBuilder + book-view turn-button ListenableBuilder (3 el/frame in continuous mode)
+next: second candidate (horizontal scrollbar/turn buttons rebuild per vertical scroll frame, small), then related tests branch vs dev, ui_lint, merge-tree vs open PRs, prbody/speed56-fix with TABLE.tsv
