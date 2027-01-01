@@ -229,3 +229,24 @@ Y-PLONI (maintainer) in #8693: stop the PRs of code organization. All split*, fu
 
 ## shots8590
 #8590 (fix/segmented-labels-all-controls @ e25f43b7cd) has pictures of the control alone. Needed: the real app, Hebrew UI, light theme, whole dialog in the picture, dev against the branch, same window size: the crash prompt dialog, the link of a personal note, the export of the tikkun (both choices), the list of books, the editor of a text correction. Text size 1.0 where dev breaks there, otherwise 1.3, and say which. Push to qa-shots/real8590 (pictures only). BODY.md: one table per screen with absolute links. No picture from a private book or a private note.
+
+## 11:10Z, speed rows
+#8678 is under automerge (Y-PLONI pushed two commits to it himself, head f56d592962). Nobody pushes to it. New speed rows: base = f56d592962, or dev when it is merged. He took the notes panel change (speed59) out: do not offer it again. Learn from it: a small saving that needs new state and a second comparison is not wanted. Only changes that remove work without new state.
+
+## noidx8711
+Clean machine, no library, version 0.9.99+99900: the app opens and a red message says that the index failed. First reproduce in the real app (Xvfb, empty data folder) and write the exact message and which call showed it. The triage points at _resolveStartupIndexing (main_window_screen.dart:1368) and IndexingRepository.hasUnindexedBooks (indexing_repository.dart:547): needsLibraryBuild is asked before the question if there are books. Look who changed it (#8213 is the suspect). Repair at the root: without a library no run starts. Must stay: an index that really failed is shown; the library that is installed a minute later in the same session is indexed without a restart; a user with only personal books and no library is indexed. Fixes #8711.
+
+## firstrun0101
+Same empty start. Every message, dialog, button and tool: what fails or shows an error that means nothing for a user who has no library yet. Table, at most five faults, each with a failing test on wip/firstrun-<n>. Not accessibility, not crash or hang.
+
+## rerepro0101
+8544 8237 7209 8670 7881 7254 7876. For each: what was tried before (notes), one NEW way, result. Reproduced → say how, it becomes a bug row. No comments, no mails.
+
+## fresh0101j
+Rules of fresh0101f. At most five faults, each test on wip/freshj-<n>.
+
+## wordrange0101
+TABLE.tsv of prbody/fresh0101i-fix line 1. Was it dropped by decision in #8306 (text of the PR, its comments in notes)? If not: what can the user of 0.9.98 do that the user of dev cannot, with an example query and the counts of both. No code.
+
+## speed72 / speed73 / speed74
+Rules of speed43 to speed45; older TABLE.tsv first; and 11:10Z above.
