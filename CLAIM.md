@@ -16,3 +16,4 @@ heartbeat: 2027-01-01T08:42:25Z
 running: related tests (test/widgets test/search test/design_system/responsive + every test that uses AdaptiveSidePane) -j 2, branch /tmp/rel_branch.log, base worktree /home/user/base /tmp/rel_base.log (re-run: bash /tmp/runrel.sh <dir> <log>)
 next: counts, ui_lint, BODY/VERDICT/TABLE (draft TABLE ready)
 done: prbody/speed65-fix 3f01807 (branch perf/resultopen-0101 @ fb4a0eefd) 2027-01-01T09:02:47Z
+probe: wip/fix-speed65 ded699c2c2 test/probe/speed65_probe_test.dart (prints P65 lines; not for the PR)
