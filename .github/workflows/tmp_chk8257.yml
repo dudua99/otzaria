@@ -1,0 +1,65 @@
+name: tmp chk8257
+on:
+  push:
+    branches: ['tmp/chk8257-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    env:
+      FLUTTER_INAPPWEBVIEW_WINDOWS_FORCE_HWND: '0'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      CARGO_BUILD_JOBS: '2'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: 3.50.4
+          cache: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15'
+      - run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --mode debug
+      - name: Search engine from source (pinned commit)
+        uses: ./.github/actions/seforim-engine-from-source
+      - name: dev (flutter_inappwebview 1a6691c, with #92)
+        continue-on-error: true
+        timeout-minutes: 35
+        run: |
+          New-Item -ItemType Directory -Force C:\out | Out-Null
+          flutter test integration_test/chk8257_focus_windows_test.dart -d windows --timeout 5m 2>&1 | Tee-Object -FilePath C:\out\dev.log
+          "exit=$LASTEXITCODE" | Tee-Object -FilePath C:\out\dev.log -Append
+      - name: before (flutter_inappwebview 7db7001, pin of 4d037fe13^1)
+        continue-on-error: true
+        timeout-minutes: 35
+        run: |
+          (Get-Content pubspec.yaml -Raw).Replace('1a6691c54edc560fc148fd3023ee3325f80c6779','7db7001ede0701ed50de2194374ceb036629741d') | Set-Content pubspec.yaml -NoNewline
+          (Get-Content pubspec.lock -Raw).Replace('1a6691c54edc560fc148fd3023ee3325f80c6779','7db7001ede0701ed50de2194374ceb036629741d') | Set-Content pubspec.lock -NoNewline
+          flutter pub get
+          flutter test integration_test/chk8257_focus_windows_test.dart -d windows --timeout 5m 2>&1 | Tee-Object -FilePath C:\out\before.log
+          "exit=$LASTEXITCODE" | Tee-Object -FilePath C:\out\before.log -Append
+      - name: summary
+        if: always()
+        run: |
+          foreach ($v in 'dev','before') { Write-Host "===== $v"; if (Test-Path "C:\out\$v.log") { Select-String -Path "C:\out\$v.log" -Pattern 'P8257|exit=|Error|error' | Select-Object -First 40 | ForEach-Object { $_.Line } } }
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/out && cd /c/out
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "chk8257 ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/chk8257-out-${{ github.run_id }}
