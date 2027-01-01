@@ -452,3 +452,30 @@ Website, otzaria-library, plugins, icons, updater, otzaria_mcp. NOT: linker, sea
 
 ## firstup0101b
 As firstup0101, with: personal books, an attached library, a PDF with notes, smart search vectors, two windows open at the end, a Hebrew path of the data folder. Do not repeat what was checked.
+
+## 20:15Z
+dev is 0f5df3b1c4. New PRs: 8739 (#7372) 8740 8741 8742 8743. Limits as in 18:25Z.
+
+## pdftwice0101
+Finding 1 of prbody/merge0101-fix (runs run2 run3 run4, integration_test/merge0101_test.dart): "Loaded 125 of 125" twice, onViewerReady fires again, _loadOutlineAndTitlesInBackground replaces tab.outline and every node opens. First the reason of the second load (git log: since when), then remove it. If it has a reason: an outline that did not change must not be replaced. Check also with pdfrx 3.9.1 (branch fix/pdfrx-390): maybe gone there. Failing test first.
+
+## winpdfrx0101
+Fork, tmp/ branch, time limit for the job. dev against the branch of #8741. Real PDF of 100 pages or more; printing to "Microsoft Print to PDF" only until the preview. Delete the tmp/ branch or say that it must be deleted.
+
+## lowpath0101
+prbody/wincheck0101-qa, section for the maintainers: LibraryPathsOverlap, GetLibraryIndexPath, PathStartsWith, IsPathUnder. Based on #8738 (fix/installer-old-library-8485, its probe already has the Lowercase of Inno). Show first a real case that a user can meet (two Hebrew folders, which message he gets). If no case can be met: NO CHANGE. Case-insensitive for ASCII must stay. Inno on windows-latest for the proof.
+
+## typos0101
+otzaria-library, files as in TABLE.tsv of prbody/otherrepos0101-fix. Look at every place in the file; correct only what the issue shows and the sentence proves. Result: a git patch per issue in prbody (format-patch), the coordinator pushes. Our open PR otzaria-library#3206 must not conflict.
+
+## raillabel0101
+lib/widgets/navigation/nav_rail_item.dart: only the IconButton has onPressed, the Text below has none. Was the word clickable before (git log -S, the NavigationRail of Flutter before it)? If yes: which commit, and that it is a regression. If never: say so, WAIT-MAINT. No code.
+
+## smoke0101c
+Like smoke0101b. The rows of the table of #8678 that were not checked, the reset of #8673 on a copy of the data folder, "חזרה לקריאה" of #8621 wide and narrow, a second window. errors.txt must stay empty.
+
+## speed89
+Update v44 to v45 with an open book and a search tab: what is read, built or closed again after the swap, and what of it is for nobody. Rules of speed81, older TABLE.tsv first.
+
+## stack0101b
+refs/pull/N/head of 8726 8729 8730 8731 8732 8733 8734 8735 8736 8737 8738 8739 8740 8741 8742 8743 8144 8397 8428 on dev in this order, wip/ branch only. Like stack0101.
