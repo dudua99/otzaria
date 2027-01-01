@@ -10,3 +10,6 @@ heartbeat: 2027-01-01T01:29:00Z
 - picked (no open PR, no unmerged refactor/perf branch, not in func32-38 tables): processTorah (tikkun_processor.dart 157), readMetadataSync (sfnt_metadata_reader_io.dart 136), SemanticVectorsReleaseLocator._parseRelease (127)
 - skipped: openSearchResultInReader, runAppReportScreenCapture (closures over shared state), _buildParagraphs (Word import, HOLD 7520), widget build methods
 next: one commit per method on refactor/func39, push wip/fix-func39
+heartbeat: 2027-01-01T01:33:05Z
+- wip/fix-func39 @ af25171d93: c39d7b38b processTorah 157->63; 140f33532 readMetadataSync 136->46; af25171d9 _parseRelease 127->94 (analyze clean each)
+next: split_check, analyze whole, ui_lint, related tests branch vs dev worktree (test/tools/tikkun_korim, test/semantic_search, sfnt tests), merge-tree vs open PRs, TABLE/BODY/VERDICT
