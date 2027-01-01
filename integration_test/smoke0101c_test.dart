@@ -230,7 +230,8 @@ void main() {
       SidePanelsController.current.open(SidePanel.library);
       await _pumpFor(tester, const Duration(seconds: 5));
       final before = find.byWidgetPredicate((_) => true).evaluate().length;
-      final folder = find.text('תנ"ך');
+      final folder = find.textContaining(RegExp('^תנ.?ך'));
+      _note('  library: texts=${_textsUnder('LibraryPanel', max: 25)}');
       _note('  library: panel=${SidePanelsController.current.panel} folderTexts=${folder.evaluate().length} ${_typesLike(['LibraryPanel', 'LibraryTree'])}');
       if (folder.evaluate().isEmpty) throw StateError('no תנ"ך folder');
       await tester.tap(folder.first, warnIfMissed: false);
