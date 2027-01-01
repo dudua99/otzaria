@@ -17,3 +17,4 @@ branch: refactor/func38 @ b96408d2b1 (same tree as wip 79feedc9a, commit message
 done so far: analyze whole project clean; format clean; ui_lint 0 new; merge-tree 0 new conflicts vs 77 open PRs; split_check MISSING 3 (explained); tikkun PDF characterization: content streams identical dev vs branch
 running: related tests (list in /tmp/w/L.txt = test/update test/tools/tikkun_korim test/plugins/services + 13 importers) branch and dev /root/base, -j 2
 next: compare counts, TABLE/BODY/VERDICT, push refactor/func38 + prbody/func38-fix
+done: prbody/func38-fix 2b75fc5455 (2027-01-01T01:10:27Z) READY refactor/func38 @ b96408d2b
