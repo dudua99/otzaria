@@ -495,3 +495,12 @@ test/tools/measurement_converter_screen_test.dart | skipped(open PR #8623) | T3 
 
 ## RUN T1 01.01 18:21Z — upstream/dev b4e720777 → 8bd2d6a12 (#8611 #8598 #8578 #8673 #8678)
 CLAIM T1 01.01 18:36Z (dev 8bd2d6a12): test/tools/aramaic_dictionary/aramaic_hebrew_plain_once_test.dart (new), test/tools/aramaic_dictionary/aramaic_rows_lazy_hebrew_test.dart, test/tools/calendar/widgets/calendar_grid_rebuild_test.dart, test/tools/gematria/gematria_search_screen_test.dart, test/tools/plugin_group_launcher_test.dart, test/tools/tool_tile_metrics_test.dart (new), test/tools/tools_launcher_safer_mode_test.dart (tools_launcher_panel_test: open PR #6319 — skipped) — auditing now.
+test/tools/aramaic_dictionary/aramaic_hebrew_plain_once_test.dart | kept | T1 01.01 full read (1, new #8678): second open → same results and parses == 0 (cache guard).
+test/tools/aramaic_dictionary/aramaic_rows_lazy_hebrew_test.dart | kept | T1 01.01 diff read: fillHebrewPlain now takes the repository's cached list; same exact reference compare.
+test/tools/calendar/widgets/calendar_grid_rebuild_test.dart | kept | T1 01.01 diff read (+3): width change → 0 day-cell builds (positive control ≥42 in the file); grid centered, exact width/height for two sizes.
+test/tools/gematria/gematria_search_screen_test.dart | kept | T1 01.01 diff read (+1): typing after a search → cards 0, total < 700, live value '376'.
+test/tools/plugin_group_launcher_test.dart | kept | T1 01.01 diff read (#8611): sections split; 'a tool never groups with a plugin' removed upstream (cannot happen any more); new 'panel keeps its size' and 'background tap leaves a tool folder' exact.
+test/tools/tools_launcher_safer_mode_test.dart | kept | T1 01.01 diff read: section parameter only.
+test/tools/tool_tile_metrics_test.dart | batch ta4-h1 | T1 01.01 full read (4, new #8611): 'הלוח המלא של תשעה כלים מסודר 3×3' removed — dup of the exact list test (9 → 3 is its last value, and the list pins columnsFor(408) == 4); mutations columnsFor ±1 and no balancing caught by :13. Commit 35a311017 on NEW group test/audit-ta4h; prbody/ta4h-g-fix READY.
+test/tools/tools_launcher_panel_test.dart | skipped(open PR #6319) | T1 01.01 (changed on dev by #8611)
+T1 01.01: 29 top-level test/tools base 461/0/6, branch 460/0/6; coverage 10,139 = 10,139.
