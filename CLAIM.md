@@ -15,3 +15,4 @@ progress 2027-01-01T22:00:50Z:
 - app order != id order (stamp ef7a2ad vs 15fc796f)
 next: econ run (running), then rebuild with IDXNOANIM + order dump, app normal IDXNOANIM run, harness with app order; then prbody
 heartbeat: 2027-01-01T22:03:45Z (loop: real-app index runs /work/run.sh)
+heartbeat: 2027-01-01T22:18:48Z (loop: real-app index runs /work/run.sh)
