@@ -257,3 +257,6 @@ CLAIM T1 01.01 03:55Z: test/plugins/services/plugin_protocol_registration_servic
 test/plugins/services/plugin_protocol_registration_service_test.dart | kept | T1 01.01 diff read (#8595..: +5 cases with _FakeLinuxTools writing real files): unchanged re-registration runs no process (runs isEmpty); failed xdg-mime retried next start (both MIME types); deleted mimeapps.list re-registered without update-mime; hasLinuxAssociations defaults exact on 4 inputs (first handler, Removed Associations, prefix match); mime cache needs both types. No overlap with the existing desktop-entry/Windows cases.
 test/plugins/services/reader_location_tracker_pdf_page_test.dart | kept | T1 01.01 diff = local _TabsRepository → shared EmptyTabsRepository (identical noSuchMethod body); assertions unchanged.
 T1 01.01: ta12 done for dev 1c6c0fe91; no commits; green (34/1 skip with ta3/ta11 files).
+
+## RUN T1 01.01 18:21Z (helping; ta1/ta2/ta4/ta5 done) — upstream/dev b4e720777 → 8bd2d6a12
+CLAIM T1 01.01 18:48Z (dev 8bd2d6a12): test/plugins/services/unused_plugins_notifier_test.dart — auditing now.
