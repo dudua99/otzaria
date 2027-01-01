@@ -476,3 +476,5 @@ test/personal_notes/personal_notes_anchor_note_test.dart | skipped(open PR #3036
 
 ## RUN T1 01.01 18:21Z (helping; ta1/ta2/ta4/ta5 done) — upstream/dev b4e720777 → 8bd2d6a12
 CLAIM T1 01.01 18:48Z (dev 8bd2d6a12): test/personal_notes/bloc/personal_notes_own_write_read_test.dart (new) — auditing now.
+test/personal_notes/bloc/personal_notes_own_write_read_test.dart | kept | T1 01.01 full read (9, new): delete/add without re-reading stored notes (exact storedReads 0; database_sync_test:105 counts book-content reads through the service — other path), external writes during/after delete, batch import around delete, other panel, edit + external write, failed-after-write delete, switching book during delete — each a distinct race, exact id sets.
+T1 01.01: ta14 done for dev 8bd2d6a12; no commits.
