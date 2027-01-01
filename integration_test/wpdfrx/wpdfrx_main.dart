@@ -31,7 +31,6 @@ import 'package:window_manager/window_manager.dart';
 import 'common.dart';
 
 const _pdf = String.fromEnvironment('PDF');
-const _dialogPs1 = String.fromEnvironment('DIALOG_PS1');
 const _target = 57;
 
 File get _phaseA => File('$outDir/phaseA.txt');
@@ -90,6 +89,66 @@ Future<void> _realDrag(Offset fromGlobal, Offset toGlobal, double dpr) async {
   await wait(const Duration(milliseconds: 200));
   _mouseEvent(0x0004, 0, 0, 0, 0); // LEFTUP
   await wait(const Duration(milliseconds: 800));
+}
+
+typedef _EnumProc = Int32 Function(IntPtr, IntPtr);
+final _enumWindows = _u32
+    .lookupFunction<
+      Int32 Function(Pointer<NativeFunction<_EnumProc>>, IntPtr),
+      int Function(Pointer<NativeFunction<_EnumProc>>, int)
+    >('EnumWindows');
+final _getPid = _u32
+    .lookupFunction<
+      Uint32 Function(IntPtr, Pointer<Uint32>),
+      int Function(int, Pointer<Uint32>)
+    >('GetWindowThreadProcessId');
+final _isVisible = _u32
+    .lookupFunction<Int32 Function(IntPtr), int Function(int)>(
+      'IsWindowVisible',
+    );
+final _className = _u32
+    .lookupFunction<
+      Int32 Function(IntPtr, Pointer<Utf16>, Int32),
+      int Function(int, Pointer<Utf16>, int)
+    >('GetClassNameW');
+final _windowText = _u32
+    .lookupFunction<
+      Int32 Function(IntPtr, Pointer<Utf16>, Int32),
+      int Function(int, Pointer<Utf16>, int)
+    >('GetWindowTextW');
+final _postMessage = _u32
+    .lookupFunction<
+      Int32 Function(IntPtr, Uint32, IntPtr, IntPtr),
+      int Function(int, int, int, int)
+    >('PostMessageW');
+
+final _found = <int>[];
+int _collect(int hwnd, int _) {
+  _found.add(hwnd);
+  return 1;
+}
+
+/// חלונות עליונים גלויים של התהליך: (hwnd, כותרת, מחלקה).
+List<(int, String, String)> _ourWindows() {
+  _found.clear();
+  _enumWindows(Pointer.fromFunction<_EnumProc>(_collect, 0), 0);
+  final out = <(int, String, String)>[];
+  final p = calloc<Uint32>();
+  final buf = calloc<Uint16>(256).cast<Utf16>();
+  try {
+    for (final h in _found) {
+      _getPid(h, p);
+      if (p.value != pid || _isVisible(h) == 0) continue;
+      _className(h, buf, 256);
+      final cls = buf.toDartString();
+      _windowText(h, buf, 256);
+      out.add((h, buf.toDartString(), cls));
+    }
+  } finally {
+    calloc.free(p);
+    calloc.free(buf);
+  }
+  return out;
 }
 
 Future<void> _realClick(Offset g, double dpr, {bool right = false}) async {
@@ -292,6 +351,7 @@ void main() => runGuarded(() async {
   await shot('${phase}_B3_selection');
   await Clipboard.setData(const ClipboardData(text: 'empty'));
   await foreground(runnerWindows().first);
+  note('B focus before Ctrl+C: ${FocusManager.instance.primaryFocus}');
   await tapKey(0x43, ctrl: true);
   await wait(const Duration(seconds: 1));
   var clip = await Clipboard.getData(Clipboard.kTextPlain);
@@ -311,14 +371,14 @@ void main() => runGuarded(() async {
     'B context menu texts=${texts().where((t) => t.length < 30).take(60).toList()}',
   );
   await shot('${phase}_B3_context_menu');
-  final copyItem = find.text('העתק');
+  final copyItem = find.text('העתקה');
   if (copyItem.evaluate().isNotEmpty) {
     await tapFinder(copyItem.last);
     await wait(const Duration(seconds: 1));
     clip = await Clipboard.getData(Clipboard.kTextPlain);
     note('B RESULT menu_copy clipboard="${plain(clip?.text ?? '')}"');
   } else {
-    note('B RESULT menu_copy: no "העתק" item');
+    note('B RESULT menu_copy: no "העתקה" item');
     await tapKey(0x1B);
   }
   await wait(const Duration(seconds: 1));
@@ -397,26 +457,53 @@ void main() => runGuarded(() async {
   // הכפתור "הדפסה" פותח את חלון ההדפסה של Windows; סקריפט חיצוני מצלם
   // אותו, בוחר Microsoft Print to PDF ויוצא ב-Esc (לא מדפיס).
   final printBtn = find.text('הדפסה');
-  if (printBtn.evaluate().isNotEmpty && _dialogPs1.isNotEmpty) {
-    await Process.start('powershell', [
-      '-NoProfile',
-      '-ExecutionPolicy',
-      'Bypass',
-      '-File',
-      _dialogPs1,
-      outDir,
-      phase,
-    ], mode: ProcessStartMode.detached);
+  if (printBtn.evaluate().isNotEmpty) {
+    final before = _ourWindows().map((w) => w.$1).toSet();
     await tapFinder(printBtn.last);
-    await wait(const Duration(seconds: 35));
-    note(
-      'B after native dialog: texts=${texts(find.byType(PrintingScreen)).take(12).toList()} '
-      'snacks=${snackTexts()}',
+    (int, String, String)? dlg;
+    await waitUntil(
+      () {
+        for (final w in _ourWindows()) {
+          if (!before.contains(w.$1) && w.$3 != 'FLUTTER_RUNNER_WIN32_WINDOW') {
+            dlg = w;
+            return true;
+          }
+        }
+        return false;
+      },
+      timeout: const Duration(seconds: 30),
+      throwOnTimeout: false,
     );
-    final dlg = File('$outDir\\dialog.txt');
-    note('B dialog.txt: ${dlg.existsSync() ? dlg.readAsStringSync() : 'none'}');
+    note(
+      'B RESULT native_dialog=${dlg == null ? 'none' : 'title="${dlg!.$2}" class=${dlg!.$3}'} '
+      'all=${_ourWindows().map((w) => '${w.$3}:"${w.$2}"').toList()}',
+    );
+    if (dlg != null) {
+      await wait(const Duration(seconds: 3));
+      await shot('${phase}_B4_native_dialog');
+      // IDCANCEL: סוגר בלי להדפיס.
+      _postMessage(dlg!.$1, 0x0111, 2, 0);
+      final closed = await waitUntil(
+        () => !_ourWindows().any((w) => w.$1 == dlg!.$1),
+        timeout: const Duration(seconds: 10),
+        throwOnTimeout: false,
+      );
+      if (!closed) _postMessage(dlg!.$1, 0x0010, 0, 0);
+      note('B native dialog closed by IDCANCEL=$closed');
+    }
+    await waitUntil(
+      () => find.text('הדפסה').evaluate().isNotEmpty,
+      timeout: const Duration(seconds: 20),
+      throwOnTimeout: false,
+    );
+    await wait(const Duration(seconds: 2));
+    note(
+      'B after native dialog: snacks=${snackTexts()} '
+      'printScreen=${find.byType(PrintingScreen).evaluate().length}',
+    );
+    await shot('${phase}_B4_after_native_dialog');
   } else {
-    note('B print button not found (${printBtn.evaluate().length})');
+    note('B print button not found');
   }
   final cancel = find.text('ביטול');
   if (cancel.evaluate().isNotEmpty) await tapFinder(cancel.last);
@@ -426,7 +513,11 @@ void main() => runGuarded(() async {
     throwOnTimeout: false,
   );
   await wait(const Duration(seconds: 5));
-  note('B RESULT after_print page=${ctl.pageNumber} ready=${ctl.isReady}');
+  note(
+    'B RESULT after_print ready=${ctl.isReady} '
+    'page=${ctl.isReady ? ctl.pageNumber : null} '
+    'printScreen=${find.byType(PrintingScreen).evaluate().length}',
+  );
   await shot('${phase}_B5_after_print');
   note('B RESULT errors="${errorsSince(err0).trim()}"');
   finish('ok');
