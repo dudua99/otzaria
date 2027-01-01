@@ -7,3 +7,7 @@ done so far:
 - dev = 0f5df3b1c (one merge after 8bd2d6a126: #8621). All 29 PR heads fetched. git merge-tree vs dev: 27 clean; conflicts: #8428 (docs/design-system/CI_ENFORCEMENT.md), #8397 (test/navigation/small_screens/small_screens_bottom_bar_test.dart)
 - no file deleted/renamed by #8606/#8611; same-file overlap list in progress (table1 in claim below when done)
 next: flutter 3.50.4 analyze of dev + each PR merged on dev (worktree), then the table -> prbody/open0101-fix
+progress 2027-01-01T19:03:05Z:
+- #8397: merge conflict in small_screens_bottom_bar_test.dart (keep both); after merge 2 of its #8387 tests fail (finder NavigationBar -> MainNavigationBar of #8621, and 'ספרייה' no longer the selected label); PR head alone 4/4 pass
+- #8428: conflict only in CI_ENFORCEMENT.md; right resolution = dev doc + baseline 483, UIL-020 100, UIL-029 64 (allows 47, Flutter 3.50.4 line from dev); catalog test 5/5
+next: wait for /tmp/an/run.sh (analyze each merge), then write prbody/open0101-fix with TABLE.tsv
