@@ -223,3 +223,6 @@ Rules of speed43 to speed45; older TABLE.tsv first.
 
 ## split44 / func47
 Files and methods not touched by an open PR or by the rows before. baseline.json stays as it is.
+
+## 10:25Z STOP: code organization
+Y-PLONI (maintainer) in #8693: stop the PRs of code organization. All split*, func* and their qa rows are STOPPED. Do not take, do not continue, do not push. A running session of such a row: write what you have to your wip branch and take another row. Speed rows and issue rows go on.
