@@ -57,3 +57,21 @@ Do not look for another way. Write the exact message and the verdict in two line
 
 ## dev at cc6608c2c does not compile one test
 test/tzurat_hadaf/daf_selection_actions_test.dart uses DafBookLayout.pairs, removed by #8577. The repair is in #8584 of Y-PLONI. Not a fault of your branch, do not open a PR for it. PR #8678 (perf/round-0101) has a new head: rebased, speed44 46 47 added.
+
+## fix8445 / fix8617 / fix8157
+Proof and place: prbody/fresh0101-qa, parts 1, 3 and 2; the failing tests are on wip/fresh-1, wip/fresh-3, wip/fresh-2. Bug procedure of AGENTS.md: test first, smallest repair at the root, all callers.
+- fix8445: behaviour wanted in #7625 stays: a click scrolls to the category without filtering. A click while the results load must not be lost: keep the last click and do it when the loading ends; a new search or a new click replaces it. Never filter instead of scrolling without saying why.
+- fix8617: the library HAS such headings (v44, tocText): "פרשת נצבים וילך", "פרשת חקת בלק", "פרשת תזריע-מצורע", "פרשת דברים ואתחנן"; and names of two words: "פרשת לך לך", "פרשת שלח לך". 122 table entries, 16 in alt_toc. Both portions must be found, also with the joining letter, also parent and child heading. What #8617 repaired stays repaired.
+- fix8157: what the dialog shows and the user approves is what is removed. The protection against a plugin that came into use after the list was made stays for the unused-only removal.
+
+## union0101s
+Full suite of the branch and of dev cc6608c2c or newer, analyze, format, ui_lint, split_check of each of the twelve (split33 to split38, func35 to func40), merge-tree with every open PR, above all our #8510, #8641 and #8678. One BODY.md for the joint PR in Hebrew: table file, lines before, lines after, where it went; second table for the methods. Renamed private names: list them. Refs #1692.
+
+## lib7929
+Y-PLONI 30.12: not in "לימוד יומי", put it in "ספרות עזר". Find where the category is set (otzaria-library or SeforimLibrary), look first for an open PR of Bshlomecha. Patch and proof with a built catalogue or the script of that repository. Nothing else is moved.
+
+## solved0101
+For each: read code and tests in dev, SOLVED with commit and a test that fails without it, or NOT with the reason. 7887 7876 7254 7881 stood on the list "do not close": say exactly what is missing for the reporter.
+
+## speed52 / speed53 / speed54
+Rules of speed43 to speed45, older TABLE.tsv first.
