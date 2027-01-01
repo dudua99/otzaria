@@ -10,3 +10,4 @@ done so far:
 - tmp/android8234b pushed with workflow .github/workflows/tmp_android8234b.yml (jobs closed-8307 + branch)
 next: read job logs: gh api repos/dudua99/otzaria/actions/runs?branch=tmp/android8234b ; jobs/<id>/logs ; table of [HIT] lines; delete tmp/android8234b at the end
 heartbeat: 2027-01-01T13:04:59Z
+done: prbody/android8234b-fix 9c20e7c6e (app branch fix/pdf-back-touch-targets-8234b @ e4a520dba; tmp/android8234b could not be deleted: 403) 2027-01-01T13:25:44Z
