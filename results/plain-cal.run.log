@@ -1,0 +1,15 @@
+/root/measure/run_idle3.sh: line 14:  8343 Killed                  "$bundle/otzaria" > "$root/first.log" 2>&1
+user_state: /root/runs/root.u2fY/home/.local/share/otzaria/databases/user_state.db
+before [(1, 2)]
+after [(1, 2, 549)]
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+before true
+after false
+{"phase": "launch", "seconds": 60.0, "cpu_ms_total": 4970, "cpu_pct_of_core": 8.283, "cpu_ms_by_thread": {"io.flutter.rast": 2910, "otzaria": 1190, "DartWorker": 440, "io.flutter.io": 410, "otzaria:disk$2": 10, "otzaria:disk$3": 10}, "wakeups_by_thread": {"otzaria": 1391, "DartWorker": 386, "dart:io EventHa": 113, "sentry-http": 60, "tantivy-warm-gc": 57, "otzaria:disk$0": 34, "gdbus": 29, "otzaria:disk$1": 28, "otzaria:disk$2": 28, "otzaria:disk$3": 26, "io.flutter.rast": 21, "io.flutter.io": 15, "dart:io Process": 15, "pool-spawner": 4, "ebsiteDataStore": 4}, "io": {"rchar": 10868353, "syscr": 6133, "read_bytes": 3022848, "wchar": 897878, "syscw": 1519, "write_bytes": 2625536}, "rss_mb_end": 718}
+{"phase": "idle", "seconds": 600.0, "cpu_ms_total": 2200, "cpu_pct_of_core": 0.367, "cpu_ms_by_thread": {"io.flutter.rast": 1800, "otzaria": 320, "dart:io EventHa": 30, "tantivy-warm-gc": 30, "sentry-http": 20}, "wakeups_by_thread": {"otzaria": 708, "sentry-http": 600, "tantivy-warm-gc": 600, "dart:io EventHa": 456, "io.flutter.rast": 11}, "io": {"rchar": 165709, "syscr": 874, "read_bytes": 155648, "wchar": 23566, "syscw": 731, "write_bytes": 8192}, "rss_mb_end": 692}
+/bin/sh: 1: xdotool: not found
+{"phase": "hidden", "seconds": 180.0, "cpu_ms_total": 50, "cpu_pct_of_core": 0.028, "cpu_ms_by_thread": {"otzaria": 30, "dart:io EventHa": 10, "tantivy-warm-gc": 10}, "wakeups_by_thread": {"sentry-http": 180, "tantivy-warm-gc": 180, "dart:io EventHa": 124, "otzaria": 120}, "io": {"rchar": 2464, "syscr": 184, "read_bytes": 0, "wchar": 1968, "syscw": 122, "write_bytes": 0}, "rss_mb_end": 694}
+errors: 0

@@ -16,6 +16,6 @@ db=$(find "$root/home" -name user_state.db | head -1); echo "user_state: $db"
 python3 -I /root/measure/make_session3.py "$db" "$cur"
 rm -rf "$root/home/.local/share/otzaria/index"
 (cd /root/wdev && HOME=/root PUB_CACHE=/root/.pub-cache /root/flutter/bin/dart run tool/zz_local/set_pref.dart "$root/home/.local/share/otzaria" key-auto-index-update false)
-python3 -I /root/measure/idle_probe.py "$bundle/otzaria" "$out" "$phases"
+taskset -c 3 python3 -I /root/measure/idle_probe.py "$bundle/otzaria" "$out" "$phases"
 cp "$HOME/idle_counters.jsonl" "$out.counters.jsonl" 2>/dev/null
 echo "errors: $(grep -c 'FLUTTER ERROR\|Exception' "$out.app.log")"
