@@ -8,3 +8,4 @@ next: read prbody/smoke0101c-fix + SHOTS.md, build linux app
 - plan phases (separate app starts, same data root): A seed pre-#8679 storage (direct key + central 'shortcuts' map, '' clear); B legacy shown+works, record / taken (cancel + move here) / clear via UI; C restart: all persist+work, reset all via UI; D restart: defaults persist, English UI record+conflict
 running: flutter build linux --debug (warm-up)
 next: write integration_test/smoke0101d_test.dart, push to wip/fix-smoke0101d, run phases
+heartbeat: 2027-01-01T22:07:52Z (loop)
