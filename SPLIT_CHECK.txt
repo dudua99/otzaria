@@ -1,0 +1,125 @@
+
+MISSING code: 10
+  x1 final resumableShortRead =
+  x1 hasResumeState && finalBytes < expectedTotal;
+  x1 final partialBytes = await outFile.exists()
+  x1 ? await outFile.length()
+  x1 : null;
+  x1 var sourceDeleted = false;
+  x1 if (sourceParent != null) {
+  x1 sourceDeleted = true;
+  x1 if (vectorsNeedsMove) await deleteSemanticOwnedDirectory(vectors.from);
+  x1 'SettingsRepository.keyLibraryPath,\n      newLibrary,',
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 105
+  x1 cancellation: cancellation,
+  x1 onProgress: onProgress,
+  x6 }) async {
+  x1 return await _finishUnsatisfiedRange(
+  x1 response,
+  x3 outFile,
+  x3 resumeFile,
+  x1 contentRange: contentRange,
+  x3 hasResumeState: hasResumeState,
+  x1 existingBytes: existingBytes,
+  x1 await _verifyDownloadedLength(
+  x2 bytesBeforeResponse: bytesBeforeResponse,
+  x2 expectedBodyBytes: expectedBodyBytes,
+  x2 expectedTotal: expectedTotal,
+  x1 await _discardUnsafePartial(
+  x1 Future<PluginFileDownloadResult> _finishUnsatisfiedRange(
+  x1 http.StreamedResponse response,
+  x3 File outFile,
+  x3 File resumeFile, {
+  x1 required String? contentRange,
+  x3 required bool hasResumeState,
+  x1 required int existingBytes,
+  x1 required PluginDownloadCancellation? cancellation,
+  x1 required PluginDownloadProgress? onProgress,
+  x1 Future<void> _verifyDownloadedLength(
+  x2 required int bytesBeforeResponse,
+  x2 required int? expectedBodyBytes,
+  x2 required int? expectedTotal,
+  x1 final resumableShortRead = hasResumeState && finalBytes < expectedTotal;
+  x1 Future<void> _discardUnsafePartial(
+  x1 final partialBytes = await outFile.exists() ? await outFile.length() : null;
+  x1 return true;
+  x1 return false;
+  x1 final sourceDeleted =
+  x1 sourceParent != null &&
+  x1 await _deleteSourceIfUnchanged(
+  x1 requestedSource,
+  x1 sourceParent,
+  x1 source: source,
+  x1 sourceStat: sourceStat,
+  x1 checkAccess: checkAccess,
+  x1 canDeleteSourceFrom: canDeleteSourceFrom,
+  x1 Future<bool> _deleteSourceIfUnchanged(
+  x1 File requestedSource,
+  x1 String sourceParent, {
+  x1 required File source,
+  x1 required FileStat sourceStat,
+  x1 required void Function()? checkAccess,
+  x1 required Future<bool> Function(String path)? canDeleteSourceFrom,
+  x2 required bool indexNeedsMove,
+  x1 required String newLibrary,
+  x1 required String newIndex,
+  x1 required String newDatabases,
+  x1 newLibrary: newLibrary,
+  x1 newIndex: newIndex,
+  x1 newDatabases: newDatabases,
+  x1 required String from,
+  x1 required String to,
+  x2 indexNeedsMove: indexNeedsMove,
+  x1 await _saveMovedLocationSettings(
+  x1 to: to,
+  x1 await _deleteOldLocationAfterMove(
+  x1 from: from,
+  x1 include: include,
+  x1 oldIndex: oldIndex,
+  x1 oldDatabases: oldDatabases,
+  x1 oldVectors: vectors.from,
+  x1 databasesNeedsMove: databasesNeedsMove,
+  x1 vectorsNeedsMove: vectorsNeedsMove,
+  x1 Future<void> _saveMovedLocationSettings({
+  x1 Future<void> _deleteOldLocationAfterMove({
+  x1 required Set<String> include,
+  x1 required String oldIndex,
+  x1 required String oldDatabases,
+  x1 required String oldVectors,
+  x1 required bool databasesNeedsMove,
+  x1 required bool vectorsNeedsMove,
+  x1 if (vectorsNeedsMove) await deleteSemanticOwnedDirectory(oldVectors);
+  x1 'SettingsRepository.keyLibraryPath,\n    newLibrary,',
+  x1 saveLibraryPath,
+
+ADDED imports/parts/extensions/comments/brackets: 22
+  x6 );
+  x5 }
+  x1 /// תשובת 416 להמשך הורדה: אם כל הקובץ כבר אצלנו מסיימים בהצלחה, אחרת
+  x1 /// מוחקים את הקובץ החלקי ונכשלים.
+  x1 /// בודק שהגיעו בדיוק הבייטים שהשרת הצהיר עליהם. קובץ קצר שאפשר להמשיך
+  x1 /// ממנו נשמר; כל קובץ אחר נמחק.
+  x1 /// אחרי כשל באמצע הכתיבה: משאיר קובץ חלקי רק אם אפשר להמשיך ממנו בבטחה.
+  x1 /// מוחק את מקור החילוץ רק אם [canDeleteSourceFrom] מרשה, והרשומה שבתיקייה
+  x1 /// היא עדיין אותו קובץ שקראנו ממנו (נתיב, גודל וזמנים). מחזיר אם נמחק.
+  x1 /// שלב 2 של [performLibraryMove]: כותב את הגדרות המיקום החדש, כדי שקריאות
+  x1 /// חדשות יפנו ליעד.
+  x1 /// אחרי הרענון של [performLibraryMove]: מוחק את המקור, האינדקס, מסדי
+  x1 /// הנתונים והווקטורים במיקום הישן, ומזהיר אם משהו נשאר.
+
+RUNS
+
+NAMES top-level: 32 -> 34
+  gone: []
+  new: ['_deleteOldLocationAfterMove', '_saveMovedLocationSettings']
+
+SIZES
+  lib/plugins/services/plugin_file_download_service.dart: 837 -> 897
+  lib/plugins/services/plugin_fs_service.dart: 838 -> 858
+  lib/settings/dialogs/change_location_dialog.dart: 1032 -> 1074
+  test/settings/dialogs/change_location_dialog_test.dart: 645 -> 646
+
+RESULT: CHECK: something is missing
