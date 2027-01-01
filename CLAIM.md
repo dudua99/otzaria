@@ -13,3 +13,4 @@ done so far:
 - pushed QA commit on perf/tabswitch-0101: comment + test name corrected (no logic change)
 next: related tests branch vs base (test/pdf_book test/tabs attached_external_links), merge-tree vs dev + open PRs, write prbody/speed81-qa
 heartbeat: 2027-01-01T18:14:16Z (loop, related tests running: /work/suite.sh)
+done: prbody/speed81-qa a82e9cb (2027-01-01T18:19:00Z)
