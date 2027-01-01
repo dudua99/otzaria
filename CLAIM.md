@@ -323,3 +323,5 @@ T3 01.01: no commits (kept).
 
 ## RUN T1 01.01 (helping) — upstream/dev 23f98fdfd → 1c6c0fe91
 CLAIM T1 01.01 03:55Z: test/core/ui_snack_system_message_duration_test.dart (new) — auditing now.
+test/core/ui_snack_system_message_duration_test.dart | kept | T1 01.01 NEW file full read (3 cases, winmotion30): 15s Windows duration keeps the snack at 10s and closes by 16s; 5s Windows keeps the old default (closed at 4s — a 5s duration would fail); no-auto-close messages survive 2 minutes. Parallel test/theme/system_motion_test covers SystemMotion.messageDuration itself, not UiSnack (ui_snack.dart:192) — different layer.
+T1 01.01: ta11 done for dev 1c6c0fe91; no commits; green.
