@@ -12,3 +12,8 @@ heartbeat: 2027-01-01T01:01:03Z
 - wip/fix-split37 @ dfedccc3c8: 2 move commits on upstream/dev ca66bd5a2 (app_menu_items.dart real file 234, anchored_app_menu.dart part 500; app_popup_menu 1545->829). split_check OK, ui_lint 0 new, baseline unchanged, ref counts equal.
 - plugin_webview_host (one mixin) and adaptive_side_pane (one widget) = one subject -> leave; fluent_icon_resolver generated -> leave.
 next: flutter analyze, full tests branch vs dev (shards), app start under Xvfb, BODY/VERDICT/TABLE
+heartbeat: 2027-01-01T01:07:50Z
+- flutter analyze whole project: clean. merge-tree vs 77 open PRs + 54 our branches: 0 new conflicts.
+- fork CI dispatched: branch run 53066170223 (refactor/split37 dfedccc3c), dev run 53066172750 (tmp/split36-dev fast-forwarded to ca66bd5a2)
+- local: 47 related test files running branch then ../base (logs /tmp/test_*.log); WPE SDK set up in /opt/wpe-sdk for the app start proof
+next: collect CI + local counts, flutter build linux --debug + Xvfb start 70s, BODY/VERDICT/TABLE
