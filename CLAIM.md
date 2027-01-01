@@ -256,3 +256,6 @@ T1 31.12: no other test/utils file changed or new since cb4800b9e; every test/ut
 ## RUN T2 01.01 00:56Z (helping) — upstream/dev aa70ad07f → ca66bd5a2
 test/utils/book_open_coordinator_mark_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake repository now mixes in the shared test helper (#8650 writes moved to the worker isolate) (InlineWorkerMutation<Bookmark>) + dart format of one call; test bodies unchanged.
 test/utils/external_action_dispatcher_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake repository now mixes in the shared test helper (#8650 writes moved to the worker isolate) (InlineWorkerMutation<Bookmark>); bodies unchanged.
+
+## RUN T1 01.01 18:21Z — upstream/dev b4e720777 → 8bd2d6a12 (#8611 #8598 #8578 #8673 #8678)
+CLAIM T1 01.01 18:36Z (dev 8bd2d6a12): test/utils/copy_utils_test.dart — auditing now.
