@@ -4,3 +4,4 @@ next: read diff, tests branch vs base
 2027-01-01T20:35:46Z progress: new test fails on dev (Expected 0 Actual 4), passes on branch. context.select sits in builder contexts (PdfViewer builder 2206, ListenableBuilder 5385) -> no screen rebuild. Own QA tests (local only): thumbnails pane isPaneOpen, lifecycle hidden/resumed with tab in back, quick switch in one frame: pass on branch.
 running: flutter test -j 1 on related files (test/pdf_book test/tabs + importers of pdf_book_screen.dart) in ../qa and ../base, logs /tmp/qa87-*.log
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, prbody/speed87-qa
+heartbeat: 2027-01-01T20:50:49Z (loop, related tests)
