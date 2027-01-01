@@ -10,3 +10,4 @@ running: related tests (110 files) branch /tmp/branch_tests2.log and base /home/
 next: counts, fail-on-base, format/ui_lint/merge-tree, real shots with harness from prbody/7372w-fix:REPORT-shots.md, prbody/re7372-fix
 2027-01-01T18:48:00Z progress: tests branch 1629 pass/32 skip/1 fail (test/support/issue6516_notes_marker_fixture.dart, no main) vs base 1615/32/1 same; new tests fail to compile on dev; format/analyze/ui_lint clean; merge-tree vs dev clean, no new conflict vs 62 open PRs.
 running: real shots BEFORE on /home/user/base (bash /work/shots.sh /home/user/base before; Xvfb :99) then AFTER (bash /work/shots.sh /home/user/otzaria after). Harness = REPORT-shots.md of prbody/7372w-fix.
+2027-01-01T19:04:09Z done: prbody/re7372-fix c4c008151 (branch feat/report-missing-link-7372-v2 08e75b7f0, shots qa-shots/re7372-real 9ce03505d)
