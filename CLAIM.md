@@ -9,3 +9,4 @@ next: counts, analyze/format/ui_lint, merge-tree vs dev + open PRs (8741 pdfrx 3
 heartbeat: 2027-01-01T21:03:15Z (loop, test/pdf_book branch+base)
 heartbeat: 2027-01-01T21:18:18Z (loop, test/pdf_book branch+base)
 2027-01-01T21:23:22Z progress: test/pdf_book branch 1341/0, base 1340/-1 (new test); with #8741 merged: new test + position test 25 pass, without fix on #8741 still fails; real app pdftime on branch: 1 outline, Loaded 125 of 125 x2; running same on dev. next: write prbody/pdftwice0101-qa
+done: prbody/pdftwice0101-qa 4fd124e7b (2027-01-01T21:27:54Z)
