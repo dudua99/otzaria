@@ -259,3 +259,5 @@ test/utils/external_action_dispatcher_test.dart | kept | T2 01.01 diff read on d
 
 ## RUN T1 01.01 18:21Z — upstream/dev b4e720777 → 8bd2d6a12 (#8611 #8598 #8578 #8673 #8678)
 CLAIM T1 01.01 18:36Z (dev 8bd2d6a12): test/utils/copy_utils_test.dart — auditing now.
+test/utils/copy_utils_test.dart | kept | T1 01.01 diff read (+2, #8678): 'styled selection HTML parsed once' (exact texts + count 1, perf guard) and the visible-text table (9 exact rows; inputs differ from the <br>/split-tag siblings: space vs newline, attributes, entities, nbsp, comment, pre).
+T1 01.01: ta5 done for dev 8bd2d6a12; no commits.
