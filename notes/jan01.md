@@ -226,3 +226,6 @@ Files and methods not touched by an open PR or by the rows before. baseline.json
 
 ## 10:25Z STOP: code organization
 Y-PLONI (maintainer) in #8693: stop the PRs of code organization. All split*, func* and their qa rows are STOPPED. Do not take, do not continue, do not push. A running session of such a row: write what you have to your wip branch and take another row. Speed rows and issue rows go on.
+
+## shots8590
+#8590 (fix/segmented-labels-all-controls @ e25f43b7cd) has pictures of the control alone. Needed: the real app, Hebrew UI, light theme, whole dialog in the picture, dev against the branch, same window size: the crash prompt dialog, the link of a personal note, the export of the tikkun (both choices), the list of books, the editor of a text correction. Text size 1.0 where dev breaks there, otherwise 1.3, and say which. Push to qa-shots/real8590 (pictures only). BODY.md: one table per screen with absolute links. No picture from a private book or a private note.
