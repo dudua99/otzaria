@@ -3,3 +3,9 @@ item: qa-func43 — independent QA per QA.md of prbody/func43-fix, branch refact
 instructions: QA.md + notes/jan01.md split40/func43 + notes/round29.md + notes/dec31.md func rules
 wip: wip/qa-func43 (none yet)
 next: setup flutter, review the three move commits line by line, related tests branch vs base
+heartbeat: 2027-01-01T06:57:59Z
+done so far:
+- diff read line by line: 3 commits are pure moves (actualKind= -> return; putIfAbsent joined); split_check MISSING 10 = same as author
+- no test outside test/{plugins/declarative,personal_notes,tzurat_hadaf,search} imports the 3 files
+running: flutter test -j 2 on those 4 dirs, branch (/home/user/otzaria) and base 02cbf251d (worktree ../base); re-run the same if taken over
+next: counts, analyze, format, ui_lint, merge-tree dev + open PRs, prbody/func43-qa
