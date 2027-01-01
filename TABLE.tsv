@@ -1,0 +1,11 @@
+קובץ	מתודה	שורות לפני	שורות אחרי	מתודות חדשות (שורות)	מה עבר לשם	commit
+lib/text_book/utils/reading_segments.dart	sourceLineIndicesForSegmentViewports	137	80	_unloadedSegmentLines (20), _measuredSegmentLines (32), _weightedSegmentLines (47), _keepMeasuredVisibleLines (24)	שלוש דרכי החישוב של השורות הנראות בקטע (קטע שלא נטען, קטע שנמדד, גבולות משוקללים) מחזירות עכשיו את הרשימה, והלולאה מוסיפה אותה ל-sourceIndices; הסינון הסופי לפי המדידה יצא לפונקציה משלו (measuredViewports! עבר לקורא)	c1e5455d7
+lib/plugins/declarative/services/declarative_program_executor.dart	DeclarativeProgramExecutor._executeCommand	149	76	_readStorage (18), _findParallelEditions (25), _resolveBooks (54)	שלושת ה-case הארוכים של ה-switch: storage.get, library.parallelEditions, library.resolveBooks. אותן שגיאות (DeclarativeProgramException) באותו סדר; ה-case מחזיר את ה-Future של המתודה	0caab5b33
+lib/android_update/repository/android_release_repository.dart	AndroidReleaseRepository.latest	120	70	_findAsset (9), _releaseFromManifest (62)	הפונקציה המקומית find הפכה למתודה סטטית פרטית; כל הענף של otzaria-android.json (בדיקת המניפסט, hash, התאמה למכשיר, קוד גרסה) יצא למתודה. הקריאה היא return await בתוך ה-try, כך ש-FormatException/TypeError עדיין נתפסות ו-client.close() עדיין רץ ב-finally	bec1c5705
+lib/search/utils/snippet_builder.dart	SnippetBuilder._annotateRanges	120	120	—	לא נגעתי: הפונקציות המקומיות visit ו-appendLiteral סוגרות על raw, annotations, offsets, normalized, previous; הוצאה תעביר חמישה משתנים משותפים	—
+lib/plugins/declarative/compiler/declarative_toolbar_template_compiler.dart	DeclarativeToolbarTemplateCompiler._compile	146	146	—	לא בסבב הזה: מועמד לסבב הבא (ולידציה רציפה, לא עץ וידג'טים)	—
+lib/plugins/services/plugin_file_server.dart	PluginFileServer._handleRequest	117	117	—	לא בסבב הזה: מועמד לסבב הבא (כותרות CORS ו-OPTIONS בראש)	—
+lib/plugins/models/plugin_search_dialog_item.dart	PluginSearchDialogItem.fromPayload	152	152	—	לא בסבב הזה: factory של פענוח, רוב השורות הן רשימת שדות מותרים וקריאות שדה	—
+lib/theme/app_theme_data.dart	AppThemeData.light	130	130	—	לא נגעתי: בניית ThemeData אחת גדולה (כמו עץ)	—
+lib/tools/calendar/helpers/calendar_print_day.dart	_addDayPages	129	129	—	לא נגעתי: עץ של pw.Widget להדפסה	—
+lib/settings/panels/error_reports_panel.dart	_ErrorReportsPanelState._editPendingReport	125	125	—	לא נגעתי: דיאלוג, בעיקר עץ וידג'טים	—

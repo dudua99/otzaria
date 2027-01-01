@@ -1,0 +1,117 @@
+
+MISSING code: 9
+  x1 Map? find(String name) {
+  x1 final apk = find('otzaria-android.apk') ?? find('app-release.apk');
+  x1 final metadata = find('otzaria-android.json');
+  x1 if (minSdk > environment.sdkInt ||
+  x1 !abis.any(environment.abis.contains)) {
+  x2 segment.sourceLineIndices.sublist(
+  x1 sourceIndices.addAll(segment.sourceLineIndices.sublist(first, end));
+  x1 final viewport = measuredViewports![item]!;
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 107
+  x1 ) async {
+  x1 client,
+  x1 final apk =
+  x1 _findAsset(assets, 'otzaria-android.apk') ??
+  x1 _findAsset(assets, 'app-release.apk');
+  x1 final metadata = _findAsset(assets, 'otzaria-android.json');
+  x1 return await _releaseFromManifest(
+  x1 environment,
+  x1 apk: apk,
+  x1 metadata: metadata,
+  x1 tag: tag,
+  x1 name: name,
+  x1 size: size,
+  x1 url: url,
+  x1 static Map? _findAsset(List<Map> assets, String name) {
+  x1 Future<AndroidApkRelease?> _releaseFromManifest(
+  x1 http.Client client,
+  x1 AndroidUpdateEnvironment environment, {
+  x1 required Map apk,
+  x1 required Map metadata,
+  x1 required String tag,
+  x1 required String name,
+  x1 required int size,
+  x1 required Uri url,
+  x3 }) async {
+  x1 if (minSdk > environment.sdkInt || !abis.any(environment.abis.contains)) {
+  x2 required Map<String, dynamic> context,
+  x1 command,
+  x1 context: context,
+  x1 results: results,
+  x2 CompiledDeclarativeCommand command, {
+  x2 required Map<String, Object?> results,
+  x1 return _readStorage(command, plugin);
+  x1 return _findParallelEditions(
+  x1 return _resolveBooks(command, context: context, results: results);
+  x1 Future<Object?> _readStorage(
+  x1 CompiledDeclarativeCommand command,
+  x1 InstalledPlugin plugin,
+  x1 Future<Object?> _findParallelEditions(
+  x1 Future<Object?> _resolveBooks(
+  x3 ReadingSegment segment,
+  x1 ReadingSegments segments,
+  x2 segment,
+  x4 ) {
+  x3 bool Function(double leadingEdge, double trailingEdge)? isLineRemnant,
+  x1 sourceIndices.addAll(
+  x1 _unloadedSegmentLines(segment, viewport, extent, lineCount),
+  x1 _measuredSegmentLines(
+  x2 viewport,
+  x2 extent,
+  x2 lineCount,
+  x2 startFraction,
+  x2 endFraction,
+  x1 measured,
+  x3 isLineRemnant,
+  x1 _weightedSegmentLines(
+  x1 result = _keepMeasuredVisibleLines(
+  x1 result,
+  x1 segments,
+  x1 measuredViewports!,
+  x1 measure,
+  x1 List<int> _unloadedSegmentLines(
+  x3 ReadingSegmentViewport viewport,
+  x3 double extent,
+  x3 int lineCount,
+  x2 return segment.sourceLineIndices.sublist(
+  x1 List<int> _measuredSegmentLines(
+  x2 double startFraction,
+  x2 double endFraction,
+  x1 ({double top, double bottom}) Function(int offset) measured,
+  x1 return segment.sourceLineIndices.sublist(first, end);
+  x1 List<int> _weightedSegmentLines(
+  x1 List<int> _keepMeasuredVisibleLines(
+  x1 List<int> result,
+  x1 Map<int, ReadingSegmentViewport> measuredViewports,
+  x1 MeasuredLineExtent measure,
+  x1 final viewport = measuredViewports[item]!;
+  x1 return result;
+
+ADDED imports/parts/extensions/comments/brackets: 22
+  x8 }
+  x6 );
+  x1 /// גרסה שיש לה otzaria-android.json: המניפסט קובע את ה-hash, קוד הגרסה
+  x1 /// וההתאמה למכשיר. null = אין עדכון.
+  x1 /// קטע שעוד לא נטען: שלוש שורות סביב מרכז החלק הנראה שלו.
+  x1 /// קטע שגבולות שורותיו נמדדו בפריסה: השורות שבין [startFraction]
+  x1 /// ל-[endFraction], בלי שיירי השורות שבראש.
+  x1 /// קטע שנטען ולא נמדד: השורות הנראות לפי גבולות משוקללים באורך הטקסט.
+  x1 /// כשיש מדידה, משאיר רק שורות שחלק מהן באמת בתוך החלון ואינן שייר;
+  x1 /// אם לא נשארה אף שורה, הרשימה המקורית חוזרת כמו שהיא.
+
+RUNS
+
+NAMES top-level: 26 -> 30
+  gone: []
+  new: ['_keepMeasuredVisibleLines', '_measuredSegmentLines', '_unloadedSegmentLines', '_weightedSegmentLines']
+
+SIZES
+  lib/android_update/repository/android_release_repository.dart: 264 -> 289
+  lib/plugins/declarative/services/declarative_program_executor.dart: 410 -> 437
+  lib/text_book/utils/reading_segments.dart: 621 -> 697
+
+RESULT: CHECK: something is missing
