@@ -318,3 +318,5 @@ T1 31.12: no commits (kept). T1 31.12 run on dev b4d907044: green.
 
 ## RUN T3 01.01 01:20Z — upstream/dev 0cb9cc1b4 → 23f98fdfd (#8650 #8657 #8433 #8587 #8597 #8614 #8651)
 CLAIM T3 01.01 01:35Z: test/core/windowing/app_virtual_window_frame_test.dart (+28, #8597 nav toggle semantics) — no open PR head (73) touches it; auditing now. Any change → NEW group test/audit-ta11c.
+test/core/windowing/app_virtual_window_frame_test.dart | kept | T3 01.01 full read on dev 23f98fdfd (6 cases; new 'פסי שינוי הגודל לא מופיעים לקורא המסך', #8597): walks the semantics tree, no unnamed node with scroll actions. Mutation excludeFromSemantics: false (app_virtual_window_frame.dart:77) → this case fails, the other 477 of test/core/windowing pass (only guard). Other cases unchanged since their audit.
+T3 01.01: no commits (kept).
