@@ -479,3 +479,6 @@ Update v44 to v45 with an open book and a search tab: what is read, built or clo
 
 ## stack0101b
 refs/pull/N/head of 8726 8729 8730 8731 8732 8733 8734 8735 8736 8737 8738 8739 8740 8741 8742 8743 8144 8397 8428 on dev in this order, wip/ branch only. Like stack0101.
+
+## flaky0101 (addition 20:20Z)
+Seen on 01.01 in "CI Automation Tests" (run 53191914014, attempt 1, green on attempt 2): .github/scripts/pr-label-rerun.test.cjs:272 "a run that never finishes cancellation is not rerun", 24.3 s, the status of the child process is null (killed by its time limit under load). Look at the time limit of the helper at line 155.
