@@ -220,81 +220,10 @@ TikkunTradition? _traditionOf(String note) {
 
 /// מנקה את טקסט ה-HTML של הספר לרצף מילים עם סמני פרק/פסוק/פרשה.
 String cleanRawText(String raw, {TikkunTradition? tradition}) {
-  var text = raw.replaceAllMapped(_chapterHeading, (m) {
-    final n = gematriaToNumber(m[1]!.replaceAll(_quoteMarks, ''));
-    return n > 0 ? ' CHAPTERMARK${n}MARK ' : ' ';
-  });
-
-  text = text.replaceAll(_anyHeading, ' ');
-
-  // ה-bridge עלול לחתוך באמצע כותרת פותחת; חותכים עד סוף התגית הסוגרת.
-  final head = text.substring(0, text.length < 300 ? text.length : 300);
-  final lastCloseH = head.lastIndexOf('</h');
-  if (lastCloseH >= 0) {
-    final tagEnd = text.indexOf('>', lastCloseH);
-    if (tagEnd >= 0 && tagEnd < 300) {
-      text = text.substring(tagEnd + 1);
-    }
-  }
-
-  // חייב לרוץ לפני מחיקת ההערות — הן הנתון היחיד שמבדיל בין המסורות.
-  text = text.replaceAllMapped(_traditionParashaNote, (m) {
-    final excluded = _traditionOf(m[2]!);
-    if (excluded == null) return m[0]!;
-    return ' {${m[1]}:${excluded.id}} ';
-  });
-
-  // _leadingVariantNote סורק כל אות בספר, ורוב ספרי הנביאים בלי הערת חילוף.
-  if (tradition != null && text.contains('(בספרי ')) {
-    variantNoteScans++;
-    // יש הערות חילוף לפני המילה; מאחדים את מקומן לפני בחירת החלופה.
-    text = text.replaceAllMapped(
-      _leadingVariantNote,
-      (m) => '${m[1]}${m[3]}${m[2]}',
-    );
-    text = replaceBeforeSup(text, _traditionWordNote, (m) {
-      if (_traditionOf(m[3]!) != tradition) return '${m[1]}${m[2]}';
-      final prefix = m[5]?.trim() == 'בתיבה אחת' ? '' : m[1]!;
-      return '$prefix${m[4]}';
-    });
-  }
-
-  text = text.replaceAll(_footnoteMarker, ' ');
-  text = text.replaceAll(_footnote, ' ');
-  text = text.replaceAllMapped(_bigTag, (m) {
-    final content = m[1]!;
-    if (_hebrewLetter.hasMatch(content)) {
-      return '$_rabatiStart$content$_rabatiEnd';
-    }
-    return content;
-  });
-  text = text.replaceAllMapped(_smallTag, (m) {
-    final content = m[1]!;
-    if (_hebrewLetter.hasMatch(content)) {
-      return '$_zeiraStart$content$_zeiraEnd';
-    }
-    return content;
-  });
-
-  text = text.replaceAllMapped(_kqKThenQ, (m) {
-    final k = _tightenWord(m[1]!);
-    final q = _tightenWord(m[2]!);
-    return ' $_kqStart$k$_kqSep$q$_kqEnd ';
-  });
-  text = text.replaceAllMapped(_kqQThenK, (m) {
-    final q = _tightenWord(m[1]!);
-    final k = _tightenWord(m[2]!);
-    return ' $_kqStart$k$_kqSep$q$_kqEnd ';
-  });
-  // כתיב בלי קרי / קרי בלי כתיב — הסמנים נשמרים עם צד ריק, כמו במקור.
-  text = text.replaceAllMapped(
-    _kqKOnly,
-    (m) => ' $_kqStart${_tightenWord(m[1]!)}$_kqSep$_kqEnd ',
-  );
-  text = text.replaceAllMapped(
-    _kqQOnly,
-    (m) => ' $_kqStart$_kqSep${_tightenWord(m[1]!)}$_kqEnd ',
-  );
+  var text = _markChapters(raw);
+  text = _applyTraditionNotes(text, tradition);
+  text = _markLetterSizes(text);
+  text = _markKetivQere(text);
 
   text = text.replaceAll(_brTag, ' ');
   text = text.replaceAll(_anyTag, ' ');
@@ -327,4 +256,97 @@ String cleanRawText(String raw, {TikkunTradition? tradition}) {
   // בסוף התיבה הראשונה, ו-stripNikud מסיר אותו מן הסת"ם.
   text = text.replaceAll(_maqaf, '־ ');
   return text.replaceAll(_whitespaceRun, ' ').trim();
+}
+
+/// כותרות הפרקים הופכות לסמני פרק, שאר הכותרות נמחקות, וכותרת שנחתכה
+/// בתחילת הטקסט נחתכת עד סופה.
+String _markChapters(String raw) {
+  var text = raw.replaceAllMapped(_chapterHeading, (m) {
+    final n = gematriaToNumber(m[1]!.replaceAll(_quoteMarks, ''));
+    return n > 0 ? ' CHAPTERMARK${n}MARK ' : ' ';
+  });
+
+  text = text.replaceAll(_anyHeading, ' ');
+
+  // ה-bridge עלול לחתוך באמצע כותרת פותחת; חותכים עד סוף התגית הסוגרת.
+  final head = text.substring(0, text.length < 300 ? text.length : 300);
+  final lastCloseH = head.lastIndexOf('</h');
+  if (lastCloseH >= 0) {
+    final tagEnd = text.indexOf('>', lastCloseH);
+    if (tagEnd >= 0 && tagEnd < 300) {
+      text = text.substring(tagEnd + 1);
+    }
+  }
+  return text;
+}
+
+/// הערות המסורות: פרשה שאינה במסורת מסומנת, ובחירת החלופה ל-[tradition].
+String _applyTraditionNotes(String text, TikkunTradition? tradition) {
+  // חייב לרוץ לפני מחיקת ההערות — הן הנתון היחיד שמבדיל בין המסורות.
+  text = text.replaceAllMapped(_traditionParashaNote, (m) {
+    final excluded = _traditionOf(m[2]!);
+    if (excluded == null) return m[0]!;
+    return ' {${m[1]}:${excluded.id}} ';
+  });
+
+  // _leadingVariantNote סורק כל אות בספר, ורוב ספרי הנביאים בלי הערת חילוף.
+  if (tradition != null && text.contains('(בספרי ')) {
+    variantNoteScans++;
+    // יש הערות חילוף לפני המילה; מאחדים את מקומן לפני בחירת החלופה.
+    text = text.replaceAllMapped(
+      _leadingVariantNote,
+      (m) => '${m[1]}${m[3]}${m[2]}',
+    );
+    text = replaceBeforeSup(text, _traditionWordNote, (m) {
+      if (_traditionOf(m[3]!) != tradition) return '${m[1]}${m[2]}';
+      final prefix = m[5]?.trim() == 'בתיבה אחת' ? '' : m[1]!;
+      return '$prefix${m[4]}';
+    });
+  }
+  return text;
+}
+
+/// ההערות נמחקות, ואותיות רבתי וזעירא מקבלות סמנים.
+String _markLetterSizes(String text) {
+  text = text.replaceAll(_footnoteMarker, ' ');
+  text = text.replaceAll(_footnote, ' ');
+  text = text.replaceAllMapped(_bigTag, (m) {
+    final content = m[1]!;
+    if (_hebrewLetter.hasMatch(content)) {
+      return '$_rabatiStart$content$_rabatiEnd';
+    }
+    return content;
+  });
+  text = text.replaceAllMapped(_smallTag, (m) {
+    final content = m[1]!;
+    if (_hebrewLetter.hasMatch(content)) {
+      return '$_zeiraStart$content$_zeiraEnd';
+    }
+    return content;
+  });
+  return text;
+}
+
+/// כתיב וקרי בסוגריים מקבלים את סמני הכתיב והקרי.
+String _markKetivQere(String text) {
+  text = text.replaceAllMapped(_kqKThenQ, (m) {
+    final k = _tightenWord(m[1]!);
+    final q = _tightenWord(m[2]!);
+    return ' $_kqStart$k$_kqSep$q$_kqEnd ';
+  });
+  text = text.replaceAllMapped(_kqQThenK, (m) {
+    final q = _tightenWord(m[1]!);
+    final k = _tightenWord(m[2]!);
+    return ' $_kqStart$k$_kqSep$q$_kqEnd ';
+  });
+  // כתיב בלי קרי / קרי בלי כתיב — הסמנים נשמרים עם צד ריק, כמו במקור.
+  text = text.replaceAllMapped(
+    _kqKOnly,
+    (m) => ' $_kqStart${_tightenWord(m[1]!)}$_kqSep$_kqEnd ',
+  );
+  text = text.replaceAllMapped(
+    _kqQOnly,
+    (m) => ' $_kqStart$_kqSep${_tightenWord(m[1]!)}$_kqEnd ',
+  );
+  return text;
 }
