@@ -332,3 +332,4 @@ test/core/personal_data_missing_warning_test.dart | kept | T1 01.01 diff read (#
 test/core/windowing/windows_system_caret_test.dart | kept | T1 01.01 full read (15, new #8598): every case a distinct path (focus/typing/newline/RTL/scroll/park/resume/rejected retry/stale reply/marked-rect order/resize/IME commit+cancel/read-only/dialog/not Windows), exact expectedCaret or exact call counts.
 test/core/windowing/mac_menu_bar_test.dart | skipped(open PR #8621 #8679) | T1 01.01 (changed on dev)
 T1 01.01: ta11 done for dev 8bd2d6a12; no commits. Green on dev with ta12/ta13/ta14 files: 152/0/0.
+test/core/windowing/mac_menu_bar_test.dart | skipped(open PR #8679) | T1 01.01 (changed on dev again by #8621, 0f5df3b1c)
