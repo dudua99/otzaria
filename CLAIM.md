@@ -26,3 +26,4 @@ running: related suites (117 files) branch then base: /work/run_rel.sh <dir> <lo
 next: merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT -> prbody/speed69-fix
 heartbeat: 2027-01-01T09:49:02Z
 heartbeat: 2027-01-01T10:03:55Z (loop)
+done: prbody/speed69-fix 0b328a1ee (perf/menus-0101 @ 631f65297, perf/menus-0101-on8510 @ 2040799ed) 2027-01-01T10:04:11Z
