@@ -9,6 +9,7 @@ done so far:
 - test/work_status/work_status_repaint_test.dart: dev 3 of 4 fail (10 window paints per 10 ticks); merge spin already passes (SingleChildScrollView is a repaint boundary)
 - root cause: relayout of the card text climbs to the window relayout boundary; RepaintBoundary alone = still 10, SizedBox.expand alone = still 10, both = 0
 - bundles: /work/bundle-dev (dev+probe), /work/bundle-fix; runner /work/run.sh <dev|fix> <probe|noprobe> [maxs]
-running: /work/run.sh dev probe 1300 (out /work/out/dev-probe)
-next: run fix probe, then dev/fix noprobe 300s for clean CPU; TABLE.tsv + BODY + VERDICT; related tests vs base
-heartbeat: 2027-01-01T23:30:24Z (loop)
+- dev probe run done (/work/out/dev-probe): index phase every tick re-records a 1280x720 RenderOpacity layer (whole window) ~3.6 frames/s, 1144 painted objects/s; merge phase already records only the 276x70 scroll view layer (12 fps). index ends ~570s, merge ~718s
+- no open PR touches lib/work_status; merge-tree: no new conflict (13 PRs conflict with dev already)
+running: /work/chain.sh = run.sh fix probe 760; dev noprobe 760; fix noprobe 760 (marker /work/chain.done). analysis: python3 /work/analyze.py /work/out/<run>
+next: TABLE.tsv + BODY + VERDICT; related tests (test/work_status test/widgets/work_status_overlay_test.dart test/indexing/indexing_panel_steady_test.dart test/design_system/responsive/personal_tools_responsive_test.dart) branch vs /work/dev
