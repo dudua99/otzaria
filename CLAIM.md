@@ -14,3 +14,4 @@ branch pushed: fix/english-page-shape-0102 @ 01afe0832 (test f15e82f19, fix 01af
 done so far: test fails on base, passes on branch (page_shape_settings_panel_test 26/26).
 next: related suites branch vs base (test/settings/l10n, test/text_book/view/page_shape, importers), ui_lint, merge-tree, BODY/VERDICT
 heartbeat: 2027-01-01T23:58:19Z (loop; related suites running: /tmp/w/run2.sh, branch then base 60bc48b3b)
+done: prbody/enpanel0101-fix 1e2d74075247510bd815683d99791ec6a7ca879a (READY, branch fix/english-page-shape-0102 @ 01afe0832) 2027-01-01T23:58:45Z
