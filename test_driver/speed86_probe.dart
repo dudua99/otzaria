@@ -132,7 +132,7 @@ Future<Map<String, Object?>> _stop(String what, Stopwatch sw) async {
   final roots = <String, Object?>{};
   for (final e in _roots.entries) {
     final l = e.value.entries.toList()..sort((a, b) => a.value - b.value);
-    roots['${e.key}'] = [for (final x in l.take(6)) '${x.value}: ${x.key}'];
+    roots['${e.key}'] = [for (final x in l.take(60)) '${x.value}: ${x.key}'];
   }
   return {
     'roots': roots,
