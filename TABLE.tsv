@@ -1,0 +1,17 @@
+check	dev 0f5df3b1c (pdfrx fork 3.8.1 b6f5330)	PR #8741 on dev (pdfrx 3.9.1 / engine 0.11.1)	same
+A: open 120-page PDF, ready	571 ms (run1)	501 ms (run1)	yes
+A: jump to page 57, normal window close	57, exit code 0	57, exit code 0	yes
+B1: restart, restored page	57 of 57, outline 12	57 of 57, outline 12	yes
+B2: library refresh (RefreshLibrary)	page 57, same documentRef	page 57, same documentRef	yes
+B2: switch to another tab and back	page 57	page 57	yes
+B3: real mouse drag (SendInput) on the first line	"Page 57 alpha bravo charlie delt"	"Page 57 alpha bravo charlie delt"	yes
+B3: right click -> העתקה -> clipboard	"Page 57 alpha bravo charlie delt"	"Page 57 alpha bravo charlie delt"	yes
+B3: Ctrl+C (keybd_event)	clipboard unchanged	clipboard unchanged	yes (not concluded, see VERDICT)
+B3: one click elsewhere clears the selection (x3, runs 2+3)	3/3 cleared	3/3 cleared	yes
+B4: print screen from the overflow menu, first preview sheet	1 sheet, 4661 ms	1 sheet, 4502 ms	yes
+B4: printers	Microsoft Print to PDF (default)	Microsoft Print to PDF (default)	yes
+B4: הדפסה -> Windows dialog	"Print Setup" (#32770), Microsoft Print to PDF selected	same	yes
+B4: Cancel in the Windows dialog	dialog closed, print screen stays, no snack	same	yes
+B5: close print screen, viewer back	ready, page 57 (document reloaded once: documentRef x2, outline null->12)	same	yes
+errors.txt during phase B	empty	empty	yes
+screenshots dev vs PR (B1 B3 B4 B5)	-	-	pixel-identical except the spinner frame in the dialog shot
