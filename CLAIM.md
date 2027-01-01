@@ -448,3 +448,7 @@ test/widgets/lists/items_list_view_test.dart | skipped(open PR #8407) | T3 01.01
 
 ## RUN T1 01.01 18:21Z (helping; T1 and T3 lists done, T2 on its own) — upstream/dev b4e720777 → 8bd2d6a12
 CLAIM T1 01.01 18:50Z (dev 8bd2d6a12): test/widgets/adaptive_side_pane_handle_rebuild_test.dart (new), test/widgets/context_overlay_panel_fit_height_test.dart (new); helper test/helpers/inline_bookmark_writes.dart (renamed from inline_bookmark_removal, not a test) — auditing now.
+test/widgets/adaptive_side_pane_handle_rebuild_test.dart | kept | T1 01.01 full read (1, new #8678): handle moves (>3 positions) while built ≤1 on open and 0 on close. No sibling counts handle builds.
+test/widgets/context_overlay_panel_fit_height_test.dart | kept | T1 01.01 full read (7, new): default full height, resize follow, fit to content + cap, tap below closes, instant right height on open (defer both), animated both ways, reduced motion instant — exact rects; context_overlay_panel_test/_narrow_window test width/scroll/ESC, not height.
+test/helpers/inline_bookmark_writes.dart | kept | T1 01.01 helper (renamed from inline_bookmark_removal), used by bookmark tests — not a test.
+T1 01.01: ta3 done for dev 8bd2d6a12; no commits. Green on dev with ta8/ta9 files: 49/0/0.
