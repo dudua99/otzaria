@@ -407,3 +407,7 @@ CLAIM T2 01.01 01:00Z: test/tabs/bloc/active_pane_test.dart (+43, 00f53838e mem3
 test/tabs/bloc/active_pane_test.dart | kept | T2 01.01 read the new group 'חלונית שנסגרה אינה מוחזקת' (2 cases, mem31, lib fix 7e9c54d4c in TabsState.copyWith): (1) copyWith unit — exact isNull for tabs [] and [kept], positive control same(closed) when the pane is still in the list; (2) bloc RemoveTab(split) and CloseAllTabs with the active pane inside a CombinedTab (leafPanes path) → exact isNull. Different levels (copyWith vs the bloc handlers routing through it, split leaf vs plain tab); no other test asserts rawActivePane (git grep). Both kept.
 test/tabs/tab_swipe_detector_test.dart | kept | T2 01.01 diff read: only #8630 swap _FakeTabsRepository → shared EmptyTabsRepository; test bodies unchanged.
 T2 01.01: no commits in ta10 (kept). Port/QA: nothing (every -g-fix READY has -g-qa; ta7 IN PROGRESS; ta3e/ta4e NOT READY).
+
+## RUN T2 01.01 03:47Z — upstream/dev 23f98fdfd → 1c6c0fe91
+test/reports/link_target_report_dialog_test.dart | skipped(open PR #8613) | T2 01.01: #8570 closed 02:15Z but open #8613 now edits the file. Diff on dev read (+63, #8507 + button label 'שמור לשליחה מאוחרת'): 3 cases on the target book's provider — exact sourceFolder 'sefaria' / id 19, and no sourceFolder for a mismatched title or a personal target (negative controls of the same lookup); nothing to change when it frees.
+T2 01.01: no other ta10 test file changed on dev. ta10/ta10b/ta10c merge-tree with 1c6c0fe91 clean. No commits.
