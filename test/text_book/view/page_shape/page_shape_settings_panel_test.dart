@@ -293,6 +293,70 @@ void main() {
     expect(find.textContaining('יחולו על'), findsNothing);
   });
 
+  testWidgets('בממשק באנגלית אין בפאנל טקסט עברי מלבד שמות ספרים ומפרשים', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 3000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    // תוכן ולא ממשק: שם הספר, שמות הקטגוריות ושם המפרש.
+    const content = ['בראשית', 'סדר מועד', 'מסכת שבת', 'רש"י על בראשית'];
+    List<String> hebrewTexts() {
+      final texts = <String>[
+        for (final widget in tester.allWidgets)
+          if (widget is Text)
+            widget.data ?? widget.textSpan?.toPlainText() ?? ''
+          else if (widget is RichText)
+            widget.text.toPlainText()
+          else if (widget is Tooltip)
+            widget.message ?? '',
+      ];
+      return [
+        for (final text in texts)
+          if (RegExp('[א-ת]').hasMatch(
+            content.fold(text, (rest, name) => rest.replaceAll(name, '')),
+          ))
+            text,
+      ]..sort();
+    }
+
+    await pumpPanel(
+      tester,
+      language: SettingsLanguage.english,
+      currentWorkspaceId: 'workspace-1',
+      heCategories: 'סדר מועד, מסכת שבת',
+    );
+    await tester.pumpAndSettle();
+    expect(hebrewTexts(), isEmpty);
+
+    // כל אחד משלושת תחומי התצוגה, ותחום הקטגוריה של המפרשים.
+    await tester.tap(find.text('This Workspace'));
+    await tester.pumpAndSettle();
+    expect(hebrewTexts(), isEmpty);
+    await tester.tap(find.text('Category'));
+    await tester.pumpAndSettle();
+    expect(hebrewTexts(), isEmpty);
+
+    // שני הדיאלוגים של הפאנל.
+    await tester.tap(find.text('Global'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(hebrewTexts(), isEmpty);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Reset Commentaries'));
+    await tester.pumpAndSettle();
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(hebrewTexts(), isEmpty);
+    await tester.tap(find.text('Cancel'));
+    await tester.pumpAndSettle();
+
+    // שדה מפרש פתוח: רמז החיפוש, "ללא מפרש" ו"הכל".
+    await tester.tap(find.text('No Commentator').first);
+    await tester.pumpAndSettle();
+    expect(hebrewTexts(), isEmpty);
+  });
+
   testWidgets('בלי שולחן פעיל, בורר שמירת המפרשים אינו מוצג', (tester) async {
     await pumpPanel(tester);
 
