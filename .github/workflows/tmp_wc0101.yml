@@ -1,0 +1,94 @@
+name: tmp-wc0101
+on:
+  push:
+    branches: ['tmp/wc0101-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 110
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 2}
+      - name: Inno Setup
+        shell: pwsh
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          .\installer\install_inno_setup.ps1
+          $iscc = (Get-ChildItem "C:\Program Files*\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)
+          "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+          & $iscc --version 2>&1 | Select-Object -First 2
+      - name: '#8485 real Inno routine on NTFS'
+        shell: pwsh
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force C:\wc | Out-Null
+          & $env:ISCC tool\wc0101\probe8485.iss 2>&1 | Tee-Object -FilePath C:\wc\probe8485-compile.log | Select-Object -Last 15
+          .\tool\wc0101\run8485.ps1 -probe (Resolve-Path tool\wc0101\probe8485.exe) -out C:\wc\p8485
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dart run tool/generate_search_index.dart
+          dart run tool/generate_settings_l10n.dart
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --with-sentry
+      - name: Build release
+        shell: pwsh
+        timeout-minutes: 45
+        run: |
+          for ($attempt = 1; $attempt -le 3; $attempt++) {
+            flutter build windows --release "--dart-define=OTZARIA_BUILD_COMMIT=$(git rev-parse --short=12 HEAD)" 2>&1 | Tee-Object -Variable output | Select-Object -Last 30
+            if ($LASTEXITCODE -eq 0) { exit 0 }
+            if (($output | Out-String) -notmatch 'Building native assets failed') { exit 1 }
+            Start-Sleep -Seconds 15
+          }
+          exit 1
+      - name: Drive the real app (#8536 #8464 #8516)
+        shell: pwsh
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          .\tool\wc0101\drive.ps1 -exe (Resolve-Path build\windows\x64\runner\Release\otzaria.exe) -out C:\wc\drive
+      - name: Compile the real installer (#8485)
+        shell: pwsh
+        timeout-minutes: 10
+        continue-on-error: true
+        run: |
+          & $env:ISCC installer\otzaria.iss 2>&1 | Tee-Object -FilePath C:\wc\otzaria-iss-compile.log | Select-Object -Last 20
+          "exit=$LASTEXITCODE" | Tee-Object -FilePath C:\wc\otzaria-iss-compile.log -Append
+          Get-ChildItem installer\*.exe | ForEach-Object { "$($_.Name) $($_.Length)" } | Tee-Object -FilePath C:\wc\otzaria-iss-compile.log -Append
+      - name: '#8536 lifecycle test on the real runner'
+        shell: pwsh
+        timeout-minutes: 25
+        continue-on-error: true
+        run: |
+          flutter test integration_test/minimized_window_lifecycle_windows_test.dart -d windows -r expanded --timeout 5m 2>&1 | Tee-Object -FilePath C:\wc\lifecycle-test.log | Select-Object -Last 40
+          "exit=$LASTEXITCODE" | Tee-Object -FilePath C:\wc\lifecycle-test.log -Append
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/wc
+          cp -r "$APPDATA/otzaria/logs" /c/wc/app-logs 2>/dev/null || true
+          cd /c/wc
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "wc0101 run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/wc0101-out-${{ github.run_id }}
