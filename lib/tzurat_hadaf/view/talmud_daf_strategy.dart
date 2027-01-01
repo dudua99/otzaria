@@ -909,6 +909,7 @@ class _TalmudDafBookViewState extends State<TalmudDafBookView> {
   }
 
   Widget _commentaryPane() => BlocBuilder<SettingsBloc, SettingsState>(
+    buildWhen: SettingsState.changedForReader,
     builder: (context, settings) {
       final state = widget.tab!.bloc.state;
       if (state is! TextBookLoaded) return const LoadingIndicator();
