@@ -13,3 +13,4 @@ done so far:
 - link_preview_overlay dropped: moving InlineBookNotePreviewContent moves UIL-024 <top> baseline record
 - skipped: alt_toc_flat_index (part of seforim_repository, split31a waits), error_reports_panel (rep8645), file_system_library_provider (one class)
 next: split_check, reference counts, flutter analyze, related tests branch vs base, CI full suite on fork, Xvfb start, merge-tree, TABLE/BODY/VERDICT
+heartbeat: 2027-01-01T10:02:26Z (loop)
