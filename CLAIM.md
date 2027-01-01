@@ -404,3 +404,6 @@ T1 31.12: no commits (kept).
 
 ## RUN T2 01.01 00:47Z — upstream/dev 7758b738e → ca66bd5a2 (#8630 #8650 #8657 …)
 CLAIM T2 01.01 01:00Z: test/tabs/bloc/active_pane_test.dart (+43, 00f53838e mem31) — auditing now. test/tabs/tab_swipe_detector_test.dart changed only by #8630 (shared EmptyTabsRepository) — body unchanged.
+test/tabs/bloc/active_pane_test.dart | kept | T2 01.01 read the new group 'חלונית שנסגרה אינה מוחזקת' (2 cases, mem31, lib fix 7e9c54d4c in TabsState.copyWith): (1) copyWith unit — exact isNull for tabs [] and [kept], positive control same(closed) when the pane is still in the list; (2) bloc RemoveTab(split) and CloseAllTabs with the active pane inside a CombinedTab (leafPanes path) → exact isNull. Different levels (copyWith vs the bloc handlers routing through it, split leaf vs plain tab); no other test asserts rawActivePane (git grep). Both kept.
+test/tabs/tab_swipe_detector_test.dart | kept | T2 01.01 diff read: only #8630 swap _FakeTabsRepository → shared EmptyTabsRepository; test bodies unchanged.
+T2 01.01: no commits in ta10 (kept). Port/QA: nothing (every -g-fix READY has -g-qa; ta7 IN PROGRESS; ta3e/ta4e NOT READY).
