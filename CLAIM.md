@@ -17,3 +17,9 @@ next: win.sh old open (2nd window via ctrl+alt+n + deep links), snapshot, dev re
 - 0.9.98.3 data recreated (log-create2), 2nd window via ctrl+alt+n + deep links, ended by SIGTERM with both windows (win-open2); snapshot /work/snap (container)
 - dev first real start (win-devfirst): both windows restored, main title shows 7 tabs (old had 4) -> checking; errors.txt only proxy 403
 next: dev harness report (running: bash /work/run.sh new report devreport), then dev window persistence test
+2027-01-01T20:41:59Z progress:
+- wip 1f1e921. clean data (create3 + win-open3: 2nd window via ctrl+alt+n, books via library field link, SIGTERM with both open); snapshot /work/snap
+- dev first start: both windows restored with right tabs; errors.txt only proxy 403
+- finding: qa491 smart search set (2.0G OXV) not read by dev (engine e34af2750, UnavailableSemanticEngineBackend) -> needsDownload, settings says 'הנתונים עוד לא הורדו'; old set stays on disk
+- side: second-instance deep link on 0.9.98.3 Linux keeps a full 2nd process (hive lock) that writes slot 1
+next: devreport2 (running), dev window persistence, BODY/VERDICT
