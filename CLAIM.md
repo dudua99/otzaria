@@ -9,3 +9,8 @@ done so far:
 - probe.patch (timings) applied on dev d568bacbf; debug build running
 next: run.sh normal (~15-25 min), then run.sh econ (~25 min); table from events.tsv + threads.tsv; compare with idxtime0101 (567/984 s harness) and firstup0101 (1470 s with test binding)
 heartbeat: 2027-01-01T21:48:42Z (loop: real-app index runs /work/run.sh)
+progress 2027-01-01T22:00:50Z:
+- normal run in app (debug, no test binding): indexing 508 s + merge 163 s = 680 s (harness 452+115); 41 syncs = 2.4 s total, readIndexed 0.25 s
+- llvmpipe (software GL in Xvfb) 812 s CPU in 700 s: work-status overlay progress every 100 ms, and indeterminate spinner during merge (indexing_work_status.dart isFinalizing) = 2.7 cores
+- app order != id order (stamp ef7a2ad vs 15fc796f)
+next: econ run (running), then rebuild with IDXNOANIM + order dump, app normal IDXNOANIM run, harness with app order; then prbody
