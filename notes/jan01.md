@@ -33,3 +33,24 @@ Same rules as speed43 to speed45; older TABLE.tsv files first.
 
 ## dead0101
 As dead32: proof for every removal (references in lib, test, tool, integration_test, plugins API, dynamic use by name). Nothing that a plugin can call. One commit per subject.
+
+## sweep0101
+Table of every open issue without a PR: number, kind, why nobody works on it, proposal. Crashes and hangs (owner stopped them), accessibility (a maintainer stopped it) and issues assigned to others: only the number. Real faults with milestone 0.9.99 or label bug: reproduce on the newest dev, write a proposed row.
+
+## wait0101
+Every WAIT-MAINT, WAIT-REPORTER, WAIT-USER in QUEUE.md: read the thread to the end. ANSWERED (quote, what follows), SOLVED (commit and proof), STILL WAITING. No reminders, no comments.
+
+## fresh0101
+Read the merges 30.12 to now, ours as well. Only faults that a failing test proves; no style, no crashes or hangs of the reports, no accessibility. At most five, the worst first, each with the test on wip/fresh-<n>.
+
+## speed49 / speed50 / speed51
+Rules of speed43 to speed45, older TABLE.tsv first. Count what is built, read or saved more than once. speed50: 1,000 notes, 1,000 bookmarks, full history. speed51: what is saved twice at closing; nothing that could lose data.
+
+## func40
+As func39. If only widget trees are left: say so with the list and stop.
+
+## tests0101
+The failures that return in every QA (root, pwsh missing, release/installer, flaky timing): cause of each, and a proposal. All test repairs go into ONE PR. Branch wip/tests-0101. No test is weakened or skipped to make it pass.
+
+## When a push of a result is refused
+Do not look for another way. Write the exact message and the verdict in two lines into the claim if that push is allowed, and stop. The coordinator reports it to the owner.
