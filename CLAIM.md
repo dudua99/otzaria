@@ -534,3 +534,6 @@ T2 01.01 06:55Z: no test file of ta6 changed on dev since the 03:47Z run; all in
 
 ## RUN T2 01.01 09:47Z — upstream/dev 32216a1b2 (unchanged)
 T2 01.01 10:00Z: no test file of ta6 changed on dev since the last run; all in the ledger. No commits. Details: claim/ta7 run line 01.01 09:47Z.
+
+## RUN T2 01.01 12:47Z — upstream/dev 32216a1b2 → b06af8482
+T2 01.01 13:25Z: no test file of ta6 changed on dev in this range; all in the ledger. No commits. Details: claim/ta7 run line 01.01 12:47Z.
