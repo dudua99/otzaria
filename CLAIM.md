@@ -13,3 +13,4 @@ wip: wip/fix-speed56 cc8993cab (test 4433c3ad6 + fix cc8993cab: zoom bar rebuilt
 probe (not committed): per-root rebuild attribution via debugOnRebuildDirtyWidget; scroll: only scrollbars + pdfrx StreamBuilder + book-view turn-button ListenableBuilder (3 el/frame in continuous mode)
 next: second candidate (horizontal scrollbar/turn buttons rebuild per vertical scroll frame, small), then related tests branch vs dev, ui_lint, merge-tree vs open PRs, prbody/speed56-fix with TABLE.tsv
 running: flutter test -j 2 test/pdf_book test/tabs in /home/user/w56 (branch) and /home/user/base56 (dev), logs /tmp/t56-*.log 2027-01-01T04:42:40Z
+done: prbody/speed56-fix 05da85e (perf/pdf-0101 @ eec1b0d99)
