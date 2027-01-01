@@ -1,0 +1,107 @@
+solo 1 rc=0 127 s
+[FLAKE] 0 ms start
+[FLAKE] 11 ms differential done (false)
+[FLAKE] 12 ms url
+[FLAKE] 14 ms verifier
+[FLAKE] 67 ms verifyRelease
+[FLAKE]   currentUserSid 19 ms
+[FLAKE]   readSddl 363 ms
+[FLAKE] 458 ms installer file + portable
+[FLAKE] 487 ms download+verifyFile
+[FLAKE] READY after 481 ms, iterations 66 (old limit 1200)
+solo 2 rc=0 10 s
+[FLAKE] 0 ms start
+[FLAKE] 11 ms differential done (false)
+[FLAKE] 12 ms url
+[FLAKE] 14 ms verifier
+[FLAKE] 59 ms verifyRelease
+[FLAKE]   currentUserSid 18 ms
+[FLAKE]   readSddl 214 ms
+[FLAKE] 301 ms installer file + portable
+[FLAKE] 329 ms download+verifyFile
+[FLAKE] READY after 318 ms, iterations 46 (old limit 1200)
+solo 3 rc=0 10 s
+[FLAKE] 0 ms start
+[FLAKE] 11 ms differential done (false)
+[FLAKE] 12 ms url
+[FLAKE] 14 ms verifier
+[FLAKE] 60 ms verifyRelease
+[FLAKE]   currentUserSid 20 ms
+[FLAKE]   readSddl 209 ms
+[FLAKE] 298 ms installer file + portable
+[FLAKE] 325 ms download+verifyFile
+[FLAKE] READY after 317 ms, iterations 45 (old limit 1200)
+solo 4 rc=0 10 s
+[FLAKE] 0 ms start
+[FLAKE] 11 ms differential done (false)
+[FLAKE] 12 ms url
+[FLAKE] 14 ms verifier
+[FLAKE] 59 ms verifyRelease
+[FLAKE]   currentUserSid 19 ms
+[FLAKE]   readSddl 226 ms
+[FLAKE] 314 ms installer file + portable
+[FLAKE] 342 ms download+verifyFile
+[FLAKE] READY after 335 ms, iterations 47 (old limit 1200)
+solo 5 rc=0 10 s
+[FLAKE] 0 ms start
+[FLAKE] 11 ms differential done (false)
+[FLAKE] 13 ms url
+[FLAKE] 15 ms verifier
+[FLAKE] 67 ms verifyRelease
+[FLAKE]   currentUserSid 27 ms
+[FLAKE]   readSddl 211 ms
+[FLAKE] 315 ms installer file + portable
+[FLAKE] 341 ms download+verifyFile
+[FLAKE] READY after 329 ms, iterations 45 (old limit 1200)
+full rc=0 52 s
+[FLAKE]   currentUserSid 26 ms
+[FLAKE]   restrictToOwner 18 ms
+[FLAKE]   currentUserSid 17 ms
+[FLAKE]   readSddl 308 ms
+[FLAKE]   currentUserSid 17 ms
+[FLAKE]   restrictToOwner 15 ms
+[FLAKE]   currentUserSid 17 ms
+[FLAKE]   readSddl 247 ms
+[FLAKE]   currentUserSid 17 ms
+[FLAKE]   readSddl 221 ms
+[FLAKE]   readSddl 229 ms
+[FLAKE]   currentUserSid 17 ms
+[FLAKE]   restrictToOwner 13 ms
+[FLAKE]   currentUserSid 16 ms
+[FLAKE]   readSddl 203 ms
+[FLAKE]   currentUserSid 15 ms
+[FLAKE]   readSddl 200 ms
+[FLAKE]   currentUserSid 15 ms
+[FLAKE]   restrictToOwner 12 ms
+[FLAKE]   currentUserSid 14 ms
+[FLAKE]   readSddl 197 ms
+[FLAKE]   currentUserSid 17 ms
+[FLAKE]   readSddl 258 ms
+[FLAKE]   currentUserSid 18 ms
+[FLAKE]   restrictToOwner 16 ms
+[FLAKE]   currentUserSid 18 ms
+[FLAKE]   readSddl 231 ms
+[FLAKE]   currentUserSid 19 ms
+[FLAKE]   readSddl 231 ms
+[FLAKE] 0 ms start
+[FLAKE] 13 ms differential done (false)
+[FLAKE] 15 ms url
+[FLAKE] 17 ms verifier
+[FLAKE] 83 ms verifyRelease
+[FLAKE]   currentUserSid 31 ms
+[FLAKE]   readSddl 259 ms
+[FLAKE] 388 ms installer file + portable
+[FLAKE] 420 ms download+verifyFile
+[FLAKE] READY after 407 ms, iterations 51 (old limit 1200)
+[FLAKE] 0 ms start
+[FLAKE] 12 ms differential done (false)
+[FLAKE] 14 ms url
+[FLAKE] 15 ms verifier
+[FLAKE] 15 ms verifyRelease
+[FLAKE]   currentUserSid 36 ms
+[FLAKE]   readSddl 237 ms
+[FLAKE] 303 ms installer file + portable
+[FLAKE] 315 ms download+verifyFile
+::endgroup::
+
+🎉 391 tests passed, 5 skipped.

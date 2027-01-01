@@ -1,0 +1,15 @@
+00:00 +0: loading D:/a/otzaria/otzaria/test/update/signed_ready_to_install_reset_test.dart
+00:00 +0: (setUpAll)
+00:00 +0: an installer changed after it was verified stops being ready to install
+[FLAKE] 0 ms start
+[FLAKE] 11 ms differential done (false)
+[FLAKE] 12 ms url
+[FLAKE] 14 ms verifier
+[FLAKE] 60 ms verifyRelease
+[FLAKE]   currentUserSid 20 ms
+[FLAKE]   readSddl 209 ms
+[FLAKE] 298 ms installer file + portable
+[FLAKE] 325 ms download+verifyFile
+[FLAKE] READY after 317 ms, iterations 45 (old limit 1200)
+00:01 +1: (tearDownAll)
+00:01 +1: All tests passed!

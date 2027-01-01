@@ -1,0 +1,26 @@
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+Microsoft (R) C/C++ Optimizing Compiler Version 19.52.37032 for x64
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+
+
+File modified during build. Build must be rerun.
+00:00 +0: loading D:/a/otzaria/otzaria/test/update/signed_ready_to_install_reset_test.dart
+00:00 +0: (setUpAll)
+00:01 +0: an installer changed after it was verified stops being ready to install
+[FLAKE] 0 ms start
+[FLAKE] 11 ms differential done (false)
+[FLAKE] 12 ms url
+[FLAKE] 14 ms verifier
+[FLAKE] 67 ms verifyRelease
+[FLAKE]   currentUserSid 19 ms
+[FLAKE]   readSddl 363 ms
+[FLAKE] 458 ms installer file + portable
+[FLAKE] 487 ms download+verifyFile
+[FLAKE] READY after 481 ms, iterations 66 (old limit 1200)
+00:03 +1: (tearDownAll)
+00:03 +1: All tests passed!
