@@ -1450,7 +1450,10 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
                 child: ActionButton.neutral(
                   text: state.isLoading
                       ? 'טוען...'
-                      : 'טען תוצאות קודמות (${state.resultsStart})',
+                      : context.settingsText(
+                          'טען תוצאות קודמות ({count})',
+                          args: {'count': state.resultsStart},
+                        ),
                   onPressed: _loadEarlier,
                   isLoading: state.isLoading,
                   icon: state.isLoading
@@ -1526,8 +1529,15 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
               );
             }
 
-            final remainingText =
-                'טען תוצאות נוספות (${state.pageableTotal - state.resultsStart - state.results.length})';
+            final remainingText = context.settingsText(
+              'טען תוצאות נוספות ({count})',
+              args: {
+                'count':
+                    state.pageableTotal -
+                    state.resultsStart -
+                    state.results.length,
+              },
+            );
             return Padding(
               padding: const EdgeInsets.symmetric(vertical: 16.0),
               child: Center(
@@ -1775,8 +1785,8 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
   }
 
   Widget _buildTruncatedBanner() {
-    return const Padding(
-      padding: EdgeInsets.fromLTRB(
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(
         AppTokens.spaceSM,
         AppTokens.spaceSM,
         AppTokens.spaceSM,
@@ -1784,9 +1794,10 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
       ),
       child: AppInfoBanner(
         tone: AppInfoBannerTone.warning,
-        message:
-            'ייתכן שהתוצאות חלקיות: החיפוש הגיע למגבלת העיבוד. '
-            'נסו לכבות הרחבות מילים או לפשט את החיפוש.',
+        message: context.settingsText(
+          'ייתכן שהתוצאות חלקיות: החיפוש הגיע למגבלת העיבוד. '
+          'נסו לכבות הרחבות מילים או לפשט את החיפוש.',
+        ),
       ),
     );
   }
