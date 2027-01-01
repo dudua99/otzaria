@@ -10,3 +10,4 @@ running: related suite as user tester (notes RECIPE of prbody/tests0101-fix): /t
 next: compare counts + failing names, write prbody/func41-qa
 heartbeat: 2027-01-01T05:11:42Z (loop)
 heartbeat: 2027-01-01T05:26:45Z (loop)
+done: prbody/func41-qa 5f6dce2ffd8e174b025b6426af989bc492b2ec28 (2027-01-01T05:27:52Z) READY, no new commits on refactor/func41
