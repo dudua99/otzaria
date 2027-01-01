@@ -504,3 +504,6 @@ test/tools/tools_launcher_safer_mode_test.dart | kept | T1 01.01 diff read: sect
 test/tools/tool_tile_metrics_test.dart | batch ta4-h1 | T1 01.01 full read (4, new #8611): 'הלוח המלא של תשעה כלים מסודר 3×3' removed — dup of the exact list test (9 → 3 is its last value, and the list pins columnsFor(408) == 4); mutations columnsFor ±1 and no balancing caught by :13. Commit 35a311017 on NEW group test/audit-ta4h; prbody/ta4h-g-fix READY.
 test/tools/tools_launcher_panel_test.dart | skipped(open PR #6319) | T1 01.01 (changed on dev by #8611)
 T1 01.01: 29 top-level test/tools base 461/0/6, branch 460/0/6; coverage 10,139 = 10,139.
+
+## RUN T1 01.01 21:21Z — upstream/dev 0f5df3b1c → d568bacbf (#8679)
+CLAIM T1 01.01 21:26Z (dev d568bacbf): test/unit/mocks/mock_settings_repository.mocks.dart — auditing now.
