@@ -1,0 +1,112 @@
+mode=v44 root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index errors=/root/.local/share/otzaria/logs/errors.txt size0=0
+INDEX v44-build t=5s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":8372,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=10s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":8180,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=35s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":8020,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=60s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7870,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=81s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7698,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=106s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7546,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=126s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7127,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=157s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":6396,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=177s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":6302,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=208s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5884,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=238s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5869,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=263s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5855,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=299s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5632,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=334s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5292,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=385s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4813,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=431s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4608,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=446s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4547,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=471s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4520,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=486s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4487,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=506s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4440,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=552s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4016,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=613s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":3534,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=719s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1828,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=805s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1622,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=845s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1543,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=871s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1482,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=906s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1411,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=951s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1274,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=966s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1257,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=992s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1240,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1042s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1054,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1093s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":910,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1144s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":768,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1189s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":662,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1214s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":576,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1250s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":395,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1295s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":270,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1340s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":147,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1371s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":63,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1401s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":57,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+INDEX v44-build t=1421s {"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build","libraryJobProgress":"merging 0/0"} indexing=IndexingComplete
+INDEX v44-build t=1584s {"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete
+INDEX v44-build done after 1609s maxBooksToWrite=8372 final={"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete([])
+BOOK רלב"ג ביאור המלות על התורה found=true
+NOTE-ADD רלב"ג ביאור המלות על התורה line=6077 -> 1 notes
+BOOKMARK-ADD רלב"ג ביאור המלות על התורה index=6076 ok=true
+NOTE-ADD רלב"ג ביאור המלות על התורה line=6065 -> 2 notes
+BOOK דרכי תשובה - ד found=true
+NOTE-ADD דרכי תשובה - ד line=1801 -> 1 notes
+BOOKMARK-ADD דרכי תשובה - ד index=1800 ok=true
+NOTE-ADD דרכי תשובה - ד line=1689 -> 2 notes
+BOOK מנחת שי על תהלים found=true
+NOTE-ADD מנחת שי על תהלים line=2311 -> 1 notes
+BOOKMARK-ADD מנחת שי על תהלים index=2310 ok=true
+BOOK קיצור בעל הטורים על בראשית found=true
+NOTE-ADD קיצור בעל הטורים על בראשית line=264 -> 1 notes
+BOOKMARK-ADD קיצור בעל הטורים על בראשית index=263 ok=true
+NOTE-ADD קיצור בעל הטורים על בראשית line=554 -> 2 notes
+BOOK מהרש"א - חידושי אגדות על תמיד found=true
+NOTE-ADD מהרש"א - חידושי אגדות על תמיד line=22 -> 1 notes
+BOOKMARK-ADD מהרש"א - חידושי אגדות על תמיד index=21 ok=true
+NOTE-ADD מהרש"א - חידושי אגדות על תמיד line=23 -> 2 notes
+LIBRARY books=8372
+NOTE-STORED רלב"ג ביאור המלות על התורה line=6065 status=PersonalNoteStatus.located "libupd fuzzy 3552:6064"
+NOTE-STORED רלב"ג ביאור המלות על התורה line=6077 status=PersonalNoteStatus.located "libupd moved 3552:6076"
+NOTE-PLACED רלב"ג ביאור המלות על התורה line=6065 end=null status=PersonalNoteStatus.located anchor="והיה כי יבאו עליך כל הדברים הא" "libupd fuzzy 3552:6064"
+NOTE-PLACED רלב"ג ביאור המלות על התורה line=6077 end=null status=PersonalNoteStatus.located anchor="תקיימו אלו הדברים עם שהם כמו ע" "libupd moved 3552:6076"
+NOTE-STORED דרכי תשובה - ד line=1689 status=PersonalNoteStatus.located "libupd fuzzy 7617:1688"
+NOTE-STORED דרכי תשובה - ד line=1801 status=PersonalNoteStatus.located "libupd moved 7617:1800"
+NOTE-PLACED דרכי תשובה - ד line=1689 end=null status=PersonalNoteStatus.located anchor="(סז) וכן שאר בני מעיים עי בי" "libupd fuzzy 7617:1688"
+NOTE-PLACED דרכי תשובה - ד line=1801 end=null status=PersonalNoteStatus.located anchor="גון ביצה וכיוצא בה ביאור הגר"" "libupd moved 7617:1800"
+NOTE-STORED מנחת שי על תהלים line=2311 status=PersonalNoteStatus.located "libupd moved 3704:2310"
+NOTE-PLACED מנחת שי על תהלים line=2311 end=null status=PersonalNoteStatus.located anchor="והגימל רפויה ועיין מש מכלל" "libupd moved 3704:2310"
+NOTE-STORED קיצור בעל הטורים על בראשית line=264 status=PersonalNoteStatus.located "libupd moved 3655:263"
+NOTE-STORED קיצור בעל הטורים על בראשית line=554 status=PersonalNoteStatus.located "libupd fuzzy 3655:553"
+NOTE-PLACED קיצור בעל הטורים על בראשית line=264 end=null status=PersonalNoteStatus.located anchor="והוא עולה בחשבון יצחק וכן ארב" "libupd moved 3655:263"
+NOTE-PLACED קיצור בעל הטורים על בראשית line=554 end=null status=PersonalNoteStatus.located anchor="ברכתך ב במסורה ויקח ברכתך על" "libupd fuzzy 3655:553"
+NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=22 status=PersonalNoteStatus.located "libupd moved 2853:21"
+NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=23 status=PersonalNoteStatus.located "libupd fuzzy 2853:22"
+NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=22 end=null status=PersonalNoteStatus.located anchor="פרשי בספר אינה אלא רנה של תור" "libupd moved 2853:21"
+NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=23 end=null status=PersonalNoteStatus.located anchor="תח מרבים שלום בעולם שנאמר וכל" "libupd fuzzy 2853:22"
+BOOKMARK "libupd 3552:6076" book="רלב"ג ביאור המלות על התורה" index=6076
+BOOKMARK "libupd 7617:1800" book="דרכי תשובה - ד" index=1800
+BOOKMARK "libupd 3704:2310" book="מנחת שי על תהלים" index=2310
+BOOKMARK "libupd 3655:263" book="קיצור בעל הטורים על בראשית" index=263
+BOOKMARK "libupd 2853:21" book="מהרש"א - חידושי אגדות על תמיד" index=21
+HISTORY "libupd hist 2853:22" book="מהרש"א - חידושי אגדות על תמיד" index=22
+HISTORY "libupd hist 3655:553" book="קיצור בעל הטורים על בראשית" index=553
+HISTORY "libupd hist 7617:1688" book="דרכי תשובה - ד" index=1688
+HISTORY "libupd hist 3552:6064" book="רלב"ג ביאור המלות על התורה" index=6064
+FINAL index={"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete([]) upd=idle
+ERRORS-ADDED 474 bytes:
+=== Indexing run 2027-01-01T20:08:09.004438Z ===
+Version: 0.9.98+99803
+Duration: 1428s
+Completed: true
+Processed: 0/0
+Indexed: 0
+Failures: 0
+Retryable: 0
+Warnings: 0
+Memory: processRssMb=2858 processPeakRssMb=3023 totalRamMb=16087 availableRamMb=13045
+Recovery at start: false
+Work times (overlapping stages; not additive):
+  engineWait: 4217us
+  engine: 1428130102us
+  preparation: 330us
+Resources: mode=automatic reason=lowCpu cpu=4 totalRamMb=16087 availableRamMb=14320
+
+
+DONE

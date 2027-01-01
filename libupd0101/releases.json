@@ -1,0 +1,30 @@
+[
+ {
+  "id": 45,
+  "tag_name": "v45-20261229144852",
+  "name": "v45-20261229144852",
+  "prerelease": false,
+  "draft": false,
+  "published_at": "2026-12-29T15:00:00Z",
+  "assets": [
+   {
+    "id": 1000,
+    "name": "patch-v44-v45.db.zst",
+    "size": 81989606,
+    "browser_download_url": "https://github.com/Otzaria/SeforimLibrary/releases/download/v45-20261229144852/patch-v44-v45.db.zst",
+    "state": "uploaded",
+    "digest": "sha256:a22bdab62c7201826264aa5438831521d0be6596fd34923d5478b2c6f8a2b8ab",
+    "updated_at": "2026-12-29T15:00:00Z"
+   },
+   {
+    "id": 1001,
+    "name": "patch-v44-v45.db.zst.manifest.json",
+    "size": 8922,
+    "browser_download_url": "https://github.com/Otzaria/SeforimLibrary/releases/download/v45-20261229144852/patch-v44-v45.db.zst.manifest.json",
+    "state": "uploaded",
+    "digest": "sha256:ba2f8775bf78693584122f5e9a9108ec2c3e399a59f5c32db095ec3a142c8ab0",
+    "updated_at": "2026-12-29T15:00:00Z"
+   }
+  ]
+ }
+]
