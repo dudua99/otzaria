@@ -19,3 +19,4 @@ next: read run3 outputs (tmp/winpdfrx0101-out-53198672297-*), write prbody
 heartbeat: 2027-01-01T21:03:51Z (loop, waiting on actions run 53193905097)
 heartbeat: 2027-01-01T21:18:53Z (loop, waiting on actions run 53193905097)
 done: prbody/winpdfrx0101-fix 788421f (2027-01-01T21:21:16Z); tmp/winpdfrx0101-* deleted
+note: deleting tmp/winpdfrx0101-* refused (403); prbody head b4a3473 says the coordinator must delete them
