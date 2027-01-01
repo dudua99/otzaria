@@ -1,0 +1,4 @@
+READY (scout, no code): 37 workarounds/pins checked on upstream/dev ce32edec4 (Flutter 3.50.1); 3 can go, all others still needed. Table in TABLE.tsv
+CANDIDATES (each needs its own row, nothing was removed): (1) pdfrx override -> pdfrx ^3.9.0 (espresso3389/pdfrx#939 merged 9d5dbaf, released 3.9.0 2026-12-25; the pinned fork commit is the same fix, the test file is identical); (2) Linux deferred window destroy in multiview_flag.dart (flutter#192873 fixed in 3.50.0, 71876e623); (3) stale comment flutter#187922 in splash (fixed in 3.47.0, 6ca03c62d; the opaque background can stay).
+ALMOST: dart-lang/labs#390 (timezone) and renggli/dart-xml#219 are merged but not released yet (timezone 0.11.2, xml 7.4.0); flutter#175041 fixed on master 981c768b9 only (not in 3.50.4 / 3.52.0-0.2.pre).
+Note: newer stable Flutter exists (3.50.4, 2026-12-18); none of the open flutter issues above is fixed in it.

@@ -1,0 +1,38 @@
+kind	where (upstream/dev ce32edec4)	upstream ref	state (checked 2027-01-01)	in our Flutter 3.50.1 / pub.dev	verdict
+flutter	lib/core/splash_screen.dart:42 + lib/navigation/view/main_window_screen.dart:4464 (opaque splash background)	flutter#187922	FIXED by flutter 6ca03c62d (PR #187954, 2026-06-13, "Fixes #187922": width/height swapped in OnEmptyFrameGenerated)	YES, since 3.47.0 (our comment is from 4d0e8cab7, 2026-06-12, one day before the fix)	comment is stale; opaque background costs nothing, may stay. Removing needs a Windows resize check during startup
+flutter	lib/core/windowing/multiview/multiview_flag.dart:118,246 (_defersDestroy on Linux: hide, detach, destroy after frames)	flutter#192873	FIXED by flutter 71876e623 (PR #193268, 2026-09-25, "[Linux] Handle FlView being destroyed before rendering is complete")	YES, since 3.50.0 (comment says "Linux 3.47.2")	CANDIDATE to remove the deferral; needs a Linux run of opening/closing extra windows (real app)
+flutter	test/widgets/adaptive_side_pane_semantics_test.dart:2	flutter#175041	FIXED on flutter master 981c768b9 (PR #195448, 2026-12-17)	NO: not in 3.50.1, 3.50.4 nor 3.52.0-0.2.pre	keep
+flutter	lib/widgets/selection/paragraph_selection_container.dart:6 (TODO)	flutter#196903	no commit in flutter/flutter (all branches, 2026-12-31) mentions it	NO	keep
+flutter	lib/widgets/smart_text/selection_fill_text.dart:518 (TODO) + test rtl_text_field_mixed_line_end_tap_test.dart, selection_fill_text_test.dart:681	flutter#196327	no commit mentions it	NO	keep
+flutter	lib/widgets/smart_text/selection_fill_text.dart:583,807 (TODO)	flutter#196326	no commit mentions it	NO	keep
+flutter	lib/widgets/smart_text/selection_fill_text.dart:15 (Hyphens.hidden)	flutter#195210	no commit mentions it	NO	keep
+flutter	lib/widgets/text/rtl_text_field.dart:431 (TODO)	flutter#196172	no commit mentions it	NO	keep
+flutter	lib/widgets/text/rtl_hard_break_workaround.dart:3	flutter#178945	no commit mentions it	NO	keep
+flutter	test/widgets/text/rtl_selection_priming_reset_test.dart:8	flutter#196478	no commit mentions it	NO	keep
+flutter	lib/widgets/selection/item_selection_container.dart:55 (TODO)	flutter#139890	no commit mentions it	NO	keep
+flutter	lib/widgets/text/rtl_selection_shortcuts.dart:151	flutter#78660	no fix; afde83da3 (#191223) only mentions it in passing	NO	keep
+flutter	lib/settings/widgets/settings_tab_scroll_view.dart:7	flutter#145078	no commit mentions it	NO	keep
+flutter	lib/widgets/misc/app_cursors.dart:10	flutter#99323	still no "grab"/"grabbing" in the Windows cursor map (flutter_windows_engine.cc) at 3.50.1 and at master	NO	keep
+flutter	lib/core/windowing/multiview/multiview_flag.dart:98 TODO(upstream) TestPlatformDispatcher.engineId	(no number)	-	-	keep (no upstream ref to track)
+package	lib/text_book/bloc/text_book_state.dart:113 (_SetProp) + pubspec override equatable (Otzaria/equatable c2b2d6c6c, 17 own commits)	felangel/equatable#223-#229	not merged (PR heads not in master; master has nothing newer than our base)	NO (pub.dev 3.0.0, 2026-09-15)	keep
+package	pubspec override provider (Otzaria/provider 087ccb132, 68 own commits)	rrousselGit/provider#928-#932	not merged	NO (pub.dev 6.1.6, 2026-12-10 = our base)	keep
+package	pubspec override pdf (Otzaria/dart_pdf c190429fe, 153 own commits)	DavBfr/dart_pdf#2097	not merged	NO (pub.dev 3.14.0)	keep
+package	pubspec override bidi: 3.0.0	pdf must allow bidi 3	pdf 3.14.0 (latest, 2026-12-18) still depends on bidi ^2.0.10	NO	keep
+package	pubspec override pdfrx (Otzaria/pdfrx b6f533077)	espresso3389/pdfrx#939	MERGED 9d5dbaf 2026-12-25; the only commit of our pin is the same fix (upstream moved it into pdf_viewer_image_cache.dart / pdf_viewer_rendering.dart); its test file is byte-identical in pdfrx-v3.9.0	YES: released in pdfrx 3.9.0 (2026-12-25), latest 3.10.0 (2027-01-01)	CANDIDATE: drop the override, pdfrx ^3.9.0 (check pdfrx_engine/pdfium pin and the PDF suites)
+package	pubspec override flutter_widget_from_html_core (Otzaria f36c517d7)	daohoangson/flutter_widget_from_html#1660	not merged	NO (pub.dev 0.18.0)	keep
+package	pubspec override characters (Otzaria/core 47e8fc964)	dart-lang/core#1043, #1044	not merged	NO (pub.dev 1.4.1, 2025)	keep
+package	pubspec override collection (same pin, 28 own commits)	dart-lang/core#1046-#1062	only #1049 (f214345a) and #1060 (d2fb0b7c1) merged; the other 15 not	NO (pub.dev 1.19.1, 2024)	keep
+package	pubspec override timezone (Otzaria/labs de907819a)	dart-lang/labs#390	MERGED 10dc93a 2026-12-21; not in any release tag	NO (pub.dev 0.11.2, 2026-10-12); our pin also has 2026f tz data	keep until a release after 0.11.2
+package	pubspec overrides csslib / html / markdown (Otzaria/tools, 2 / 3 / 4 own commits)	no PR numbers in the comment	own commits not upstream (listed in BODY)	NO (csslib 1.0.2, html 0.15.8, markdown 7.4.0)	keep
+package	pubspec flutter_spinbox (Otzaria 3b7813842, 29 own commits)	ubuntu-flutter-community/flutter_spinbox#102-#114, #116	not merged; upstream main has nothing after our base	NO (pub.dev 0.13.1, 2023)	keep
+package	pubspec flutter_quill (Otzaria b7e9e7aa5, 7 own commits)	singerdmx/flutter-quill#2787, #2797	not merged	NO (pub.dev 11.6.0)	keep
+package	pubspec override flutter_local_notifications_windows (Otzaria f69910644, 4 own commits)	MaikuB/flutter_local_notifications#2874, #2898	not merged	NO (pub.dev 4.1.0)	keep
+package	pubspec overrides file_picker_android/darwin/linux/web (Otzaria 180ab56ef, 4 own commits)	vicajilau/flutter_file_picker#2299 #2301 (and rejected #2316 #2326 #2327 #2332)	not merged	NO (pub.dev 13.6.3; v14 not out)	keep
+package	lib/plugins/bridge/plugin_bridge_adapter.dart:7358 (own save-location picker)	vicajilau/flutter_file_picker#2156	no non-writing save picker upstream (13.5/13.6 added saveFileFromStream, saveExtensions; saveFile still writes)	NO	keep
+package	pubspec override xml (renggli/dart-xml 7ed40daa9 = upstream itself)	renggli/dart-xml#219	MERGED 7ed40da 2026-12-26 (our pin is that very commit)	NO: released 7.4.0 is 2026-12-25, one day before	keep until a release after 7.4.0
+package	pubspec override irondash_engine_context (Otzaria f7c3187d7, 1 own commit: code_assets 2.2)	no PR number	upstream main has nothing after our base	NO (pub.dev 0.5.5 / 0.6.0-dev.0)	keep
+package	pubspec window_manager (Otzaria a318dc7a0, 14 own commits)	TODO: move to official 0.7 (separate task)	upstream is at 0.7.2 (2026-12-01); our fork still on 0.5.2 base with 14 own fixes	not applicable	keep (a migration, not a removal)
+package	packages/super_native_extensions (local copy, UPSTREAM.md)	no PR number	local Windows clipboard/drag patches on 0.10.0-dev.2	NO (pub.dev 0.10.0-dev.2 still latest)	keep
+package	pubspec flutter_inappwebview + 6 platform overrides (Otzaria 1a6691c54, 448 own commits)	upstream inactive	pichillilorenzo master has no commit after our base (2026-02-10)	NO	keep (our fork is the maintained one)
+package	pubspec zstandard / zstandard_native: 1.5.0 (pinned, not a fork)	static SPM link from 1.5.1	deliberate pin; pub.dev 1.6.0	-	keep (needs a macOS/iOS build check to move)
+app	lib/plugins/services/plugin_biography_compatibility.dart:5 (TODO)	plugins to formatVersion 2	internal, not a flutter/package issue	-	not in scope
