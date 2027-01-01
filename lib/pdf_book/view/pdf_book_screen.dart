@@ -895,8 +895,10 @@ class _PdfBookScreenState extends State<PdfBookScreen>
   }
 
   void _focusActiveLeftPaneSearchField() {
+    // getValuesNotifier ולא valuesOf: בדיקה רגעית, בלי להירשם ל-TickerMode.
+    // הרשמה הריצה שוב את didChangeDependencies בכל מעבר כרטיסייה.
     if (!widget.tab.showLeftPane.value ||
-        !TickerMode.valuesOf(context).enabled ||
+        !TickerMode.getValuesNotifier(context).value.enabled ||
         !_isActivePane(context.read<TabsBloc>().state) ||
         isContentCovered(context)) {
       return;
