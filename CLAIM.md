@@ -23,3 +23,4 @@ next: dev harness report (running: bash /work/run.sh new report devreport), then
 - finding: qa491 smart search set (2.0G OXV) not read by dev (engine e34af2750, UnavailableSemanticEngineBackend) -> needsDownload, settings says 'הנתונים עוד לא הורדו'; old set stays on disk
 - side: second-instance deep link on 0.9.98.3 Linux keeps a full 2nd process (hive lock) that writes slot 1
 next: devreport2 (running), dev window persistence, BODY/VERDICT
+2027-01-01T20:53:06Z done: prbody/firstup0101b-fix c2e058e78f2b285d3a016f173e97d9ac864196e9 (wip/fix-firstup0101b fa51998)
