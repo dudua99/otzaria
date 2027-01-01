@@ -8,3 +8,4 @@ instructions: notes/jan01.md merge0101 + FIX.md
 2027-01-01T17:31:47Z heartbeat: run1 indexing 4829/8321, suite 8359 pass 0 fail so far
 2027-01-01T17:48:56Z heartbeat: run1 indexing 7663/8321, suite 12644 pass 0 fail
 2027-01-01T18:03:57Z progress: run1 done (PASS #8684 too); run2: #8696 outline collapse lost when tab.outline is replaced ~13s after open (investigating, run3 pdftime probe); #8686 plugin name too long, fixed in run3
+2027-01-01T18:09:10Z progress: run3: #8686 PASS (packaged plugins). PDF: document loaded twice on open -> onViewerReady twice -> outline replaced ~16s -> collapse-all lost. run4 = same probe on ce32edec4 (before today's merges) in /work/app (checked out ce32edec4; switch back to b4e7207779 after)
