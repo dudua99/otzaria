@@ -18,3 +18,4 @@ done so far:
 - run1 app driver found no window (fixed in run2); lifecycle test failed only because the release app was still running (single-instance mutex); otzaria.iss compile needs tool/release/fetch_assistant_art.ps1 first
 - run2 53172987186 (tmp/wc0101-run2): diag8485 logs per-entry IsManagedLibraryEntry + literal length
 next: read tmp/wc0101-out-53172987186; explain the s1 finding; write prbody/wincheck0101-fix; delete tmp/wc0101-run1, -run2, -out-* or list them for manual deletion
+heartbeat: 2027-01-01T17:35:35Z (loop, waiting on run 53170388623)
