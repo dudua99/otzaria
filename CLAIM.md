@@ -726,3 +726,8 @@ T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
 test/library/view/library_panel_mark_rebuild_test.dart | kept | T1 31.12 21:35Z read fully on dev 7758b738e (new, #8599, 1: arrow in the library panel rebuilds exactly 2 LibraryRow (old + new mark) with >20 rows built, marked row exact — rebuild-count perf guard, kept by rule). Run on dev: 17/0/0 with tabs/reading_screen_background_resize_test.
 
 CLAIM T3 01.01 16:40Z (helping): changed on dev by #8691: test/empty_library/download_verify_progress_test.dart import_folder_progress_test.dart import_schema_guard_test.dart library_replace_worker_busy_test.dart pr2066_review_repro_test.dart; auditing now. Any change → NEW group test/audit-ta9g.
+test/empty_library/download_verify_progress_test.dart | kept | T3 01.01 diff = IOOverrides private systemTemp + tempRootOverride (#8691), no assertion change
+test/empty_library/import_folder_progress_test.dart | kept | T3 01.01 diff = private tempRootOverride (#8691)
+test/empty_library/import_schema_guard_test.dart | kept | T3 01.01 diff = private tempRootOverride (#8691)
+test/empty_library/library_replace_worker_busy_test.dart | kept | T3 01.01 diff = IOOverrides private systemTemp (#8691)
+test/empty_library/pr2066_review_repro_test.dart | kept | T3 01.01 diff = private tempRootOverride (the cancel tests no longer pass through an "already running" lock held by another process) + blank lines between imports (#8691)
