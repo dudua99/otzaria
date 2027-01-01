@@ -8,3 +8,4 @@ next: read older TABLE.tsv about personal books / refresh (speed46 etc), then bu
 next: time each phase of the rescan
 2027-01-01T19:53:31Z progress: wip: wip/fix-speed88 e8ffcee88 (test 4dcbcaa07 fails on dev Expected 1 Actual 2; fix e8ffcee88). Measured (Linux, 5000 txt/300 folders): rescan 770-900 ms = async stat ~530 (needed), walk 125, sidecar 2nd walk ~25, catalog read of user_books 35 ms.
 next: related tests branch vs base (worktree /home/user/base), merge-tree with open PRs, prbody/speed88-fix with TABLE.tsv
+2027-01-01T20:05:07Z done: prbody/speed88-fix 777a42d38 (branch perf/personalbooks-0101 @ 6bf300797)
