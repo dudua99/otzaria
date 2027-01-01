@@ -11,3 +11,4 @@ done so far:
 - lib diff read: both zoom paths (_applyZoom, controller listener) require isReady, so dropping zoom from buildWhen loses nothing
 running: flutter test -j 2 test/pdf_book test/tabs on branch and on a dev worktree
 next: compare counts, analyze/format/ui_lint, merge-tree vs open PRs, VERDICT/BODY -> prbody/speed56-qa
+done: prbody/speed56-qa 384e777 (READY, branch perf/pdf-0101 @ b938d0472) 2027-01-01T06:16:23Z
