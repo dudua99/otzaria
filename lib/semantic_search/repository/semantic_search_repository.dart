@@ -968,7 +968,12 @@ class SemanticSearchRepository {
     if (installedDataUsable) {
       return of(
         SemanticAvailabilityPhase.ready,
-        stagedDataFound: await _hasStagedUpdate(),
+        // a keyed set prepared for the installed library is removed, not
+        // installed (_performKeyedJob): no button for it
+        stagedDataFound: _vectorsUpdate == null
+            ? await _hasStagedUpdate()
+            : _vectors?.libraryVersion != await _libraryVersion() &&
+                  await _preparedMirror(verify: false) != null,
       );
     }
     if (_unpublishedVersion != null) {
