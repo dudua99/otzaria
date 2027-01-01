@@ -12,3 +12,4 @@ next: flutter test of pdf/printing tests on branch and on base b4e720777, then p
 2027-01-01T17:13:18Z env: rustup toolchain 1.99.0 reinstalled + apt libgtk-3-dev needed for super_native_extensions native assets. running branch tests (base after)
 2027-01-01T17:31:56Z heartbeat: tests running (branch + base)
 2027-01-01T17:41:30Z heartbeat: branch 2 fails (pdf_reader_position 'קפיצה אחרי חישוב הפריסה', render_duplication_probe owner path) - both test assumptions vs pdfrx 3.8.2 #935 / file split; waiting base
+2027-01-01T17:47:49Z heartbeat: branch full list +2757 -2; tests adapted a55ccaeae (both pass); waiting base run in /tmp/base
