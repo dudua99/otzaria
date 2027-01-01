@@ -7,3 +7,4 @@ next: checkout branch, review, tests vs dev
 progress 2027-01-01T01:55:36Z: review done (select called directly in build, Library identity equality, same pattern as 4 other places). New test fails on dev 23f98fdfd (Expected 0 Actual 5), passes on branch.
 running: flutter test -j 1 test/pdf_book test/personal_notes on branch (/home/user/otzaria) and dev worktree (/home/user/base); logs /tmp/qa46-{br,base}.log
 next: compare counts, analyze/format/ui_lint, merge-tree vs open PRs, prbody/speed46-qa
+heartbeat: 2027-01-01T02:10:10Z suites still running (branch ~870, dev ~1150 of ~2444)
