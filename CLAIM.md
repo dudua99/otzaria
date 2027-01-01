@@ -13,3 +13,9 @@ next: verify each test fails without its fix (on 6584a7626 they fail: done for b
 update: 2026-12-31T22:56:48Z branch fd3b7ad9d (+ test 60 workspaces floating/docked, fails on 6584a7626). related tests branch 969 pass/1 skip/0 fail (base running). Shots: env installed (/root/env/setup.sh), building BEFORE in /root/shot (6584a7626), harness /root/env/shots_8467_test.dart.
 next: run BEFORE frames, checkout fd3b7ad9d, AFTER frames, push qa-shots/8467-autoscroll, BODY/VERDICT -> prbody/grip8467f-fix
 heartbeat: 2026-12-31T23:06:37Z (loop) related tests /root/m/g-*.txt
+
+takeover: 2027-01-01T00:22:00Z from bc7e33c7d1530da2e1005533ea891a400cc961a7 by worker 00-C (no heartbeat since 23:06:37Z)
+wip: wip/fix-grip8467f a35db2dbd (qa-shots/8467-autoscroll 5c617c9ed already pushed)
+instructions: FIX.md + notes/dec31.md section grip8467f
+done so far (re-verified by 00-C): targeted tests 107/107 pass at a35db2dbd; analyze + format clean on touched files; ui_lint 0 new
+next: related tests branch vs 6584a7626, verify tests fail without fix, merge-tree, BODY/VERDICT -> prbody/grip8467f-fix
