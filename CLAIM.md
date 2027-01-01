@@ -22,3 +22,4 @@ heartbeat: 2027-01-01T10:19:01Z
 next: wait branch CI, shard counts, TABLE/BODY/VERDICT -> prbody/split43-fix
 heartbeat: 2027-01-01T10:32:31Z (loop)
 heartbeat: 2027-01-01T10:47:34Z (loop)
+done: prbody/split43-fix 45b6d93 (branch refactor/split43 @ 0816528f1) 2027-01-01T10:56:04Z
