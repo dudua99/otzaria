@@ -5,3 +5,6 @@ what: cherry-pick the two own commits of feat/report-missing-link-7372 @ 55393a3
 instructions: WORKER.md + FIX.md + notes/jan01.md section re7372
 2027-01-01T18:20:51Z progress: wip: wip/fix-re7372 2408d7abe = 2 cherry-picks on dev 8bd2d6a12 (only conflict: settings_catalogs.g.dart, regenerated from arb). analyze clean on touched dirs.
 next: related tests branch vs dev, format/ui_lint, merge-tree vs open PRs, real shots (notes/linuxshots/SHOTS.md) to qa-shots/7372-real3, prbody/re7372-fix
+2027-01-01T18:32:48Z progress: wip/fix-re7372 08e75b7f0. Found on dev: ed261f0a7 casts targetBook (null for missing link) -> dialog crashed; 7de35c5b3 renamed link buttons + generic Sefaria notice. Fixed in 08e75b7f0 (+ service test f6ee2bf5b for old server). Env: /work/setup.sh done (WPE, lunar libs, library v44 at ~/.local/share/otzaria/books).
+running: related tests (110 files) branch /tmp/branch_tests2.log and base /home/user/base /tmp/base_tests.log
+next: counts, fail-on-base, format/ui_lint/merge-tree, real shots with harness from prbody/7372w-fix:REPORT-shots.md, prbody/re7372-fix
