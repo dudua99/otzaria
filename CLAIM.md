@@ -9,3 +9,4 @@ heartbeat: 2027-01-01T22:34:19Z
 done so far: flutter 3.50.4 + rustup 1.99.0 + libgtk-3-dev; new test fails on dev d568bacbf (2 failed, Expected 0 Actual 10), passes on branch; gestures 27/27.
 running: flutter test -j 1 test/pdf_book test/tabs test/navigation on branch (log /tmp/suite-br.log) and base
 next: compare counts; review AppLifecycleListener assert risk in other tests; merge-tree vs open PRs; write prbody/speed91-qa
+heartbeat: 2027-01-01T22:49:35Z (loop)
