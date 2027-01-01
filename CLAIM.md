@@ -19,3 +19,9 @@ heartbeat: 2027-01-01T09:41:23Z
 - daf probe (toolbar path): right click 217 old elements rebuilt (the whole pager incl. toolbar)
 next: PDF, library, TOC, popup buttons; then related suites branch vs dev, merge-tree, BODY/TABLE
 heartbeat: 2027-01-01T09:45:43Z
+- library right click: only the 2 rows whose highlight changes (needed). PDF: region late final, entries from cached index (no outside rebuild). commentary/links menus: prefetch only. 
+- open proposal (not done): menu package shows the menu only in frame 2 (Visibility false until post-frame reposition) -> CustomSingleChildLayout would show it in frame 1; risky shared change, left for VERDICT
+- probes committed on wip/fix-speed69 (on top of 631f65297), not on perf branch
+running: related suites (117 files) branch then base: /work/run_rel.sh <dir> <log> (logs /work/rel-branch.log /work/rel-base.log); heartbeat loop on
+next: merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT -> prbody/speed69-fix
+heartbeat: 2027-01-01T09:49:02Z
