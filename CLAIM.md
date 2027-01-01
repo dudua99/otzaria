@@ -6,3 +6,8 @@ plan: independent QA of prbody/func40-fix, branch refactor/func40 @ bec1c5705
 wip: wip/qa-func40 (not yet)
 done so far: -
 next: read QA.md, func39-qa as model, verify the three extractions
+heartbeat: 2027-01-01T02:57:20Z
+done so far:
+- read all three diffs line by line: pure moves, awaits kept (return await inside try in latest)
+- flutter 3.50.1 ready, worktree ../base = upstream/dev 1c6c0fe91
+next: related tests branch vs dev; own characterization (segments fuzz, executor+android error paths)
