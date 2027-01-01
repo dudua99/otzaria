@@ -10,3 +10,4 @@ done so far:
 running: full flutter test, branch in /home/user/otzaria (qa @ 719ef2d52), dev in /home/user/devbase (b9993cfda); logs /home/user/s36qa/*.log
 next: compare full-suite failures, merge-tree vs open PRs + current dev, Xvfb start, BODY/VERDICT -> prbody/split36-qa
 heartbeat: 2027-01-01T01:20:46Z (loop)
+done: prbody/split36-qa bba7e4245 (READY, no new commits; branch refactor/split36 @ 719ef2d52e) 2027-01-01T01:31:56Z
