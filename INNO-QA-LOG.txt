@@ -1,0 +1,79 @@
+0.0.0.0
+compile base exit=0
+2027-01-01 20:38:57.657   QA base M0 acp=1252
+2027-01-01 20:38:57.657   QA base M1 stored Lowercase(var) = 5: 100 58 92 1488 1489
+2027-01-01 20:38:57.657   QA base M2 concat = 7: 59 100 58 92 63 63 59
+2027-01-01 20:38:57.657   QA base M3 Pos(Lowercase(var),var) = 0
+2027-01-01 20:38:57.657   QA base M4 Lowercase(Latin1 MÜLLER) = 6: 109 220 108 108 101 114
+2027-01-01 20:38:57.657   QA base M5 stored Lowercase(MÜLLER) = 6: 109 220 108 108 101 114
+2027-01-01 20:38:57.657   QA base M6 Lowercase(var)=Lowercase(other same len) = True
+2027-01-01 20:38:57.657   QA base S1 remove -> [C:\A;C:\Users\משה\AppData\Local\Programs\Otzaria;C:\B]
+2027-01-01 20:38:57.657   QA base S2 remove -> [C:\A;c:\USERS\משה\appdata\LOCAL\programs\OTZARIA\;C:\B]
+2027-01-01 20:38:57.659   QA base S3 remove -> [C:\Users\משה\AppData\Local\Programs\Otzaria2;C:\Users\משה\AppData\Local\Programs\Otzaria\bin;C:\B]
+2027-01-01 20:38:57.659   QA base S4 remove -> [C:\Users\דוד\AppData\Local\Programs\Otzaria;C:\B]
+2027-01-01 20:38:57.659   QA base S5 remove -> [C:\Users\משה\AppData\Local\Programs\Otzaria]
+2027-01-01 20:38:57.659   QA base S6 remove -> [C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Users\משה\AppData\Local\Programs\Otzaria\;C:\B;C:\Users\משה\AppData\Local\Programs\Otzaria]
+2027-01-01 20:38:57.659   QA base S7 remove -> []
+2027-01-01 20:38:57.659   QA base C1 contains = True
+2027-01-01 20:38:57.659   QA base C2 contains = True
+2027-01-01 20:38:57.659   QA base C3 contains = False
+2027-01-01 20:38:57.659   QA base C4 contains = True
+2027-01-01 20:38:57.659   QA base C5 contains = True
+2027-01-01 20:38:57.659   QA base S8 remove -> [D:\תוכנות\פייתון;D:\תוכנות\אוצריא\]
+2027-01-01 20:38:57.659   QA base L1 remove -> [C:\A;C:\MÜLLER\Otzaria;C:\B]
+2027-01-01 20:38:57.659   QA base L2 contains = False
+2027-01-01 20:38:57.659   QA base L3 remove -> [C:\A;C:\B]
+compile fix exit=0
+2027-01-01 20:38:58.713   QA fix M0 acp=1252
+2027-01-01 20:38:58.713   QA fix M1 stored Lowercase(var) = 5: 100 58 92 1488 1489
+2027-01-01 20:38:58.713   QA fix M2 concat = 7: 59 100 58 92 63 63 59
+2027-01-01 20:38:58.713   QA fix M3 Pos(Lowercase(var),var) = 0
+2027-01-01 20:38:58.713   QA fix M4 Lowercase(Latin1 MÜLLER) = 6: 109 220 108 108 101 114
+2027-01-01 20:38:58.713   QA fix M5 stored Lowercase(MÜLLER) = 6: 109 220 108 108 101 114
+2027-01-01 20:38:58.713   QA fix M6 Lowercase(var)=Lowercase(other same len) = True
+2027-01-01 20:38:58.715   QA fix S1 remove -> [C:\A;C:\B]
+2027-01-01 20:38:58.715   QA fix S2 remove -> [C:\A;C:\B]
+2027-01-01 20:38:58.717   QA fix S3 remove -> [C:\Users\משה\AppData\Local\Programs\Otzaria2;C:\Users\משה\AppData\Local\Programs\Otzaria\bin;C:\B]
+2027-01-01 20:38:58.717   QA fix S4 remove -> [C:\Users\דוד\AppData\Local\Programs\Otzaria;C:\B]
+2027-01-01 20:38:58.717   QA fix S5 remove -> []
+2027-01-01 20:38:58.719   QA fix S6 remove -> [C:\B]
+2027-01-01 20:38:58.719   QA fix S7 remove -> []
+2027-01-01 20:38:58.719   QA fix C1 contains = False
+2027-01-01 20:38:58.719   QA fix C2 contains = True
+2027-01-01 20:38:58.721   QA fix C3 contains = False
+2027-01-01 20:38:58.721   QA fix C4 contains = True
+2027-01-01 20:38:58.721   QA fix C5 contains = False
+2027-01-01 20:38:58.721   QA fix S8 remove -> [D:\תוכנות\פייתון]
+2027-01-01 20:38:58.721   QA fix L1 remove -> [C:\A;C:\MÜLLER\Otzaria;C:\B]
+2027-01-01 20:38:58.721   QA fix L2 contains = False
+2027-01-01 20:38:58.721   QA fix L3 remove -> [C:\A;C:\B]
+compile full exit=0
+2027-01-01 20:38:59.753   QA full M0 acp=1252
+2027-01-01 20:38:59.753   QA full M1 stored Lowercase(var) = 5: 100 58 92 1488 1489
+2027-01-01 20:38:59.753   QA full M2 concat = 7: 59 100 58 92 63 63 59
+2027-01-01 20:38:59.753   QA full M3 Pos(Lowercase(var),var) = 0
+2027-01-01 20:38:59.753   QA full M4 Lowercase(Latin1 MÜLLER) = 6: 109 220 108 108 101 114
+2027-01-01 20:38:59.753   QA full M5 stored Lowercase(MÜLLER) = 6: 109 220 108 108 101 114
+2027-01-01 20:38:59.753   QA full M6 Lowercase(var)=Lowercase(other same len) = True
+2027-01-01 20:38:59.753   QA full S1 remove -> [C:\A;C:\B]
+2027-01-01 20:38:59.755   QA full S2 remove -> [C:\A;C:\B]
+2027-01-01 20:38:59.755   QA full S3 remove -> [C:\Users\משה\AppData\Local\Programs\Otzaria2;C:\Users\משה\AppData\Local\Programs\Otzaria\bin;C:\B]
+2027-01-01 20:38:59.757   QA full S4 remove -> [C:\Users\דוד\AppData\Local\Programs\Otzaria;C:\B]
+2027-01-01 20:38:59.757   QA full S5 remove -> []
+2027-01-01 20:38:59.758   QA full S6 remove -> [C:\B]
+2027-01-01 20:38:59.759   QA full S7 remove -> []
+2027-01-01 20:38:59.759   QA full C1 contains = False
+2027-01-01 20:38:59.760   QA full C2 contains = True
+2027-01-01 20:38:59.760   QA full C3 contains = False
+2027-01-01 20:38:59.760   QA full C4 contains = True
+2027-01-01 20:38:59.761   QA full C5 contains = False
+2027-01-01 20:38:59.761   QA full S8 remove -> [D:\תוכנות\פייתון]
+2027-01-01 20:38:59.762   QA full L1 remove -> [C:\A;C:\MÜLLER\Otzaria;C:\B]
+2027-01-01 20:38:59.762   QA full L2 contains = False
+2027-01-01 20:38:59.762   QA full L3 remove -> [C:\A;C:\B]
+
+LCID             Name             DisplayName
+----             ----             -----------
+1033             en-US            English (United States)
+
+
