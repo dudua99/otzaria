@@ -263,6 +263,28 @@ void main() {
     expect(bloc.received.whereType<SetFacet>(), isEmpty);
   });
 
+  test('לחיצה בזמן טעינת עמוד המשך אינה הולכת לאיבוד', () async {
+    // עמוד המשך בטעינה: isLoading, ואין קפיצה שממתינה
+    bloc.add(LoadMoreResults());
+    await until(() => repository.pages.isNotEmpty);
+    expect(bloc.state.isLoading, isTrue);
+
+    bloc.add(JumpToFacet('/ב', run: bloc.searchRunId));
+    await Future<void>.delayed(Duration.zero);
+    await Future<void>.delayed(Duration.zero);
+    repository.pages.single.result.complete([_result(1, 2), _result(1, 3)]);
+    await until(() => !bloc.state.isLoading);
+    await Future<void>.delayed(Duration.zero);
+
+    // לפני #8445 הלחיצה סיננה (SetFacet). עכשיו היא צריכה לקפוץ או לסנן,
+    // לא להיעלם בלי שום תגובה.
+    final handled =
+        repository.rows.isNotEmpty ||
+        bloc.state.jump != null ||
+        bloc.received.any((e) => e is SetFacet);
+    expect(handled, isTrue);
+  });
+
   test('בלי שורה מדויקת (רלוונטיות, איחוד) הלחיצה מסננת כמו קודם', () async {
     bloc.add(JumpToFacet('/ב', run: bloc.searchRunId));
     await until(() => repository.rows.isNotEmpty);
