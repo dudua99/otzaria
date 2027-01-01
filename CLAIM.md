@@ -444,3 +444,6 @@ test/navigation/title_bar_tab_switch_rebuild_test.dart | kept | T2 31.12 22:15Z 
 ## RUN T2 01.01 00:47Z — upstream/dev 7c7efc06c → ca66bd5a2
 test/app_scope/window_scope_history_close_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake HistoryRepository now mixes in the shared InlineWorkerMutation<Bookmark> (#8650 history writes moved to the worker isolate); test bodies unchanged — no re-audit.
 test/design_system/responsive/text_reader_responsive_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake HistoryRepository now mixes in the shared InlineWorkerMutation<Bookmark> (#8650 history writes moved to the worker isolate); test bodies unchanged — no re-audit.
+
+## RUN T1 01.01 (helping) — upstream/dev ca66bd5a2 → 1c6c0fe91
+CLAIM T1 01.01 03:56Z: test/settings/panels/tikkun_korim_settings_panel_test.dart (changed) test/theme/system_motion_test.dart (new) — auditing now. Skipped (open PR): design_system/contracts/book_layout_action_test (#8584 #8606 #8620; also protected contracts), design_system/side_pane_specs_test (#8584 #8606 #8620 #8623), navigation/custom_title_bar_test (#8621; openprs list), settings/tabs/about_sources_links_test (#8584 #8606 #8620).
