@@ -14,3 +14,4 @@ proofs done: split_check (only 3 renames + export lines), refs equal (+1 = expor
 running: fork CI Flutter Tests 53115156746 (branch) and 53115158919 (base = tmp/split42-base @ 67d89cdf4, delete after)
 next: local related tests branch vs base as user tester; app start under Xvfb; merge-tree with open PRs; TABLE.tsv, BODY/VERDICT
 2027-01-01T08:56:57Z heartbeat: related tests (130 files) running locally as root: /home/user/runrel2.sh on branch and base worktree; flutter build linux --debug running; fork CI still running (Build Linux passed both). merge-tree vs 80 open PRs: 0 new. TABLE.tsv drafted.
+2027-01-01T09:04:56Z heartbeat: related tests branch +1737 -5 = base +1737 -5 (same 5 = helper files, not tests); linux build ok, app 80s no FLUTTER ERROR; waiting for fork CI test shards; next: BODY/VERDICT/TABLE to prbody/split42-fix
