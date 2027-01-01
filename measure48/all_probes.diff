@@ -1,0 +1,342 @@
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index 70942a974..3fb437624 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/startup_probe.dart';
+ import 'dart:async';
+ import 'dart:collection';
+ import 'dart:isolate';
+@@ -552,7 +553,9 @@ class DbReadWorker {
+     final reservation = _ReadReservation(bytes);
+     slot.reads.add(reservation);
+     slot.pendingBytes += bytes;
++    final __t0 = DateTime.now().millisecondsSinceEpoch; final __c = probeCaller();
+     final run = _requestOnSlot(slot, method, args, generation).whenComplete(() {
++      probeEvent(method + probeDescribe(method, args), __t0, __c);
+       slot.reads.remove(reservation);
+       slot.pendingBytes -= bytes;
+       if (slot.reads.isEmpty && slot.instance == null) slot.stalled = false;
+diff --git a/lib/data/data_providers/library_provider_manager.dart b/lib/data/data_providers/library_provider_manager.dart
+index a5b40a39a..4716512bc 100644
+--- a/lib/data/data_providers/library_provider_manager.dart
++++ b/lib/data/data_providers/library_provider_manager.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/startup_probe.dart';
+ import 'package:flutter/foundation.dart' show debugPrint, visibleForTesting;
+ import 'package:otzaria/data/data_providers/book_composite_key.dart';
+ import 'package:otzaria/data/data_providers/database_library_provider.dart';
+@@ -625,7 +626,7 @@ class LibraryProviderManager {
+     for (final provider in _providers) {
+       if (provider.isInitialized) {
+         debugPrint('📚 Building catalog from ${provider.displayName}');
+-        final library = await provider.buildLibraryCatalog(metadata, rootPath);
++        final library = await probeEv('buildLibraryCatalog', () => provider.buildLibraryCatalog(metadata, rootPath));
+ 
+         // Update book to provider mapping
+         await _updateBookToProviderMapping(library);
+diff --git a/lib/indexing/repository/indexing_repository.dart b/lib/indexing/repository/indexing_repository.dart
+index 1020774a3..2e0d71913 100644
+--- a/lib/indexing/repository/indexing_repository.dart
++++ b/lib/indexing/repository/indexing_repository.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/startup_probe.dart';
+ import 'package:otzaria/indexing/models/pdf_indexing_progress.dart';
+ import 'package:otzaria/indexing/models/indexing_resource_policy.dart';
+ import 'package:otzaria/search/models/search_engine_types.dart';
+@@ -2835,7 +2836,7 @@ class IndexingRepository {
+     if (pending != null && identical(pending.library, library)) {
+       return pending.entries;
+     }
+-    final entries = _buildBookOrder(library);
++    final entries = probeEv('buildBookOrder', () => _buildBookOrder(library));
+     final building = _pendingOrder = (library: library, entries: entries);
+     try {
+       return await entries;
+@@ -2891,6 +2892,7 @@ class IndexingRepository {
+ 
+   /// נקרא בכל טעינת ספרייה בכל חלון; הסדר נבנה מחדש כשיידרש.
+   static void invalidateBookOrder() {
++    probeEvent('invalidateBookOrder', DateTime.now().millisecondsSinceEpoch, probeCaller());
+     _orderGeneration++;
+     _lastOrder = null;
+     _pendingOrder = null;
+diff --git a/lib/main.dart b/lib/main.dart
+index 910cbe450..4a3a8b057 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -131,6 +131,7 @@ import 'package:otzaria/plugins/utils/plugin_dev_tools_mode.dart';
+ import 'package:otzaria/plugins/utils/plugin_safe_mode.dart';
+ import 'package:otzaria/core/sentry_event_filter.dart';
+ import 'package:sentry_flutter/sentry_flutter.dart';
++import 'package:otzaria/startup_probe.dart';
+ 
+ // Updated automatically by version update scripts - do not edit manually
+ const int _latestReleasedBuildNumber = 99803;
+@@ -168,6 +169,8 @@ void _markMainWindowRevealed({required bool bootstrapFailed}) {
+     }
+   }
+   StartupTimeline.instance.finishAtReveal();
++  probeMark('REVEAL');
++  probeTimeline(StartupTimeline.instance.toJson());
+   NativeIncidentContext.enable();
+ }
+ 
+@@ -399,7 +402,7 @@ void main(List<String> args) async {
+       'macMultiViewHandshake',
+       awaitMacRunnerHandshake,
+     );
+-    if (reason != null) unawaited(_runDeferredMacMultiViewStatus(reason));
++    if (reason != null) unawaited(probeLoad('_runDeferredMacMultiViewStatus', () => _runDeferredMacMultiViewStatus(reason)));
+   }
+   // בלי בעלים (binding של בדיקות, macOS בלי handshake) — חלון יחיד.
+   if (installWindowingOwner() && Platform.isLinux) {
+@@ -416,7 +419,7 @@ void main(List<String> args) async {
+   // ינהל אותו בעצמו. ראו "ניהול הבהוב הסמן" ב-rtl_text_field.dart.
+   EditableText.debugDeterministicCursor = true;
+ 
+-  unawaited(_runDeferredCursorSetup());
++  unawaited(probeLoad('_runDeferredCursorSetup', () => _runDeferredCursorSetup()));
+ 
+   await StartupTimeline.instance.phase('earlyInit', () async {
+     await _initializeDataRootForEarlyLogging();
+@@ -439,7 +442,7 @@ void main(List<String> args) async {
+     }
+   }
+ 
+-  unawaited(_initializeSentry());
++  unawaited(probeLoad('_initializeSentry', () => _initializeSentry()));
+ 
+   await _runAppBootstrap();
+ }
+@@ -769,14 +772,14 @@ Future<void> _initializeProcessSingletons() async {
+   // ב-Hive בינארי שאינו נגיש לו (issue #1020).
+   unawaited(AppPaths.recordLibraryPathForUninstaller());
+ 
+-  unawaited(_runDeferredNotificationService());
+-  unawaited(_runDeferredErrorReportFlush());
+-  unawaited(_runDeferredSqliteMemoryObserver());
+-  unawaited(_runDeferredWebViewPrewarm());
+-  unawaited(_runDeferredInputFocusHistory());
+-  unawaited(_runDeferredSessionContextSnapshot());
+-  unawaited(_runDeferredMemoryTrend());
+-  unawaited(_runDeferredOsVersion());
++  unawaited(probeLoad('_runDeferredNotificationService', () => _runDeferredNotificationService()));
++  unawaited(probeLoad('_runDeferredErrorReportFlush', () => _runDeferredErrorReportFlush()));
++  unawaited(probeLoad('_runDeferredSqliteMemoryObserver', () => _runDeferredSqliteMemoryObserver()));
++  unawaited(probeLoad('_runDeferredWebViewPrewarm', () => _runDeferredWebViewPrewarm()));
++  unawaited(probeLoad('_runDeferredInputFocusHistory', () => _runDeferredInputFocusHistory()));
++  unawaited(probeLoad('_runDeferredSessionContextSnapshot', () => _runDeferredSessionContextSnapshot()));
++  unawaited(probeLoad('_runDeferredMemoryTrend', () => _runDeferredMemoryTrend()));
++  unawaited(probeLoad('_runDeferredOsVersion', () => _runDeferredOsVersion()));
+ }
+ 
+ // Native device-info handlers may block the platform thread (including macOS).
+@@ -944,12 +947,12 @@ Future<void> _initializeRestartableRuntime() async {
+     await _timedPhase('sqlite', SqliteDataProvider.instance.initialize);
+   } finally {
+     // גם כשהפתיחה נכשלה — DB פגום באמת חייב להירשם ככזה.
+-    unawaited(_runDeferredRecoveryVerification(recoveryCheck));
++    unawaited(probeLoad('_runDeferredRecoveryVerification', () => _runDeferredRecoveryVerification(recoveryCheck)));
+   }
+ 
+   // הגדרת cache של pdfrx — לא חיונית להצגת המסך הראשי. PDF הראשון יקבל
+   // cache ברירת מחדל אם זה עוד לא הוגדר.
+-  unawaited(_runDeferredPdfrxCacheInit());
++  unawaited(probeLoad('_runDeferredPdfrxCacheInit', () => _runDeferredPdfrxCacheInit()));
+ 
+   // initPluginDatabaseSources היא רישום סינכרוני קצר (in-memory only) של
+   // המקורות שהאפליקציה מציעה לתוספים. חייב לרוץ לפני שתוסף יקרא ל-
+@@ -979,20 +982,20 @@ Future<void> _initializeRestartableRuntime() async {
+ 
+   // אינם נחוצים להצגת ה-UI הראשי. unawaited לבדו אינו דוחה: הקוד שעד ה-await
+   // הראשון בכל אחד מהם רץ כאן, ולכן עבודה סינכרונית חייבת לחכות לחשיפה בעצמה.
+-  unawaited(_runDeferredAutoBackup());
+-  unawaited(_runDeferredStartupStability());
+-  unawaited(_runDeferredRestoreWindows());
+-  unawaited(_runDeferredProtocolRegistration());
+-  unawaited(_runDeferredSwapRecovery());
+-  unawaited(_logJobObjectContainmentFailure());
+-  unawaited(_runDeferredDataRootWritabilityWarning());
+-  unawaited(_runDeferredPortableShortcut());
+-  unawaited(_runDeferredCrashCheck());
+-  unawaited(_runDeferredAnrCheck());
+-  unawaited(_runDeferredAndroidHangMonitor());
+-  unawaited(_runDeferredAttachedLibraries());
+-  unawaited(_runDeferredLibraryChangesNotes());
+-  unawaited(_runDeferredCapabilitiesWrite());
++  unawaited(probeLoad('_runDeferredAutoBackup', () => _runDeferredAutoBackup()));
++  unawaited(probeLoad('_runDeferredStartupStability', () => _runDeferredStartupStability()));
++  unawaited(probeLoad('_runDeferredRestoreWindows', () => _runDeferredRestoreWindows()));
++  unawaited(probeLoad('_runDeferredProtocolRegistration', () => _runDeferredProtocolRegistration()));
++  unawaited(probeLoad('_runDeferredSwapRecovery', () => _runDeferredSwapRecovery()));
++  unawaited(probeLoad('_logJobObjectContainmentFailure', () => _logJobObjectContainmentFailure()));
++  unawaited(probeLoad('_runDeferredDataRootWritabilityWarning', () => _runDeferredDataRootWritabilityWarning()));
++  unawaited(probeLoad('_runDeferredPortableShortcut', () => _runDeferredPortableShortcut()));
++  unawaited(probeLoad('_runDeferredCrashCheck', () => _runDeferredCrashCheck()));
++  unawaited(probeLoad('_runDeferredAnrCheck', () => _runDeferredAnrCheck()));
++  unawaited(probeLoad('_runDeferredAndroidHangMonitor', () => _runDeferredAndroidHangMonitor()));
++  unawaited(probeLoad('_runDeferredAttachedLibraries', () => _runDeferredAttachedLibraries()));
++  unawaited(probeLoad('_runDeferredLibraryChangesNotes', () => _runDeferredLibraryChangesNotes()));
++  unawaited(probeLoad('_runDeferredCapabilitiesWrite', () => _runDeferredCapabilitiesWrite()));
+ }
+ 
+ /// כשקונטיינמנט ה-Job Object לא הוקם, תהליכי msedgewebview2.exe שורדים את
+@@ -1301,7 +1304,7 @@ Future<void> _runDeferredAttachedLibraries() async {
+   // ללא await: בנייה ארוכה (או מושהית) אינה חוסמת את עדכוני המסדים וההאזנה.
+   // המשך אוטומטי של בנייה שנקטעה — רק כאן, בהפעלה, ולא באירועי שינוי.
+   unawaited(_syncExternalLinkIndex(autoResume: true));
+-  unawaited(_runDeferredAttachedLibraryUpdates());
++  unawaited(probeLoad('_runDeferredAttachedLibraryUpdates', () => _runDeferredAttachedLibraryUpdates()));
+   AttachedLibrariesRepository.instance.changes.listen(
+     (_) => unawaited(_syncExternalLinkIndex()),
+   );
+@@ -1412,7 +1415,7 @@ Future<void> _runDeferredCacheWarmups() async {
+   // ב-cache.db, וכתיבת מטמון שנתקלת ב-VACUUM נכשלת.
+   await StartupTimeline.instance.phase(
+     'compactCacheDb',
+-    () => CacheDatabaseHolder.instance.compactIfFragmented().catchError((
++    () => probeLoad('warm.compactCacheDb', CacheDatabaseHolder.instance.compactIfFragmented).catchError((
+       Object e,
+     ) {
+       if (kDebugMode) debugPrint('Failed to compact cache.db: $e');
+@@ -1420,32 +1423,32 @@ Future<void> _runDeferredCacheWarmups() async {
+     }),
+   );
+   unawaited(
+-    DictionaryLookupRepository.instance.ensureLoaded().catchError((e) {
++    probeLoad('warm.DictionaryLookupRepository', DictionaryLookupRepository.instance.ensureLoaded).catchError((e) {
+       if (kDebugMode) debugPrint('Failed to warm up dictionary: $e');
+     }),
+   );
+   unawaited(
+-    BooksCache.instance.warmUp().catchError((e) {
++    probeLoad('warm.BooksCache', BooksCache.instance.warmUp).catchError((e) {
+       if (kDebugMode) debugPrint('Failed to warm up BooksCache: $e');
+     }),
+   );
+   unawaited(
+-    AcronymsCache.instance.warmUp().catchError((e) {
++    probeLoad('warm.AcronymsCache', AcronymsCache.instance.warmUp).catchError((e) {
+       if (kDebugMode) debugPrint('Failed to warm up AcronymsCache: $e');
+     }),
+   );
+   unawaited(
+-    GenerationCache.instance.warmUp().catchError((e) {
++    probeLoad('warm.GenerationCache', GenerationCache.instance.warmUp).catchError((e) {
+       if (kDebugMode) debugPrint('Failed to warm up GenerationCache: $e');
+     }),
+   );
+   unawaited(
+-    AppFonts.warmUpSystemFontsCache().catchError((e) {
++    probeLoad('warm.AppFonts', AppFonts.warmUpSystemFontsCache).catchError((e) {
+       if (kDebugMode) debugPrint('Failed to warm up system fonts: $e');
+     }),
+   );
+   unawaited(
+-    ReferenceBooksCache.instance.warmUp().catchError((e) {
++    probeLoad('warm.ReferenceBooksCache', ReferenceBooksCache.instance.warmUp).catchError((e) {
+       if (kDebugMode) {
+         debugPrint('Failed to warm up ReferenceBooksCache: $e');
+       }
+@@ -1456,7 +1459,7 @@ Future<void> _runDeferredCacheWarmups() async {
+   // לא ישלם עבורן. כשאין תיקייה — הקריאה מתקצרת מיד ללא עלות.
+   unawaited(() async {
+     try {
+-      await DataRepository.instance.localHebrewBooks;
++      await probeLoad('warm.localHebrewBooks', () => DataRepository.instance.localHebrewBooks);
+     } catch (e) {
+       if (kDebugMode) {
+         debugPrint('Failed to warm up local HebrewBooks: $e');
+@@ -1647,7 +1650,7 @@ class _AppBootstrapState extends State<AppBootstrap> {
+             _ready = true;
+           });
+           StartupTimeline.instance.mark('bootstrapReady');
+-          unawaited(_runDeferredCacheWarmups());
++          unawaited(probeLoad('_runDeferredCacheWarmups', () => _runDeferredCacheWarmups()));
+         })
+         .catchError((Object error, StackTrace stackTrace) {
+           _appendUnhandledErrorToLocalLog(
+diff --git a/lib/navigation/view/main_window_screen.dart b/lib/navigation/view/main_window_screen.dart
+index 0a27d1e4a..4aa578892 100644
+--- a/lib/navigation/view/main_window_screen.dart
++++ b/lib/navigation/view/main_window_screen.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/startup_probe.dart';
+ import 'package:otzaria/indexing/models/indexing_resource_policy.dart';
+ import 'package:otzaria/theme/layout_tokens.dart';
+ import 'package:otzaria/data/book_identity.dart';
+@@ -962,7 +963,7 @@ class MainWindowScreenState extends State<MainWindowScreen>
+         _splashOverlayVisible = false;
+         await _presentWindow();
+         await WidgetsBinding.instance.endOfFrame;
+-        if (!_skipsEagerLibraryLoad) libraryBloc.add(LoadLibrary());
++        probeMark('LOAD_LIBRARY'); if (!_skipsEagerLibraryLoad) libraryBloc.add(LoadLibrary());
+         return;
+       }
+       // בעלייה בלי כרטיסיות התוכן כבר נצבע מהפריים הראשון (ראה initState) ואין
+@@ -976,9 +977,10 @@ class MainWindowScreenState extends State<MainWindowScreen>
+       StartupTimeline.instance.mark('reveal:contentShown');
+       await WidgetsBinding.instance.endOfFrame;
+       StartupTimeline.instance.mark('reveal:firstFrame');
++      probeMark('FIRST_FRAME');
+       await _presentWindow();
+       await WidgetsBinding.instance.endOfFrame;
+-      if (!_skipsEagerLibraryLoad) libraryBloc.add(LoadLibrary());
++      probeMark('LOAD_LIBRARY'); if (!_skipsEagerLibraryLoad) libraryBloc.add(LoadLibrary());
+     }());
+   }
+ 
+diff --git a/lib/search/seforim/seforim_backend.dart b/lib/search/seforim/seforim_backend.dart
+index 5a2624d87..925d05dc6 100644
+--- a/lib/search/seforim/seforim_backend.dart
++++ b/lib/search/seforim/seforim_backend.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/startup_probe.dart';
+ // The full-text search backend (KleiKodesh seforim_search): opens the library
+ // (seforim.db + its own index), keeps the index at the database behind the
+ // searches, and maps the app's book identities and facets onto the engine's
+@@ -786,7 +787,7 @@ class SeforimBackend {
+     if (!identical(open, _ready)) return;
+     final info = await open.lib.info();
+     final needs = await _holdingFiles(
+-      () => openLibraryIndexNeeds(open.dbPath, info, indexOptions, open.order),
++      () => probeEv('openLibraryIndexNeeds', () => openLibraryIndexNeeds(open.dbPath, info, indexOptions, open.order)),
+     );
+     if (!identical(open, _ready)) return;
+     // the next open makes an index of ours in its place
+@@ -909,6 +910,7 @@ class SeforimBackend {
+     _jobBuilds = build;
+     _jobOfRun = ofRun;
+     Future<void>? committed;
++    probeEvent('LibraryIndexJob.start', DateTime.now().millisecondsSinceEpoch, probeCaller());
+     final job = _job = LibraryIndexJob.start(
+       dbPath: open.dbPath,
+       dir: open.dir,
+@@ -1206,7 +1208,7 @@ class SeforimBackend {
+       final (needs, lib) = await _guardedOpen(dir, (_) async {
+         final needs = await _load.phase(
+           'checkIndex',
+-          () => prepareLibraryIndex(dbPath, dir, indexOptions, order),
++          () => probeEv('prepareLibraryIndex', () => prepareLibraryIndex(dbPath, dir, indexOptions, order)),
+         );
+         check();
+         return (
+diff --git a/lib/services/data_collection_service.dart b/lib/services/data_collection_service.dart
+index 99201268b..a560b5b2e 100644
+--- a/lib/services/data_collection_service.dart
++++ b/lib/services/data_collection_service.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/startup_probe.dart';
+ import 'dart:io';
+ import 'dart:isolate';
+ 
+@@ -26,7 +27,7 @@ class DataCollectionService {
+       if (!await File(dbPath).exists()) return 'unknown';
+       final query = _versionQuery;
+       // פתיחת המסד חוסמת, וב-Windows ה-UI isolate הוא ה-platform thread.
+-      final version = await Isolate.run(() => query(dbPath));
++      final version = await probeEv('readLibraryVersion', () => Isolate.run(() => query(dbPath)));
+       // גרסת הספרייה מגיעה רק מ-schema_meta; קובץ "גירסת ספריה.txt" הוסר ב-v3.
+       return version ?? 'unknown';
+     } catch (e) {
