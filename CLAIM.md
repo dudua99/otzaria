@@ -962,3 +962,6 @@ test/text_book/view/page_shape/page_shape_sidebar_tabs_test.dart | kept | T2 01.
 test/text_book/view/tabbed_commentary_panel_test.dart | kept | T2 01.01 diff read (#8606): commentaryContent → commentaryBuilder; the case now also asserts the built list's exact indexes [0]. Nothing to change. Green on dev (3 files 34/0/0).
 T2 01.01 16:10Z: no commits; no new group. Still touched by open PRs (diff on dev read, all exact asserts): page_shape_same_commentator_both_sides_test + page_shape_screen_settings_test (#3036), splited_view_toggle_commentators_pane_test (#8391), text_book_screen_actions_test (#8660).
 test/text_book/view/reader_back_history_menu_test.dart | skipped(open PR #8726) | T3 01.01 (changed on dev by #8589)
+
+## RUN T1 01.01 18:21Z — upstream/dev b4e720777 → 8bd2d6a12 (#8611 #8598 #8578 #8673 #8678)
+CLAIM T1 01.01 18:36Z (dev 8bd2d6a12): test/text_book/bloc/links_retention_test.dart, test/text_book/view/commentary_settings_rebuild_test.dart (new), test/text_book/view/text_book_bookmarks_navigation_test.dart, test/text_book/view/text_book_hidden_tab_settings_test.dart, test/text_book/view/text_book_search_rows_cache_invalidation_test.dart (new), test/text_book/view/text_book_search_typing_rows_rebuild_test.dart (new) — auditing now.
