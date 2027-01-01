@@ -1,0 +1,81 @@
+diff --git a/test/search/tantivy_full_text_search_top_bar_test.dart b/test/search/tantivy_full_text_search_top_bar_test.dart
+index c8e4a68f3..0e07d51b6 100644
+--- a/test/search/tantivy_full_text_search_top_bar_test.dart
++++ b/test/search/tantivy_full_text_search_top_bar_test.dart
+@@ -647,6 +647,76 @@ Future<void> main() async {
+     expect(identical(tester.widget(treeFinder), tree), isFalse);
+   });
+ 
++  testWidgets('MEASURE speed93 search flow rebuilds', (tester) async {
++    if (!engineReady) {
++      markTestSkipped(searchEngineSkipReason);
++      return;
++    }
++    SearchResult result(int i) => SearchResult(
++      id: BigInt.from(i),
++      title: 'ספר $i',
++      reference: 'ספר $i, א',
++      text: 'טקסט <b>בדיקה</b> $i',
++      segment: BigInt.from(i),
++      isPdf: false,
++      filePath: 'book_$i.txt',
++      mergedCount: 1,
++      merged: const [],
++      textStatus: TextStatus.ok,
++      continuesToNextLine: false,
++    );
++    final category = Category(
++      title: 'תנ"ך',
++      description: '',
++      shortDescription: '',
++      order: 1,
++      subCategories: const [],
++      books: [for (var i = 1; i <= 20; i++) TextBook(id: i, title: 'ספר $i', categoryPath: '/תנ"ך')],
++      parent: null,
++    );
++    final library = Library(categories: [category]);
++    category.parent = library;
++    final bloc = await pumpSearch(
++      tester,
++      width: 1400,
++      externalProvider: false,
++      showFacetPane: true,
++      libraryState: LibraryState(library: library, isLoading: false),
++      state: const SearchState(searchQuery: 'בדיקה'),
++    );
++    var builds = 0;
++    final old = debugOnRebuildDirtyWidget;
++    final roots = <String>[];
++    debugOnRebuildDirtyWidget = (e, b) { builds++; if (e.dirty && roots.length < 400) { final w = e.widget; if (w is BlocBuilderBase || w is StatefulWidget) roots.add(w.runtimeType.toString()); } };
++    addTearDown(() => debugOnRebuildDirtyWidget = old);
++    Future<void> step(String name, SearchState s) async {
++      builds = 0;
++      roots.clear();
++      bloc.publish(s);
++      await tester.pump();
++      await tester.pump();
++      // ignore: avoid_print
++      print('STEP $name builds=$builds roots=${roots.take(25).join(",")}');
++    }
++    final results = [for (var i = 1; i <= 20; i++) result(i)];
++    var s = bloc.state.copyWith(isLoading: true, isCounting: true, results: const [], totalResults: 0);
++    await step('start', s);
++    s = s.copyWith(totalResults: 40, isCounting: true, isLoading: true);
++    await step('count-progress-1', s);
++    s = s.copyWith(results: results, isLoading: true);
++    await step('results', s);
++    s = s.copyWith(totalResults: 80, isCounting: true, isLoading: true);
++    await step('count-progress-2', s);
++    s = s.copyWith(facetCounts: {'/': 80, '/תנ"ך': 80, for (var i = 1; i <= 20; i++) '/תנ"ך/id:$i': 4});
++    await step('facet-counts', s);
++    s = s.copyWith(totalResults: 120, isCounting: true, isLoading: true);
++    await step('count-progress-3', s);
++    s = s.copyWith(isCounting: false, isLoading: true);
++    await step('count-final-same-total', s);
++    s = s.copyWith(results: List.of(results), isLoading: false, isCounting: false);
++    await step('done', s);
++  });
++
+   for (final width in [1200.0, 700.0]) {
+     testWidgets('"איתור ספר" וספירות העץ אינם בונים את המסך (רוחב $width)', (
+       tester,
