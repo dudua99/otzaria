@@ -3,3 +3,6 @@ instructions: QA.md + notes/jan01.md toursel0101; branch fix/tour-selection-coun
 done so far: new test fails on dev (Expected null, Actual dictionaryContextMenuHint)
 running: related tests (87 files) branch+base
 heartbeat: 2027-01-01T19:01:56Z
+done so far: branch related 87 files: 1506 pass 0 fail; merge-tree vs dev + 63 open PRs: no new conflict; analyze/format clean
+running: base run of same files
+heartbeat: 2027-01-01T19:19:50Z
