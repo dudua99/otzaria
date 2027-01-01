@@ -7,3 +7,4 @@ done so far: split_check: 14 MISSING = 3 renames only, ADDED = renames + 8 expor
 running: related tests 293 files as user tester (/tmp/ttmp/run2.sh <worktree> <name>, list /tmp/ttmp/rel2all.txt = importers + test/settings/panels test/reports test/text_book/view)
 next: analyze per commit, format, ui_lint, merge-tree vs open PRs, prbody/split42-qa
 2027-01-01T10:03:00Z heartbeat: tests still running; merge-tree vs dev 32216a1b2 clean, 82 open PRs 0 new
+2027-01-01T10:08:20Z done: prbody/split42-qa f8c7d06bd (READY, no code change)
