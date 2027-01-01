@@ -15,3 +15,4 @@ heartbeat: 2027-01-01T12:43:56Z
 - pushed QA test f3be6605f on fix/db-backup-next-to-library (promote skip of .otzaria_db_backup)
 - merge-tree clean vs dev b06af8482, no new conflict vs 69 open PRs (#8510 split conflicts already)
 next: non-root run of the 5 permission tests (user qa, /home/qa/run5.sh, logs /home/qa/{otzaria,base}.log), then prbody/dbbackfix0101-qa
+done: prbody/dbbackfix0101-qa 0c65913 (branch fix/db-backup-next-to-library @ f3be6605f) 2027-01-01T12:49:46Z
