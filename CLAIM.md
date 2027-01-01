@@ -8,3 +8,9 @@ heartbeat: 2027-01-01T07:18:08Z
 done so far:
 - candidates: otzaria_font_faces (system_font_locator_io), otzaria_db_backup + library-acquisition.lock (empty_library_bloc _tempRoot), otzaria_talmud-update.lock (database_constants); otzaria_update and otzaria_small_update already fall back to private dirs
 next: two-user proof (alice/bob) via flutter tests
+heartbeat: 2027-01-01T07:28:42Z
+wip: wip/fix-tmpdirs0101 be4a86ccb
+done so far:
+- two-user proof on base: bob fails otzaria_db_backup (EACCES) and otzaria_font_faces (wrong face); library-acquisition.lock + talmud lock OK for both
+- tests 94df6a0f4, b8f644495; fix be4a86ccb (lib/core/user_temp_name.dart)
+next: two-user run on branch, related tests branch vs base, analyze, merge-tree, prbody
