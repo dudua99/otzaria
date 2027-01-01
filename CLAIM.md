@@ -15,3 +15,4 @@ heartbeat: 2027-01-01T08:42:25Z
 - merge-tree: clean with dev 1eb40eb62 and with all 80 open upstream PRs (no new conflict; #8156 touches adaptive_side_pane, clean)
 running: related tests (test/widgets test/search test/design_system/responsive + every test that uses AdaptiveSidePane) -j 2, branch /tmp/rel_branch.log, base worktree /home/user/base /tmp/rel_base.log (re-run: bash /tmp/runrel.sh <dir> <log>)
 next: counts, ui_lint, BODY/VERDICT/TABLE (draft TABLE ready)
+done: prbody/speed65-fix 3f01807 (branch perf/resultopen-0101 @ fb4a0eefd) 2027-01-01T09:02:47Z
