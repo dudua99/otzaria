@@ -13,3 +13,6 @@ heartbeat: 2027-01-01T09:32:18Z
 - wip: wip/fix-speed68 56c3de8 (scripts, NOTES.md)
 - dev profile bundle built (/work/dev); running: plain-ten (launch 90, idle 600, hidden 180, core 3) + instrumented build
 next: instr-ten run with Zone counters; compare with idle32 two-windows and perf29-idle 15 tabs
+heartbeat: 2027-01-01T09:43:11Z
+- both windows open in the run (titles "בראשית (10)", "במדבר (2)"); running: plain-ten on :99 core 3, instr-ten (Zone counters) on :98 core 2; results to /work/res, will be pushed to wip
+next: read idle/hidden phases + counters, decide what (if anything) nobody needs
