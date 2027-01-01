@@ -364,3 +364,7 @@ test/plugins/bloc/plugin_system_bloc_uninstall_notifications_test.dart | skipped
 
 ## RUN T1 01.01 18:21Z — upstream/dev b4e720777 → 8bd2d6a12 (#8611 #8598 #8578 #8673 #8678)
 CLAIM T1 01.01 18:36Z (dev 8bd2d6a12): test/plugins/view/plugin_group_dialog_test.dart, test/plugins/view/unused_plugins_dialog_test.dart (plugin_bridge_reader_tools_api_test: open PRs #8271 #8337 — skipped) — auditing now.
+test/plugins/view/plugin_group_dialog_test.dart | kept | T1 01.01 diff read (#8611): tooltip text 'מוסתר מהממשק' only.
+test/plugins/view/unused_plugins_dialog_test.dart | kept | T1 01.01 diff read (#8611): wording now by count only; the table keeps three verified sets with one expected title on purpose (proves verification no longer matters) — not a dup.
+test/plugins/bridge/plugin_bridge_reader_tools_api_test.dart | skipped(open PR #8271 #8337) | T1 01.01 (changed on dev by #8611)
+T1 01.01: ta2 done for dev 8bd2d6a12; no commits (unused_plugins_notifier_test is plugins/services → ta12).
