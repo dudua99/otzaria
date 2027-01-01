@@ -30,4 +30,22 @@ void main() {
       print('RR8670 $type years=1 -> ${next.length} occurrences, first ${next.take(3).toList()} last ${next.isEmpty ? '-' : next.last}');
     });
   }
+  test('weekly "for 1 year" from 17.12.2026 still occurs on 7.1.2027 (as on Google)', () {
+    final e = _ev(RecurrenceType.weekly, base, 1);
+    expect(e.occursOn(DateTime(2027, 1, 7)), isTrue);
+    expect(e.occursOn(DateTime(2027, 12, 16)), isTrue);
+  });
+  test('monthly Hebrew "for 1 year" from 8 Tevet 5787 still occurs after Rosh Hashana 5788', () {
+    final e = _ev(RecurrenceType.monthlyHebrew, base, 1);
+    final after = <DateTime>[
+      for (var d = DateTime(2027, 9, 10); d.isBefore(DateTime(2027, 12, 10)); d = d.add(const Duration(days: 1)))
+        if (e.occursOn(d)) d,
+    ];
+    expect(after, isNotEmpty);
+  });
 }
+
+// Failing on dev 2bb43aed6: the same event uploaded to Google gets
+// UNTIL = base + N years (google_calendar_repository.dart, _buildRecurrenceRule),
+// but the calendar itself stops at the end of the calendar year.
+void bugRow() {}
