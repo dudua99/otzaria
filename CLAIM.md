@@ -11,3 +11,4 @@ done so far:
 - bundles: /work/bundle-dev (dev+probe), /work/bundle-fix; runner /work/run.sh <dev|fix> <probe|noprobe> [maxs]
 running: /work/run.sh dev probe 1300 (out /work/out/dev-probe)
 next: run fix probe, then dev/fix noprobe 300s for clean CPU; TABLE.tsv + BODY + VERDICT; related tests vs base
+heartbeat: 2027-01-01T23:30:24Z (loop)
