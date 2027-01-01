@@ -11,3 +11,4 @@ progress 2027-01-01T19:03:05Z:
 - #8397: merge conflict in small_screens_bottom_bar_test.dart (keep both); after merge 2 of its #8387 tests fail (finder NavigationBar -> MainNavigationBar of #8621, and 'ספרייה' no longer the selected label); PR head alone 4/4 pass
 - #8428: conflict only in CI_ENFORCEMENT.md; right resolution = dev doc + baseline 483, UIL-020 100, UIL-029 64 (allows 47, Flutter 3.50.4 line from dev); catalog test 5/5
 next: wait for /tmp/an/run.sh (analyze each merge), then write prbody/open0101-fix with TABLE.tsv
+heartbeat: 2027-01-01T19:07:55Z (loop: flutter analyze of each PR merged on dev, /tmp/an/run.sh)
