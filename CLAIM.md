@@ -8,3 +8,4 @@ done so far:
 - merge-tree vs dev 23f98fdfd clean; PR heads >=8300 not in dev (88): no new conflict (8306 only, merged already)
 next: full suite running: /home/user/logs/run.sh <dir> <log> (flutter test -j 2 --reporter expanded --no-pub) on branch + base worktree ca66bd5a2; re-run if taken over. analyze clean, format clean, ui_lint --check 0 new.
 heartbeat: 2027-01-01T01:43:59Z
+heartbeat: 2027-01-01T01:59:02Z (loop)
