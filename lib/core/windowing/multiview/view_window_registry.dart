@@ -168,7 +168,6 @@ class ViewWindowRegistry extends ChangeNotifier {
       initialTab,
       initialGroup,
     );
-    handle.onRetire = () => _retire(entry);
     handle.setMinimumSize(WindowPersistence.minSize);
     AppWindowKeys.register(entry.keys);
     _windows.add(entry);
@@ -222,19 +221,12 @@ class ViewWindowRegistry extends ChangeNotifier {
   }
 
   void _remove(ViewWindowEntry entry) {
-    if (!_detach(entry) && !entry.handle.isRetiring) return;
+    if (!_detach(entry)) return;
     // הבקר משוחרר רק אחרי שהעץ שלו פורק בפריים הבא.
     SchedulerBinding.instance.addPostFrameCallback(
       (_) => entry.handle.dispose(),
     );
     SchedulerBinding.instance.scheduleFrame();
-  }
-
-  /// הריסה נדחית: החלון יוצא מהרשימה ומהעץ ומוסתר עכשיו, ונהרס אחר כך.
-  void _retire(ViewWindowEntry entry) {
-    final native = entry.handle.nativeHandle;
-    _detach(entry);
-    if (native != null) _native.hide(native);
   }
 
   bool _detach(ViewWindowEntry entry) {

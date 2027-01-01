@@ -28,7 +28,6 @@ abstract interface class ViewWindowNative {
   FutureOr<void> setWindowRect(int hwnd, Rect rect);
   FutureOr<bool> isVisible(int hwnd);
   FutureOr<void> show(int hwnd);
-  FutureOr<void> hide(int hwnd);
 
   /// מביא לחזית בלי לשנות את מצב ה-maximize.
   FutureOr<void> focus(int hwnd);
@@ -103,9 +102,6 @@ class Win32ViewWindowNative implements ViewWindowNative {
 
   @override
   void show(int hwnd) => ShowWindow(_h(hwnd), SW_SHOW);
-
-  @override
-  void hide(int hwnd) => ShowWindow(_h(hwnd), SW_HIDE);
 
   @override
   void focus(int hwnd) => SetForegroundWindow(_h(hwnd));

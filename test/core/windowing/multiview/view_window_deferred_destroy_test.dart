@@ -36,7 +36,7 @@ void main() {
     expect(constraints?.minHeight, WindowPersistence.minSize.height);
   });
 
-  testWidgets('הריסה מיידית, גם ב-Linux, ובלי הסתרה', (tester) async {
+  testWidgets('הריסה מיידית, גם ב-Linux', (tester) async {
     final windows = await pumpHost(tester);
     final entry = windows.registry.open(size: const Size(800, 600))!;
     await tester.pump();
@@ -45,7 +45,6 @@ void main() {
     entry.handle.destroy();
 
     expect(stub.destroyed, isTrue);
-    expect(windows.native.hidden, isEmpty);
     expect(windows.registry.windows, isEmpty);
     await tester.pump();
     expect(stub.disposed, isTrue);
