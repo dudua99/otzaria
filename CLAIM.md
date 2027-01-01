@@ -9,3 +9,8 @@ done so far:
 - no test outside test/{plugins/declarative,personal_notes,tzurat_hadaf,search} imports the 3 files
 running: flutter test -j 2 on those 4 dirs, branch (/home/user/otzaria) and base 02cbf251d (worktree ../base); re-run the same if taken over
 next: counts, analyze, format, ui_lint, merge-tree dev + open PRs, prbody/func43-qa
+heartbeat: 2027-01-01T07:12:42Z
+- flutter analyze whole project: No issues; dart format 3 files: 0 changed; ui_lint_cli --check: 0 new
+- merge-tree vs dev 1c6c0fe91 clean; no open PR (83 refs/pull/*/merge) touches the 3 files
+- needed: apt libgtk-3-dev for super_native_extensions build
+running: related tests branch then base (same command as above)
