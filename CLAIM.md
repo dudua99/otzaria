@@ -10,3 +10,4 @@ done so far:
 - slice A (find-ref/text utils) and slice B (calendar/toc/links) given to two helper agents in local worktrees (branches freshg-a*, freshg-b*)
 - slice C (link menus, commentators) reviewed here
 next: collect findings, push wip/freshg-<n>, BODY/VERDICT
+heartbeat: 2027-01-01T08:13:13Z slice C read, no provable fault: b6c1e6c13 #6619 (reduce on group cannot be empty: sections are never keys of lastSectionsByCoveringRange), b90b8713e #6501, 6cf4be221 #6654 (__ALL__ guarded by loadsAll before loadBaseNames). waiting for helpers A/B
