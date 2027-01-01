@@ -1,0 +1,5 @@
+claim: smokepdf0101 (2027-01-01T14:04:45Z) worker 00-A
+instructions: WORKER.md + FIX.md + notes/jan01.md section smokepdf0101 + prbody/smoke0101-fix TABLE.tsv
+wip: wip/fix-smokepdf0101 (not yet)
+done so far: -
+next: read smoke0101 TABLE.tsv, list unchecked rows possible on Linux
