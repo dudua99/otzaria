@@ -1,0 +1,52 @@
+10:56:45 watching /tmp/shots_before
+10:57:29 captured crash_w1280_x1.0 wid=8388611 size=1280x800
+10:57:35 captured notelink_w1280_x1.0 wid=8388611 size=1280x800
+10:57:41 captured tikkun_pages_w1280_x1.0 wid=8388611 size=1280x800
+10:57:44 captured tikkun_flow_w1280_x1.0 wid=8388611 size=1280x800
+10:57:51 captured bookslist_w1280_x1.0 wid=8388611 size=1280x800
+10:57:58 captured correction_w1280_x1.0 wid=8388611 size=1280x800
+10:58:06 captured crash_w1280_x1.3 wid=8388611 size=1280x800
+10:58:12 captured notelink_w1280_x1.3 wid=8388611 size=1280x800
+10:58:17 captured tikkun_pages_w1280_x1.3 wid=8388611 size=1280x800
+10:58:21 captured tikkun_flow_w1280_x1.3 wid=8388611 size=1280x800
+10:58:28 captured bookslist_w1280_x1.3 wid=8388611 size=1280x800
+10:58:35 captured correction_w1280_x1.3 wid=8388611 size=1280x800
+10:58:43 captured crash_w800_x1.0 wid=8388611 size=800x700
+10:58:49 captured notelink_w800_x1.0 wid=8388611 size=800x700
+10:58:55 captured tikkun_pages_w800_x1.0 wid=8388611 size=800x700
+10:58:58 captured tikkun_flow_w800_x1.0 wid=8388611 size=800x700
+10:59:05 captured bookslist_w800_x1.0 wid=8388611 size=800x700
+10:59:12 captured correction_w800_x1.0 wid=8388611 size=800x700
+10:59:20 captured crash_w800_x1.3 wid=8388611 size=800x700
+10:59:26 captured notelink_w800_x1.3 wid=8388611 size=800x700
+10:59:32 captured tikkun_pages_w800_x1.3 wid=8388611 size=800x700
+10:59:35 captured tikkun_flow_w800_x1.3 wid=8388611 size=800x700
+10:59:42 captured bookslist_w800_x1.3 wid=8388611 size=800x700
+10:59:49 captured correction_w800_x1.3 wid=8388611 size=800x700
+10:59:51 finished
+10:59:51 watching /tmp/shots_after
+11:00:36 captured crash_w1280_x1.0 wid=8388611 size=1280x800
+11:00:41 captured notelink_w1280_x1.0 wid=8388611 size=1280x800
+11:00:47 captured tikkun_pages_w1280_x1.0 wid=8388611 size=1280x800
+11:00:51 captured tikkun_flow_w1280_x1.0 wid=8388611 size=1280x800
+11:00:58 captured bookslist_w1280_x1.0 wid=8388611 size=1280x800
+11:01:04 captured correction_w1280_x1.0 wid=8388611 size=1280x800
+11:01:12 captured crash_w1280_x1.3 wid=8388611 size=1280x800
+11:01:18 captured notelink_w1280_x1.3 wid=8388611 size=1280x800
+11:01:24 captured tikkun_pages_w1280_x1.3 wid=8388611 size=1280x800
+11:01:28 captured tikkun_flow_w1280_x1.3 wid=8388611 size=1280x800
+11:01:34 captured bookslist_w1280_x1.3 wid=8388611 size=1280x800
+11:01:40 captured correction_w1280_x1.3 wid=8388611 size=1280x800
+11:01:48 captured crash_w800_x1.0 wid=8388611 size=800x700
+11:01:54 captured notelink_w800_x1.0 wid=8388611 size=800x700
+11:02:00 captured tikkun_pages_w800_x1.0 wid=8388611 size=800x700
+11:02:04 captured tikkun_flow_w800_x1.0 wid=8388611 size=800x700
+11:02:11 captured bookslist_w800_x1.0 wid=8388611 size=800x700
+11:02:18 captured correction_w800_x1.0 wid=8388611 size=800x700
+11:02:26 captured crash_w800_x1.3 wid=8388611 size=800x700
+11:02:32 captured notelink_w800_x1.3 wid=8388611 size=800x700
+11:02:38 captured tikkun_pages_w800_x1.3 wid=8388611 size=800x700
+11:02:41 captured tikkun_flow_w800_x1.3 wid=8388611 size=800x700
+11:02:48 captured bookslist_w800_x1.3 wid=8388611 size=800x700
+11:02:54 captured correction_w800_x1.3 wid=8388611 size=800x700
+11:02:56 finished

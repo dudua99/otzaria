@@ -1,0 +1,128 @@
+phase=after lib=/root/.local/share/otzaria/books
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+listed books=8372
+crash w1280_x1.0 title=1
+  crash_w1280_x1.0 control#0 size=512x32: "שאל אותי" lines=1 w=57 | "תמיד לשלוח אוטומטית" lines=1 w=136 | "אל תשאל שוב" lines=1 w=83
+  crash_w1280_x1.0 controls=1 broken_labels=0
+ready crash_w1280_x1.0 window=1280x800 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  notelink_w1280_x1.0 control#0 size=512x32: "הדבקת קישור" lines=1 w=82 | "קישור להערה" lines=1 w=80 | "קישור לספר" lines=1 w=71
+  notelink_w1280_x1.0 controls=1 broken_labels=0
+ready notelink_w1280_x1.0 window=1280x800 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  tikkun_pages_w1280_x1.0 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=82 | "הפרשה" lines=1 w=44 | "החומש" lines=1 w=42 | "כל התורה" lines=1 w=58 | "טווח עמודים" lines=1 w=74 | "טווח פסוקים" lines=1 w=75
+  tikkun_pages_w1280_x1.0 control#1 size=512x32: "עמודים מקוריים" lines=1 w=95 | "זרימה רציפה" lines=1 w=75
+  tikkun_pages_w1280_x1.0 control#2 size=512x32: "שני הטורים" lines=1 w=67 | "סת"ם בלבד" lines=1 w=70 | "מנוקד בלבד" lines=1 w=70
+  tikkun_pages_w1280_x1.0 controls=3 broken_labels=0
+ready tikkun_pages_w1280_x1.0 window=1280x800 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  flow label=1
+  tikkun_flow_w1280_x1.0 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=82 | "הפרשה" lines=1 w=44 | "החומש" lines=1 w=42 | "כל התורה" lines=1 w=58 | "טווח עמודים" lines=1 w=74 | "טווח פסוקים" lines=1 w=75
+  tikkun_flow_w1280_x1.0 control#1 size=512x32: "עמודים מקוריים" lines=1 w=95 | "זרימה רציפה" lines=1 w=75
+  tikkun_flow_w1280_x1.0 control#2 size=512x32: "שני הטורים" lines=1 w=67 | "סת"ם בלבד" lines=1 w=70 | "מנוקד בלבד" lines=1 w=70
+  tikkun_flow_w1280_x1.0 controls=3 broken_labels=0
+ready tikkun_flow_w1280_x1.0 window=1280x800 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  bookslist_w1280_x1.0 control#0 size=672x32: "ספרייה 8372" lines=1 w=80 | "אישיים 0" lines=1 w=54
+  bookslist_w1280_x1.0 controls=1 broken_labels=0
+ready bookslist_w1280_x1.0 window=1280x800 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  correction editor=1
+  correction_w1280_x1.0 control#0 size=218x32: "" lines=1 w=16 | "כמו בספר" lines=1 w=57 | "" lines=1 w=16 | "קוד מקור" lines=1 w=55
+  correction_w1280_x1.0 control#1 size=688x32: "" lines=1 w=16 | "טקסט מוצע" lines=1 w=69 | "" lines=1 w=16 | "מחיקת הקטע" lines=1 w=80
+  correction_w1280_x1.0 controls=2 broken_labels=0
+ready correction_w1280_x1.0 window=1280x800 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+crash w1280_x1.3 title=1
+  crash_w1280_x1.3 control#0 size=512x63: "שאל אותי" lines=1 w=74 | "תמיד לשלוח אוטומטית" lines=1 w=175 | "אל תשאל שוב" lines=1 w=107
+  crash_w1280_x1.3 controls=1 broken_labels=0
+ready crash_w1280_x1.3 window=1280x800 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  notelink_w1280_x1.3 control#0 size=512x32: "הדבקת קישור" lines=1 w=106 | "קישור להערה" lines=1 w=103 | "קישור לספר" lines=1 w=92
+  notelink_w1280_x1.3 controls=1 broken_labels=0
+ready notelink_w1280_x1.3 window=1280x800 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  tikkun_pages_w1280_x1.3 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=106 | "הפרשה" lines=1 w=57 | "החומש" lines=1 w=55 | "כל התורה" lines=1 w=75 | "טווח עמודים" lines=1 w=96 | "טווח פסוקים" lines=1 w=97
+  tikkun_pages_w1280_x1.3 control#1 size=512x32: "עמודים מקוריים" lines=1 w=122 | "זרימה רציפה" lines=1 w=97
+  tikkun_pages_w1280_x1.3 control#2 size=512x32: "שני הטורים" lines=1 w=86 | "סת"ם בלבד" lines=1 w=91 | "מנוקד בלבד" lines=1 w=91
+  tikkun_pages_w1280_x1.3 controls=3 broken_labels=0
+ready tikkun_pages_w1280_x1.3 window=1280x800 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  flow label=1
+  tikkun_flow_w1280_x1.3 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=106 | "הפרשה" lines=1 w=57 | "החומש" lines=1 w=55 | "כל התורה" lines=1 w=75 | "טווח עמודים" lines=1 w=96 | "טווח פסוקים" lines=1 w=97
+  tikkun_flow_w1280_x1.3 control#1 size=512x32: "עמודים מקוריים" lines=1 w=122 | "זרימה רציפה" lines=1 w=97
+  tikkun_flow_w1280_x1.3 control#2 size=512x32: "שני הטורים" lines=1 w=86 | "סת"ם בלבד" lines=1 w=91 | "מנוקד בלבד" lines=1 w=91
+  tikkun_flow_w1280_x1.3 controls=3 broken_labels=0
+ready tikkun_flow_w1280_x1.3 window=1280x800 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  bookslist_w1280_x1.3 control#0 size=672x32: "ספרייה 8372" lines=1 w=104 | "אישיים 0" lines=1 w=70
+  bookslist_w1280_x1.3 controls=1 broken_labels=0
+ready bookslist_w1280_x1.3 window=1280x800 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  correction editor=1
+  correction_w1280_x1.3 control#0 size=237x32: "" lines=1 w=16 | "כמו בספר" lines=1 w=74 | "" lines=1 w=16 | "קוד מקור" lines=1 w=71
+  correction_w1280_x1.3 control#1 size=676x32: "" lines=1 w=16 | "טקסט מוצע" lines=1 w=90 | "" lines=1 w=16 | "מחיקת הקטע" lines=1 w=104
+  correction_w1280_x1.3 controls=2 broken_labels=0
+ready correction_w1280_x1.3 window=1280x800 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+crash w800_x1.0 title=1
+  crash_w800_x1.0 control#0 size=512x32: "שאל אותי" lines=1 w=57 | "תמיד לשלוח אוטומטית" lines=1 w=136 | "אל תשאל שוב" lines=1 w=83
+  crash_w800_x1.0 controls=1 broken_labels=0
+ready crash_w800_x1.0 window=800x700 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  notelink_w800_x1.0 control#0 size=512x32: "הדבקת קישור" lines=1 w=82 | "קישור להערה" lines=1 w=80 | "קישור לספר" lines=1 w=71
+  notelink_w800_x1.0 controls=1 broken_labels=0
+ready notelink_w800_x1.0 window=800x700 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  tikkun_pages_w800_x1.0 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=82 | "הפרשה" lines=1 w=44 | "החומש" lines=1 w=42 | "כל התורה" lines=1 w=58 | "טווח עמודים" lines=1 w=74 | "טווח פסוקים" lines=1 w=75
+  tikkun_pages_w800_x1.0 control#1 size=512x32: "עמודים מקוריים" lines=1 w=95 | "זרימה רציפה" lines=1 w=75
+  tikkun_pages_w800_x1.0 control#2 size=512x32: "שני הטורים" lines=1 w=67 | "סת"ם בלבד" lines=1 w=70 | "מנוקד בלבד" lines=1 w=70
+  tikkun_pages_w800_x1.0 controls=3 broken_labels=0
+ready tikkun_pages_w800_x1.0 window=800x700 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  flow label=1
+  tikkun_flow_w800_x1.0 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=82 | "הפרשה" lines=1 w=44 | "החומש" lines=1 w=42 | "כל התורה" lines=1 w=58 | "טווח עמודים" lines=1 w=74 | "טווח פסוקים" lines=1 w=75
+  tikkun_flow_w800_x1.0 control#1 size=512x32: "עמודים מקוריים" lines=1 w=95 | "זרימה רציפה" lines=1 w=75
+  tikkun_flow_w800_x1.0 control#2 size=512x32: "שני הטורים" lines=1 w=67 | "סת"ם בלבד" lines=1 w=70 | "מנוקד בלבד" lines=1 w=70
+  tikkun_flow_w800_x1.0 controls=3 broken_labels=0
+ready tikkun_flow_w800_x1.0 window=800x700 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  bookslist_w800_x1.0 control#0 size=672x32: "ספרייה 8372" lines=1 w=80 | "אישיים 0" lines=1 w=54
+  bookslist_w800_x1.0 controls=1 broken_labels=0
+ready bookslist_w800_x1.0 window=800x700 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  correction editor=1
+  correction_w800_x1.0 control#0 size=218x32: "" lines=1 w=16 | "כמו בספר" lines=1 w=57 | "" lines=1 w=16 | "קוד מקור" lines=1 w=55
+  correction_w800_x1.0 control#1 size=688x32: "" lines=1 w=16 | "טקסט מוצע" lines=1 w=69 | "" lines=1 w=16 | "מחיקת הקטע" lines=1 w=80
+  correction_w800_x1.0 controls=2 broken_labels=0
+ready correction_w800_x1.0 window=800x700 textScale=1.00 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+crash w800_x1.3 title=1
+  crash_w800_x1.3 control#0 size=512x63: "שאל אותי" lines=1 w=74 | "תמיד לשלוח אוטומטית" lines=1 w=175 | "אל תשאל שוב" lines=1 w=107
+  crash_w800_x1.3 controls=1 broken_labels=0
+ready crash_w800_x1.3 window=800x700 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  notelink_w800_x1.3 control#0 size=512x32: "הדבקת קישור" lines=1 w=106 | "קישור להערה" lines=1 w=103 | "קישור לספר" lines=1 w=92
+  notelink_w800_x1.3 controls=1 broken_labels=0
+ready notelink_w800_x1.3 window=800x700 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  tikkun_pages_w800_x1.3 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=106 | "הפרשה" lines=1 w=57 | "החומש" lines=1 w=55 | "כל התורה" lines=1 w=75 | "טווח עמודים" lines=1 w=96 | "טווח פסוקים" lines=1 w=97
+  tikkun_pages_w800_x1.3 control#1 size=512x32: "עמודים מקוריים" lines=1 w=122 | "זרימה רציפה" lines=1 w=97
+  tikkun_pages_w800_x1.3 control#2 size=512x32: "שני הטורים" lines=1 w=86 | "סת"ם בלבד" lines=1 w=91 | "מנוקד בלבד" lines=1 w=91
+  tikkun_pages_w800_x1.3 controls=3 broken_labels=0
+ready tikkun_pages_w800_x1.3 window=800x700 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  flow label=1
+  tikkun_flow_w800_x1.3 control#0 size=512x63: "העמוד הנוכחי" lines=1 w=106 | "הפרשה" lines=1 w=57 | "החומש" lines=1 w=55 | "כל התורה" lines=1 w=75 | "טווח עמודים" lines=1 w=96 | "טווח פסוקים" lines=1 w=97
+  tikkun_flow_w800_x1.3 control#1 size=512x32: "עמודים מקוריים" lines=1 w=122 | "זרימה רציפה" lines=1 w=97
+  tikkun_flow_w800_x1.3 control#2 size=512x32: "שני הטורים" lines=1 w=86 | "סת"ם בלבד" lines=1 w=91 | "מנוקד בלבד" lines=1 w=91
+  tikkun_flow_w800_x1.3 controls=3 broken_labels=0
+ready tikkun_flow_w800_x1.3 window=800x700 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  bookslist_w800_x1.3 control#0 size=672x32: "ספרייה 8372" lines=1 w=104 | "אישיים 0" lines=1 w=70
+  bookslist_w800_x1.3 controls=1 broken_labels=0
+ready bookslist_w800_x1.3 window=800x700 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+  correction editor=1
+  correction_w800_x1.3 control#0 size=237x32: "" lines=1 w=16 | "כמו בספר" lines=1 w=74 | "" lines=1 w=16 | "קוד מקור" lines=1 w=71
+  correction_w800_x1.3 control#1 size=676x32: "" lines=1 w=16 | "טקסט מוצע" lines=1 w=90 | "" lines=1 w=16 | "מחיקת הקטע" lines=1 w=104
+  correction_w800_x1.3 controls=2 broken_labels=0
+ready correction_w800_x1.3 window=800x700 textScale=1.30 dialogs=1 indexing=0 progress=0 snackbars=0
+  closed, dialogs left=0
+finished
