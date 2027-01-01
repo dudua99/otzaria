@@ -19,3 +19,4 @@ done so far:
 running: flutter test -j 2 test/text_book test/settings test/widgets/commentary test/tools/dictionary on branch and base worktree (pr-8678)
 next: compare counts, analyze, ui_lint, merge-tree vs open PRs, TABLE.tsv, prbody
 heartbeat: 2027-01-01T08:01:05Z suites running (~2700 tests each side); merge-tree clean vs dev and 78 open PRs; analyze/format/ui_lint clean
+done: prbody/speed62-fix a3b7745 (branch perf/settings2-0101 @ da076c0f1) 2027-01-01T08:10:15Z
