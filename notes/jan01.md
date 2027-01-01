@@ -150,3 +150,25 @@ Rules of speed43 to speed45; older TABLE.tsv first. New base: the head of #8678 
 
 ## split41 / func44
 Base: refactor/split-round-0101 plus split39, split40, func42, func43 as far as they are ready. Files and methods not touched there.
+
+## android8234
+The branch waits since 29.12 only for a check on Android (line 2 of VERDICT.md in prbody/re8307s-fix, read also re8307-qa). Y-PLONI closed #8307 because the two parts of the back button took touches on less than 48x48.
+1. Bring the branch to the newest dev on a new branch fix/pdf-back-touch-targets-8234 (cherry-pick, no force), plus the one line repair of the dev test while dev does not compile.
+2. Android: the container has no KVM, ubuntu-latest of GitHub Actions has. One workflow on a tmp/android8234 branch (orphan, only on push to that branch, timeout-minutes 60, permissions: contents read, no secrets), API 34, integration_test with real taps: both parts of the button, edges and corners, next to the divider, RTL, both densities, PDF and text book. First the test on the code of the closed #8307 (it must fail there), then on the branch.
+3. Full related tests, BODY.md with the two complaints of Y-PLONI and how each is answered. Fixes #8234. Delete the tmp branch; if the delete is refused, say so.
+If the emulator does not start in two runs: stop, write what failed, and say so plainly.
+
+## pairs0101
+Heads of every open PR of dudua99, each pair: merge-tree, and for pairs that touch the same lib file a merge plus dart analyze. Table: pair, conflict yes/no, which should go first. No push to a PR branch.
+
+## fresh0101g
+Rules of fresh0101f. At most five faults, each test on wip/freshg-<n>.
+
+## flaky0101
+From the runs of Otzaria/otzaria and the comments of the bot in #5216. Each test: how often, which system, cause in the test or a real race in the app (proof: slow the read or the timer on purpose, as in #8678 for personal_notes_own_write_read). Repairs of tests on ONE branch tests/flaky-0101, one commit per test. A real race in the app: no repair, a line in the result. Leave out crash and hang work.
+
+## speed64 / speed65 / speed66
+Rules of speed43 to speed45; older TABLE.tsv first. Base: the head of #8678.
+
+## split42 / func45
+Base: refactor/func44 plus split41 when ready. Files and methods not touched there.
