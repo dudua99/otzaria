@@ -8,3 +8,4 @@ next: read smoke0101b result, build real Linux app on dev 0f5df3b1c4
 running: flutter test integration_test/smoke0101c_test.dart -d linux --dart-define=OUT=/tmp/w/out_c (Xvfb :99, he_IL)
 next: read /tmp/w/out_c/log.txt, write prbody/smoke0101c-fix (TABLE.tsv, BODY.md, VERDICT.md, log.txt, harness)
 heartbeat: 2027-01-01T20:40:23Z (loop, real app smoke run)
+done: prbody/smoke0101c-fix 972a847a7 (2027-01-01T20:44:58Z)
