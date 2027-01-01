@@ -7,3 +7,5 @@ wip: wip/fix-caldate0101 70b19b9be (test 22c75a5ce: 9 fail on dev; fix makes 13/
 done so far: test + fix (day: readsAsHebrewNumber or חי; year <100: only as number, not after ה prefix; removed unused hebrewNumberToInt).
 running: related tests (grep calendar in test/) branch vs ../base at upstream/dev ce32edec4.
 next: counts, analyze, ui_lint, merge-tree, prbody/caldate0101-fix.
+
+done: prbody/caldate0101-fix e34537770 (READY, branch fix/calendar-date-words @ 70b19b9be) 2027-01-01T13:56:32Z
