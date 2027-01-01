@@ -322,3 +322,24 @@ Rules of speed43 to speed45; older TABLE.tsv first; 11:10Z above.
 ## caldate0101
 lib/tools/calendar/helpers/calendar_date_helpers.dart: _tryParseHebrewTokens, hebrewNumberToInt, hebrewYearToInt add up letters without a check. Proved on dev with parseCalendarDate(currentJewishYear 5787): "אחד ניסן" → 13 Nisan, "חג ניסן" → 11, "זה ניסן" → 12, "בא ניסן" → 3, "טוב אדר" → 17, "אב אב" → 3 Av, "ו ניסן הבא" → year 5003 (1243), "ו ניסן הזה" → 5012, "ו ניסן שנה" → 5355. Wanted: null (the dialog says that the date is not valid), never another date.
 Must stay: "חי אלול" and "ח\"י אלול" (18), ט\"ו and ט\"ז, final letters (תש\"ך, תש\"ם, תש\"ף), years in another order (תרח\"צ, ער\"ב, תשע\"ר kind), short years (פו), with ה in front. Existing rule for numbers: readsAsHebrewNumber (find_ref_text_matching.dart); use it for the day, plus חי, and do not write a third parser. For the year a smaller guard: a full year has hundreds. "שנה" as a year is a correct spelling (355): say what you do with it. Also look at who else calls gematriaToNumber on text that a user typed (git grep), one line for each. "ל אייר" → 29 Iyar: only report, do not change. Smallest change that does it.
+
+## 14:15Z
+Y-PLONI answered in #7883 at 13:39Z: accepted. The new PR for #8234 is open (branch fix/pdf-back-touch-targets-8234b). dev is ce32edec45 (tzurat_hadaf 0.13.2).
+
+## fix7883
+Build exactly prbody/plan7883-fix (BODY.md), on the head of #8686 (b62ba3cdda, branch fix/bulk-uninstall-approved-8157). What was promised in the issue: (1) one warning before the action, with the open tabs of the plugin in all windows and the edits that are not saved; (2) a second check just before the write: an edit that was not in the warning stops the action; (3) each window closes its tabs only after the disable or the removal was really saved; (4) saved workspaces are not touched. In safe mode: the choice is only saved, tabs stay. A test for each of the 20 findings that applies, with the number of the finding in the name. No approval registry, no new event between windows. Say at the end for each finding which test holds it.
+
+## sel8412
+Read the text of the issue and of #8461. Was "external link" and "history" done? If not: what happens there today, was the old behaviour a decision, how large would it be. No code.
+
+## poem8137
+Otzaria/otzaria-library, MoreBooks, the book "תורת המנחה": "סיום הספר" (64 lines, 16 verses of 4) and the end of the introduction to "תלמוד תורה" (48 lines, 12 verses of 4). Every quarter of a verse is a line of its own. In the issue the maintainers answered with the scan of the book (hebrewbooks 61429, page 25) and a picture (29.12), so they want the form of the print. If the page and the picture can not be reached: one line for a verse, quarters divided the way that other poems of the library do it (find three examples in the library, with the exact HTML). Branch in the fork of otzaria-library when it is reachable; if not, a patch file in prbody. No word may change: prove it with a comparison of the text without spaces.
+
+## smokepdf0101
+TABLE.tsv of prbody/smoke0101-fix, all the rows that were not checked and are possible on Linux (library v45, an index built here for a small library, PDF books of the Talmud).
+
+## todo0101
+git grep for TODO, flutter#, flutter/flutter, "להסיר כש", dependency_overrides and forks in pubspec. For each: number, is it closed, in which version, do we have it (Flutter 3.50.1). Table. Remove nothing.
+
+## speed79 / speed80
+Rules of speed43 to speed45; older TABLE.tsv first; 11:10Z above.
