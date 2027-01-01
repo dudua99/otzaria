@@ -376,3 +376,6 @@ Every open issue with the milestone 0.9.99: who does it wait for, is there an op
 
 ## speed81 / speed82
 Rules of speed43 to speed45 and 11:10Z: only work that goes away, no new state. Older TABLE.tsv first.
+
+## mrg8144
+Branch feat/jump-to-commentator-8126 @ 3f217aee90 (the button "עבור למפרש", #8126). #8606 moved the commentary pane of splited_view_screen.dart to the shared ReaderCommentaryPane / CommentaryPaneController. Merge dev into the branch (no rebase, no force push) and move the jump to the controller, so that there is one place for it. Same behaviour as before in both modes (beside and below), and in every view that now uses the shared pane. All tests of the branch must pass, plus the tests of commentary_pane. Push the result to wip/mrg8144 only; the coordinator moves it to the PR. Say which screenshots of the PR are still right.
