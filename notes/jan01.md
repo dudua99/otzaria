@@ -422,3 +422,33 @@ Rules of speed81. Older TABLE.tsv first, do not measure again what is decided th
 
 ## open0101
 Our open PRs: 8734 8735 8736 8737 8733 8732 8731 8730 8729 8726 8722 8721 8720 8719 8714 8713 8660 8600 8593 8590 8588 8482 8440 8428 8397 8322 8144 7939 7417 (not 8510 8641 8693). stack0101 took an older dev; use its table. For each: merges clean with dev, and does its change still sit in code that runs (a file that #8606 or #8611 replaced)? Table only, no push.
+
+## 19:15Z
+dev is 0f5df3b1c4 (#8621: no "עיון" in the rails, "חזרה לקריאה" in the settings). Otzaria_Website deploys from master on every merge, so #417 (missing_link) is live. Same limits as 18:25Z: not crash, hang, accessibility, file splitting, no new setting; speed = only work that goes away.
+
+## cnt0101
+Found by firstup0101: since e34af2750 (#8213) IndexingRepository._runIndexing loses the count of _buildLibraryIndex. Failing test: wip/firstup-1 @ 600d6665b, test/zz_firstup/first_build_counts_test.dart (give it a normal place and name). Smallest fix. Look for who else reads the counts (banner, snack, completed event).
+
+## win8734
+Fork, tmp/ branch, time limit for the job. #8734: a tab of a plugin open in two windows, disable and remove: one warning, both closed. #8735: start without a library. #8730 #8731 #8729: the steps of each body. Delete the tmp/ branch or say that it must be deleted.
+
+## libupd0101
+Real app (Linux is enough), v44 with a built index, notes and bookmarks in 5 books whose lines moved in v45. Update through the way of the app. Nothing lost, places right, index updated only where needed, errors.txt empty. Every fault: steps, commit, wip/libupd-<n>.
+
+## idxtime0101
+TABLE and BODY.md of prbody/firstup0101-fix. Same machine, same library, old and new: where does the time go (reading the books, the text, the engine, commits), and what does mode=automatic reason=lowCpu choose? Is part of it in lib/ (work that can go away) or all in SeforimSearchEngine? Engine: no code, no PR, no issue; write the measurement. The issue list #106 of the engine may already have it.
+
+## speed87
+VERDICT.md of prbody/speed81-qa: pdf_book_screen.dart about line 4621, 4 builds and 3,952 widgets for a switch there and back. Only what reads _isPdfVisible in build needs it. Without new state; if that is not possible: NO CHANGE.
+
+## speed88
+Older TABLE.tsv first (personal books, refresh). 5,000 files in 300 folders. Only what is done twice or for nobody.
+
+## flaky0101
+gh is closed for you: use the git history of test/ and the notes, and run the candidates 20 times under load (-j 4 and a busy core). Table: test, how often it fails, cause. Fix only tests that wait for a fixed time or a fixed number of pumps, all in ONE branch fix/flaky-tests-0101. First look what #8732 (open) already fixes.
+
+## otherrepos0101
+Website, otzaria-library, plugins, icons, updater, otzaria_mcp. NOT: linker, search engines, OCR, SeforimLibrary pipeline of other sessions. Table: issue, can we solve it, how big, is there an open PR. No code.
+
+## firstup0101b
+As firstup0101, with: personal books, an attached library, a PDF with notes, smart search vectors, two windows open at the end, a Hebrew path of the data folder. Do not repeat what was checked.
