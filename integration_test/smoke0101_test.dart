@@ -5,6 +5,7 @@
 //   --dart-define=OUT=<dir>
 
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -113,6 +114,21 @@ void main() {
     }
     final ctx = tester.element(find.byType(App));
     await _pumpFor(tester, const Duration(seconds: 8));
+    // #8540: the old engine's book-order files are removed when our index
+    // run starts; let it start, then stop it.
+    final idxRoot = await AppPaths.getIndexPath();
+    const oldFiles = ['otzaria_book_order.json', 'otzaria_book_numbers.json', 'otzaria_book_order.lock'];
+    List<String> leftOld() => [
+      for (final n in oldFiles)
+        if (File('$idxRoot/$n').existsSync()) n,
+    ];
+    _note('  #8540 before: ${leftOld()} indexing=${ctx.read<IndexingBloc>().state.runtimeType}');
+    ctx.read<IndexingBloc>().add(
+      StartIndexing(await DataRepository.instance.library),
+    );
+    await _pumpFor(tester, const Duration(seconds: 25));
+    final left8540 = leftOld();
+    _note('  #8540 after 33s: $left8540 indexing=${ctx.read<IndexingBloc>().state.runtimeType}');
     ctx.read<IndexingBloc>().add(CancelIndexing());
     await _pumpFor(tester, const Duration(seconds: 3));
     final skip = find.text('דלג — אגלה לבד');
@@ -145,7 +161,7 @@ void main() {
     Future<List<String>> refs(String q) async {
       final r = await _await(tester, finder.findRefs(q));
       final out = [for (final x in r) '${x.title} :: ${x.reference}'];
-      _note('  findRefs "$q" n=${out.length} top=${out.take(6).join(' || ')}');
+      _note('  findRefs "$q" n=${out.length} top=${out.take(12).join(' || ')}');
       return out;
     }
 
@@ -162,7 +178,7 @@ void main() {
       final a = await refs('תשובות הרשבא תשובה קלג');
       _res(
         '#8511',
-        a.any((r) => r.contains('חלק א') || r.contains("ח\"א")),
+        a.any((r) => RegExp(r'חלק א( |$)').hasMatch(r) || r.contains('ח"א')),
         'רשב"א חלק א (סימן) is offered for "תשובה קלג"',
       );
     });
@@ -201,11 +217,13 @@ void main() {
     });
     await guard('#8385', () async {
       final a = await refs('צל"ח מעילה דף קמח');
-      final b = await refs('ברכות דף קצ');
+      final b = await refs('פסקי הרא"ש על בבא מציעא דף כה');
+      final c = await refs('מסכת שקלים דף יח');
       _res(
         '#8385',
         !a.any((r) => r.contains('ציון לנפש חיה על מגילה')) &&
-            b.any((r) => r.startsWith('ברכות') || r.contains('ברכות')),
+            b.any((r) => r.contains('רא"ש') && r.contains('בבא מציעא')) &&
+            !c.any((r) => r.startsWith('מאירי')),
         'missing daf: no far fuzzy book, the found book stays',
       );
     });
@@ -241,23 +259,29 @@ void main() {
 
     // ---------- TOC filter (#8627) ----------
     await guard('#8627', () async {
-      for (final t in const ['משנה ברכות', 'משנה תורה, הלכות שבת', 'רמב"ם הלכות שבת']) {
+      var any = false;
+      for (final (t, q, want) in const [
+        ('תלמוד ירושלמי ברכות', 'א, ב', 'פרק א, הלכה ב'),
+        ('ביאור הגר"א על שולחן ערוך אורח חיים', 'כא, ב', 'סימן כא, סעיף ב'),
+        ('ביאור הגר"א על שולחן ערוך אורח חיים', 'סימן כא, סעיף', 'סימן כא, סעיף'),
+      ]) {
         final b = bookByTitle(t);
-        if (b == null) continue;
+        if (b == null) {
+          _note('  toc: no book $t');
+          continue;
+        }
+        any = true;
         final toc = await _await(tester, loadBookToc(b));
-        final r = filterTocEntriesForSearch(toc, 'א, ב');
-        final flat = flattenToc(r);
-        _note('  toc "$t" "א, ב" -> ${flat.take(6).map((e) => '${e.level}:${e.fullText}').toList()}');
-        final r2 = filterTocEntriesForSearch(toc, 'פרק א, ');
-        _note('  toc "$t" "פרק א, " n=${flattenToc(r2).length}');
-        final leaves = flat.where((e) => e.children.isEmpty).toList();
+        final flat = flattenToc(filterTocEntriesForSearch(toc, q));
+        final leaves = [for (final e in flat) if (e.children.isEmpty) e.fullText];
+        _note('  toc "$t" "$q" -> n=${leaves.length} ${leaves.take(6).toList()}');
         _res(
           '#8627',
-          leaves.isNotEmpty && leaves.first.fullText.contains('א') && leaves.first.fullText.contains('ב'),
-          'book "$t": comma query finds chapter א > item ב first',
+          leaves.isNotEmpty && leaves.first.startsWith(want),
+          'book "$t": "$q" first leaf starts with "$want"',
         );
-        return;
       }
+      if (any) return;
       _res('#8627', null, 'no test book found');
     });
 
@@ -315,14 +339,7 @@ void main() {
     });
 
     // ---------- #8540 old engine book-order files ----------
-    await guard('#8540', () async {
-      final idx = await AppPaths.getIndexPath();
-      final left = [
-        for (final n in const ['otzaria_book_order.json', 'otzaria_book_numbers.json', 'otzaria_book_order.lock'])
-          if (File('$idx/$n').existsSync()) n,
-      ];
-      _res('#8540', null, 'index=$idx old book-order files left=$left');
-    });
+    _res('#8540', left8540.isEmpty, 'old engine book-order files removed from $idxRoot (left: $left8540)');
 
     await _pumpFor(tester, const Duration(seconds: 3));
     final errEnd = errFile.existsSync() ? errFile.lengthSync() : 0;
@@ -330,7 +347,7 @@ void main() {
     if (errEnd > errStart) {
       final raf = errFile.openSync();
       raf.setPositionSync(errStart);
-      added = String.fromCharCodes(raf.readSync(errEnd - errStart));
+      added = const Utf8Decoder(allowMalformed: true).convert(raf.readSync(errEnd - errStart));
       raf.closeSync();
     }
     _note('errors.txt size $errStart -> $errEnd');
