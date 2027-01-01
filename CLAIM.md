@@ -9,3 +9,4 @@ done so far:
 - new test fails on dev (Expected empty, Actual [true]) and passes on branch (+2)
 - own test: first zoom right after open without a prior scroll still shows the bar (passes; committed on wip)
 next: test/pdf_book + test/tabs branch vs base (../base = upstream/dev 1c6c0fe91), analyze, format, ui_lint, merge-tree vs open PRs, push commit to fix/pdf-zoom-bar-first-scroll, prbody/zoombar0101-qa
+heartbeat: 2027-01-01T07:24:57Z branch tests +2368 all pass; base run in progress
