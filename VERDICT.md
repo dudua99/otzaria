@@ -1,0 +1,16 @@
+READY
+ענף: refactor/split36 @ 719ef2d52e (7 commits של העברה בלבד מעל upstream/dev ‏b9993cfda. קומיט לכל העברה, וכל אחד עובר analyze בפני עצמו). אין PR.
+קבצים: search_scope_menu.dart ‏1405->681 (‏search_scope_summary 49, ‏search_scope_menu_layout 65, ‏part search_scope_menu_content 291, ‏part search_scope_menu_view 344). ‏pdf_search_screen.dart ‏1771->1435 (‏pdf_search_result_tile 93, ‏part pdf_search_page_matches 261, בשני commits, כי אלה שני בלוקים שביניהם שדות). פירוט ב-TABLE.tsv.
+למה רק אלה: אלה היו שני הקבצים הארוכים ביותר ב-lib שאין עליהם PR פתוח (73 ב-search, ועוד 6 חדשים בסוף: 8673-8678), שאין עליהם ענף שלנו שלא מוזג, ושאין להם רשומה ב-baseline.json. ‏taam8469 כבר מוזג.
+דילגתי על: library_panel (‏perf/screens-3112 של speed34), ‏calendar_event_dialog (‏rem8669), ‏alt_toc_sidebar_view (‏re8535), ‏tabs_bloc (ל-split31b כבר יש ענף פיצול מוכן), ‏app_popup_menu ו-full_text_settings_widgets (רשומות ב-baseline). ענפים ישנים עם בסיס ישן (feat/*-4394, ‏fix/user-links-* וכו') נוגעים בכל הקבצים, ולא התחשבתי בהם.
+pdf_search_screen נשאר 1435 שורות: State אחד. המתודות הנותרות קוראות ל-setState, או שהן API שקוראים לו מבחוץ (navigateSearchMatch, ‏applySearchDialogResult), או שהן פונקציות static ציבוריות של הווידג'ט (PdfBookSearchView.xxx בבדיקות). העברה שלהן תשנה קוראים.
+שינויי שמות: אין. ‏extension פרטיים חדשים: ‏_ScopeMenuContent, ‏_ScopeMenuView, ‏_PdfSearchPageMatches. הם לא קוראים ל-setState, ואין בהם override.
+ייבוא: search_scope_menu.dart מייצא (export show) את isWholeLibrarySelection, ‏searchScopeSummary ו-SearchScopeMenuLayout. ‏pdf_search_screen.dart מייצא את SearchResultTile. אף קורא לא השתנה (search_dialog.dart והבדיקות).
+הוכחה 1, split_check: ‏MISSING code 0, ‏ADDED code 0. ‏38 שורות ייבוא/part/extension/סוגריים/תיעוד של extension. ‏NAMES 12->12. ‏RUNS: כל קובץ רגיל הוא בלוק אחד. ‏content בנוי מ-3 בלוקים, ‏view מ-2 ו-page_matches מ-4 (כותרת ה-extension והסוגר נספרים כבלוקים).
+הוכחה 2: מספר ההפניות ב-lib/test/integration_test/tool זהה לפני ואחרי: ‏isWholeLibrarySelection 3, ‏searchScopeSummary 5, ‏SearchScopeMenuLayout 5, ‏SearchResultTile 26. אף בדיקה לא קוראת את הקבצים כטקסט. ה-docs מזכירים רק את נתיבי הקבצים הישנים (שנשארו) ואת ‏_touchInput (שנשאר בקובץ הישן).
+הוכחה 3: ‏flutter analyze על כל הפרויקט נקי, ‏dart format נקי, ‏ui_lint 0 חדשות, ‏baseline.json לא השתנה.
+הוכחה 4: ‏CI של ה-fork: הענף 53056296973 ו-dev 53056315040 (‏tmp/split36-dev = b9993cfda). שניהם 18/18 success. מקומית (test/pdf_book + בדיקות scope/search_dialog): ‏dev ‏+1571 ‏-1, הענף ‏+1571 ‏-1, אותו כשל (קובץ עזר שאינו בדיקה). 40 כשלי PDF בריצה הראשונה של הענף קרו בזמן בניית Linux באותה תיקייה. בהרצה חוזרת: 46/46.
+הוכחה 5: ‏flutter build linux --debug הצליח. האפליקציה עלתה תחת Xvfb בעברית ל-70 שניות בלי FLUTTER ERROR. אין ספרייה במכונה, ולכן רשימת ההיקף והחיפוש ב-PDF לא נפתחו מתוך האפליקציה. הבדיקות שמכסות אותם: search_scope_menu_test, ‏search_dialog_scope_*, ‏pdf_search_*.
+הוכחה 6: אין ייבוא חדש בנתיב של main.dart. הקבצים החדשים מיובאים רק דרך הקבצים הישנים, וכל ייבוא שלהם כבר היה בקובץ המקורי.
+התנגשויות: merge-tree מול 79 PRים פתוחים ו-30 ענפי split/perf שלנו שלא מוזגו: 0 חדשות. מול dev העדכני 6bc207ac2: נקי.
+ענף זמני: tmp/split36-dev (= dev b9993cfda, בשביל ה-CI של dev) נשאר ב-fork: מכאן אי אפשר למחוק ענף (git push --delete וגם ה-API נחסמו). צריך למחוק אותו ידנית.
