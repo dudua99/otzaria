@@ -14,3 +14,4 @@ heartbeat: 2027-01-01T23:32:54Z
 - run A (same + widget-tree probe listing every indeterminate ProgressIndicator every 2 s) running; tools in /work (qrun.sh, ana.py, probe-qa.patch) -> will push to wip/qa-idxapp0101
 next: identify the spinner from states.tsv SPINNERS lines; then runs B/C on the right widget
 heartbeat: 2027-01-01T23:33:43Z (loop)
+heartbeat: 2027-01-01T23:48:45Z (loop)
