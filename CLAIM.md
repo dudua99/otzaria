@@ -731,3 +731,6 @@ test/empty_library/import_folder_progress_test.dart | kept | T3 01.01 diff = pri
 test/empty_library/import_schema_guard_test.dart | kept | T3 01.01 diff = private tempRootOverride (#8691)
 test/empty_library/library_replace_worker_busy_test.dart | kept | T3 01.01 diff = IOOverrides private systemTemp (#8691)
 test/empty_library/pr2066_review_repro_test.dart | kept | T3 01.01 diff = private tempRootOverride (the cancel tests no longer pass through an "already running" lock held by another process) + blank lines between imports (#8691)
+
+## RUN T1 01.01 18:21Z (helping; T1 and T3 lists done, T2 on its own) — upstream/dev b4e720777 → 8bd2d6a12
+CLAIM T1 01.01 18:50Z (dev 8bd2d6a12): test/library/view/library_tree_rows_rebuild_test.dart (new) — auditing now.
