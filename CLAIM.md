@@ -2,7 +2,10 @@ claim: fix-speed48 by worker 00-B (started 2027-01-01T01:14Z)
 instructions: WORKER.md + FIX.md + notes/jan01.md section speed46/47/48 + notes/round29.md perf29 rules
 wip: wip/fix-speed48 (not yet)
 done so far:
-- read older tables: p24-startup, start33 (tools reused from wip/fix-start33 probe/), perf30-first2, speed31b, speed36, speed43
-- setup running: probe env (setup_linux_probe_env.sh of wip/fix-start33), library v44 + v45 download, flutter 3.50.1 pub get
-next: build linux profile/release on upstream/dev 23f98fdfd with probe/apply.py, measure warm start v44 vs start after replacing seforim.db with v45 (and with a fresh copy of v44)
-heartbeat: 2027-01-01T01:16:52Z
+- tools on wip/fix-speed48 @ d3b5b70f4 (measure48/)
+- profile build of dev 23f98fdfd + probes: /root/wdev (local)
+- line-table scan (library_index_job.dart _lineTable) = ~750 ms per run on v44 and v45 (sqlite3, one core); runs twice after a replacement (prepareLibraryIndex at open + LibraryIndexJob._needsOf). v44->v45: 835/8321 books new contentHash, 624 renumbered (1.86M lines) -> update job of minutes, so the second scan is <1%: not worth code.
+- building a full v44 index in home.base with the real app (needed for a real "replaced" start)
+next: probes for buildBookOrder/invalidateBookOrder/readLibraryVersion/buildLibraryCatalog/prepareLibraryIndex; runs N (v44 same file), R (v45 replaced), T (v44 copy with new mtime), 5 each, one core
+heartbeat: manual
+heartbeat: 2027-01-01T01:31:03Z
