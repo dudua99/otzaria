@@ -5,3 +5,9 @@ instructions: WORKER.md + FIX.md + notes/jan01.md section firstup0101
 plan: data folder made by 0.9.98.3, then dev on it; check nothing lost, no false messages, errors.txt empty; old index.
 wip: wip/fix-firstup0101 (not yet)
 next: setup
+2027-01-01T17:18:49Z progress:
+done so far:
+- env: Flutter 3.47.7 (tag) + 3.50.1 (dev), WPE old/new SDKs, library v41 (schema7 + old-engine index) in HOME=/work/home
+- harness integration_test/firstup_test.dart (MODE=create on 0.9.98.3, MODE=check on dev), will be pushed to wip/fix-firstup0101
+- finding: dev removed setting keys key-library-view-mode, key-library-show-preview (5acf9a271), key-restore-all-windows (98b43d0f7), key-talmud-bavli-open-format (d249af7b9), key-enable-html-links (46ad8e537) - deliberate
+next: build 0.9.98.3 linux debug (running), run MODE=create, snapshot data, build dev, run MODE=check
