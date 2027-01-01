@@ -1557,6 +1557,7 @@ class PdfBookSearchViewState extends State<PdfBookSearchView>
               });
               final text = reference.isEmpty ? 'עמוד $item' : reference;
               return BlocBuilder<SettingsBloc, SettingsState>(
+                buildWhen: SettingsState.changedForReader,
                 builder: (context, settingsState) {
                   return NavTreeHeader(
                     title: withHolyNamesSetting(text, settingsState),
@@ -1705,6 +1706,7 @@ class SearchResultTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return BlocBuilder<SettingsBloc, SettingsState>(
+      buildWhen: SettingsState.changedForReader,
       builder: (context, settingsState) {
         final text = _createHighlightedText(
           result.text,
