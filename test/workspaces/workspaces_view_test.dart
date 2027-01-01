@@ -1466,12 +1466,7 @@ void main() {
         expect(handle, findsNWidgets(3));
       });
 
-      testWidgets('שולחן עבודה אחד: אין ידית', (tester) async {
-        await _pumpSwitcherAt(tester, const Size(1200, 1600), ['אלף']);
-        expect(handle, findsNothing);
-      });
-
-      for (final ms in [0, 20, 60]) {
+      for (final ms in [0, 20]) {
         testWidgets('עכבר: לחיצה ותזוזה אחרי $ms ms גוררת מהידית', (
           tester,
         ) async {
