@@ -1,0 +1,20 @@
+20:38:38 after start:
+20:38:38   window 4194307 name="קובץ פדף בדיקה (4) — אוצריא" geom=Window 4194307   Position: 160,140 (screen: 0)   Geometry: 1280x720 
+20:38:47 after ctrl+alt+n:
+20:38:47   window 4194307 name="קובץ פדף בדיקה (4) — אוצריא" geom=Window 4194307   Position: 160,140 (screen: 0)   Geometry: 1280x720 
+20:38:47   window 4194431 name="אוצריא" geom=Window 4194431   Position: 190,170 (screen: 0)   Geometry: 1280x720 
+20:39:02 after library-field link (ברכות) in the new window:
+20:39:02   window 4194307 name="קובץ פדף בדיקה (4) — אוצריא" geom=Window 4194307   Position: 160,140 (screen: 0)   Geometry: 1280x720 
+20:39:03   window 4194431 name="ברכות — אוצריא" geom=Window 4194431   Position: 190,170 (screen: 0)   Geometry: 1280x720 
+20:39:16 after library-field link (שבת) in the new window:
+20:39:16   window 4194307 name="קובץ פדף בדיקה (4) — אוצריא" geom=Window 4194307   Position: 160,140 (screen: 0)   Geometry: 1280x720 
+20:39:16   window 4194431 name="שבת (2) — אוצריא" geom=Window 4194431   Position: 190,170 (screen: 0)   Geometry: 1280x720 
+  SESSION slot=1 current=3 n=4 tabs=['ספר אישי ראשון', 'ספר בתת תיקייה', 'בראשית', None] bounds=None
+  SESSION slot=2 current=1 n=2 tabs=['ברכות', 'שבת'] bounds={"left":190.0,"top":170.0,"width":1280.0,"height":720.0,"dpr":1.0,"maximized":false}
+  SESSION slot=1 current=3 n=4 tabs=['ספר אישי ראשון', 'ספר בתת תיקייה', 'בראשית', None] bounds=None
+  SESSION slot=2 current=1 n=2 tabs=['ברכות', 'שבת'] bounds={"left":190.0,"top":170.0,"width":1280.0,"height":720.0,"dpr":1.0,"maximized":false}
+20:39:21 ending the session with SIGTERM while both windows are open
+20:39:34 app exited: yes
+  SESSION slot=1 current=3 n=4 tabs=['ספר אישי ראשון', 'ספר בתת תיקייה', 'בראשית', None] bounds=None
+  SESSION slot=2 current=1 n=2 tabs=['ברכות', 'שבת'] bounds={"left":190.0,"top":170.0,"width":1280.0,"height":720.0,"dpr":1.0,"maximized":false}
+WIN-DONE

@@ -293,6 +293,10 @@ void main() {
     for (final f in folders.state.importFiles) {
       _note('IMPORTFILE $f');
     }
+    _note('ATTACHED (bloc as is) n=${attached.state.libraries.length}');
+    attached.add(const LoadAttachedLibraries());
+    await _waitUntil(tester, () => attached.state.libraries.isNotEmpty, timeout: const Duration(seconds: 30));
+    await _pumpFor(tester, const Duration(seconds: 2));
     _note('ATTACHED n=${attached.state.libraries.length} notice=${attached.state.notice?.text}');
     for (final l in attached.state.libraries) {
       _note('ATTACHED "${l.displayName}" slug=${l.slug} path=${l.path} exists=${File(l.path).existsSync()} mode=${l.mode} hidden=${l.hidden}');
@@ -333,6 +337,14 @@ void main() {
       final repo = SemanticSearchRepository.instance;
       final a = await _await(tester, repo.refresh());
       _note('SEMANTIC ${_avail(a)}');
+      try {
+        final d = repo as dynamic;
+        _note('SEMANTIC model choice=${d.modelChoice} active=${d.activeModelChoice} catalogLabel=${d.preferredCatalogLabel} '
+            'catalogInstalled=${d.hasCatalogModelInstalled} switchPending=${d.isCatalogSwitchPending} '
+            'installedDataUsable=${(a as dynamic).installedDataUsable}');
+      } catch (e) {
+        _note('SEMANTIC (no catalog fields on this version)');
+      }
       try {
         final vi = await _await(tester, repo.vectorsInfo());
         _note('SEMANTIC vectors $vi');
