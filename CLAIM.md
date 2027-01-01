@@ -3,3 +3,10 @@ item: qa-speed67 — independent QA of prbody/speed67-fix (perf/settings3-0101 @
 instructions: QA.md + notes/jan01.md speed67 + notes/round29.md perf29 rules
 wip: none yet
 next: read diff, check every buildWhen against the fields each place shows
+heartbeat: 2027-01-01T10:30:23Z
+done so far:
+- diff read: 16 one-line buildWhen: SettingsState.changedForReader (base perf/settings2-0101 da076c0f1)
+- none of the 22 ignored fields is read in lib outside settings/library/tools/nav/plugins/update paths; none reachable from the 7 touched builders
+- page_shape bottom font: read via Settings.getValue, refreshed by onSettingsChanged -> setState (never via SettingsBloc), so unchanged
+running: new counting tests on base /work/qb (branch tests copied) and branch /work/qa
+next: related tests both sides, analyze/format/ui_lint, merge-tree, BODY/VERDICT
