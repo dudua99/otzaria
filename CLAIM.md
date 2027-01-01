@@ -16,3 +16,4 @@ done so far: pair 1 bookmark add in worker (test fails on dev 3001 != 0, passes)
 running: related tests (/tmp/union.txt = files importing bookmark_bloc/bookmark_repository/history_bloc/history_repository/helpers) branch /home/user/w50 and dev /home/user/base50, flutter test -j 2
 next: compare counts, measure N=1000 dev vs branch (measure/lists_scale_test.dart.txt), analyze/format/ui_lint, merge-tree, prbody
 heartbeat: 2027-01-01T02:56:14Z (loop)
+done: prbody/speed50-fix 0289d1ce277332ca2403945911e9c1974399c444 (branch perf/lists-0101 c42ed7603, READY) 2027-01-01T03:00:55Z
