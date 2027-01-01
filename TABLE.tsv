@@ -1,0 +1,134 @@
+queue_line	mark	key	issue	mark_date	verdict	state	comments_now	updated	commenters_ever(open only)	evidence
+9	WAIT-MAINT	lib29c	8454	2026-12-29	STILL WAITING	open	0	2026-12-29T13:08:01Z		no update after the mark day (2026-12-29T13:08), 0 comments
+10	WAIT-MAINT	font8449	8449	2026-12-29	STILL WAITING	open	0	2026-12-29T12:24:28Z		no update after the mark day (2026-12-29T12:24), 0 comments
+26	WAIT-REPORTER	pad8413	8413	2026-12-29	ACTIVITY	open	3	2026-12-30T11:31:22Z	dudua99	updated 2026-12-30T11:31 after mark 2026-12-29, 3 comments; PRs: #8676 open upd 2027-01-01 dudua99
+27	WAIT-MAINT	hang8498	8498	2026-12-30	STILL WAITING	open	0	2026-12-30T23:31:12Z		no update after the mark day (2026-12-30T23:31), 0 comments
+52	WAIT-MAINT	text8422	8422	2026-12-30	STILL WAITING	open	3	2026-12-30T13:59:26Z	dudua99	no update after the mark day (2026-12-30T13:59), 3 comments
+56	WAIT-MAINT	plug8531	8531	2026-12-30	STILL WAITING	open	0	2026-12-30T12:14:30Z		no update after the mark day (2026-12-30T12:14), 0 comments
+59	WAIT-MAINT	8527	8527	2026-12-30	STILL WAITING	open	0	2026-12-30T11:28:31Z		no update after the mark day (2026-12-30T11:28), 0 comments
+60	WAIT-MAINT	8530	8530	2026-12-30	STILL WAITING	open	0	2026-12-30T12:14:00Z		no update after the mark day (2026-12-30T12:14), 0 comments
+102	WAIT-MAINT	8665	8665	2026-12-31	STILL WAITING	open	0	2026-12-31T22:08:08Z		no update after the mark day (2026-12-31T22:08), 0 comments
+108	WAIT-MAINT	rep8645	8645	2026-12-31	STILL WAITING	open	1	2026-12-31T20:29:14Z	dudua99	no update after the mark day (2026-12-31T20:29), 1 comments
+113	WAIT-MAINT	pdfw8652	8652	2026-12-31	STILL WAITING	open	1	2026-12-31T21:01:33Z	dudua99	no update after the mark day (2026-12-31T21:01), 1 comments
+114	WAIT-REPORTER	out8656	8656	2026-12-31	STILL WAITING	open	2	2026-12-31T21:29:14Z	mmichaelush,reporter	no update after the mark day (2026-12-31T21:29), 2 comments
+115	WAIT-MAINT	com8658	8658	2026-12-31	STILL WAITING	open	1	2026-12-31T21:01:35Z	dudua99	no update after the mark day (2026-12-31T21:01), 1 comments
+121	WAIT-MAINT	com8663	8663	2026-12-31	STILL WAITING	open	1	2026-12-31T21:24:43Z	dudua99	no update after the mark day (2026-12-31T21:24), 1 comments
+175	WAIT-REPORTER	off8276	8276	2026-12-31	STILL WAITING	open	0	2026-12-26T20:34:44Z		no update after the mark day (2026-12-26T20:34), 0 comments
+177	WAIT-MAINT	lic8628	8628	2026-12-31	STILL WAITING	open	0	2026-12-31T15:47:18Z		no update after the mark day (2026-12-31T15:47), 0 comments
+205	WAIT-MAINT	8609	8609	2026-12-31	CLOSED-NOT-PLANNED	closed/not_planned	0	2026-12-31T18:29:18Z		closed not_planned, updated 2026-12-31
+208	WAIT-REPORTER	find8237	8237	2026-12-31	STILL WAITING	open	1	2026-12-25T12:14:59Z	palmoni5	no update after the mark day (2026-12-25T12:14), 1 comments
+254	WAIT-MAINT	opentab8461	8461		SOLVED	closed	2	2026-12-30T21:27:32Z		PR merged 2026-12-30
+255	WAIT-MAINT	8559	8559		STILL WAITING	open	0	2026-12-31T18:09:05Z		no update after the mark day (2026-12-31T18:09), 0 comments
+263	WAIT-MAINT	8574	8574		STILL WAITING	open	0	2026-12-30T22:59:00Z		no update after the mark day (2026-12-30T22:59), 0 comments
+267	WAIT-REPORTER	ws8542	8542	2026-12-30	STILL WAITING	open	2	2026-12-30T22:11:16Z	reporter	no update after the mark day (2026-12-30T22:11), 2 comments
+270	WAIT-MAINT	all8440	8440	2026-12-30	STILL WAITING	open	3	2026-12-30T20:02:01Z		PR still open
+279	WAIT-MAINT	8520	8520		CLOSED-NOT-PLANNED	closed/not_planned	0	2026-12-30T10:44:38Z		closed not_planned, updated 2026-12-30
+284	WAIT-MAINT	8515	8515		CLOSED-NOT-PLANNED	closed/not_planned	0	2026-12-30T10:46:10Z		closed not_planned, updated 2026-12-30
+291	WAIT-MAINT	pdf5538	5538	2026-12-30	STILL WAITING	open	59	2026-12-17T01:04:13Z	Y-PLONI,reporter	no update after the mark day (2026-12-17T01:04), 59 comments
+302	WAIT-MAINT	8497	8497	2026-12-29	SOLVED	closed/completed	1	2026-12-29T21:53:45Z		closed completed
+306	WAIT-MAINT	keys8487	8487	2026-12-30	STILL WAITING	open	1	2026-12-29T22:55:48Z	dudua99	no update after the mark day (2026-12-29T22:55), 1 comments
+307	WAIT-MAINT	8489	8489	2026-12-29	ACTIVITY	open	1	2026-12-30T18:11:54Z	Nathaniel-260	updated 2026-12-30T18:11 after mark 2026-12-29, 1 comments
+308	WAIT-MAINT	8490	8490	2026-12-29	STILL WAITING	open	0	2026-12-29T20:51:56Z		no update after the mark day (2026-12-29T20:51), 0 comments
+311	WAIT-USER	folder8479	8479	2026-12-29	STILL WAITING	open	0	2026-12-29T19:45:20Z		no update after the mark day (2026-12-29T19:45), 0 comments
+313	WAIT-MAINT	wordlink8475	8475	2026-12-29	STILL WAITING	open	0	2026-12-29T18:47:45Z		no update after the mark day (2026-12-29T18:47), 0 comments
+315	WAIT-USER	pmg8468	8468	2026-12-29	STILL WAITING	open	0	2026-12-29T17:37:01Z		no update after the mark day (2026-12-29T17:37), 0 comments
+316	WAIT-MAINT	8467	8467		STILL WAITING	open	2	2026-12-31T09:18:20Z	Y-PLONI,Nathaniel-260	no update after the mark day (2026-12-31T09:18), 2 comments
+319	WAIT-MAINT	8327-lineref	8327		STILL WAITING	open	2	2026-12-29T18:55:53Z	dudua99,Nathaniel-260	no update after the mark day (2026-12-29T18:55), 2 comments
+320	WAIT-USER	8442c	8442	2026-12-29	STILL WAITING	open	0	2026-12-29T11:44:47Z		no update after the mark day (2026-12-29T11:44), 0 comments
+337	WAIT-REPORTER	8443	8443	2026-12-29	SOLVED	closed/completed	1	2026-12-29T22:41:56Z		closed completed
+366	WAIT-MAINT	re7669	7669	2026-12-29	PR-CLOSED	closed	51	2026-12-28T20:58:40Z		the PR was closed without merge 2026-12-28
+379	WAIT-REPORTER	8413	8413	2026-12-29	ACTIVITY	open	3	2026-12-30T11:31:22Z	dudua99	updated 2026-12-30T11:31 after mark 2026-12-29, 3 comments; PRs: #8676 open upd 2027-01-01 dudua99
+384	WAIT-USER	8408	8408	2026-12-29	STILL WAITING	open	0	2026-12-28T20:30:50Z		no update after the mark day (2026-12-28T20:30), 0 comments
+392	WAIT-MAINT	8348	8348	2026-12-28	STILL WAITING	open	0	2026-12-27T14:44:46Z		no update after the mark day (2026-12-27T14:44), 0 comments
+393	WAIT-MAINT	load-panels	8306	2026-12-28	SOLVED	closed	1	2026-12-28T14:51:12Z		PR merged 2026-12-28
+451	WAIT-MAINT	8257-app	8257	2026-12-27	ACTIVITY	open	1	2026-12-31T01:03:08Z		updated 2026-12-31T01:03 after mark 2026-12-27, 1 comments; PRs: #8598 open upd 2026-12-31 dudua99
+461	WAIT-MAINT	8138b	8138	2026-12-27	SOLVED	closed/completed	2	2026-12-30T19:23:07Z		closed completed; dev: 8e38201b7 2026-12-30 Merge pull request #8437 from dudua99/fix/find-ref-tractate-;ab0a1c3b6 2026-12-30 איתור: ראשי תיבות של section חוסמים ספר אחר רק כשאפשר לקרוא ;99f0703c0 2026-12-30 תיקון issue #8138 — איתור: ראשי התיבות של מסכת אחרי שם ארוך ; PRs: #8437 merged 2026-12-30 upd 2026-12-30 dudua99
+496	WAIT-USER	re8253c	8253	2026-12-27	PR-CLOSED	closed	1	2026-12-25T14:29:05Z		the PR was closed without merge 2026-12-25
+511	WAIT-REPORTER	8257	8257	2026-12-27	ACTIVITY	open	1	2026-12-31T01:03:08Z		updated 2026-12-31T01:03 after mark 2026-12-27, 1 comments; PRs: #8598 open upd 2026-12-31 dudua99
+515	WAIT-MAINT	7036	7036	2026-12-26	STILL WAITING	open	6	2026-12-26T18:39:49Z	palmoni5,reporter	no update after the mark day (2026-12-26T18:39), 6 comments
+523	WAIT-USER	8275	8275	2026-12-26	STILL WAITING	open	0	2026-12-26T20:32:36Z		no update after the mark day (2026-12-26T20:32), 0 comments
+524	WAIT-REPORTER	7679+7881	7679	2026-12-27	STILL WAITING?	open	5	2026-12-30T07:46:40Z	palmoni5,dudua99,reporter	only a batch update 2026-12-30T07:46 (same minute on 8 issues: label/milestone, not a comment), 5 comments
+527	WAIT-USER	size-vectors3		2026-12-24	NO-ISSUE					row has no issue number (internal size/library work)
+528	WAIT-USER	size-vectors4		2026-12-24	NO-ISSUE					row has no issue number (internal size/library work)
+551	WAIT-MAINT	re8217	8217	2026-12-25	PR-CLOSED	closed	1	2026-12-25T00:30:11Z		the PR was closed without merge 2026-12-25
+557	WAIT-MAINT	8168	8168	2026-12-27	STILL WAITING	open	1	2026-12-27T01:13:08Z	dudua99	no update after the mark day (2026-12-27T01:13), 1 comments
+558	WAIT-MAINT	8188	8188	2026-12-25	STILL WAITING	open	0	2026-12-25T12:41:35Z		no update after the mark day (2026-12-25T12:41), 0 comments
+559	WAIT-MAINT	8197	8197	2026-12-25	ACTIVITY	open	1	2026-12-29T07:04:29Z	Y-PLONI	updated 2026-12-29T07:04 after mark 2026-12-25, 1 comments
+563	WAIT-MAINT	8172	8172	2026-12-25	SOLVED	closed/completed	4	2026-12-30T12:47:34Z		closed completed
+564	WAIT-MAINT	8134	8134	2026-12-25	SOLVED	closed/completed	0	2026-12-30T17:44:01Z		closed completed; dev: 1b47fb5b1 2026-12-30 Merge pull request #8259 from Otzaria/fix/8134-sent-report-i;48dc80335 2026-12-30 דיווחים שנשלחו: השלמת הקישור ל-issue שנפתח אחרי הבדיקה (#813; PRs: #8259 merged 2026-12-30 upd 2026-12-30 palmoni5
+578	WAIT-MAINT	8228	8228	2026-12-25	STILL WAITING	open	0	2026-12-25T12:19:18Z		no update after the mark day (2026-12-25T12:19), 0 comments
+579	WAIT-MAINT	8191	8191	2026-12-25	SOLVED	closed/completed	0	2026-12-30T15:15:18Z		closed completed; dev: 486fd4ace 2026-12-30 Merge pull request #8270 from mmichaelush/feature/note-hover;62d234951 2026-12-30 הערה אישית בריחוף: אותה חלונית של הקישורים, עם כותרת ובגובה ; PRs: #8620 open upd 2026-12-31 dudua99; #8270 merged 2026-12-30 upd 2026-12-30 mmichaelush
+583	WAIT-MAINT	8132	8132	2026-12-25	STILL WAITING	open	3	2026-12-25T12:00:56Z	Y-PLONI,dudua99	no update after the mark day (2026-12-25T12:00), 3 comments
+603	WAIT-MAINT	size-vectors2		2026-12-24	NO-ISSUE					row has no issue number (internal size/library work)
+673	WAIT-MAINT	lib8137	8137	2026-12-24	ACTIVITY	open	4	2026-12-29T19:10:35Z	Y-PLONI,dudua99,Nathaniel-260	updated 2026-12-29T19:10 after mark 2026-12-24, 4 comments
+729	WAIT-MAINT	8066c	8066	2026-12-23	STILL WAITING?	open	2	2026-12-30T07:46:36Z	dudua99,Nathaniel-260	only a batch update 2026-12-30T07:46 (same minute on 8 issues: label/milestone, not a comment), 2 comments
+739	WAIT-MAINT	8085	8085	2026-12-23	ACTIVITY	open	9	2027-01-01T01:56:32Z	Y-PLONI,palmoni5	updated 2027-01-01T01:56 after mark 2026-12-23, 9 comments
+745	WAIT-MAINT	lib1366	1366	2026-12-23	SOLVED	closed	0	2026-09-15T06:00:37Z		closed completed
+757	WAIT-MAINT	lib8043	8043	2026-12-23	ACTIVITY	open	6	2026-12-24T18:35:54Z	dudua99,reporter	updated 2026-12-24T18:35 after mark 2026-12-23, 6 comments
+758	WAIT-USER	lib8077	8077	2026-12-23	STILL WAITING	open	0	2026-12-23T12:20:27Z		no update after the mark day (2026-12-23T12:20), 0 comments
+764	WAIT-USER	lib7997	7997	2026-12-23	CLOSED-NOT-PLANNED	closed/not_planned	1	2026-12-23T12:55:08Z		closed not_planned, updated 2026-12-23
+766	WAIT-USER	8060a	8060	2026-12-23	CHECK-SOLVED	open	1	2026-12-23T08:45:29Z	dudua99	open, but dev/PR after the mark: #8069 merged 2026-12-22 upd 2026-12-23 dudua99
+772	WAIT-MAINT	7421s	7421	2026-12-23	PR-CLOSED	closed	10	2026-12-23T22:55:38Z		the PR was closed without merge 2026-12-23
+773	WAIT-MAINT	7948y	7948	2026-12-23	SOLVED	closed/completed	6	2027-01-01T01:09:32Z		closed completed; dev: 8060ec21e 2027-01-01 Merge pull request #8614 from dudua99/fix/smart-search-tree-;d62ba8b24 2027-01-01 הערות: קיצור תיעוד הספירות בעץ החיפוש החכם לשתי שורות (#7948;845f44dc8 2027-01-01 תיקון issue #7948 — עץ החיפוש החכם לא מציג מספרים, שנקראו כס; PRs: #8614 merged 2027-01-01 upd 2027-01-01 dudua99; #8445 merged 2026-12-30 upd 2026-12-30 dudua99
+775	WAIT-MAINT	libgersh		2026-12-23	NO-ISSUE					row has no issue number (internal size/library work)
+779	WAIT-REPORTER	7050v	7050	2026-12-22	SOLVED	closed/completed	13	2026-12-31T12:16:47Z		closed completed
+812	WAIT-REPORTER	7777z	7777	2026-12-23	CLOSED-NOT-PLANNED	closed/not_planned	8	2026-12-28T08:08:18Z		closed not_planned, updated 2026-12-28
+813	WAIT-REPORTER	7789z	7789	2026-12-22	CLOSED-NOT-PLANNED	closed/not_planned	5	2026-12-23T11:33:41Z		closed not_planned, updated 2026-12-23
+814	WAIT-MAINT	7397z	7397	2026-12-23	STILL WAITING?	open	6	2026-12-30T07:46:47Z	Y-PLONI,palmoni5,dudua99,mmichaelush,reporter	only a batch update 2026-12-30T07:46 (same minute on 8 issues: label/milestone, not a comment), 6 comments
+815	WAIT-MAINT	7892z	7892	2026-12-22	SOLVED	closed/completed	2	2026-12-30T13:00:27Z		closed completed
+816	WAIT-MAINT	7261z	7261	2026-12-22	CHECK-SOLVED	open	8	2026-12-22T01:09:25Z	dudua99,reporter	open, but dev/PR after the mark: ee56fe397 2026-12-22 Merge pull request #7995 from dudua99/fix/alt-arrow-landed-s;0ee00c75b 2026-12-22 תיקון issue #7261 — הקטע ש-Alt+חץ נחת בו נשאר מיקום הקריאה ג;c73e395df 2026-12-22 בדיקת אימות: הקטע ש-Alt+חץ נחת בו יוצא מהתצוגה במדידה הבאה (
+817	WAIT-REPORTER	7881z	7881	2026-12-22	CHECK-SOLVED	open	8	2026-12-30T07:01:51Z	Y-PLONI,dudua99,reporter	open, but dev/PR after the mark: #8219 merged 2026-12-25 upd 2026-12-25 Y-PLONI
+819	WAIT-REPORTER	7877z	7877	2026-12-22	CLOSED-NOT-PLANNED	closed/not_planned	3	2026-12-26T20:47:39Z		closed not_planned, updated 2026-12-26
+822	WAIT-REPORTER	7560z	7560	2026-12-22	STILL WAITING?	open	3	2026-12-25T01:03:08Z	reporter	only a batch update 2026-12-25T01:03 (same minute on 3 issues: label/milestone, not a comment), 3 comments
+823	WAIT-REPORTER	7084z	7084	2026-12-22	CLOSED-NOT-PLANNED	closed/not_planned	4	2026-12-26T20:47:36Z		closed not_planned, updated 2026-12-26
+824	WAIT-REPORTER	7036z	7036	2026-12-22	ACTIVITY	open	6	2026-12-26T18:39:49Z	palmoni5,reporter	updated 2026-12-26T18:39 after mark 2026-12-22, 6 comments
+825	WAIT-MAINT	7642z	7642	2026-12-22	STILL WAITING?	open	2	2026-12-25T01:03:03Z		only a batch update 2026-12-25T01:03 (same minute on 3 issues: label/milestone, not a comment), 2 comments
+826	WAIT-MAINT	6778z	6778	2026-12-22	STILL WAITING?	open	8	2026-12-30T07:46:49Z	Y-PLONI,dudua99	only a batch update 2026-12-30T07:46 (same minute on 8 issues: label/milestone, not a comment), 8 comments
+827	WAIT-USER	7695z	7695	2026-12-22	STILL WAITING	open	1	2026-12-17T19:52:34Z		no update after the mark day (2026-12-17T19:52), 1 comments
+850	WAIT-USER	7625t	7625	2026-12-22	CHECK-SOLVED	open	7	2026-12-29T12:01:12Z	palmoni5,dudua99,Nathaniel-260	open, but dev/PR after the mark: e86298eae 2026-12-30 Merge pull request #8445 from dudua99/feat/search-nav-jump-7;b53dc456e 2026-12-30 QA: לחיצה חדשה על קטגוריה מחליפה לחיצה שעוד מחכה למנוע (#762;6d16e0f2e 2026-12-30 בדיקת QA: שתי לחיצות רצופות על קטגוריות, העמוד של הלחיצה הקו
+855	WAIT-MAINT	7494r	7494	2026-12-22	STILL WAITING	open	4	2026-12-22T07:22:30Z	dudua99,reporter	no update after the mark day (2026-12-22T07:22), 4 comments
+876	WAIT-MAINT	7847w	7847	2026-12-21	SOLVED	closed/completed	10	2026-12-30T07:46:58Z		closed completed; dev: a51c2af6b 2026-12-22 Merge pull request #7956 from dudua99/fix/hide-open-commenta;18479524c 2026-12-22 תיקון issue #7847 — הסתרת "פתח כרטיסיית מפרשים" בספר בלי מפר;d671cf4e2 2026-12-22 בדיקת אימות: "פתח כרטיסיית מפרשים" מוצג בספר בלי מפרשים (iss; PRs: #7956 merged 2026-12-22 upd 2026-12-23 dudua99; #7952 merged 2026-12-22 upd 2026-12-23 dudua99
+890	WAIT-MAINT	7950	7950	2026-12-21	CLOSED-NOT-PLANNED	closed/not_planned	6	2026-12-22T16:11:51Z		closed not_planned, updated 2026-12-22
+896	WAIT-MAINT	lib7975	7975	2026-12-22	ACTIVITY	open	4	2026-12-28T09:34:31Z	Y-PLONI	updated 2026-12-28T09:34 after mark 2026-12-22, 4 comments
+910	WAIT-MAINT	lib7989	7989	2026-12-22	SOLVED	closed/completed	3	2026-12-30T07:47:36Z		closed completed
+915	WAIT-MAINT	lib7988	7988	2026-12-22	ACTIVITY	open	2	2026-12-27T13:25:55Z	dudua99	updated 2026-12-27T13:25 after mark 2026-12-22, 2 comments
+917	WAIT-USER	7676s	7676	2026-12-21	CLOSED-NOT-PLANNED	closed/not_planned	12	2026-12-27T06:28:40Z		closed not_planned, updated 2026-12-27
+918	WAIT-REPORTER	7254b	7254	2026-12-22	CHECK-SOLVED	open	7	2026-12-25T01:03:14Z	dudua99,reporter	open, but dev/PR after the mark: #7256 merged 2026-12-14 upd 2026-12-14 Y-PLONI; #8499 merged 2026-12-30 upd 2026-12-30 dudua99; #8335 merged 2026-12-30 upd 2026-12-30 mmichaelush
+928	WAIT-MAINT	7983	7983	2026-12-21	CLOSED-NOT-PLANNED	closed/not_planned	2	2026-12-22T00:12:34Z		closed not_planned, updated 2026-12-22
+929	WAIT-MAINT	7979	7979	2026-12-21	STILL WAITING?	open	2	2026-12-24T18:26:23Z	palmoni5,Nathaniel-260	only a batch update 2026-12-24T18:26 (same minute on 3 issues: label/milestone, not a comment), 2 comments
+936	WAIT-MAINT	7935	7935	2026-12-21	CLOSED-NOT-PLANNED	closed/not_planned	4	2026-12-27T14:11:34Z		closed not_planned, updated 2026-12-27
+939	WAIT-REPORTER	7944	7944	2026-12-22	STILL WAITING?	open	3	2026-12-29T01:08:23Z	reporter	only a batch update 2026-12-29T01:08 (same minute on 3 issues: label/milestone, not a comment), 3 comments
+941	WAIT-REPORTER	7948	7948	2026-12-22	SOLVED	closed/completed	6	2027-01-01T01:09:32Z		closed completed; dev: 8060ec21e 2027-01-01 Merge pull request #8614 from dudua99/fix/smart-search-tree-;d62ba8b24 2027-01-01 הערות: קיצור תיעוד הספירות בעץ החיפוש החכם לשתי שורות (#7948;845f44dc8 2027-01-01 תיקון issue #7948 — עץ החיפוש החכם לא מציג מספרים, שנקראו כס; PRs: #8614 merged 2027-01-01 upd 2027-01-01 dudua99; #8445 merged 2026-12-30 upd 2026-12-30 dudua99
+943	WAIT-MAINT	5303s	5303	2026-12-22	STILL WAITING?	open	14	2026-12-30T07:46:46Z	palmoni5,dudua99,reporter	only a batch update 2026-12-30T07:46 (same minute on 8 issues: label/milestone, not a comment), 14 comments
+946	WAIT-MAINT	7933	7933	2026-12-21	SOLVED	closed/completed	0	2026-12-22T01:02:37Z		closed completed; dev: 6b1dc3edf 2026-12-22 Merge pull request #7937 from Otzaria/fix/7933-jumplist-open;f51f85067 2026-12-22 Jump List: החזרת הכרטיסיות הפתוחות, קטגוריה לכל חלון (#7933); PRs: #7937 merged 2026-12-22 upd 2026-12-22 palmoni5
+953	WAIT-MAINT	7929	7929	2026-12-21	ACTIVITY	open	9	2027-01-01T01:56:35Z	Y-PLONI,palmoni5	updated 2027-01-01T01:56 after mark 2026-12-21, 9 comments
+956	WAIT-MAINT	7866	7866	2026-12-21	CLOSED-NOT-PLANNED	closed/not_planned	4	2026-12-26T18:44:36Z		closed not_planned, updated 2026-12-26
+957	WAIT-MAINT	7868	7868	2026-12-21	STILL WAITING	open	0	2026-12-21T08:23:30Z		no update after the mark day (2026-12-21T08:23), 0 comments
+958	WAIT-MAINT	7870	7870	2026-12-21	STILL WAITING	open	0	2026-12-21T08:23:08Z		no update after the mark day (2026-12-21T08:23), 0 comments
+959	WAIT-MAINT	7874	7874	2026-12-21	STILL WAITING?	open	0	2026-12-24T18:26:27Z		only a batch update 2026-12-24T18:26 (same minute on 3 issues: label/milestone, not a comment), 0 comments
+960	WAIT-REPORTER	7877	7877	2026-12-21	CLOSED-NOT-PLANNED	closed/not_planned	3	2026-12-26T20:47:39Z		closed not_planned, updated 2026-12-26
+964	WAIT-REPORTER	7881	7881	2026-12-21	CHECK-SOLVED	open	8	2026-12-30T07:01:51Z	Y-PLONI,dudua99,reporter	open, but dev/PR after the mark: #8219 merged 2026-12-25 upd 2026-12-25 Y-PLONI
+968	WAIT-REPORTER	7876	7876	2026-12-22	CHECK-SOLVED	open	8	2026-12-29T01:08:32Z	dudua99,reporter	open, but dev/PR after the mark: ff49c79f1 2026-12-23 Merge pull request #8121 from dudua99/fix/leave-wal-findref-;963d994bf 2026-12-23 תיקון issue #7876 — עדכון שנשמר אינו נכשל כשאיתור המקורות לא;2639f9212 2026-12-23 בדיקת אימות: עדכון שנשמר נכשל כשאיתור המקורות לא משחרר את המ
+969	WAIT-REPORTER	7887	7887	2026-12-22	CHECK-SOLVED	open	5	2026-12-29T01:08:27Z	reporter	open, but dev/PR after the mark: 4cadac8d8 2026-12-29 Merge pull request #8324 from dudua99/fix/pdf-trackpad-scale;889285a19 2026-12-29 צביטה איטית אחרי גלילה מקבלת את כל ה-scale של המחווה (#7887);0b0129536 2026-12-29 תיקון issue #7887 — גלילת לוח מגע ב-PDF לא הופכת לצביטה בגלל
+973	WAIT-MAINT	7891	7891	2026-12-22	STILL WAITING	open	1	2026-12-22T09:07:44Z	dudua99	no update after the mark day (2026-12-22T09:07), 1 comments
+1005	WAIT-MAINT	7865	7865	2026-12-20	CLOSED-NOT-PLANNED	closed/not_planned	1	2026-12-20T16:05:24Z		closed not_planned, updated 2026-12-20
+1012	WAIT-MAINT	7829	7829	2026-12-20	SOLVED	closed/completed	3	2026-12-30T19:21:18Z		closed completed; dev: 8c7f2bfee 2026-12-30 Merge pull request #8315 from Rivka-Or/fix/status-chip-calme;cbac58e89 2026-12-30 גלולת המצב בשורת הכותרת: גוון רגוע בלי מסגרת כהה (#7829); PRs: #8315 merged 2026-12-30 upd 2026-12-30 Rivka-Or
+1014	WAIT-MAINT	7834	7834	2026-12-20	SOLVED	closed/completed	1	2026-12-22T21:31:16Z		closed completed; dev: 018f83437 2026-12-22 Merge pull request #8069 from dudua99/fix/category-settings-;589959834 2026-12-22 תיקון issue #7834 — ההעברה מפצלת רק את "תנ״ך"/"שו״ת" בגרשיים;72aff3811 2026-12-22 בדיקת אימות: בחירה של ספר שיושב ישירות תחת קטגוריה כללית (קב; PRs: #8069 merged 2026-12-22 upd 2026-12-23 dudua99
+1029	WAIT-MAINT	7671r2	7671	2026-12-22	STILL WAITING?	open	12	2026-12-30T07:47:06Z	dudua99,reporter	only a batch update 2026-12-30T07:47 (same minute on 7 issues: label/milestone, not a comment), 12 comments
+1030	WAIT-MAINT	7822	7822	2026-12-19	CLOSED-NOT-PLANNED	closed/not_planned	4	2026-12-19T20:20:37Z		closed not_planned, updated 2026-12-19
+1183	WAIT-MAINT	7068	7068	2026-12-10	SOLVED	closed/completed	2	2026-12-11T15:16:49Z		closed completed; dev: 93cfff35b 2026-12-11 Merge pull request #7140 from Otzaria/fix/7068-copy-checkmar;530952199 2026-12-11 תיקון issue #7068 — אחרי העתקה, אייקון ההעתקה מתחלף ל־V באני; PRs: #7140 merged 2026-12-11 upd 2026-12-11 Y-PLONI
+1186	WAIT-REPORTER	7050r	7050		SOLVED	closed/completed	13	2026-12-31T12:16:47Z		closed completed
+1206	WAIT-MAINT	6996v5	6996	2026-12-09	SOLVED	closed/completed	11	2026-12-22T23:11:44Z		closed completed; dev: 93f7f925c 2026-12-20 Merge pull request #7020 from dudua99/feat/rename-script-set;e35d66cc9 2026-12-20 תיקון issue #6996 — אחידות במונח 'כתב' בהגדרות (לפי Bshlomec;4af2c8fe4 2026-12-20 בדיקת אימות: גודל התוצאות בלשונית 'כתב' נקרא 'גודל הכתב בתוצ; PRs: #7020 merged 2026-12-20 upd 2026-12-23 dudua99; #7074 closed upd 2026-12-23 dudua99; #7010 merged 2026-12-09 upd 2026-12-23 dudua99; #7006 merged 2026-12-10 upd 2026-12-23 dudua99; #7076 closed draft upd 2026-12-23 dudua99
+1209	WAIT-MAINT	6990	6990	2026-12-09	SOLVED	closed/completed	4	2026-12-30T07:47:33Z		closed completed; dev: c1b82e28c 2026-12-13 Merge pull request #7213 from dudua99/fix/print-export-book-;b6fea7113 2026-12-13 שמור תוכן, עיצוב וסימני הערות ספר בייצוא ובהדפסה (#6990);af3cce982 2026-12-13 בדיקות: הבדיקה של issue #6990 — גוף ההערה ולא תיאור המפרש; PRs: #7213 merged 2026-12-13 upd 2026-12-23 dudua99
+1218	WAIT-REPORTER	7029r	7029	2026-12-09	SOLVED	closed/completed	1	2026-12-16T20:02:41Z		closed completed; dev: 908e2e3ec 2026-12-16 תיקון issue #7029 — כרטיסיית PDF בלי צפיין (קובץ חסר) מקבלת ;f68fd2651 2026-12-16 בדיקת אימות: PDF שהקובץ שלו חסר לא מקבל מיקוד במעבר לכרטיסיי; PRs: #7594 merged 2026-12-16 upd 2026-12-23 dudua99
+1233	WAIT-MAINT	6980	6980	2026-12-22	STILL WAITING?	open	6	2026-12-30T07:46:49Z	Y-PLONI,palmoni5,dudua99	only a batch update 2026-12-30T07:46 (same minute on 8 issues: label/milestone, not a comment), 6 comments
+1240	WAIT-MAINT	6985	6985	2026-12-10	SOLVED	closed/completed	6	2026-12-13T15:54:19Z		closed completed; dev: 3690f992a 2026-12-13 Merge pull request #7212 from Otzaria/fix/6985-pdf-short-tra;5439acd26 2026-12-13 PDF: עצור החלקה מלוח מגע כשהמחווה נקטעה או נעצרה (#6985);9a71d359d 2026-12-13 PDF: החלקה בלוח מגע גם במחוות קצרות של 1-3 עדכונים (#6985); PRs: #8676 open upd 2027-01-01 dudua99; #7212 merged 2026-12-13 upd 2026-12-13 Y-PLONI; #8324 merged 2026-12-29 upd 2026-12-29 dudua99
+1241	WAIT-MAINT	6604g	6604	2026-12-09	SOLVED	closed/completed	10	2026-12-30T07:47:49Z		closed completed
+1245	WAIT-MAINT	6610	6610	2026-12-04	SOLVED	closed/completed	3	2026-12-13T12:30:07Z		closed completed; dev: ee777cf8b 2026-12-29 בדיקות #6610: הטעינה המוקדמת בלי יעדים מופעלת בפתיחת החלונית;5f7ea61ed 2026-12-25 תיקון issue #8036 — אחרי ההמתנה לציוני המפרשים הפוקוס עובר ל;d4c2615e4 2026-12-13 Merge pull request #7218 from dudua99/fix/inline-markers-sin; PRs: #7218 merged 2026-12-13 upd 2026-12-23 dudua99; #6706 closed upd 2026-12-23 dudua99; #8253 closed upd 2026-12-25 dudua99; #8120 merged 2026-12-25 upd 2026-12-25 dudua99; #8323 merged 2026-12-29 upd 2026-12-29 dudua99
+1259	WAIT-USER	7789	7789	2026-12-18	CLOSED-NOT-PLANNED	closed/not_planned	5	2026-12-23T11:33:41Z		closed not_planned, updated 2026-12-23
+1260	WAIT-MAINT	7775	7775	2026-12-18	SOLVED	closed/completed	4	2026-12-22T04:03:18Z		closed completed; dev: 1abbbbf53 2026-12-29 תיקון issue #8453 — "צלם מסך" בפס הדיווח לא סוגר רשימות פתוח;f25feaa3b 2026-12-22 Merge pull request #7843 from Otzaria/codex/7775-capture-lif;de68b28ba 2026-12-22 דיווח על התוכנה: הוספת צילום מסך, הסרטת GIF וסמן לחיצות (#77; PRs: #7843 merged 2026-12-22 upd 2026-12-22 palmoni5; #7816 closed upd 2026-12-20 palmoni5; #8465 merged 2026-12-30 upd 2026-12-30 dudua99
+1261	WAIT-MAINT	7794	7794	2026-12-18	SOLVED	closed/completed	3	2026-12-30T07:47:39Z		closed completed
+1262	WAIT-MAINT	7786-decision	7786	2026-12-18	SOLVED	closed/completed	1	2026-12-20T02:01:51Z		closed completed; dev: c151be248 2026-12-20 Merge pull request #7796 from dudua99/fix/find-ref-keep-sele;238270f0d 2026-12-20 תיקון: האיתור משחזר רק בחירה ששמר בעצמו (issue #7786);0b8fd238c 2026-12-20 בדיקה: איתור שנפתח ממסך הספרייה לא מוחק את הבחירה שנשמרה בספ; PRs: #7796 merged 2026-12-20 upd 2026-12-30 dudua99
+1265	WAIT-MAINT	7836	7836	2026-12-20	SOLVED	closed/completed	3	2026-12-30T07:47:40Z		closed completed
+1266	WAIT-MAINT	7942	7942	2026-12-21	STILL WAITING?	open	7	2026-12-24T18:26:26Z	Y-PLONI,palmoni5,dudua99,Nathaniel-260,reporter	only a batch update 2026-12-24T18:26 (same minute on 3 issues: label/milestone, not a comment), 7 comments
+1267	WAIT-MAINT	7947	7947	2026-12-21	ACTIVITY	open	8	2026-12-29T17:51:17Z	Y-PLONI,palmoni5,reporter	updated 2026-12-29T17:51 after mark 2026-12-21, 8 comments
