@@ -11,6 +11,7 @@ done so far:
 - bundles: /work/bundle-dev (dev+probe), /work/bundle-fix; runner /work/run.sh <dev|fix> <probe|noprobe> [maxs]
 - dev probe run done (/work/out/dev-probe): index phase every tick re-records a 1280x720 RenderOpacity layer (whole window) ~3.6 frames/s, 1144 painted objects/s; merge phase already records only the 276x70 scroll view layer (12 fps). index ends ~570s, merge ~718s
 - no open PR touches lib/work_status; merge-tree: no new conflict (13 PRs conflict with dev already)
-running: /work/chain.sh = run.sh fix probe 760; dev noprobe 760; fix noprobe 760 (marker /work/chain.done). analysis: python3 /work/analyze.py /work/out/<run>
-next: TABLE.tsv + BODY + VERDICT; related tests (test/work_status test/widgets/work_status_overlay_test.dart test/indexing/indexing_panel_steady_test.dart test/design_system/responsive/personal_tools_responsive_test.dart) branch vs /work/dev
-heartbeat: 2027-01-01T23:45:27Z (loop)
+- fix probe run: index 384 painted objects/s (dev 1045), window layer no longer re-recorded; merge llvmpipe 2.68 cores = unchanged (full-frame software raster, not paint)
+- related tests: branch 321 pass, dev 317 pass; ui_lint 0 new
+running: chain: dev noprobe then fix noprobe (marker /work/chain.done), ~00:16Z
+next: compare llvmpipe/ui cores in index phase dev vs fix (analyze.py <out> with the time window of the probe run phases); decide READY vs no change; TABLE/BODY/VERDICT
