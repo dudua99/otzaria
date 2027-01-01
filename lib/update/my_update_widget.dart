@@ -1232,11 +1232,15 @@ class _ManagedUpdateHostState extends State<ManagedUpdateHost> {
     setState(() {
       _status = UpdatStatus.downloading;
     });
+    final flakeSw = Stopwatch()..start();
+    void flake(String m) => print('[FLAKE] ${flakeSw.elapsedMilliseconds} ms $m');
+    flake('start');
 
     // המסלול המצומצם קודם; כל כשל בו נבלע וממשיכים למתקין המלא כרגיל.
     final differential = await tryPrepareDifferentialUpdate(
       _prepareDifferentialUpdate,
     );
+    flake('differential done (${differential != null})');
     if (differential != null) {
       if (!mounted) return;
       setState(() {
@@ -1259,8 +1263,11 @@ class _ManagedUpdateHostState extends State<ManagedUpdateHost> {
 
     try {
       final url = await _getBinaryUrl(_latestVersion!).timeout(_kGithubTimeout);
+      flake('url');
       final verifier = await _releaseVerifier();
+      flake('verifier');
       await verifier.verifyRelease();
+      flake('verifyRelease');
       final installerFile = await prepareUpdateInstallerFile(
         version: _latestVersion!,
         extension: url.split('.').last,
@@ -1278,6 +1285,7 @@ class _ManagedUpdateHostState extends State<ManagedUpdateHost> {
           Platform.isWindows && assetName.toLowerCase().endsWith('.zip')
           ? await prepareWindowsPortableUpdate(verifier, assetName)
           : null;
+      flake('installer file + portable');
       VerifiedFile? verified;
       await downloadReleaseFile(
         installerFile,
@@ -1295,6 +1303,7 @@ class _ManagedUpdateHostState extends State<ManagedUpdateHost> {
         },
       );
 
+      flake('download+verifyFile');
       if (!mounted) return;
       setState(() {
         _installer = (

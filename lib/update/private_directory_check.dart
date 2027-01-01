@@ -23,6 +23,7 @@ class IcaclsAclSource implements WindowsAclSource {
   @override
   Future<String?> readSddl(String path) async {
     try {
+      final flakeSw = Stopwatch()..start();
       final result = await Process.run(
         'powershell.exe',
         [
@@ -45,6 +46,7 @@ $acl.GetSecurityDescriptorSddlForm($sections)
         },
         includeParentEnvironment: false,
       );
+      print('[FLAKE]   readSddl ${flakeSw.elapsedMilliseconds} ms');
       if (result.exitCode != 0) return null;
       final sddl = result.stdout.toString().trim();
       return sddl.isEmpty ? null : sddl;
@@ -56,12 +58,14 @@ $acl.GetSecurityDescriptorSddlForm($sections)
   @override
   Future<String?> currentUserSid() async {
     try {
+      final flakeSw = Stopwatch()..start();
       final result = await Process.run('whoami', [
         '/user',
         '/fo',
         'csv',
         '/nh',
       ]);
+      print('[FLAKE]   currentUserSid ${flakeSw.elapsedMilliseconds} ms');
       if (result.exitCode != 0) return null;
       final match = RegExp(r'"(S-1-[0-9-]+)"').firstMatch('${result.stdout}');
       return match?.group(1);
@@ -73,6 +77,7 @@ $acl.GetSecurityDescriptorSddlForm($sections)
   @override
   Future<bool> restrictToOwner(String path, String userSid) async {
     try {
+      final flakeSw = Stopwatch()..start();
       final result = await Process.run('icacls', [
         path,
         '/inheritance:r',
@@ -81,6 +86,7 @@ $acl.GetSecurityDescriptorSddlForm($sections)
         '*S-1-5-18:(OI)(CI)F',
         '*S-1-5-32-544:(OI)(CI)F',
       ]);
+      print('[FLAKE]   restrictToOwner ${flakeSw.elapsedMilliseconds} ms');
       return result.exitCode == 0;
     } on ProcessException {
       return false;
