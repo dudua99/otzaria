@@ -7,3 +7,4 @@ next: read notes, reproduce
 progress 2027-01-01T06:14:02Z: mechanism from code (dev 1c6c0fe91): PdfBookLoaded.zoom starts at 1.0 (state default), pdfrx fits width at another zoom; _onPdfViewerControllerUpdate (pdf_book_screen.dart ~4519) sends UpdateZoom+SetShowZoomBar(true) on the first controller update after Loaded whose zoom differs => first wheel scroll shows the bar. Need real-app proof (notes/jan01.md).
 env: Linux build deps + WPE 2.48.7 + lunar libs + libjpeg62 installed; library v44 seforim.db; harness base = prbody/8225-shots (shots_8225_test.dart, mkpdf.py).
 next: integration test that opens a generated PDF, real xdotool wheel scroll, logs showZoomBar/zoom; build linux debug on dev
+progress 2027-01-01T06:15:47Z: running the real app probe on dev 1c6c0fe91: flutter test integration_test/zoombar_probe_test.dart -d linux (Xvfb :99 + openbox, library v44, generated 18-page PDF). First Linux build may take 30+ min.
