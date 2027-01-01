@@ -3,3 +3,7 @@ item: indexrace0101 bug — index run during library update ends in error instea
 instructions: notes/jan01.md section indexrace0101 + prbody/flaky0101-fix BODY.md + FIX.md
 wip: wip/fix-indexrace0101 (none yet)
 next: read flaky0101 BODY, find the IndexingError path, show what the user sees
+heartbeat: 2027-01-01T09:17:25Z
+done so far:
+- race path: _runIndexing passes _blockIndexingOnOpenFailure (DB not held yet), then _buildLibraryIndex -> SeforimBackend._openNow throws StateError 'held for an external write' -> bloc IndexingError; changedBooks of the run are NOT remembered (the pre-check path remembers them)
+next: failing test in test/search/seforim/library_index_life_test.dart (repo subclass closes DB in prepareIndexingResources), then repair in _runIndexing
