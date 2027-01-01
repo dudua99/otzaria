@@ -16,3 +16,4 @@ heartbeat: 2027-01-01T09:37:23Z
 - ui_lint --check 0 new; merge with dev clean; no open PR touches the 3 files; baseline.json unchanged
 running: related tests 130 entries (/tmp/claude-0/s/rel46t.txt) branch vs base worktree ../base46 (c64795f63), flutter test -j 2
 next: counts, flutter analyze whole project, push refactor/func46, TABLE/BODY/VERDICT
+done: prbody/func46-fix c095a966e (branch refactor/func46 @ 538ea9efe) 2027-01-01T09:47:57Z
