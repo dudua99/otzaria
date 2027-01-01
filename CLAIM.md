@@ -10,3 +10,8 @@ done so far:
 - page_shape bottom font: read via Settings.getValue, refreshed by onSettingsChanged -> setState (never via SettingsBloc), so unchanged
 running: new counting tests on base /work/qb (branch tests copied) and branch /work/qa
 next: related tests both sides, analyze/format/ui_lint, merge-tree, BODY/VERDICT
+heartbeat: 2027-01-01T10:33:58Z
+- counting tests: 7 fail on base (settings2 + branch tests), pass on branch
+- format/analyze clean, baseline/pubspec unchanged; merge-tree clean vs round-0101 head 3b3a31089 and dev 531adfe6a; 83 open PRs: no new conflict file or hunk
+- own test (mixed emit, ignored change between, 3 emits in one frame): pass
+running: 177 related test files branch/base
