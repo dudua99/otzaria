@@ -429,3 +429,7 @@ T2 01.01: ta10/ta10b/ta10c merge-tree with b06af8482 clean. No commits.
 
 ## RUN T2 01.01 18:47Z — upstream/dev 207557743 → 0f5df3b1c
 CLAIM T2 01.01 19:05Z: test/tabs/bloc/tabs_bloc_location_title_reads_test.dart (new), test/tabs/reading_screen_background_resize_test.dart — no open PR head (62) touches them; auditing now. test/services/target_line_links_service_test.dart changed on dev but touched by open PR #8588 → skipped. Any change → NEW group test/audit-ta10d.
+test/tabs/bloc/tabs_bloc_location_title_reads_test.dart | kept | T2 01.01 full read (new, 1): OpenOrFocusTab of a second tab of an already open book, then ensureLocationTitle → title 'פרק ב' and DB reads + TOC loads exactly 1. text_tab_location_title_test tests ensureLocationTitle on a lone tab (calls 1 / 0 / retry) — not the open-book path through the bloc. Kept.
+test/tabs/reading_screen_background_resize_test.dart | kept | T2 01.01 diff read (+2 cases, touch/desktop): 20 swipe frames over 10 tabs → page closeTo 0.25 and rebuilds inside _BackgroundTabMediaQuery only in frame {1} (the incoming tab). The neighbouring 'לשונית הנכנסת בהחלקה מקבלת מיד את מדדי החלון' checks the incoming tab's metrics, not rebuild counts — unique.
+test/services/target_line_links_service_test.dart | skipped(open PR #8588) | T2 01.01
+T2 01.01: no commits in ta10. 3 files green on dev 0f5df3b1c (in the 163/0/0 run).
