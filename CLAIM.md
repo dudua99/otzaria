@@ -10,3 +10,4 @@ done so far:
 - code: automatic -> economy when cpu<=4 (indexing_resource_policy.dart, #6187); economy in the job = background thread + _rest(_work.elapsed) before each book (library_index_job.dart, #8213) = sleeps as long as it works
 next: economy run running (/tmp/idx/econ.sh, ~25 min), then reading-only timing, then prbody/idxtime0101-fix
 heartbeat: 2027-01-01T20:04:17Z (loop: economy index build /tmp/idx/econ.sh)
+done: prbody/idxtime0101-fix a6fbc74fb (2027-01-01T20:09:27Z)
