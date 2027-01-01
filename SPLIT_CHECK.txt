@@ -1,0 +1,84 @@
+
+MISSING code: 10
+  x1 actualKind = _literalKind(map[key]);
+  x1 actualKind =
+  x1 contextValueKinds[path] ??
+  x1 actualKind = _resultKind(reference, previousCommands);
+  x1 actualKind = DeclarativeValueKind.any;
+  x1 actualKind = DeclarativeValueKind.scalar;
+  x1 byPage.putIfAbsent((
+  x1 entry.page.tract,
+  x1 entry.page.page,
+  x1 ), () => entry);
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 54
+  x1 budget,
+  x2 ) {
+  x1 Map<String, DeclarativeCommandDefinition> previousCommands,
+  x1 _ValueBudget budget, {
+  x3 }) {
+  x1 previousCommands,
+  x1 required int depth,
+  x1 required bool allowRow,
+  x1 allowRow: allowRow,
+  x1 actualKind = _referenceKind(
+  x1 map,
+  x1 referenceKeys,
+  x1 depth: depth,
+  x1 DeclarativeValueKind _referenceKind(
+  x1 Map<String, dynamic> map,
+  x1 List<String> referenceKeys,
+  x1 return _literalKind(map[key]);
+  x1 return contextValueKinds[path] ??
+  x1 return _resultKind(reference, previousCommands);
+  x1 return DeclarativeValueKind.any;
+  x1 return DeclarativeValueKind.scalar;
+  x2 SearchQuerySnapshot input,
+  x1 final configuration = input.configuration;
+  x1 final unsupported = _unsupportedOptions(
+  x1 input,
+  x1 positive,
+  x1 negative,
+  x1 advanced: advanced,
+  x1 return _supportedPlan(input, positive, negative, advanced: advanced);
+  x1 Set<String> _unsupportedOptions(
+  x2 SearchModeScopedParameters positive,
+  x2 SearchModeScopedParameters negative, {
+  x2 required bool advanced,
+  x1 return unsupported;
+  x1 PersonalNotesQueryPlan _supportedPlan(
+  x1 int textIndex,
+  x1 List<TocEntry>? toc,
+  x1 final byPage = _entriesCoveringLine(entries, textIndex);
+  x1 return _locationFromSources(target, entries, source, toc);
+  x1 Map<(String, String), FixedPageSourceEntry> _entriesCoveringLine(
+  x2 List<FixedPageSourceEntry> entries,
+  x1 byPage.putIfAbsent((entry.page.tract, entry.page.page), () => entry);
+  x1 return byPage;
+  x1 TalmudDafLocation? _locationFromSources(
+  x1 ({FixedPageSourceEntry entry, int line}) target,
+  x1 TalmudDafPageSource source,
+
+ADDED imports/parts/extensions/comments/brackets: 12
+  x2 );
+  x5 }
+  x1 /// אובייקט הפניה (`$literal`, `$context`, `$result`, `$row`, `$concat`).
+  x1 /// אפשרויות שהחיפוש בהערות אינו יודע לכבד, ומילים שהמצב השמור אינו תואם להן.
+  x1 /// התוכנית לשאילתה שכל האפשרויות שלה נתמכות.
+  x1 /// הרשומות שמכסות את השורה [textIndex], רשומה אחת לכל עמוד.
+  x1 /// המיקום ב-[target]: המיפוי של כל המסכת נבנה מטווחי השורות של [entries].
+
+RUNS
+
+NAMES top-level: 10 -> 13
+  gone: []
+  new: ['_locationFromSources', '_supportedPlan', '_unsupportedOptions']
+
+SIZES
+  lib/plugins/declarative/compiler/declarative_program_compiler.dart: 868 -> 886
+  lib/search/models/personal_notes_query_plan.dart: 153 -> 180
+  lib/tzurat_hadaf/utils/talmud_daf_locator.dart: 230 -> 246
+
+RESULT: CHECK: something is missing
