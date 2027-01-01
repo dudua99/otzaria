@@ -10,3 +10,4 @@ done so far:
 - test 36ac06631 (fails on branch, passes on dev), fix ab692258b (_chainEntry) pushed to fix/pdf-outline-deep-collapse-8225
 running: flutter test -j 2 test/pdf_book on branch; outline files on dev
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, VERDICT/BODY -> prbody/outline8225-qa
+done: prbody/outline8225-qa 27404ef (READY, branch @ ab692258b, regression fixed: chain after outline drag) 2027-01-01T06:45:02Z
