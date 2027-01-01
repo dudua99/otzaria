@@ -7,3 +7,4 @@ done so far:
 - second read found: NavigationBloc ctor calls TabsRepository(window).loadTabs() (full parse of all tabs) just for NavigationState.startsEmpty; TabsBloc LoadTabs reads the same slot again.
 - reason of the second read: 5acf9a271 (ypl, 28.12) startsEmpty = splash decision in MainWindowScreen.initState, before TabsBloc processes its async LoadTabs; a raw "session not empty" check differs when every saved tab fails to restore -> 8 s splash failsafe.
 next: count test test/navigation/start_tabs_read_count_test.dart (real WindowScopeProviders) running; then write prbody (likely NOT READY: reason exists).
+done: prbody/navtabs0101-fix 9e8a27e82 (NOT READY / NO CHANGE: second read has a reason)
