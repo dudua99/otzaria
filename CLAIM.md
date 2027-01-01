@@ -19,3 +19,6 @@ next: text_book_search_screen (harness test/text_book/view/text_book_search_cont
 heartbeat: 2027-01-01T09:27:05Z
 - DONE text_book_search (1386->0), pdf_search (1064->0), tabbed_commentary_panel (6132->0); all on wip/fix-speed67
 next: commentators_tab_screen (2), combined_book_screen (2), pdf_commentary_panel, simple_text_viewer (3), page_shape_screen, talmud_daf_strategy; then related tests branch vs base, analyze, ui_lint, merge-tree, TABLE/BODY/VERDICT
+heartbeat: 2027-01-01T09:31:48Z
+- DONE commentators_tab (4774->0), combined card+_inTextColumn (5292->0); on wip/fix-speed67
+next: pdf_commentary_panel, simple_text_viewer (3), page_shape_screen, talmud_daf_strategy; then related tests branch vs base etc.
