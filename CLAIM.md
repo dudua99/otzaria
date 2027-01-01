@@ -479,3 +479,10 @@ CLAIM T1 01.01 18:48Z (dev 8bd2d6a12): test/personal_notes/bloc/personal_notes_o
 test/personal_notes/bloc/personal_notes_own_write_read_test.dart | kept | T1 01.01 full read (9, new): delete/add without re-reading stored notes (exact storedReads 0; database_sync_test:105 counts book-content reads through the service — other path), external writes during/after delete, batch import around delete, other panel, edit + external write, failed-after-write delete, switching book during delete — each a distinct race, exact id sets.
 T1 01.01: ta14 done for dev 8bd2d6a12; no commits.
 T3 01.01 19:30Z: upstream/dev still 0f5df3b1c; 8bd2d6a12..0f5df3b1c changes in ta11–ta14 only test/core/windowing/mac_menu_bar_test.dart (open PR #8679 still open → skipped, see claim/ta11). No QA pending (all READY -g-fix have -g-qa; ta3e/ta4e NOT READY with no fix possible now; ta7 IN PROGRESS). No commits.
+
+## RUN T3 01.01 22:20Z–22:40Z — nothing to do. upstream/dev 0f5df3b1c → d568bacbf (#8679 shortcuts topics, 41 test files).
+- ta11–ta14 files changed by #8679: core/app_runtime_reset_test, core/windowing/mac_menu_bar_test (freed by the merge), plugins/services/plugin_settings_access_policy_test — all claimed by T1 21:26Z (claim/ta11, claim/ta12) together with the other 38 #8679 files (ta8/ta3/ta1/ta4); T1 is active (test/audit-ta8h @ fb9439859 21:37Z) → left to T1. No ta14 file changed.
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa; ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before); ta8h has no result yet (T1). No QUEUE CLOSE line.
+- Closed since 18:30Z: only #8621 #8679 (merged). #3036 #8337 still open → ta14 skipped files and the pending personal_notes_anchor_note merge candidate still wait.
+- All 55 unmerged test/audit-ta* branches merge-tree clean with d568bacbf. New open PRs #8729–#8745 (heads fetched): overlap only #8736 ↔ test/audit-ta4e (installer_scripts_test), #8741/#8745 ↔ test/audit-ta7 (pdf_reader_position_test): merge-tree clean.
+- No commits on group branches.
