@@ -13,3 +13,4 @@ next: flutter test of pdf/printing tests on branch and on base b4e720777, then p
 2027-01-01T17:31:56Z heartbeat: tests running (branch + base)
 2027-01-01T17:41:30Z heartbeat: branch 2 fails (pdf_reader_position 'קפיצה אחרי חישוב הפריסה', render_duplication_probe owner path) - both test assumptions vs pdfrx 3.8.2 #935 / file split; waiting base
 2027-01-01T17:47:49Z heartbeat: branch full list +2757 -2; tests adapted a55ccaeae (both pass); waiting base run in /tmp/base
+2027-01-01T18:03:22Z heartbeat: base +2759 -0; branch rerun running; BODY drafted
