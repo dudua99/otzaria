@@ -426,3 +426,6 @@ test/reports/reporting_visual_qa_test.dart | kept | T2 01.01 13:25Z diff read (+
 test/services/offline_report_script_payload_test.dart | kept | T2 01.01 13:25Z diff read (#8615): retry sends only the unsent (exact marked file, 'נשלחו בהפעלה קודמת: 3', exact request list), HTTP 200 without acknowledgement stays for retry (html / success:false), read-only file sends all without marking, reopen does not resend, close mid-send continues from the next — exact asserts, all Windows-only (skipped here); no parallel test of the sent marks.
 test/services/plugin_report_offline_images_test.dart | kept | T2 01.01 13:25Z diff read (#8615): fake server's text-only answer now '{"success":true}' like the real server, name clarified — nothing to change.
 T2 01.01: ta10/ta10b/ta10c merge-tree with b06af8482 clean. No commits.
+
+## RUN T2 01.01 18:47Z — upstream/dev 207557743 → 0f5df3b1c
+CLAIM T2 01.01 19:05Z: test/tabs/bloc/tabs_bloc_location_title_reads_test.dart (new), test/tabs/reading_screen_background_resize_test.dart — no open PR head (62) touches them; auditing now. test/services/target_line_links_service_test.dart changed on dev but touched by open PR #8588 → skipped. Any change → NEW group test/audit-ta10d.
