@@ -1,0 +1,95 @@
+
+MISSING code: 7
+  x1 final manifestAsset = kind == 'delta'
+  x1 ),
+  x1 if (offsetTable == null) continue;
+  x1 if (numTables <= 0) continue;
+  x1 if (directory == null) continue;
+  x1 faces.add(
+  x1 _FaceDirectory(
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 64
+  x1 release,
+  x6 ) {
+  x1 Map<String, dynamic> release,
+  x1 final manifestAsset = _pickManifestAsset(assets, kind);
+  x1 final published = _publishedManifestSha256(
+  x1 manifestAsset,
+  x1 manifestName,
+  x1 manifestBytes,
+  x1 static Map<String, dynamic>? _pickManifestAsset(
+  x1 Map<String, Map<String, dynamic>> assets,
+  x1 String kind,
+  x1 return kind == 'delta'
+  x1 static String _publishedManifestSha256(
+  x1 Map<String, dynamic> manifestAsset,
+  x1 String manifestName,
+  x1 List<int> manifestBytes,
+  x1 return published;
+  x1 }) {
+  x1 final raw = _tokenizeTorahBooks(
+  x1 rawByBookId,
+  x1 tradition: tradition,
+  x1 decalogueTaam: decalogueTaam,
+  x1 _setPageWidths(allLines, pageStarts, factors, isShira, widths, pageFactor);
+  x1 List<TikkunToken> _tokenizeTorahBooks(
+  x1 Map<String, String> rawByBookId, {
+  x1 required TikkunTradition tradition,
+  x1 required TikkunDecalogueTaam decalogueTaam,
+  x1 return raw;
+  x1 void _setPageWidths(
+  x1 List<TikkunLine> allLines,
+  x1 List<int?> pageStarts,
+  x1 List<double> factors,
+  x2 List<bool> isShira,
+  x2 StamWidthModel widths,
+  x1 double Function(List<double> perToken, int p) pageFactor,
+  x1 _shareShiraPageWidths(display, isShira, pages, widths, regularWidth);
+  x1 void _shareShiraPageWidths(
+  x1 List<double> display,
+  x1 List<TikkunPage> pages,
+  x1 double regularWidth,
+  x1 final face = _readFaceDirectory(raf, base, fileLength, tableEnds);
+  x1 if (face != null) faces.add(face);
+  x1 return _compactMetadata(raf, ttcHeader, faces, tableEnds);
+  x1 _FaceDirectory? _readFaceDirectory(
+  x2 RandomAccessFile raf,
+  x1 ({int offset, int? ttcIndex}) base,
+  x1 int fileLength,
+  x2 Map<int, int> tableEnds,
+  x1 if (offsetTable == null) return null;
+  x1 if (numTables <= 0) return null;
+  x1 if (directory == null) return null;
+  x1 return _FaceDirectory(
+  x1 Uint8List _compactMetadata(
+  x1 Uint8List? ttcHeader,
+  x1 List<_FaceDirectory> faces,
+
+ADDED imports/parts/extensions/comments/brackets: 19
+  x2 );
+  x7 }
+  x1 /// מניפסט הווקטורים שבנכסי הגרסה: מניפסט delta, או מניפסט הבסיס (ואם אין,
+  x1 /// המניפסט הראשון).
+  x1 /// ה-SHA-256 שפורסם למניפסט, אחרי שווידא שכל digest שפורסם תואם לבייטים.
+  x1 /// האסימונים של חמשת החומשים ברצף אחד, עם מעבר ספר בין ספר לספר.
+  x1 /// רוחב התצוגה ותקציב הרוחב של כל שורה, לפי הדף שהיא בו.
+  x1 /// רוחב משותף ומקדם רווח משותף לכל רצף של דפי שירה סמוכים.
+  x1 /// רשומות הטבלאות של פנים אחד, או null כשאין לו ספריית טבלאות תקינה.
+  x1 /// מרחיב ב-[tableEnds] את קצה כל טבלת מטא־דאטה שצריך להעתיק.
+  x1 /// הקובץ הקומפקטי: כותרת ה-TTC, ספריות הפנים וטבלאות המטא־דאטה, עם היסטים
+  x1 /// מעודכנים.
+
+RUNS
+
+NAMES top-level: 35 -> 40
+  gone: []
+  new: ['_compactMetadata', '_readFaceDirectory', '_setPageWidths', '_shareShiraPageWidths', '_tokenizeTorahBooks']
+
+SIZES
+  lib/semantic_search/repository/semantic_release_locator.dart: 617 -> 642
+  lib/tools/tikkun_korim/engine/tikkun_processor.dart: 656 -> 693
+  lib/utils/file/sfnt_metadata_reader_io.dart: 186 -> 207
+
+RESULT: CHECK: something is missing
