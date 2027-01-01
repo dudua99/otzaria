@@ -1,4 +1,5 @@
 READY
+STOPPED: לפי notes/jan01.md ‏(10:25Z), ‏Y-PLONI עצר ב-#8693 את כל שורות ארגון הקוד (split*, ‏func* וה-QA שלהן). ה-QA הזה נגמר, וה-commit efbaabb94 (הערת תיעוד בלבד) נדחף ל-refactor/func46 ב-10:26Z, לפני שקראתי את העצירה. אין עוד עבודה בשורה הזו עד שהבעלים יחליט.
 QA בלתי תלוי של prbody/func46-fix.
 ענף: refactor/func46 @ efbaabb94. זה 538ea9efe של הכותב, ועליו commit אחד של ה-QA: efbaabb94, תיקון הפניה בהערת תיעוד. ההערה של typedef _TocRow הפנתה ל-[SeforimRepository._readTocRows], אבל המתודה נמצאת ב-extension BookAcronymRepository.
 קראתי את שלושת ה-diffs שורה אחרי שורה, ובדקתי אותם גם בהשוואה אוטומטית של שורות שנמחקו מול שורות שנוספו: רק הקריאות והחתימות השתנו. הסגירות (closures) שהועברו לא תופסות משתנה שמשתנה אחרי הקריאה: ב-daf_print נקראים page.generate ו-page.postProcess מיד אחרי הבנייה, ו-slots.clear() נשאר אחריהם. ב-_readTocRows כל ה-await נשארו באותו סדר, ויש רק עוד מעבר microtask אחד בהחזרת ה-Future, בלי שום השפעה.
