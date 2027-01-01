@@ -537,3 +537,5 @@ T2 01.01 10:00Z: no test file of ta6 changed on dev since the last run; all in t
 
 ## RUN T2 01.01 12:47Z — upstream/dev 32216a1b2 → b06af8482
 T2 01.01 13:25Z: no test file of ta6 changed on dev in this range; all in the ledger. No commits. Details: claim/ta7 run line 01.01 12:47Z.
+
+CLAIM T3 01.01 16:46Z (helping): changed on dev: test/search/search_jump_to_facet_test.dart (#8684) test/search/seforim/library_index_life_test.dart (#8710); auditing now. Any change → NEW group test/audit-ta6c.
