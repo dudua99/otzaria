@@ -12,3 +12,4 @@ next: confirm test fails on dev, fix = skip the yield for libraryBatches.handled
 - merge-tree vs 68 open PRs: no new conflict
 - running: related tests (46 files) branch+base (/tmp/w/runtests.sh); profile build of /home/user/meas (wip + local instrument IDXW_DEV env toggle)
 next: real app: v44 DB, full build, then otzaria_pending_reindex.json with N keys in <root>/index, start with IDXW_DEV=1 and without, read 'IDXW yield' lines
+heartbeat: 2027-01-01T21:34:44Z (loop)
