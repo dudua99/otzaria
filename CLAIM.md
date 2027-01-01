@@ -18,3 +18,4 @@ done so far:
 running: flutter test -j 2 on the 56 related test files, branch (/tmp/s39) and round0101 (/tmp/s39base); logs /tmp/t39*.log
 next: compare counts, Xvfb app start, TABLE.tsv + BODY + VERDICT, push refactor/split39
 heartbeat: 2027-01-01T06:00:35Z (loop)
+done: prbody/split39-fix 29fc56c09df6d0641087461dd28697c2c220e7c8 (refactor/split39 f2f30c4893)
