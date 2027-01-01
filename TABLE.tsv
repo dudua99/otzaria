@@ -1,0 +1,47 @@
+order	PR	head	own commits	dev commits it lacks	merge onto the stack	solution
+1	#8590	e25f43b7c	9	338	clean	-
+2	#8593	db707b445	6	338	clean	-
+3	#8600	fe4b7b46b	6	338	clean	-
+4	#8660	5a59050bf	3	333	clean	-
+5	#8678	0b92e019e	66	123	clean	-
+6	#8713	c8d98ac10	2	154	clean	-
+7	#8714	f9c3a069f	4	147	clean	-
+8	#8719	efce97b47	4	140	clean	-
+9	#8720	396ef20b6	2	123	clean	-
+10	#8721	cc56500b0	2	130	clean	-
+11	#8722	f3be6605f	4	123	clean	-
+12	#8726	4a9176daf	13	0	clean	-
+13	#8729	70b19b9be	2	122	clean	-
+14	#8730	ed751a260	5	123	clean	-
+15	#8731	b1209fad8	3	123	clean	-
+16	#8732	953e5e877	2	0	clean	-
+17	#8733	fe0a44dc3	3	0	clean	-
+
+failing test (full suite of the stack)	file	also on dev b4e7207779 (rerun of the same file)
+תיקיית מסדים מוגנת מכתיבה כל המסדים נופלים יחד לאותה תיקייה	test/core/app_paths_test.dart	yes
+תיקיית מסדים מוגנת מכתיבה תיקייה מוגנת — המסדים נופלים לאחסון הפנימי עם הנתונים	test/core/app_paths_test.dart	yes
+ספרייה קיימת כשל ניקוי גיבוי לאחר commit אינו משחזר DB שכבר אינו תואם לאינדקס	test/empty_library/library_package_import_bloc_test.dart	yes
+אינדקס מאוחסן מותקן רק כשה-DB וסכמת המנוע של הבנייה תואמים	test/installer/release_packaging_test.dart	yes
+ארכיון מפוצל נבנה מחדש ומאומת לפי ה-manifest	test/installer/release_packaging_test.dart	yes
+משבצת ה-candidate של סכמת המנוע (-s<schema>) קודמת למשבצת ה-released	test/installer/release_packaging_test.dart	yes
+SQLITE_READONLY אחרי ההורדה ממופה עם הנתיב (issue #2346)	test/library_update/library_update_repository_test.dart	yes
+SQLITE_READONLY לפני ההורדה ממופה עם הנתיב (issue #2346)	test/library_update/library_update_repository_test.dart	yes
+תיקייה חסומה עוצרת דלתא לפני הורדה	test/library_update/library_update_repository_test.dart	yes
+תיקייה חסומה עוצרת מלאה לפני הורדה	test/library_update/library_update_repository_test.dart	yes
+מסד מצב משתמש קיים ומוגן כתיבה עדיין נקרא	test/migration/database/wal_fallback_connection_test.dart	yes
+כשל קריאה זמני מדווח ומשמר ספר חיצוני ותוכן עניינים לניסיון חוזר	test/migration/sync/file_sync_document_formats_test.dart	yes
+כשל קריאה (הרשאות) לא נזכר: הקובץ נסרק שוב גם בלי שהשתנה	test/migration/sync/file_sync_scan_failures_test.dart	yes
+checkLibraryIsEmpty באנדרואיד (#1483) מסד שאינו קריא נחשב ספרייה ריקה	test/navigation/navigation_repository_test.dart	yes
+PluginBridgeAdapter fs user files (pick/resolve/read/revoke) כשל באמצע הכתיבה אינו פוגע בקובץ הקיים	test/plugins/bridge/plugin_bridge_adapter_test.dart	yes
+בסיס קודם יחיד עדיין מפיק חבילות מאומתות	test/release/linux_split_update_packages_test.dart	yes
+בסיס קודם מפוצל מוזרם לפי המניפסט ומפיק חבילות מאומתות	test/release/linux_split_update_packages_test.dart	yes
+חלק חסר אינו מפיק חבילת עדכון	test/release/linux_split_update_packages_test.dart	yes
+חלק פגום אינו מפיק חבילת עדכון	test/release/linux_split_update_packages_test.dart	yes
+מקור Linux נשמר ב-artifacts גם אחרי פיצול נכסי ההעלאה	test/release/linux_split_update_packages_test.dart	yes
+upload_release_assets.sh macOS hashes and uploads without GNU timeout	test/release/release_draft_upload_test.dart	yes
+an index that could not be removed has to be reset again	test/search/seforim/library_index_life_test.dart	yes
+an update that failed is reported, and offered again	test/search/seforim/library_index_life_test.dart	yes
+סבב תיקונים: מודלים מחיקה שנכשלה באמצע משאירה את סימן הבעלות	test/semantic_search/semantic_models_test.dart	yes
+copyFiles תיקיית יעד ללא הרשאת כתיבה מדווחת כל קובץ ושומרת part קודם	test/settings/services/custom_folders/personal_books_import_service_test.dart	yes
+delete כשל בסריקת ענף מונע התחלה של מחיקה	test/settings/services/orphan_library_service_test.dart	yes
+a 0700 directory that cannot be written is not private (foreign owner)	test/update/verified_artifact_test.dart	yes
