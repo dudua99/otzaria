@@ -13,3 +13,4 @@ progress 2027-01-01T05:45:07Z:
 - weak/dropped: #7884 companion _headingsOf without title root (data: DB TOCs have a root), #7858 links_list_view marker, #7999 stale _menuForClearedSelection, #8106 same-section category fallback
 next: push wip/freshd-1 if it fails on dev; prbody/fresh0101d-fix
 heartbeat: 2027-01-01T05:45:07Z
+done: prbody/fresh0101d-fix 6318d03dd (2027-01-01T05:49:35Z)
