@@ -10,3 +10,4 @@ next: failing test in test/search/seforim/library_index_life_test.dart (repo sub
 heartbeat: 2027-01-01T09:23:20Z
 - wip/fix-indexrace0101 @ 9d11a006f: test bc8175b6b (fails on dev with the exact flaky0101 error) + fix (HeldForExternalWrite -> _runIndexing remembers books, returns cancelled)
 next: related tests (test/ files importing indexing_repository/seforim_backend, list via git grep) branch vs base ../base; logs /tmp/rel-branch.log /tmp/rel-base.log
+done: prbody/indexrace0101-fix fedca979b (branch fix/index-run-during-library-update @ 9d11a006f) 2027-01-01T09:29:40Z
