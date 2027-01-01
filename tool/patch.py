@@ -67,3 +67,10 @@ assert anchor in y, 'pubspec anchor'
 y = y.replace(anchor, anchor + '  window_manager:\n    path: ' + (wm / 'packages' / 'window_manager').as_posix() + '\n', 1)
 ps.write_text(y)
 print('pubspec patched')
+
+y = ps.read_text()
+a2 = 'dev_dependencies:\n  flutter_test:\n    sdk: flutter\n'
+assert a2 in y, 'dev anchor'
+y = y.replace(a2, a2 + '  integration_test:\n    sdk: flutter\n', 1)
+ps.write_text(y)
+print('integration_test added')

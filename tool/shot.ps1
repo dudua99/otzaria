@@ -71,3 +71,5 @@ $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size)
 $bmp.Save($shot, [System.Drawing.Imaging.ImageFormat]::Png)
 [W]::Measure($bmp)
 $g.Dispose(); $bmp.Dispose()
+
+try { "modules: " + ((Get-Process -Id $procId).Modules | Where-Object { $_.ModuleName -match "egl|gles|d3d|warp|dxgi|vulkan|opengl" } | ForEach-Object { $_.ModuleName }) -join "," } catch { "modules: $_" }
