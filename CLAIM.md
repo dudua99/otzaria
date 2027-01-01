@@ -473,3 +473,6 @@ test/personal_notes/personal_notes_anchor_note_test.dart | skipped(open PR #3036
 - Helping (all other dev changes since ce32edec4 nobody had read; T2 had read the #8606 files at 16:10Z): ta8 — workspaces ×3, settings ×3 read → NEW group test/audit-ta8g @ d12408f10 (workspaces_view_test: 2 duplicates removed, proven by mutation; test/workspaces 136→134/0/0, coverage 5,220 = 5,220) → prbody/ta8g-g-fix READY bf134a4, needs QA (not T3). ta9 — empty_library ×5 (#8691 private temp roots) kept. ta7 — pdf_book ×3, daf_report_target (new), daf_selection_sources kept. ta6 — search_jump_to_facet, library_index_life kept.
 - Skipped (open PR edits the file): reader_back_history_menu (#8726), plugin_system_bloc_uninstall_notifications (#8072), items_list_view (#8407), daf_selection_actions (#8510 #8693 #8694), tools_management_panel (#3036 #8611), side_pane_specs (#3036 #8623), personal_notes ×3 (#3036).
 - Every test file changed on dev up to b4e720777 now has a ledger line. End 16:46Z.
+
+## RUN T1 01.01 18:21Z (helping; ta1/ta2/ta4/ta5 done) — upstream/dev b4e720777 → 8bd2d6a12
+CLAIM T1 01.01 18:48Z (dev 8bd2d6a12): test/personal_notes/bloc/personal_notes_own_write_read_test.dart (new) — auditing now.
