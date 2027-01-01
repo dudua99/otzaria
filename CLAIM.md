@@ -954,3 +954,6 @@ T1 01.01: green toc_filter_test 13/0/0 on b06af8482 (engine ready). Other test c
 
 ## RUN T1 01.01 15:21Z — upstream/dev b06af8482 → ce32edec4 (tzurat_hadaf pin 0.13.2 only)
 T1 01.01 15:30Z: no test file changed or new in this range (git diff b06af8482 ce32edec4 -- test/ empty), so nothing to audit in ta1/ta2/ta4/ta5 or any other area. Port: none. QA: every READY -g-fix has a -g-qa; ta3e NOT READY (empty); ta4e NOT READY (#6319 still open); ta7 IN PROGRESS (T2; #8224 #3036 #8588 still open). Skipped files still blocked: text_book_toolbar_overflow_test (#8620 open), measurement_converter_screen_test (#8623 open). No commits on any group branch.
+
+## RUN T2 01.01 15:47Z (helping; ta6/ta7/ta10 done) — upstream/dev ce32edec4 → 207557743 (#8606 merged after T1's 15:21Z run)
+CLAIM T2 01.01 15:58Z: test/text_book/view/commentary_pane/commentary_pane_controller_test.dart (new, #8606), test/text_book/view/page_shape/page_shape_sidebar_tabs_test.dart (#8606), test/text_book/view/tabbed_commentary_panel_test.dart (#8606) — no open PR head (75, fetched 15:55Z) touches them; auditing now. Any change → NEW group test/audit-ta1g. Not claimed (open PRs): page_shape_same_commentator_both_sides_test + page_shape_screen_settings_test (#3036), splited_view_toggle_commentators_pane_test (#8391), text_book_screen_actions_test (#8660).
