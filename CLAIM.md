@@ -15,3 +15,4 @@ done so far:
 running: flutter test -j 2 test/plugins/declarative test/personal_notes test/tzurat_hadaf test/search on branch (/home/user/otzaria) and base worktree /home/user/fb @ 02cbf251d
 next: compare counts, flutter analyze, ui_lint, merge-tree vs open PRs, TABLE.tsv + BODY + VERDICT, push refactor/func43
 heartbeat: 2027-01-01T06:30:58Z
+done: prbody/func43-fix b50cff90c (branch refactor/func43 @ 5b32e57c7) 2027-01-01T06:47:12Z
