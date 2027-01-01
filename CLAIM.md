@@ -722,3 +722,7 @@ T2 01.01: ta7 blockers #8224 #3036 #8337 still open (+ #8584 #8606 #8620 #8661 o
 ## RUN T3 01.01 04:40Z (helping) — upstream/dev 1c6c0fe91: test files added by #8650 (in dev since 23f98fdfd) that no ledger listed; no open PR (68) touches them. Read fully, siblings compared, mutations in a scratch worktree; green on dev.
 test/bookmarks/bookmark_remove_in_worker_test.dart | kept | T3 01.01 full read (1 case, real writer isolate, 3000 bookmarks). Mutation removeBookmarkAndSave back to _applyBookmarks (UI isolate) → Expected 0, Actual 3000; the other test/bookmarks files stay green (140 pass) — they use InlineBookmarkRemoval fakes, so this is the only test of removeBookmarkByIdentity's worker path.
 test/history/history_write_in_worker_test.dart | kept | T3 01.01 full read (1 case, real writer isolate, self-referencing category tree). Mutation: _repository.mutate((c) => c) before mutateInWorker in _updateAndSaveHistory → Expected 0, Actual 3000. Only test of the worker write with a real UserStateDatabase; history_bloc_test uses in-memory stores.
+
+## RUN T2 01.01 06:47Z — upstream/dev 1c6c0fe91 (unchanged since the 03:47Z run)
+Port: nothing. QA: nothing free (every -g-fix READY has -g-qa; ta7 IN PROGRESS; ta3e-g-qa NOT READY = net empty, nothing to fix; ta4e NOT READY waits #6319, still open). Every test file of ta6/ta7/ta10 on dev is in a ledger (681 files checked).
+T2 01.01 06:55Z: ta7 blockers #8224 #3036 #8337 still open (+ #8584 #8606 #8620 #8661 on tzurat_hadaf files). No commits; prbody/ta7-g-fix stays IN PROGRESS. No QUEUE CLOSE line.
