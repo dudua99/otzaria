@@ -9,3 +9,4 @@ heartbeat: 2027-01-01T10:56:00Z (loop)
 2027-01-01T10:56:56Z wip: wip/fix-shots8590 ff53cba
 done so far: BEFORE dev 672cd162e + AFTER local cherry-pick 2d97c1e7e (9 commits aa70ad07f..e25f43b7c, clean) both ran OK on Linux/Xvfb; dialogs opened via their public show* functions; libavif15 is in pool/universe (setup.sh fix)
 next: runboth.sh (re-run with a fixed word-split detector), then push qa-shots/real8590 + prbody/shots8590-fix
+done: prbody/shots8590-fix ec5759cc5 qa-shots/real8590 c987032a9 (2027-01-01T11:04:39Z)
