@@ -36,7 +36,7 @@ index a5b40a39a..4716512bc 100644
          // Update book to provider mapping
          await _updateBookToProviderMapping(library);
 diff --git a/lib/indexing/repository/indexing_repository.dart b/lib/indexing/repository/indexing_repository.dart
-index 1020774a3..2e0d71913 100644
+index 1020774a3..be22301da 100644
 --- a/lib/indexing/repository/indexing_repository.dart
 +++ b/lib/indexing/repository/indexing_repository.dart
 @@ -1,3 +1,4 @@
@@ -49,11 +49,15 @@ index 1020774a3..2e0d71913 100644
        return pending.entries;
      }
 -    final entries = _buildBookOrder(library);
-+    final entries = probeEv('buildBookOrder', () => _buildBookOrder(library));
++    final entries = probeEv('buildBookOrder', () => probeLoad('buildBookOrder#${++_probeN}', () => _buildBookOrder(library)));
      final building = _pendingOrder = (library: library, entries: entries);
      try {
        return await entries;
-@@ -2891,6 +2892,7 @@ class IndexingRepository {
+@@ -2888,9 +2889,11 @@ class IndexingRepository {
+   static ({Library library, Future<List<BookOrderEntry>> entries})?
+   _pendingOrder;
+   static int _orderGeneration = 0;
++  static int _probeN = 0;
  
    /// נקרא בכל טעינת ספרייה בכל חלון; הסדר נבנה מחדש כשיידרש.
    static void invalidateBookOrder() {
