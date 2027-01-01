@@ -94,7 +94,6 @@ class StubWindowHandle extends ViewWindowHandle {
     this._onCloseRequested, {
     this.fakeHwnd,
     this.fakeFlutterView,
-    super.defersDestroy,
   }) : super.forTesting(stub);
 
   final StubWindowController stub;
@@ -191,9 +190,6 @@ class FakeViewWindows {
   final List<StubWindowHandle> handles = [];
   var _nextId = 100;
 
-  /// כמו ב-Linux: הסתרה ופירוק מיד, הריסה אחרי כמה פריימים.
-  bool defersDestroy = false;
-
   ViewWindowHandle _create({
     required Size size,
     required String title,
@@ -210,7 +206,6 @@ class FakeViewWindows {
       onCloseRequested,
       fakeHwnd: id,
       fakeFlutterView: id + 1000,
-      defersDestroy: defersDestroy,
     );
     stub.onDestroy = () => onDestroyed(handle);
     handles.add(handle);
