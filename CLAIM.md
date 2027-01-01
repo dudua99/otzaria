@@ -7,3 +7,4 @@ running: flutter test -j 1 test/pdf_book test/personal_notes on branch (/home/us
 next: compare counts, write prbody/speed70-qa
 heartbeat: 2027-01-01T11:38:18Z suites running
 heartbeat: 2027-01-01T11:47:27Z suites running (~900/2460)
+2027-01-01T11:59:55Z done: prbody/speed70-qa 546547a98 (READY; branch perf/pdfopen-0101 @ 51a041482)
