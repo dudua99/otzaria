@@ -270,3 +270,27 @@ No code. otzaria_db_backup: a backup that is found again after a crash, so it ne
 
 ## 11:55Z
 #8627 is merged (the two extra tests d16524bfc did not go in, leave them). #8674 (window_manager) is merged.
+
+## full7881
+Start from prbody/rerepro0101-fix (BODY, TABLE) and wip/fix-rerepro0101:win7881/. The distortion was reproduced on a real windows-2025 runner: after leaving full screen the picture is smaller or moved, with black bars, worse each round, while all window rectangles are right; unmaximize/maximize repairs it. Find the cause: which call of our code or of the window_manager fork leaves the surface at the old size (compare: the same steps with the plain Flutter template and the same engine; with the fork before Otzaria/window_manager#10; with the version 0.9.98.3 of the reporter; with dev after #8674). Then the repair at the place that is broken. If it is the engine itself and the template shows it too: write a minimal reproduction, search for an existing flutter issue, no workaround without the coordinator. Look if the runner has a software renderer and say if that alone can explain it. Measurement in numbers (size of the black area), pictures are not opened. Every job with timeout-minutes, tmp branches removed when possible.
+
+## years8670
+The two failing tests are in wip/fix-rerepro0101:test/zz_rr/p8670_test.dart. "Repeat for N years" has to end N years after the start, like the upload to Google in the same application already does. Look at the history of _occurrenceInEffect for why calendar years were chosen (maybe a decision, then stop and say so). Hebrew dates: N Hebrew years, a leap year, 29/30 of a month. What happens to events that users saved already: nothing in the file changes, only the end that is shown. The widget, the notifications and the upload have to agree. Refs #8670, not Fixes: the reporter did not say yet that it is this.
+
+## nolib0101
+prbody/firstrun0101-fix has four failing tests (wip/firstrun-1 to -4). One problem: "no library yet" is shown as an error. Use the state that the finder has since 8c909eaa0, one shared place, no new text when one exists, no new setting. With a library nothing changes; a user with only personal books can still search them; when the library arrives in the same session the tools work without a restart. A real failure to read is still an error.
+
+## dbbackfix0101
+Read prbody/dbbackup0101-fix and follow its recommendation (<dbDir>/.otzaria_db_backup). One difference to decide first and write down: does the folder next to the library survive the full and the delta update, and "delete the library"? Old backups in the temp folder: keep the passage small; if the safe passage needs more than about 40 lines, say what is lost when an old orphan is only left where it is, and choose the small way. Test on two disks is not possible here, so test that no copy is made (rename only). In place of the second half of #8697.
+
+## hist0101
+TABLE.tsv of prbody/speed72-fix line 4. A test with the real blocs: is it so, what does the user see, since when? No code.
+
+## fresh0101k
+The list is at the end of prbody/fresh0101j-fix. Rules of fresh0101f.
+
+## bm8237
+"סי' שא" against "סימן שא", and a bookmark in reversed visual order. How many real PDF books in the library have such bookmarks? Without numbers no change. No code.
+
+## speed75 / speed76
+Rules of speed43 to speed45; older TABLE.tsv first; 11:10Z above (only work that is removed, without new state).
