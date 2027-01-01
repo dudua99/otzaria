@@ -1,0 +1,72 @@
+name: tmp-f7881
+on:
+  push:
+    branches: ['tmp/f7881-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {variant: dev, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
+          - {variant: pre10, wmref: 3e9fe24, defs: ''}
+          - {variant: noforce, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
+          - {variant: order, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
+          - {variant: ordernoforce, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
+          - {variant: dev-normaltitle, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=HIDDEN=false'}
+          - {variant: dev-anim, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=ANIM=true'}
+    env:
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Flutter 3.50.1
+        shell: pwsh
+        timeout-minutes: 15
+        run: |
+          git clone -q --depth 1 -b 3.50.1 https://github.com/flutter/flutter C:\flutter
+          "C:\flutter\bin" | Out-File -FilePath $env:GITHUB_PATH -Append
+      - name: Renderer of the runner
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force C:\f81out | Out-Null
+          Get-CimInstance Win32_VideoController | Format-List Name,DriverVersion,AdapterCompatibility,VideoProcessor | Out-File C:\f81out\gpu.txt
+          [System.Environment]::OSVersion | Out-File -Append C:\f81out\gpu.txt
+          Get-Content C:\f81out\gpu.txt
+      - name: Build the probe
+        shell: pwsh
+        timeout-minutes: 25
+        run: |
+          flutter --version
+          git clone -q https://github.com/Otzaria/window_manager C:\wm
+          git -C C:\wm checkout -q ${{ matrix.wmref }}
+          flutter create --platforms=windows --project-name probe C:\probe
+          Copy-Item -Force probe\lib\main.dart C:\probe\lib\main.dart
+          python probe\tool\patch.py ${{ matrix.variant }} C:\probe C:\wm | Tee-Object -Append C:\f81out\build.txt
+          New-Item -ItemType Directory -Force C:\f81tool | Out-Null
+          Copy-Item probe\tool\shot.ps1 C:\f81tool\shot.ps1
+          Set-Location C:\probe
+          flutter pub get
+          flutter build windows --release ${{ matrix.defs }} --dart-define=OUT=C:\f81out 2>&1 | Select-Object -Last 30
+      - name: Run the probe
+        shell: pwsh
+        timeout-minutes: 8
+        run: |
+          $env:F81_OUT = 'C:\f81out'
+          $p = Start-Process -PassThru -FilePath C:\probe\build\windows\x64\runner\Release\probe.exe
+          if (-not $p.WaitForExit(300000)) { $p.Kill(); 'KILLED after 300 s' | Out-File -Append C:\f81out\log.txt }
+          Get-Content C:\f81out\log.txt | Select-String -Pattern '^==|view@|^--|DONE|KILLED'
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/f81out && cd /c/f81out
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "f7881 ${{ matrix.variant }} run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/f7881-out-${{ github.run_id }}-${{ matrix.variant }}
