@@ -477,6 +477,38 @@ void main() {
     );
   });
 
+  test('SPEED57 count: a day and a restart', () async {
+    store.values[CalendarAlertsKeys.zmanAlerts] = jsonEncode({
+      for (final id in ['sunrise', 'sunset', 'chatzos'])
+        id: ZmanAlertPreference(minutesBefore: 15, displayName: id).toJson(),
+    });
+    now = DateTime(2026, 10, 20, 0, 5);
+    final o = owner();
+    await o.restoreIfNeeded();
+    final s0 = notifications.scheduled.length;
+    final c0 = notifications.cancelled.length;
+    // ignore: avoid_print
+    print(
+      'SPEED57 start: present=${notifications.present.length} schedule=$s0 cancel=$c0 ledgerWrites=${store.ledgerWrites.length}',
+    );
+    now = DateTime(2026, 10, 21, 0, 5);
+    await o.restoreIfNeeded();
+    final s1 = notifications.scheduled.length - s0;
+    final c1 = notifications.cancelled.length - c0;
+    // ignore: avoid_print
+    print(
+      'SPEED57 next day: schedule=$s1 cancel=$c1 ledgerWrites=${store.ledgerWrites.length}',
+    );
+    now = DateTime(2026, 10, 21, 9);
+    final again = owner();
+    final w0 = store.ledgerWrites.length;
+    await again.restoreIfNeeded();
+    // ignore: avoid_print
+    print(
+      'SPEED57 restart same day: schedule=${notifications.scheduled.length - s0 - s1} cancel=${notifications.cancelled.length - c0 - c1} ledgerWrites=${store.ledgerWrites.length - w0} present=${notifications.present.length}',
+    );
+  });
+
   test('תזמון שנכשל אינו נרשם, והכשל מדווח בנפרד מהאישור', () async {
     notifications.failingIds.add(reminderId('a'));
     final o = owner();
