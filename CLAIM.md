@@ -454,3 +454,10 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Closed since 07:00Z: #8638 #8661 #8667 (merged), #8690 #8695 #8702 (unmerged) → no skipped file freed (their files still blocked by #8620/#8584/#8623).
 - All 52 unmerged test/audit-ta* branches merge-tree clean with 672cd162e. New open PRs #8700 #8701 #8703 #8704 #8707 #8710: overlap only #8700 ↔ test/audit-ta13e (semantic_keyed_update_test) and #8707 ↔ test/audit-ta11b (window_persistence_test): merge-tree clean.
 - No commits on group branches.
+
+## RUN T3 01.01 13:20Z–13:45Z — nothing to do in ta11–ta14. upstream/dev 672cd162e → ce32edec4 (#8613 #8615 #8701 #8704 #8627 #8674 + tzurat_hadaf 0.13.2). 73 open PRs (search API, heads fetched).
+- Changed test files: pdf_zoom_bar_first_scroll_test (ta7, new), link_target_report_dialog / reporting_visual_qa (ta10), offline_report_script_payload / plugin_report_offline_images (ta10), toc_filter_test (ta1) — all already read and kept by T1/T2 (12:40Z–13:25Z). No ta11–ta14 file changed.
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa; ta3e/ta4e NOT READY, ta7 IN PROGRESS (as before). No QUEUE CLOSE line.
+- Closed since 10:00Z: merged #8613 #8615 #8701 #8704 #8627 #8674 #8667 #8661 #8369; unmerged #8621 #8156 #8046 #8697 #8679 #8677 #8673 #8702. #8621 freed nothing: custom_title_bar_test is now touched by open #8707. Every skipped-only file on dev is still touched by an open PR head (0 freed; every one of 3120 dev *_test.dart has a ledger line).
+- All 52 unmerged test/audit-ta* branches merge-tree clean with ce32edec4; overlaps with open PRs as before (no new one).
+- No commits on group branches.
