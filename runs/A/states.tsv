@@ -1,0 +1,22 @@
+1798846289037	SPINNERS	none
+1798846289499	IndexingInProgress fin=false scan=false	0/8270
+1798846305232	IndexingInProgress fin=false scan=false	500/8270
+1798846318491	IndexingInProgress fin=false scan=false	1001/8270
+1798846324561	IndexingInProgress fin=false scan=false	1527/8270
+1798846332888	IndexingInProgress fin=false scan=false	2006/8270
+1798846358155	IndexingInProgress fin=false scan=false	2503/8270
+1798846373239	IndexingInProgress fin=false scan=false	3014/8270
+1798846387250	IndexingInProgress fin=false scan=false	3505/8270
+1798846423848	IndexingInProgress fin=false scan=false	4002/8270
+1798846432931	IndexingInProgress fin=false scan=false	4513/8270
+1798846455093	IndexingInProgress fin=false scan=false	5062/8270
+1798846455869	IndexingInProgress fin=false scan=false	5546/8270
+1798846481700	IndexingInProgress fin=false scan=false	6060/8270
+1798846483400	IndexingInProgress fin=false scan=false	6501/8270
+1798846554379	IndexingInProgress fin=false scan=false	7002/8270
+1798846601045	IndexingInProgress fin=false scan=false	7501/8270
+1798846647152	IndexingInProgress fin=false scan=false	8000/8270
+1798846682133	IndexingInProgress fin=true scan=false	8269/8270
+1798846682377	IndexingComplete fin=false scan=false	0/null
+1798846683040	SPINNERS	CircularProgressIndicator ticker=true <- DefaultSelectionStyle < NotificationListener<ScrollMetricsNotification> < NotificationListener<ScrollNotification> < NotificationListener<ScrollMetricsNotification> < Scrollbar < NotificationListener<ScrollMetricsNotification> < ScrollbarGutter < Scrollable
+1798846829037	SPINNERS	none

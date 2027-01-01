@@ -1,0 +1,32 @@
+diff --git a/lib/work_status/work_status_overlay.dart b/lib/work_status/work_status_overlay.dart
+index 8ad387142..78ea592b3 100644
+--- a/lib/work_status/work_status_overlay.dart
++++ b/lib/work_status/work_status_overlay.dart
+@@ -188,11 +188,11 @@ class _PrimaryItemRow extends StatelessWidget {
+                     alignment: Alignment.center,
+                     children: [
+                       SizedBox.expand(
+-                        child: CircularProgressIndicator(
++                        child: RepaintBoundary(child: CircularProgressIndicator(
+                           value: progress,
+                           strokeWidth: 6,
+                           backgroundColor: colorScheme.surfaceContainerHighest,
+-                        ),
++                        )),
+                       ),
+                       Text(
+                         percentLabel,
+@@ -361,11 +361,11 @@ class _WorkItemRowState extends State<_WorkItemRow> {
+             ),
+             if (isRunning) ...[
+               const SizedBox(height: 6),
+-              LinearProgressIndicator(
++RepaintBoundary(child:               LinearProgressIndicator(
+                 value: progress,
+                 backgroundColor: colorScheme.surfaceContainerHighest,
+                 borderRadius: AppTokens.borderRadiusAll,
+-              ),
++              )),
+             ],
+             if (_expanded && item.detail != null) ...[
+               const SizedBox(height: 6),

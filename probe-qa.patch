@@ -1,0 +1,124 @@
+diff --git a/lib/indexing/bloc/indexing_bloc.dart b/lib/indexing/bloc/indexing_bloc.dart
+index 0b57eec1b..e22532139 100644
+--- a/lib/indexing/bloc/indexing_bloc.dart
++++ b/lib/indexing/bloc/indexing_bloc.dart
+@@ -1,6 +1,7 @@
+ import 'package:otzaria/indexing/models/pdf_indexing_progress.dart';
+ 
+ import 'dart:async';
++import 'dart:io' as qaio;
+ 
+ import 'package:bloc_concurrency/bloc_concurrency.dart';
+ import 'package:flutter/foundation.dart';
+@@ -98,6 +99,27 @@ class IndexingBloc extends Bloc<IndexingEvent, IndexingState> {
+   void onChange(Change<IndexingState> change) {
+     super.onChange(change);
+     IndexingDiagnostics.instance.update(_diagnosticsOwner, change.nextState);
++    _qaLog(change.nextState);
++  }
++
++  static String _qaLast = '';
++  static int _qaBucket = -1;
++  static void _qaLog(IndexingState s) {
++    final path = qaio.Platform.environment['QALOG'];
++    if (path == null) return;
++    final fin = s is IndexingInProgress && s.isFinalizing;
++    final scan = s is IndexingInProgress && s.isScanning;
++    final key = '${s.runtimeType} fin=$fin scan=$scan';
++    final done = s is IndexingInProgress ? (s.booksProcessed ?? 0) : 0;
++    final bucket = done ~/ 500;
++    if (key == _qaLast && bucket == _qaBucket) return;
++    _qaLast = key;
++    _qaBucket = bucket;
++    final total = s is IndexingInProgress ? s.totalBooks : null;
++    qaio.File(path).writeAsStringSync(
++      '${DateTime.now().millisecondsSinceEpoch}\t$key\t$done/$total\n',
++      mode: qaio.FileMode.append,
++    );
+   }
+ 
+   @override
+diff --git a/lib/indexing/models/indexing_resource_policy.dart b/lib/indexing/models/indexing_resource_policy.dart
+index 150006558..11443ebb4 100644
+--- a/lib/indexing/models/indexing_resource_policy.dart
++++ b/lib/indexing/models/indexing_resource_policy.dart
+@@ -9,7 +9,7 @@ enum IndexingResourceMode {
+   economy,
+   normal;
+ 
+-  static IndexingResourceMode fromStorage(String? value) => switch (value) {
++  static IndexingResourceMode fromStorage(String? value) => switch (const String.fromEnvironment('QAMODE').isNotEmpty ? const String.fromEnvironment('QAMODE') : value) {
+     'economy' => economy,
+     'normal' => normal,
+     _ => automatic,
+diff --git a/lib/main.dart b/lib/main.dart
+index fc1a47545..609735a21 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -6,6 +6,7 @@
+ library;
+ 
+ import 'dart:async';
++import 'package:otzaria/zzqa/qa_probe.dart';
+ import 'dart:io';
+ 
+ import 'package:flutter/foundation.dart';
+@@ -349,6 +350,7 @@ bool _isIgnorableHardwareKeyboardAssertion(String errorString) {
+ /// 3. Ensures Flutter bindings are initialized
+ /// 4. Launches the main application widget
+ void main(List<String> args) async {
++  qaStartSpinnerProbe();
+   // debugPrint פזור במאות נקודות קריאה בלי עטיפת kDebugMode; ב-release הפלט
+   // עדיין מפורמט ונשלח ל-stdout שאיש לא רואה — מנוטרל כאן במרוכז לכל התוכנה.
+   if (kReleaseMode) {
+diff --git a/lib/zzqa/qa_probe.dart b/lib/zzqa/qa_probe.dart
+new file mode 100644
+index 000000000..7d05f4e18
+--- /dev/null
++++ b/lib/zzqa/qa_probe.dart
+@@ -0,0 +1,45 @@
++// LOCAL ONLY (qa-idxapp0101), never committed to an app PR.
++import 'dart:async';
++import 'dart:io';
++import 'package:flutter/material.dart';
++
++void qaStartSpinnerProbe() {
++  final path = Platform.environment['QALOG'];
++  if (path == null) return;
++  String last = '';
++  Timer.periodic(const Duration(seconds: 2), (_) {
++    Element? root;
++    try {
++      root = WidgetsBinding.instance.rootElement;
++    } catch (_) {
++      return;
++    }
++    if (root == null) return;
++    final found = <String>[];
++    void visit(Element e) {
++      final w = e.widget;
++      if (w is ProgressIndicator && w.value == null) {
++        final chain = <String>[];
++        e.visitAncestorElements((a) {
++          final t = a.widget.runtimeType.toString();
++          if (!t.startsWith('_') &&
++              !const {'Padding', 'SizedBox', 'Center', 'Align', 'Semantics', 'Builder', 'KeyedSubtree', 'Row', 'Column', 'Stack', 'Flexible', 'Expanded', 'Container', 'DecoratedBox', 'ConstrainedBox', 'ColoredBox', 'Positioned', 'Opacity', 'Material', 'AnimatedBuilder', 'IgnorePointer', 'MouseRegion', 'Listener', 'RepaintBoundary', 'Offstage', 'TickerMode', 'ClipRRect', 'PhysicalModel', 'AnimatedDefaultTextStyle', 'DefaultTextStyle', 'NotificationListener<LayoutChangedNotification>', 'CustomPaint', 'InkWell', 'GestureDetector', 'RawGestureDetector', 'Focus', 'Actions'}.contains(t)) {
++            chain.add(t);
++          }
++          return chain.length < 40;
++        });
++        var tm = TickerMode.valuesOf(e).enabled;
++        found.add('${w.runtimeType} ticker=$tm <- ${chain.join(' < ')}');
++      }
++      e.visitChildren(visit);
++    }
++    root.visitChildren(visit);
++    final s = found.isEmpty ? 'none' : found.join(' | ');
++    if (s == last) return;
++    last = s;
++    File(path).writeAsStringSync(
++      '${DateTime.now().millisecondsSinceEpoch}\tSPINNERS\t$s\n',
++      mode: FileMode.append,
++    );
++  });
++}

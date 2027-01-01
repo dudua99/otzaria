@@ -1,0 +1,12 @@
+diff --git a/lib/indexing/indexing_work_status.dart b/lib/indexing/indexing_work_status.dart
+index 125cb9aa5..4cffb2ff5 100644
+--- a/lib/indexing/indexing_work_status.dart
++++ b/lib/indexing/indexing_work_status.dart
+@@ -39,6 +39,7 @@ WorkStatusItem indexingWorkStatusItem(
+       title: 'אינדוקס ספרים',
+       message: 'מסיים ומאחד את קבצי האינדקס',
+       detail: 'כל הספרים אונדקסו; הפעולה עשויה להימשך מספר דקות',
++      progress: 1.0,
+       onTap: onTap,
+       closeTooltip: _closeTooltip,
+     );
