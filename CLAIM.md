@@ -16,3 +16,4 @@ progress 2027-01-01T19:13:44Z:
 - flutter analyze (3.50.4) of dev + each of the 27 clean merges: all "No issues found" (logs not kept; re-run: merge-tree + flutter analyze --no-pub)
 - same-function proximity (blame ±12 lines around each PR hunk on dev): only #8733 sits next to #8606 code, and #8733 is based after #8606
 next: running each PR's own changed test files (87 files) on its merge with dev (/tmp/an/tests.sh), then prbody/open0101-fix
+heartbeat: 2027-01-01T19:22:57Z (loop: flutter analyze of each PR merged on dev, /tmp/an/run.sh)
