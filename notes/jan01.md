@@ -392,3 +392,33 @@ Since 0.9.98.3: new user texts in lib that do not go through settingsText althou
 
 ## speed83
 Rules of speed81.
+
+## 18:25Z
+dev is 8bd2d6a126. Merged: #8598, #8606, #8611, #8578 (Flutter 3.50.4 with a patched engine: pubspec asks for flutter >=3.50.4, so update the Flutter of your machine first), #8678. Branch every new work from this dev. Speed PR now open: #8737 (speed67 69a 74 75 76 78 80). Speed rule stays: only work that goes away, no new state, no second comparison. Not crash, hang, accessibility, file splitting.
+
+## re7372
+feat/report-missing-link-7372 @ 55393a38d: two own commits on top of the #7976 commits, which are merged as #8079. Cherry-pick only the two own commits on dev (8 files conflict: report_messages.dart, settings_en.arb, settings_catalogs.g.dart and more; the arb wins, regenerate the catalog). Website part Otzaria_Website#417 is merged 28.12; whether it is deployed you cannot see: say what happens in the app when the server does not know the field yet. Real app screenshots before and after, in qa-shots/. Body with Fixes #7372.
+
+## chk8257
+#8257: after a restart only the tab of the smart search is open, Ctrl+Tab and Ctrl+W do nothing. #8179: Ctrl+K moves to another workspace only when the text has the focus. Find out which merged commit should solve each of them, and reproduce on windows-latest (fork, time limit for the job) on the commit before it and on dev. Result per issue: FIXED with the commit, or NOT with the steps. No code.
+
+## smoke0101b
+Like smoke0101: real app, Hebrew, library. Commentary panes after #8606 (beside, below, page shape, daf), tools and extensions screen after #8611, the places of the table in the body of #8678, a PDF with notes. errors.txt must stay empty. Every fault: steps, commit, belongs to us or not.
+
+## en0101b
+TABLE.tsv of prbody/en0101-fix, only the rows that belong to our PRs. First check in the running app in English that the text is really shown to the user; a text that is data stays. context.settingsText + settings_en.arb, regenerate, flutter test test/settings/l10n. No new translation rules. Before and after screenshots of two screens.
+
+## navtabs0101
+Found by speed82: lib/navigation/bloc/navigation_bloc.dart about line 28. Prove by a count test that the tabs are read twice, then git log for the reason of the second read. Only remove; if the second read has a reason, write it and stop.
+
+## toursel0101
+Found by speed83: TourCubit.recordInteraction(textSelected) is called on every move of a drag. What does the user see of it (a tip that comes too early, or one that never comes)? If nothing is seen and it costs nothing: NO CHANGE. Otherwise the smallest fix, with a test that fails first.
+
+## lindestroy2
+VERDICT.md of prbody/lindestroy-fix and wip/fix-lindestroy. Same 50 times open and close on a profile build, now with Flutter 3.50.4. If it still fails: one line, stop. The crash of a window with a plugin tab on close is not part of this.
+
+## speed84 / speed85 / speed86
+Rules of speed81. Older TABLE.tsv first, do not measure again what is decided there.
+
+## open0101
+Our open PRs: 8734 8735 8736 8737 8733 8732 8731 8730 8729 8726 8722 8721 8720 8719 8714 8713 8660 8600 8593 8590 8588 8482 8440 8428 8397 8322 8144 7939 7417 (not 8510 8641 8693). stack0101 took an older dev; use its table. For each: merges clean with dev, and does its change still sit in code that runs (a file that #8606 or #8611 replaced)? Table only, no push.
