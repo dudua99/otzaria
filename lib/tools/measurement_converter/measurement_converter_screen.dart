@@ -471,7 +471,7 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
     final fromUnit = _selectedFromUnit;
     final toUnit = _selectedToUnit;
     if (input == null || fromUnit == null || toUnit == null) {
-      setState(_resultController.clear);
+      _resultController.clear();
       return;
     }
 
@@ -500,16 +500,14 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
   }
 
   void _showResult(double result) {
-    setState(() {
-      if (result.isNaN || result.isInfinite) {
-        _resultController.clear();
-      } else {
-        final rounded = result.toStringAsFixed(4);
-        _resultController.text = result != 0 && result.abs() < 0.01
-            ? double.parse(result.toStringAsPrecision(6)).toString()
-            : rounded.replaceAll(RegExp(r'([.]*0+)(?!.*\d)'), '');
-      }
-    });
+    if (result.isNaN || result.isInfinite) {
+      _resultController.clear();
+    } else {
+      final rounded = result.toStringAsFixed(4);
+      _resultController.text = result != 0 && result.abs() < 0.01
+          ? double.parse(result.toStringAsPrecision(6)).toString()
+          : rounded.replaceAll(RegExp(r'([.]*0+)(?!.*\d)'), '');
+    }
   }
 
   @override
@@ -766,7 +764,6 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
                 FilteringTextInputFormatter.allow(RegExp(r'^\d*\.?\d*')),
               ],
               onChanged: (value) {
-                setState(() {});
                 if (value.isNotEmpty) {
                   _rememberedInputValues[_selectedCategory] = value;
                 } else {
@@ -802,26 +799,29 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
                 ),
                 // משבצת הסיומת קובעת את גובה המילוי; בלעדיה התיבה
                 // מתכווצת לגובה השורה.
-                suffixIcon: _inputController.text.isNotEmpty
-                    ? IconButton(
-                        icon: const Icon(
-                          FluentIcons.dismiss_24_regular,
-                          size: AppTokens.iconSM,
-                        ),
-                        tooltip: 'נקה',
-                        padding: EdgeInsets.zero,
-                        onPressed: () {
-                          setState(() {
-                            _inputController.clear();
-                            _resultController.clear();
-                            _rememberedInputValues.remove(_selectedCategory);
-                          });
-                          WidgetsBinding.instance.addPostFrameCallback(
-                            (_) => _screenFocusNode.requestFocus(),
-                          );
-                        },
-                      )
-                    : const SizedBox.shrink(),
+                suffixIcon: ListenableBuilder(
+                  listenable: _inputController,
+                  builder: (context, _) => _inputController.text.isNotEmpty
+                      ? IconButton(
+                          icon: const Icon(
+                            FluentIcons.dismiss_24_regular,
+                            size: AppTokens.iconSM,
+                          ),
+                          tooltip: 'נקה',
+                          padding: EdgeInsets.zero,
+                          onPressed: () {
+                            setState(() {
+                              _inputController.clear();
+                              _resultController.clear();
+                              _rememberedInputValues.remove(_selectedCategory);
+                            });
+                            WidgetsBinding.instance.addPostFrameCallback(
+                              (_) => _screenFocusNode.requestFocus(),
+                            );
+                          },
+                        )
+                      : const SizedBox.shrink(),
+                ),
               ),
             ),
           ),
@@ -906,7 +906,14 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
   }
 
   // ── תוצאה ─────────────────────────────────────────────────────────────────
-  Widget _buildResultCard() {
+  /// השורה מאזינה לשדות, ולכן ספרה שמוקלדת בונה מחדש רק אותה (ואת כפתור
+  /// הניקוי) ולא את כל המסך.
+  Widget _buildResultCard() => ListenableBuilder(
+    listenable: Listenable.merge([_inputController, _resultController]),
+    builder: (context, _) => _buildResultCardContent(),
+  );
+
+  Widget _buildResultCardContent() {
     final cs = Theme.of(context).colorScheme;
     final text = _resultController.text;
     final hasResult = text.isNotEmpty;
@@ -1267,7 +1274,6 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
             _inputController.selection = TextSelection.fromPosition(
               TextPosition(offset: newText.length),
             );
-            setState(() {});
             _convert();
           });
           return KeyEventResult.handled;
@@ -1287,7 +1293,6 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
               _inputController.selection = TextSelection.fromPosition(
                 TextPosition(offset: newText.length),
               );
-              setState(() {});
               _convert();
             }
           });
