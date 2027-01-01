@@ -21,3 +21,9 @@ next: read tmp/wc0101-out-53172987186; explain the s1 finding; write prbody/winc
 heartbeat: 2027-01-01T17:35:35Z (loop, waiting on run 53170388623)
 heartbeat: 2027-01-01T17:50:37Z (loop, waiting on run 53170388623)
 heartbeat: 2027-01-01T18:05:40Z (loop, waiting on run 53170388623)
+
+progress 2027-01-01T18:06:10Z:
+- ROOT CAUSE #8485 finding (real Inno 6.7.1, run2/run3 diag): Inno Lowercase() AND AnsiLowercase() turn Hebrew into '?' ("תלמוד בבלי" -> "????? ????"), so IsManagedLibraryEntry('תלמוד בבלי')=False -> RenameFile into the new books fails (exists) -> AllMoved=False -> whole old library kept as backup. CompareText is Unicode-safe.
+- fix B (tool/wc0101/fixB_cleanup.iss: raw Pos first, then Lowercase) proven on real Inno in run4 (53177357698, cancelled after the Inno step): s1 backup removed, all user files kept; s5/s6/s7 as designed
+- run3 53176739274 running: fixed app driver (#8536/#8464/#8516)
+next: proposal branch wip/wincheck-8485 (FPC probe emulates Inno Lowercase -> failing test, then fix); read run3 drive results; write prbody/wincheck0101-fix
