@@ -24,3 +24,9 @@ done so far (2):
 - before/after x20 run on tmp/flake0101-ba1 @ bc60cc5d0 (no warm-up, CI set), results -> tmp/flake0101-bout-<run>-<variant>-<shard>
 next: read 40 results, write prbody/flake0101-fix
 heartbeat: 2027-01-01T13:25:53Z
+2027-01-01T13:36:49Z progress:
+- before x20 (run 53144823570, fresh runners, no warm-up, CI set): 20/20 PASS; first readSddl 0.4-2.4 s; whole download pipeline <= 1.2 s; turns ~7 ms (the failed CI job: 1200 turns in 36 s = 30 ms, a loaded runner)
+- after x20 running in the same run
+- load run on tmp/flake0101-ld1 @ c213f6380: 8 busy loops during the CI set, before/after x10 -> tmp/flake0101-lout-<run>-*
+next: read after + load results; if the stall is not shown, VERDICT says what is proven and what is not
+heartbeat: 2027-01-01T13:36:49Z
