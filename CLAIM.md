@@ -13,3 +13,4 @@ heartbeat: 2027-01-01T10:17:49Z
 - own scenario (right-click line A, Esc, right-click line B, choose commentator -> index B; orders 1-2, 2-1, 2-2): pass on branch and dev (local test, not committed)
 - ui_lint exit 0 no new; analyze/format clean; merge-tree clean vs dev 319824b27; 83 open PRs: no new conflict (8510: 1 hunk with dev, 1 with branch)
 next: related test counts, BODY/VERDICT
+done: prbody/speed69-qa 9f5a219 (READY, no commits pushed to perf/menus-0101)
