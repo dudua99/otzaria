@@ -67,6 +67,7 @@ import 'package:otzaria/text_book/utils/section_search_utils.dart';
 import 'package:otzaria/tzurat_hadaf/bloc/talmud_daf_state.dart';
 
 import '../support/search_engine_test_init.dart';
+import '../test_helpers/reader_settings_rebuilds.dart';
 import 'talmud_daf_test_support.dart';
 
 class FakeRepository extends Fake implements TextBookRepository {
@@ -1236,6 +1237,97 @@ void main() {
         await held!.release();
         await TalmudDafRepository.debugCloseAll();
       });
+      dir.deleteSync(recursive: true);
+    },
+  );
+
+  testWidgets(
+    'a saved setting that no book shows does not rebuild the commentary pane of the daf',
+    (t) async {
+      final dir = tempDir();
+      final path = '${dir.path}/settings.db';
+      writeTestDb(path, {
+        'ברכות': ['ב-א', 'ב-ב'],
+      });
+      DafOutputPolicy.debugResolve = (_) async => BookProtection.none;
+      addTearDown(() => DafOutputPolicy.debugResolve = null);
+      TalmudDafRepository? held;
+      await t.runAsync(() async {
+        await trustTestDb(
+          path,
+          source: (page) => page == 'ב-א'
+              ? const DafCoveredSource(7, 'ברכות', 0, 4, 'x')
+              : const DafCoveredSource(7, 'ברכות', 5, 9, 'x'),
+        );
+        held = await TalmudDafRepository.acquire(path);
+      });
+      final book = TextBook(
+        id: 7,
+        title: 'ברכות',
+        categoryPath: 'תלמוד בבלי/סדר זרעים',
+      );
+      final bloc = HostTextBloc(
+        TextBookLoaded.initial(
+          book: book,
+          index: 0,
+          showLeftPane: false,
+          splitView: false,
+        ),
+        EmptyRepository(),
+      );
+      final settings = EmittingSettingsBloc(), tab = HostTab(bloc);
+      addTearDown(bloc.close);
+      addTearDown(settings.close);
+      TalmudDafFontLoader.debugReset();
+      await t.pumpWidget(
+        MultiBlocProvider(
+          providers: [
+            BlocProvider<SettingsBloc>.value(value: settings),
+            BlocProvider<TextBookBloc>.value(value: bloc),
+          ],
+          child: MaterialApp(
+            theme: theme(Brightness.light),
+            home: Directionality(
+              textDirection: TextDirection.rtl,
+              child: Scaffold(
+                body: TalmudDafBookView(
+                  dbPath: path,
+                  book: book,
+                  textIndex: 0,
+                  lineCount: 10,
+                  tab: tab,
+                  openBookCallback: (_) {},
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+      for (var i = 0; i < 20 && !ReaderPrintDelegate.hasDelegate(tab); i++) {
+        await t.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 50)),
+        );
+        await t.pump();
+      }
+      await t.tap(find.byType(PanelOpenHandle));
+      await settle(t);
+      expect(find.byType(CommentaryListBase), findsOneWidget);
+
+      final rebuilds = countRebuildsUnder('TabbedCommentaryPanel');
+      await saveSettingsNoReaderShows(t, settings);
+      expect(rebuilds(), 0);
+      final grown = await saveSetting(
+        t,
+        settings,
+        rebuilds,
+        (s) => s.copyWith(commentatorsFontSize: s.commentatorsFontSize + 2),
+      );
+      expect(grown, greaterThan(0));
+
+      await t.pumpWidget(const SizedBox());
+      await settle(t);
+      await t.runAsync(() => held!.release());
+      tab.toggleCommentatorsPaneNotifier.dispose();
       dir.deleteSync(recursive: true);
     },
   );
