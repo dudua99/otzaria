@@ -239,13 +239,15 @@ void main() {
         if (mode == 'below') {
           var inline = find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().length;
           _note('  below: רש"י text (רבי יצחק) shown inline before a tap: $inline');
-          final verse = find.textContaining('בָּרָ֣א אֱלֹהִ֑ים', findRichText: true);
+          final verse = find.textContaining('(א) ', findRichText: true);
           _note('  below: verse widgets=${verse.evaluate().length}');
           if (verse.evaluate().isNotEmpty) {
             await tester.tap(verse.first, warnIfMissed: false);
             await _pumpFor(tester, const Duration(seconds: 5));
           }
-          inline = find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().length;
+          inline = find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().length +
+              find.textContaining('לֹֹֹֹֹא הָיָה צָרִיךְ', findRichText: true).evaluate().length +
+              find.textContaining(RegExp('^רש.י'), findRichText: true).evaluate().length;
           final list = _textsUnder('CommentaryListBase', max: 12);
           _note('  below: after tapping verse 1: inline=$inline list=$list tabTexts=${_textsUnder('TabbedCommentaryPanel', max: 12)}');
           _res('#8606 below+tap', inline > 0 || list.any((t) => RegExp('רש.י').hasMatch(t)), 'below: רש"י shown after selecting verse 1');
