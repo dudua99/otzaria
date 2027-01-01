@@ -31,3 +31,8 @@ next: talmud_daf_strategy 911; then related tests branch vs base etc.
 heartbeat: 2027-01-01T09:40:28Z
 - DONE talmud_daf_strategy (2758->0). All 19 builders done, 20 commits on wip/fix-speed67
 next: related tests branch vs base (perf/settings2-0101 da076c0f1), flutter analyze, ui_lint, merge-tree, TABLE/BODY/VERDICT, branch perf/settings3-0101
+heartbeat: 2027-01-01T09:44:02Z
+- final branch perf/settings3-0101 @ efd7f7222 = perf/settings2-0101 + 14 commits (7 pairs). LEFT OUT (new conflicts): pdf_search_screen (PR #8693 rewrites SearchResultTile), tabbed_commentary_panel + talmud_daf_strategy (PR #8606 moves/removes the builders); their commits stay on wip/fix-speed67
+- merge-tree final: clean vs dev 32216a1b2, no new conflict vs 82 open PRs, clean vs perf/round-0101 refactor/round-0101 refactor/split-round-0101
+- RUNNING: flutter test -j 2 test/text_book test/settings test/widgets/commentary test/tools/dictionary test/pdf_book test/tzurat_hadaf in /home/user/final and in base worktree (origin/perf/settings2-0101)
+next: counts, analyze, ui_lint, TABLE/BODY/VERDICT
