@@ -528,3 +528,6 @@ T2 01.01 04:30Z: no commits in ta6.
 
 ## RUN T3 01.01 04:40Z (helping) — upstream/dev 1c6c0fe91: test files added by #8650 (in dev since 23f98fdfd) that no ledger listed; no open PR (68) touches them. Read fully, siblings compared, mutations in a scratch worktree; green on dev.
 test/search/search_result_book_display_rebuild_test.dart | kept | T3 01.01 full read (2 cases, tantivy_search_results.dart:196). Unconditional setState → case 1 (afterLoad 0) fails; isTanach dropped from the condition → only case 2 fails (greaterThan(0) is right: the exact count depends on frame batching; the branch is what it guards). No other test counts EngineResultCard builds.
+
+## RUN T2 01.01 06:47Z — upstream/dev 1c6c0fe91 (unchanged)
+T2 01.01 06:55Z: no test file of ta6 changed on dev since the 03:47Z run; all in the ledger. No commits. Details: claim/ta7 run line 01.01 06:47Z.
