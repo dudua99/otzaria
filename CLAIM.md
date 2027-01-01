@@ -6,3 +6,7 @@ next: read firstup0101b, find text, failing test
 - branch fix/old-vectors-text-0101 on upstream/dev d568bacbf, flutter 3.50.4 ready
 - texts: settings/panels/semantic_data_panel.dart needsDownload + semantic_search/view/semantic_mode_panel.dart; engine SemanticEngine.vectorsFormat returns 'oxv' for old set
 next: flag in SemanticAvailability from RoutingSemanticBackend format check, failing widget test
+2027-01-01T21:40:18Z progress:
+- wip: wip/fix-oldvectors0101b cee440ad6 (clean 2 commits: test 230fdafaf fails on dev d568bacbf, fix cee440ad6); wip/fix-oldvectors0101 = obsolete first test
+- test: test/settings/panels/semantic_data_panel_previous_format_test.dart 2/2 on branch
+next: related tests branch vs base (/tmp/w/base worktree), ui_lint, merge-tree, prbody
