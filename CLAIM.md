@@ -9,3 +9,4 @@ done so far:
 - pubspec: override removed, pdfrx ^3.9.0, pdfrx_engine ^0.11.0; lock -> pdfrx 3.9.1 hosted, engine 0.11.1 (window_manager quoting kept). flutter analyze clean.
 next: flutter test of pdf/printing tests on branch and on base b4e720777, then prbody/pdfrx390-fix
 2027-01-01T17:08:06Z running: flutter test -j 1 on 227 pdf/printing tests (list: git grep -l 'package:pdfrx' test + test/pdf_book + test/printing) branch and base; merge-tree vs 64 open PRs: no new conflict
+2027-01-01T17:13:18Z env: rustup toolchain 1.99.0 reinstalled + apt libgtk-3-dev needed for super_native_extensions native assets. running branch tests (base after)
