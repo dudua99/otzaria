@@ -726,3 +726,7 @@ test/history/history_write_in_worker_test.dart | kept | T3 01.01 full read (1 ca
 ## RUN T2 01.01 06:47Z — upstream/dev 1c6c0fe91 (unchanged since the 03:47Z run)
 Port: nothing. QA: nothing free (every -g-fix READY has -g-qa; ta7 IN PROGRESS; ta3e-g-qa NOT READY = net empty, nothing to fix; ta4e NOT READY waits #6319, still open). Every test file of ta6/ta7/ta10 on dev is in a ledger (681 files checked).
 T2 01.01 06:55Z: ta7 blockers #8224 #3036 #8337 still open (+ #8584 #8606 #8620 #8661 on tzurat_hadaf files). No commits; prbody/ta7-g-fix stays IN PROGRESS. No QUEUE CLOSE line.
+
+## RUN T1 01.01 09:21Z (helping; ta1/ta2/ta4/ta5 unchanged) — upstream/dev 1c6c0fe91 → 32216a1b2 (#8638 WPE SDK + 32216a1b2)
+test/tzurat_hadaf/daf_selection_actions_test.dart | kept | T1 01.01 diff read on dev 32216a1b2: one line, DafBookLayout.pairs → cover (pairs removed from the enum, now {single, cover}); 'a zoom step alone does not rebuild the toolbar' still ends with a layout change single→cover, which report() (daf_reader_actions.dart:216) must notify → exact reports == 4. 19 open PRs carry the identical one-line change (no conflict). Green on dev: 37/0/0.
+T1 01.01: no other test file changed in this dev range. Port: nothing. QA: nothing free (every READY -g-fix has -g-qa). No commits on any group branch.
