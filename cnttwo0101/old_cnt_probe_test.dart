@@ -15,6 +15,7 @@ import 'package:otzaria/search/search_repository.dart';
 import '../support/search_engine_test_init.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('cnt probe', () async {
     expect(await tryInitSearchEngine(), isTrue, reason: searchEngineSkipReason);
     final env = Platform.environment;

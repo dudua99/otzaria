@@ -15,6 +15,7 @@ import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/search_engine_gateway.dart';
 import 'package:otzaria/search/search_query_builder.dart';
 import 'package:otzaria/search/search_repository.dart';
+import 'package:otzaria/search/seforim/seforim_backend.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
 
@@ -22,6 +23,7 @@ import '../support/search_engine_test_init.dart';
 import '../test_helpers/memory_cache_provider.dart';
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
   test('cnt probe', () async {
     expect(await tryInitSearchEngine(), isTrue, reason: searchEngineSkipReason);
     final env = Platform.environment;
@@ -53,6 +55,21 @@ void main() {
     IndexingRepository.invalidateBookOrder();
     note('books=${library.getAllBooks().length}');
 
+    if (env['CNT_BUILD'] == '1') {
+      final sw = Stopwatch()..start();
+      var last = -1000;
+      await SeforimBackend.instance.buildLibraryIndex(
+        onProgress: (p) {
+          if (p.done - last >= 500 || p.done + 1 >= p.total) {
+            note('build ${sw.elapsedMilliseconds}ms ${p.stage.name} ${p.done}/${p.total}');
+            last = p.done;
+          }
+        },
+      );
+      note('build done ${sw.elapsedMilliseconds}ms');
+    }
+    // test/flutter_test_config.dart puts a recording fake here
+    SearchRepository.debugEngine = null;
     const repository = SearchRepository();
     const state = SearchState();
     note(

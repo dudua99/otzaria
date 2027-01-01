@@ -1,0 +1,12 @@
+engine open
+defaults facets=[/] limit=100 distance=0 scope=SearchScope.wordDistance mode=SearchMode.advanced order=ResultsOrder.catalogue grouping=ResultGroupingMode.none wordMatch=WordMatchMode.all/2
+query="שלום" round=1 firstCountMs=67 firstResultsMs=68 finalCountMs=67 streamEndMs=70 total=59451 progressEvents=0 shown=100 timedOut=false
+query="שלום" round=2 firstCountMs=6 firstResultsMs=7 finalCountMs=6 streamEndMs=8 total=59451 progressEvents=0 shown=100 timedOut=false
+query="משה רבינו" round=1 firstCountMs=220 firstResultsMs=224 finalCountMs=220 streamEndMs=230 total=18244 progressEvents=0 shown=100 timedOut=false
+query="משה רבינו" round=2 firstCountMs=2 firstResultsMs=4 finalCountMs=2 streamEndMs=7 total=18244 progressEvents=0 shown=100 timedOut=false
+query="בית המקדש" round=1 firstCountMs=48 firstResultsMs=50 finalCountMs=48 streamEndMs=54 total=16199 progressEvents=0 shown=100 timedOut=false
+query="בית המקדש" round=2 firstCountMs=1 firstResultsMs=3 finalCountMs=1 streamEndMs=6 total=16199 progressEvents=0 shown=100 timedOut=false
+query="אברהם אבינו" round=1 firstCountMs=40 firstResultsMs=43 finalCountMs=40 streamEndMs=46 total=10150 progressEvents=0 shown=100 timedOut=false
+query="אברהם אבינו" round=2 firstCountMs=1 firstResultsMs=5 finalCountMs=1 streamEndMs=6 total=10150 progressEvents=0 shown=100 timedOut=false
+query="רבי עקיבא" round=1 firstCountMs=42 firstResultsMs=47 finalCountMs=42 streamEndMs=51 total=16531 progressEvents=0 shown=100 timedOut=false
+query="רבי עקיבא" round=2 firstCountMs=1 firstResultsMs=3 finalCountMs=1 streamEndMs=5 total=16531 progressEvents=0 shown=100 timedOut=false
