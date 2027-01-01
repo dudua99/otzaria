@@ -5,3 +5,4 @@ next: read PR bodies 8734 8735 8730 8731 8729, build tmp/win8734 workflow
 next: write integration_test/w8734/*.dart + .github/workflows/tmp_win8734.yml
 2027-01-01T19:37:00Z progress: wip: wip/fix-win8734 ef283cf69 (integration_test/w8734/*, tool/w8734, .github/workflows/tmp_win8734.yml). run1 = actions run 53188901311 on tmp/win8734-run1 (8 jobs: pr x {dev, dev+pr}); results -> tmp/win8734-out-53188901311-<pr>-<side>.
 next: read out branches; fix harness if needed (run2); 8731 needs a library; then prbody/win8734-fix
+heartbeat: 2027-01-01T19:52:04Z (loop, waiting on actions run 53188901311)
