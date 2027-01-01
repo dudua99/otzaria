@@ -1,0 +1,7 @@
+query="שלום" round=1 totalMs=8509 firstResultsMs=440 countDoneMs=1912 loadDoneMs=1942 facetsPendingSeen=true facetsDoneMs=1940 lastState=false/false/false total=60496 shown=100 states=12 countTicks=4 buildsAll=6128 buildsInTickFrames=2712
+query="שלום" round=2 totalMs=6673 firstResultsMs=59 countDoneMs=86 loadDoneMs=87 facetsPendingSeen=false facetsDoneMs=null lastState=false/false/false total=60496 shown=100 states=5 countTicks=0 buildsAll=4200 buildsInTickFrames=0
+query="אברהם" round=1 totalMs=8198 firstResultsMs=311 countDoneMs=2127 loadDoneMs=2144 facetsPendingSeen=true facetsDoneMs=2143 lastState=false/false/false total=121084 shown=100 states=17 countTicks=4 buildsAll=5576 buildsInTickFrames=2751
+query="אברהם" round=2 totalMs=6187 firstResultsMs=74 countDoneMs=101 loadDoneMs=102 facetsPendingSeen=false facetsDoneMs=null lastState=false/false/false total=121084 shown=100 states=5 countTicks=0 buildsAll=4200 buildsInTickFrames=0
+query="תורה" round=1 totalMs=6711 firstResultsMs=316 countDoneMs=536 loadDoneMs=537 facetsPendingSeen=false facetsDoneMs=null lastState=false/false/false total=270011 shown=100 states=5 countTicks=0 buildsAll=6962 buildsInTickFrames=0
+query="תורה" round=2 totalMs=6526 firstResultsMs=71 countDoneMs=109 loadDoneMs=110 facetsPendingSeen=false facetsDoneMs=null lastState=false/false/false total=270011 shown=100 states=5 countTicks=0 buildsAll=4200 buildsInTickFrames=0
+DONE

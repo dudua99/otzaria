@@ -50,7 +50,7 @@ void main() {
     final ctx = tester.element(find.byType(App));
     var builds = 0;
     debugOnRebuildDirtyWidget = (e, b) => builds++;
-    for (final query in const ['שלום', 'אברהם', 'משה רבינו', 'תורה', 'ירושלים', 'בית המקדש', 'שבת']) {
+    for (final query in const ['שלום', 'אברהם', 'תורה']) {
       for (final round in [1, 2]) {
         final tab = SearchingTab('חיפוש: $query', query);
         ctx.read<TabsBloc>().add(AddTab(tab));
@@ -64,6 +64,9 @@ void main() {
         final sw = Stopwatch()..start();
         int? firstResultsMs;
         int? countDoneMs;
+        int? loadDoneMs;
+        int? facetsDoneMs;
+        var facetsPendingSeen = false;
         final sub = tab.searchBloc.stream.listen((s) {
           states++;
           final p = prev;
@@ -75,6 +78,9 @@ void main() {
           }
           if (firstResultsMs == null && s.results.isNotEmpty) firstResultsMs = sw.elapsedMilliseconds;
           if (countDoneMs == null && p != null && p.isCounting && !s.isCounting) countDoneMs = sw.elapsedMilliseconds;
+          if (s.facetCountsPending) facetsPendingSeen = true;
+          if (loadDoneMs == null && p != null && p.isLoading && !s.isLoading) loadDoneMs = sw.elapsedMilliseconds;
+          if (facetsDoneMs == null && p != null && p.facetCountsPending && !s.facetCountsPending) facetsDoneMs = sw.elapsedMilliseconds;
           prev = s;
         });
         builds = 0;
@@ -92,7 +98,7 @@ void main() {
         }
         await sub.cancel();
         final st = tab.searchBloc.state;
-        _note('query="$query" round=$round totalMs=${sw.elapsedMilliseconds} firstResultsMs=$firstResultsMs countDoneMs=$countDoneMs total=${st.totalResults} shown=${st.results.length} states=$states countTicks=$ticks buildsAll=$builds buildsInTickFrames=$tickBuilds');
+        _note('query="$query" round=$round totalMs=${sw.elapsedMilliseconds} firstResultsMs=$firstResultsMs countDoneMs=$countDoneMs loadDoneMs=$loadDoneMs facetsPendingSeen=$facetsPendingSeen facetsDoneMs=$facetsDoneMs lastState=${st.isLoading}/${st.isCounting}/${st.facetCountsPending} total=${st.totalResults} shown=${st.results.length} states=$states countTicks=$ticks buildsAll=$builds buildsInTickFrames=$tickBuilds');
         ctx.read<TabsBloc>().add(RemoveTab(tab));
         await _pumpFor(tester, const Duration(seconds: 1));
       }
