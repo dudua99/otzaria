@@ -6,3 +6,4 @@ done so far: read workspace switch path (workspace_bloc _onSwitchToWorkspace -> 
 next: real-app Linux debug harness /root/app integration_test/speed43_test.dart: build counts + time for workspace switch 20 tabs, open second window
 heartbeat: 2027-01-01T00:37:27Z
 heartbeat: 2027-01-01T00:52:30Z (loop, measuring in /root/app)
+done: prbody/speed43-fix d69e64ab0f67374e17dd724ab00985feb8f0994d (SCOUT DONE; wip/fix-speed43 4f067da40)
