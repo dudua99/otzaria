@@ -379,3 +379,16 @@ Rules of speed43 to speed45 and 11:10Z: only work that goes away, no new state. 
 
 ## mrg8144
 Branch feat/jump-to-commentator-8126 @ 3f217aee90 (the button "עבור למפרש", #8126). #8606 moved the commentary pane of splited_view_screen.dart to the shared ReaderCommentaryPane / CommentaryPaneController. Merge dev into the branch (no rebase, no force push) and move the jump to the controller, so that there is one place for it. Same behaviour as before in both modes (beside and below), and in every view that now uses the shared pane. All tests of the branch must pass, plus the tests of commentary_pane. Push the result to wip/mrg8144 only; the coordinator moves it to the PR. Say which screenshots of the PR are still right.
+
+## 17:05Z
+## qa-lang8725
+The fix turns off UsePreviousLanguage, a decision of 354bb58e84 with a test. Look for who loses: a Windows that is not Hebrew and not English, a user of a Hebrew app on an English Windows who installed by hand with /LANG=hebrew, the silent update of the app, uninstall texts, the full installer after the normal one. Does the language of the installer change the language of the app, or anything else that is stored? Run on windows-latest (tmp/ branch, time limit): install an old version with Hebrew stored, then upgrade silently, read the registry value and the log of Inno.
+
+## stack0101
+gh is closed for you: take refs/pull/N/head of our PRs 8590 8593 8600 8660 8678 8713 8714 8719 8720 8721 8722 8726 8729 8730 8731 8732 8733 and merge all on dev in this order, in a wip/ branch only. Table: which pairs conflict, and after every conflict that you solved the smallest solution. Then analyze and the full suite once. A test that fails only together is the finding.
+
+## en0101
+Since 0.9.98.3: new user texts in lib that do not go through settingsText although the screen around them does (dialogs, tooltips, menu items, snack messages have their own catalogs: not a fault). Table with file, line, commit, text, and if it belongs to one of our PRs. No code; no new translation rules.
+
+## speed83
+Rules of speed81.
