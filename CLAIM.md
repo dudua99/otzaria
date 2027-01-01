@@ -9,3 +9,6 @@ candidates: DeclarativeProgramCompiler.compile(138)/_validateCommandArgs(137), S
 next: read and split, one commit per method, push wip/fix-func42
 progress 2027-01-01T05:45:20Z: wip: wip/fix-func42 e65c3d60a6 — 4 commits on round-0101: compile 138->?, _validateCommandArgs, SemanticCatalogProfile.parse, ZipExtractorService.checkAndExtractZipIfNeeded (analyze clean per file)
 next: split_check vs round-0101, method lengths table, related tests branch vs base, full analyze, ui_lint, merge-tree vs open PRs, prbody
+progress 2027-01-01T05:49:15Z: split_check MISSING 12 (all call heads / local fn renamed), names 8->8; lengths compile 138->54, _validateCommandArgs 137->84, parse 139->71, checkAndExtract 124->76; analyze only the dev error (DafBookLayout.pairs); format clean; ui_lint 0 new; merge-tree 0 new conflicts vs 71 open PRs.
+running: flutter test -j 3 on test/plugins test/semantic_search + 7 files (branch then base worktree /tmp/base); re-run: same command in each
+next: compare counts, write prbody/func42-fix (BODY, VERDICT, TABLE.tsv, SPLIT_CHECK.txt)
