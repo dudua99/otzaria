@@ -1,0 +1,91 @@
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=6500
+rail [ספרייה=1, איתור=1, עיון=2, חיפוש=1, כלים=1, הרחבות=1, הגדרות=1, Library=0, Settings=0]
+  beside: commentators=[רש"י על בראשית] paneTexts=[, , , , , רש"י, רש"י, פרק א, פסוק א, פרק א, פסוק א, בראשית. אָמַר רַבִּי יִצְחָק לֹֹֹֹֹא הָיָה צָרִיךְ לְהַתְחִי]
+  beside: types={ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 1, FixedPageLoading: 0} like={ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, CommentaryListBase: 1, CommentaryPanelToolbar: 1, _CommentaryGroupHeader: 1, _CommentaryLinkItem: 2, CommentaryContent: 2, CommentarySelectionTracker: 2, LaazCommentarySubBlock: 2} rashiTexts=2 genesisTexts=4 tabs=1
+RESULT	#8606 beside	PASS	Genesis with רש"י opens, pane built, רש"י shown
+  beside setOpen(false): {ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 1, FixedPageLoading: 0} listTexts=[, , , ]
+  beside setOpen(true): {ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 1, FixedPageLoading: 0} listTexts=[, , , ]
+  below: רש"י text (רבי יצחק) shown inline before a tap: 0
+  below: verse widgets=1
+  below: after tapping verse 1: inline=2 list=[, , רש"י, רש"י, פרק א, פסוק א, פרק א, פסוק א, בראשית. אָמַר רַבִּי יִצְחָק לֹֹֹֹֹא הָיָה צָרִיךְ לְהַתְחִי, בראשית. אָמַר רַבִּי יִצְחָק לֹֹֹֹֹא הָיָה צָרִיךְ לְהַתְחִי, בראשית ברא אֵין הַמִּקְרָא הַזֶּה אוֹמֵר אֶלָּא דָּרְשֵׁנִי,, בראשית ברא אֵין הַמִּקְרָא הַזֶּה אוֹמֵר אֶלָּא דָּרְשֵׁנִי,, ברא אלהים וְלֹא נֶאֱמַר בָּרָא ה', שֶׁבַּתְּחִלָּה עָלָה בְמ, ברא אלהים וְלֹא נֶאֱמַר בָּרָא ה', שֶׁבַּתְּחִלָּה עָלָה בְמ] tabTexts=[, סינון מפרשים, סינון מפרשים, , קישורים, קישורים, , הערות, הערות, , , תורה שבכתב]
+RESULT	#8606 below+tap	PASS	below: רש"י shown after selecting verse 1
+  below: commentators=[רש"י על בראשית] paneTexts=[<none>, , סינון מפרשים, סינון מפרשים, , קישורים, קישורים, , הערות, הערות]
+  below: types={ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 1, FixedPageLoading: 0} like={ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1} rashiTexts=0 genesisTexts=9 tabs=1
+RESULT	#8606 below	FAIL	Genesis with רש"י opens, pane built, רש"י shown
+  below setOpen(false): {ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 1, FixedPageLoading: 0} listTexts=[, , רש"י, רש"י]
+  below setOpen(true): {ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 1, FixedPageLoading: 0} listTexts=[, , רש"י, רש"י]
+  pageShape: commentators=[רש"י על בראשית] paneTexts=[, , , , , רש"י, רש"י, פרק א, פסוק א, פרק א, פסוק א, בראשית. אָמַר רַבִּי יִצְחָק לֹֹֹֹֹא הָיָה צָרִיךְ לְהַתְחִי]
+  pageShape: types={ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 1, SplitedViewScreen: 0, FixedPageLoading: 0} like={PageShapeScreen: 1, ReaderCommentaryPane: 1, _CommentaryPane: 3, LaazCommentarySubBlock: 8, TabbedCommentaryPanel: 1, CommentaryListBase: 1, CommentaryPanelToolbar: 1, _CommentaryGroupHeader: 1, _CommentaryLinkItem: 2, CommentaryContent: 2, CommentarySelectionTracker: 2} rashiTexts=2 genesisTexts=9 tabs=1
+RESULT	#8606 pageShape	PASS	Genesis with רש"י opens, pane built, רש"י shown
+  fixed: commentators=[רש"י על בראשית] paneTexts=[, , , , , רש"י, רש"י, פרק א, פסוק א, פרק א, פסוק א, בראשית. אָמַר רַבִּי יִצְחָק לֹֹֹֹֹא הָיָה צָרִיךְ לְהַתְחִי]
+  fixed: types={ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 0, FixedPageLoading: 0} like={_FixedPageHost: 1, TalmudDafBookView: 1, FutureBuilder<TalmudDafLocation?>: 1, ReaderCommentaryPane: 1, TalmudDafView: 1, BlocProvider<TalmudDafBloc>: 1, InheritedProvider<TalmudDafBloc>: 1, _InheritedProviderScope<TalmudDafBloc?>: 1, BlocListener<TalmudDafBloc, TalmudDafState>: 3, BlocBuilder<TalmudDafBloc, TalmudDafState>: 1, TalmudDafPager: 1, DafBookTurn: 1, DafContinuousView: 1, DafSelectablePage: 1, DafPageView: 1, TabbedCommentaryPanel: 1, DafCommentaryContent: 1, CommentaryListBase: 1, CommentaryPanelToolbar: 1, _CommentaryGroupHeader: 1, _CommentaryLinkItem: 2, CommentaryContent: 2, CommentarySelectionTracker: 2, LaazCommentarySubBlock: 2} rashiTexts=2 genesisTexts=4 tabs=1
+RESULT	#8606 fixed	PASS	Genesis with רש"י opens, pane built, רש"י shown
+  fixed setOpen(false): {ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 0, FixedPageLoading: 0} listTexts=[, , , ]
+  fixed setOpen(true): {ReaderCommentaryPane: 1, TabbedCommentaryPanel: 1, PageShapeScreen: 0, SplitedViewScreen: 0, FixedPageLoading: 0} listTexts=[, , , ]
+  tabs open=8 current=7
+  font -> "Noto Sans Hebrew" shownTexts(בראשית)=1
+  font -> "FrankRuhlCLM" shownTexts(בראשית)=1
+RESULT	#8678 tabs+font	PASS	8 books, switch through all, font change and back
+  rail "כלים" texts=1 panelBefore=null
+  rail "כלים" panelAfterTextTap=null
+  rail "כלים" icons=1
+  rail "כלים" panelAfterTap=SidePanel.tools types={ReadingTabsSidePanel: 1, SidePanelHost: 1, SidePanelScope: 1, ToolsLauncherPanel: 1}
+  rail "כלים": panels={ToolsLauncherPanel: 1} texts=[, כלים, כלים, , חיפוש כלי, חיפוש כלי, , , , , לוח שנה, לוח שנה, , , שמור וזכור, שמור וזכור, , , הערות אישיות, הערות אישיות, , , מדות ושיעורים, מדות ושיעורים, , , תיקון קוראים, תיקון קוראים, , , גימטריה, גימטריה, , , מילון ארמי-עברי, מילון ארמי-עברי, , , ראשי תיבות, ראשי תיבות, , , ביוגרפיות, ביוגרפיות, ]
+RESULT	#8611 tools	PASS	tools panel lists the built-in tools
+  rail "כלים" texts=1 panelBefore=null
+  rail "כלים" panelAfterTextTap=null
+  rail "כלים" icons=1
+  rail "כלים" panelAfterTap=SidePanel.tools types={ReadingTabsSidePanel: 1, SidePanelHost: 1, SidePanelScope: 1, ToolsLauncherPanel: 1}
+  rail "כלים": panels={ToolsLauncherPanel: 1} texts=[, כלים, כלים, , חיפוש כלי, חיפוש כלי, , , , , לוח שנה, לוח שנה, , , שמור וזכור, שמור וזכור, , , הערות אישיות, הערות אישיות, , , מדות ושיעורים, מדות ושיעורים, , , תיקון קוראים, תיקון קוראים, , , גימטריה, גימטריה, , , מילון ארמי-עברי, מילון ארמי-עברי, , , ראשי תיבות, ראשי תיבות, , , ביוגרפיות, ביוגרפיות, ]
+  opened לוח שנה: tabs=1 current=ToolTab title=לוח שנה {BlocProvider<CalendarCubit>: 1, InheritedProvider<CalendarCubit>: 1, _InheritedProviderScope<CalendarCubit?>: 1, BlocListener<CalendarCubit, CalendarState>: 4, BlocBuilder<CalendarCubit, CalendarState>: 3, CalendarWidget: 1, CalendarTopBar: 1, AppSegmentedControl<CalendarView>: 1, SegmentedButton<CalendarView>: 1, _SegmentedButtonRenderWidget<CalendarView>: 1, CalendarMainPanel: 1, CalendarSidePanel: 1, CalendarTimesPanel: 1}
+RESULT	#8678 לוח שנה	PASS	opens as a tab from the tools panel
+  rail "כלים" texts=1 panelBefore=null
+  rail "כלים" panelAfterTextTap=null
+  rail "כלים" icons=1
+  rail "כלים" panelAfterTap=SidePanel.tools types={ReadingTabsSidePanel: 1, SidePanelHost: 1, SidePanelScope: 1, ToolsLauncherPanel: 1}
+  rail "כלים": panels={ToolsLauncherPanel: 1} texts=[, כלים, כלים, , חיפוש כלי, חיפוש כלי, , , , , לוח שנה, לוח שנה, , , שמור וזכור, שמור וזכור, , , הערות אישיות, הערות אישיות, , , מדות ושיעורים, מדות ושיעורים, , , תיקון קוראים, תיקון קוראים, , , גימטריה, גימטריה, , , מילון ארמי-עברי, מילון ארמי-עברי, , , ראשי תיבות, ראשי תיבות, , , ביוגרפיות, ביוגרפיות, ]
+  opened גימטריה: tabs=1 current=ToolTab title=גימטריה {BlocProvider<CalendarCubit>: 1, InheritedProvider<CalendarCubit>: 1, _InheritedProviderScope<CalendarCubit?>: 1, BlocListener<CalendarCubit, CalendarState>: 1, GematriaSearchScreen: 1}
+RESULT	#8678 גימטריה	PASS	opens as a tab from the tools panel
+  rail "כלים" texts=1 panelBefore=null
+  rail "כלים" panelAfterTextTap=null
+  rail "כלים" icons=1
+  rail "כלים" panelAfterTap=SidePanel.tools types={ReadingTabsSidePanel: 1, SidePanelHost: 1, SidePanelScope: 1, ToolsLauncherPanel: 1}
+  rail "כלים": panels={ToolsLauncherPanel: 1} texts=[, כלים, כלים, , חיפוש כלי, חיפוש כלי, , , , , לוח שנה, לוח שנה, , , שמור וזכור, שמור וזכור, , , הערות אישיות, הערות אישיות, , , מדות ושיעורים, מדות ושיעורים, , , תיקון קוראים, תיקון קוראים, , , גימטריה, גימטריה, , , מילון ארמי-עברי, מילון ארמי-עברי, , , ראשי תיבות, ראשי תיבות, , , ביוגרפיות, ביוגרפיות, ]
+  opened מילון ארמי-עברי: tabs=1 current=ToolTab title=מילון ארמי-עברי {BlocProvider<CalendarCubit>: 1, InheritedProvider<CalendarCubit>: 1, _InheritedProviderScope<CalendarCubit?>: 1, BlocListener<CalendarCubit, CalendarState>: 1, AramaicDictionaryScreen: 1, AramaicResultCard: 6}
+RESULT	#8678 מילון ארמי-עברי	PASS	opens as a tab from the tools panel
+  rail "הרחבות" texts=1 panelBefore=null
+  rail "הרחבות" panelAfterTextTap=null
+  rail "הרחבות" icons=1
+  rail "הרחבות" panelAfterTap=SidePanel.extensions types={ReadingTabsSidePanel: 1, SidePanelHost: 1, SidePanelScope: 1, ToolsLauncherPanel: 1}
+  rail "הרחבות": panels={ToolsLauncherPanel: 1} texts=[, הרחבות, הרחבות, , חיפוש תוסף, חיפוש תוסף, , , , , תוספים אלה אינם חלק מאוצריא, תוספים אלה אינם חלק מאוצריא, הם פותחו בידי מפתחים עצמאיים, והאחריות עליהם מוטלת על מפתחיה, הם פותחו בידי מפתחים עצמאיים, והאחריות עליהם מוטלת על מפתחיה, , לא הותקנו תוספים, לא הותקנו תוספים, לחנות התוספים, לחנות התוספים, , , ]
+RESULT	#8611 extensions	PASS	extensions panel opens (texts: [, הרחבות, הרחבות, , חיפוש תוסף, חיפוש תוסף, , ])
+  pdf note added: key=בדיקת עשן PDF notes=1
+  pdf open: {BlocProvider<PersonalNotesBloc>: 2, InheritedProvider<PersonalNotesBloc>: 2, _InheritedProviderScope<PersonalNotesBloc?>: 2, PdfBookScreen: 1, BlocProvider<PdfBookBloc>: 1, InheritedProvider<PdfBookBloc>: 1, _InheritedProviderScope<PdfBookBloc?>: 1, BlocListener<PdfBookBloc, PdfBookState>: 12, BlocSelector<PdfBookBloc, PdfBookState, bool>: 3, BlocBuilder<PdfBookBloc, PdfBookState>: 7, PdfViewer: 1, PdfViewerKeyHandler: 1} page=2
+  pdf jump 5 -> 5, back 2 -> 2; marker=1
+  after tapping the marker: note text shown=1
+RESULT	pdf note marker	PASS	note marker on page 2, a tap shows the note
+RESULT	pdf+note	PASS	PDF with a note opens and jumps
+  pdf notes after delete: 0
+errors.txt size 6500 -> 7800 flutterErrors=0
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T18:58:09.888671Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+errors.txt entries=1 otherThanProxy403=0
+RESULT	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403)

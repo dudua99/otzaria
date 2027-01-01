@@ -1,0 +1,17 @@
+check	PR	action in the real app	result	note
+#8606 beside	#8606	Genesis verse 1, commentators "רש"י על בראשית", pane beside (splitedView=true)	PASS	ReaderCommentaryPane + CommentaryListBase show "רש"י / פרק א פסוק א / בראשית. אמר רבי יצחק..."; close/open through tab.commentaryPane keeps the list
+#8606 below	#8606	same, pane below (splitedView=false), then a tap on verse (א)	PASS	before a selection the side tab is "סינון מפרשים" by design (tabbed_commentary_panel.dart:208); after the tap רש"י is shown (2 inline hits + the list). The FAIL row in log.txt is the check before the tap
+#8606 pageShape	#8606	same, showPageShapeView=true	PASS	PageShapeScreen, LaazCommentarySubBlock x8, the pane lists רש"י
+#8606 daf (fixed page)	#8606	same, showFixedPageView=true (v45 mikra fixed page)	PASS	TalmudDafView; pane lists רש"י
+#8678 tabs	#8678	8 books open, SetCurrentTab through all of them	PASS	no error
+#8678 font	#8678	UpdateFontFamily to Noto Sans Hebrew and back with 8 books open	PASS	font back to FrankRuhlCLM, text still shown
+#8611 tools	#8611	rail icon "כלים"	PASS	ToolsLauncherPanel (section tools): לוח שנה, שמור וזכור, הערות אישיות, מדות ושיעורים, תיקון קוראים ...
+#8611 extensions	#8611	rail icon "הרחבות"	PASS	ToolsLauncherPanel (section extensions): "חיפוש תוסף", the notice "תוספים אלה אינם חלק מאוצריא"
+#8678 calendar	#8678	tools panel -> לוח שנה	PASS	opens as a ToolTab (CalendarWidget)
+#8678 gematria	#8678	tools panel -> גימטריה	PASS	opens as a ToolTab (GematriaSearchScreen)
+#8678 Aramaic dictionary	#8678	tools panel -> מילון ארמי-עברי	PASS	opens as a ToolTab (AramaicDictionaryScreen, 6 result cards)
+PDF + note	-	6-page PDF made in the run, a point note on page 2 (PersonalNotesRepository), PdfBookTab page 2 with the left pane, jump 5 and back 2	PASS	pages 5 and 2 reached
+PDF note marker	-	the marker pdf-note-<id> on page 2, tap	PASS	1 marker; the tap shows "הערת עשן"; note deleted at the end
+errors.txt	-	errors.txt before / after the session	PASS	one new entry, "Library Update Error (checkForUpdate) ... releases: 403": the proxy of this environment blocks the releases list (same as smoke0101). No FLUTTER ERROR in any of the 7 runs
+NOT CHECKED	#8678	the rest of the 24 rows of #8678 (library tree keys, find-ref typing, notes add/delete timing, in-book search, print/export, bookmarks, history, 40-tab swipe, side-pane drag handle, formatted copy)	-	counts were measured in the PR itself; only a smoke of the places above here
+NOT CHECKED	#8673 #8598 #8578	settings reset, Windows caret, engine native 3	-	reset is destructive for the data folder of the run; caret is Windows only; #8578 is the Flutter 3.50.4 engine this build already runs on
