@@ -541,3 +541,6 @@ T2 01.01 13:25Z: no test file of ta6 changed on dev in this range; all in the le
 CLAIM T3 01.01 16:46Z (helping): changed on dev: test/search/search_jump_to_facet_test.dart (#8684) test/search/seforim/library_index_life_test.dart (#8710); auditing now. Any change → NEW group test/audit-ta6c.
 test/search/search_jump_to_facet_test.dart | kept | T3 01.01 diff read (#8684/#7625, +6: click during a next-page load waits then scrolls (offset 7, no SetFacet); last click wins; StopSearch drops it; failed page keeps it (row in window, no extra page); close releases it; click during an earlier-page load runs at its end) — distinct states, exact
 test/search/seforim/library_index_life_test.dart | kept | T3 01.01 diff read (#8710 #8691, +2: update before the engine opens → cancelled, pending {'id:2'} kept, next index finds all; external write during a running build → cancelled, pending + checkLibrary kept; 'an update while the first build runs' now waits for the build to really run — stronger, no assertion lost)
+
+## RUN T2 01.01 18:47Z — upstream/dev b4e720777 → 0f5df3b1c
+CLAIM T2 01.01 19:05Z: test/search/search_results_width_rebuild_test.dart (new) — no open PR head (62) touches it; auditing now. Any change → NEW group test/audit-ta6c.
