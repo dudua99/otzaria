@@ -11,3 +11,4 @@ done so far:
 next: related tests branch vs base, merge-tree vs open PRs, prbody
 heartbeat: 2027-01-01T05:31:42Z
 heartbeat: 2027-01-01T05:51:15Z branch tests +1360 -0; base running
+done: prbody/outline8225-fix d71e1eb (fix/pdf-outline-deep-collapse-8225 @ e23c9ebb4) 2027-01-01T06:24:00Z
