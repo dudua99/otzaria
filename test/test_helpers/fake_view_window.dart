@@ -124,7 +124,6 @@ class FakeViewWindowNative implements ViewWindowNative {
   final List<int> focused = [];
   final List<int> dragged = [];
   final List<int> frameless = [];
-  final List<int> hidden = [];
   final List<int> revealed = [];
   final List<(int, ResizeEdge)> resized = [];
   final List<int> maximizedVertically = [];
@@ -157,8 +156,6 @@ class FakeViewWindowNative implements ViewWindowNative {
   bool isVisible(int hwnd) => rects.containsKey(hwnd);
   @override
   void show(int hwnd) {}
-  @override
-  void hide(int hwnd) => hidden.add(hwnd);
   @override
   void focus(int hwnd) => focused.add(hwnd);
   @override

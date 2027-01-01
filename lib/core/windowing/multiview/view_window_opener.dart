@@ -482,10 +482,7 @@ class ViewWindowOpener implements WindowOpener {
             }
           })
           .timeout(firstFrameTimeout);
-      bool live() =>
-          registry.windows.contains(entry) &&
-          !entry.isClosing &&
-          !entry.handle.isRetiring;
+      bool live() => registry.windows.contains(entry) && !entry.isClosing;
       if (!live()) return false;
       if (maximized) entry.handle.setMaximized(true);
       final hwnd = entry.handle.nativeHandle;

@@ -112,10 +112,6 @@ class CocoaViewWindowNative implements ViewWindowNative {
   @override
   Future<void> show(int hwnd) => _window<void>('orderFront', hwnd);
 
-  /// אין `orderOut` בערוץ: רק הריסה נדחית (Linux) מסתירה, ובמק ההריסה מיידית.
-  @override
-  Future<void> hide(int hwnd) async {}
-
   @override
   Future<void> focus(int hwnd) => _window<void>('makeKey', hwnd);
 

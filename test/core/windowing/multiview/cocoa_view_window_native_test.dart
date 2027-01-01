@@ -213,8 +213,7 @@ void main() {
     expect(runner.calls.last.arguments, isNull);
   });
 
-  test('אין בערוץ: הסתרה, שינוי גודל מקצה, הגדלה אנכית ותיקוני קלט', () async {
-    await native.hide(7);
+  test('אין בערוץ: שינוי גודל מקצה, הגדלה אנכית ותיקוני קלט', () async {
     await native.startResizing(7, ResizeEdge.left);
     await native.maximizeVertically(7);
     await native.installViewHooks(7);

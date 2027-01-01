@@ -90,9 +90,6 @@ class GtkViewWindowNative implements ViewWindowNative {
   void show(int hwnd) => _Gtk.show(_p(hwnd));
 
   @override
-  void hide(int hwnd) => _Gtk.hide(_p(hwnd));
-
-  @override
   void focus(int hwnd) => _Gtk.present(_p(hwnd));
 
   static ({int x, int y})? _pointer(int hwnd) {
@@ -299,9 +296,6 @@ abstract final class _Gtk {
   );
   static final show = _lib.lookupFunction<_VoidPtr, _DartVoidPtr>(
     'gtk_widget_show',
-  );
-  static final hide = _lib.lookupFunction<_VoidPtr, _DartVoidPtr>(
-    'gtk_widget_hide',
   );
   static final present = _lib.lookupFunction<_VoidPtr, _DartVoidPtr>(
     'gtk_window_present',
