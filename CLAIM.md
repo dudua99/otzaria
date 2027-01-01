@@ -9,3 +9,4 @@ next: read prbody/smoke0101c-fix + SHOTS.md, build linux app
 running: flutter build linux --debug (warm-up)
 next: write integration_test/smoke0101d_test.dart, push to wip/fix-smoke0101d, run phases
 heartbeat: 2027-01-01T22:07:52Z (loop)
+done: prbody/smoke0101d-fix 42342e7 (2027-01-01T22:10:17Z) READY, no fault
