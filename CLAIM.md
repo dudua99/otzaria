@@ -434,3 +434,6 @@ test/widgets/lists/nav_tree_tile_compact_density_test.dart | kept | T2 31.12 22:
 ## RUN T2 01.01 00:47Z — upstream/dev ca66bd5a2
 test/helpers/inline_worker_mutation.dart | helper | T2 01.01 new shared mixin (#8650): runs the repository's worker mutation inline for fakes; used by ~10 test fakes (find_ref, app_scope, utils, design_system, history). Not a test file.
 test/helpers/inline_bookmark_removal.dart | helper | T2 01.01 new shared mixin (#8650) for fake BookmarkRepository removal; used by plugin_bridge_reader_tools_api_test + bookmarks tests. Not a test file.
+
+## RUN T3 01.01 01:50Z (helping; ta11–ta14 done) — upstream/dev 23f98fdfd
+CLAIM T3 01.01 01:50Z: test/widgets/navigation/nav_toggle_button_semantics_test.dart — changed on dev after the last read (ca66bd5a2), no open PR head touches it; auditing now.
