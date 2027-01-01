@@ -14,3 +14,4 @@ heartbeat: 2027-01-01T12:19:33Z
 branch fix/recurrence-years-8670 396ef20b6 (test becd1f6a4 + fix); wip/fix-years8670 has an older test commit only
 running: related tests (list = test/tools/calendar + importers of calendar_event/google repo/cubit) on branch and ../base8670
 next: counts, analyze, ui_lint, merge-tree, prbody
+done: prbody/years8670-fix 9897044aa (branch fix/recurrence-years-8670 396ef20b6) 2027-01-01T12:32:21Z
