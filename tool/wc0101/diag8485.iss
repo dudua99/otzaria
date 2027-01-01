@@ -22,6 +22,8 @@ begin
   Lit := 'תלמוד בבלי';
   Log('D85 literal length=' + IntToStr(Length(Lit)) + ' managed(literal)=' + IntToStr(Ord(IsManagedLibraryEntry(Lit))) +
     ' DirExists(root+literal)=' + IntToStr(Ord(DirExists(Root + '\' + Lit))));
+  Log('D85 CompareText(same)=' + IntToStr(CompareText('תלמוד', 'תלמוד')) + ' CompareText(different hebrew, same length)=' + IntToStr(CompareText('אבגדה', 'ספרים')) +
+    ' Lowercase(path with hebrew)="' + Lowercase('C:\ספרים\Books') + '"');
   if FindFirst(Root + '\*', FindRec) then
   try
     repeat
