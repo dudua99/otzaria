@@ -150,6 +150,7 @@ DONE(01.01 nothing to remove) speed61 perf (01.01 owner: speed, typing in every 
 noidx8711 bug (01.01 TOP: issue #8711, a red error about the index at the first start, without a library. Branch fix/no-index-without-library-8711. Read notes/jan01.md section noidx8711. Result prbody/noidx8711-fix. No PR, no comments.)
 re8697 bug (01.01: new PR in place of #8697, closed by Y-PLONI: private temp folders on Linux, only the three that pass away. Branch fix/private-temp-dirs-linux. Read notes/jan01.md section re8697. Result prbody/re8697-fix. No PR, no comments.)
 dbbackup0101 check (01.01: where the backup of seforim.db has to live, second half of #8697. No code. Read notes/jan01.md section dbbackup0101. Result prbody/dbbackup0101-fix. No PR, no comments.)
+plan7883 check (01.01: issue #7883 after five closed PRs, the last #8677. A plan only, no code. Read notes/jan01.md section plan7883. Result prbody/plan7883-fix. No PR, no comments.)
 firstrun0101 scout (01.01: everything else that a new user without a library sees at the first start. Read notes/jan01.md section firstrun0101. Result prbody/firstrun0101-fix. No PR, no comments.)
 rerepro0101 check (01.01: issues that wait for an answer of the reporter: a second try to reproduce on the newest dev. Read notes/jan01.md section rerepro0101. Result prbody/rerepro0101-fix. No PR, no comments.)
 fresh0101j scout (01.01: faults in the merges of 30.12 to today, all authors. Read notes/jan01.md section fresh0101j. Result prbody/fresh0101j-fix. No PR, no comments.)

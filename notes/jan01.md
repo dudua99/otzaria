@@ -264,3 +264,9 @@ No code. otzaria_db_backup: a backup that is found again after a crash, so it ne
 
 ## 11:40Z
 #8656 was closed by a maintainer (not planned), #8671 and #8709 answered by palmoni5, #8689 "not sure that this is a problem" (palmoni5): none of them is ours.
+
+## plan7883
+#8677 was closed 11:45Z like #8073 (twice) and #8616. No new code before the plan is read by the coordinator. Collect from the comments of Y-PLONI in the three PRs EVERY finding, one line each (about 12). Then the smallest behaviour that answers the decision in the issue ("close the tabs of a plugin that was disabled") and meets each line. Candidate to check first: a window closes a tab only after it learned that the disable or the removal really succeeded, and only when that instance has no unsaved changes; every other tab stays as today with "the plugin is disabled". No approval registry, no pruning of saved workspaces, no new event between windows. For each finding: does it disappear, or not, with file and line in dev and in #8686 (open, touches the same flow; build on it). If some finding stays: say so, and give the question that should be asked in the issue. At most one page.
+
+## 11:55Z
+#8627 is merged (the two extra tests d16524bfc did not go in, leave them). #8674 (window_manager) is merged.
