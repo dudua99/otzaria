@@ -11,3 +11,4 @@ done so far:
 running: flutter test -j 2 test/text_book test/settings test/widgets/commentary test/tools/dictionary on branch then base (../base62 = perf/round-0101)
 next: merge-tree vs dev 1eb40eb62 + open PRs, analyze, prbody/speed62-qa
 heartbeat: 2027-01-01T08:28:56Z branch suite at +2401; merge-tree clean vs dev 1eb40eb62, 79 open PRs and the READY-WAITS perf branches; format/ui_lint clean
+heartbeat: 2027-01-01T08:46:39Z branch +6027 ~3 -2 (2 root-permission failures); base run in progress
