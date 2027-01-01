@@ -1,0 +1,100 @@
+import 'dart:async';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
+import 'package:otzaria/bookmarks/models/bookmark.dart';
+import 'package:otzaria/bookmarks/repository/bookmark_repository.dart';
+import 'package:otzaria/core/user_state/user_state_database.dart';
+import 'package:otzaria/core/user_state/user_state_list_store.dart';
+import 'package:otzaria/history/bloc/history_bloc.dart';
+import 'package:otzaria/history/bloc/history_event.dart';
+import 'package:otzaria/history/bloc/history_state.dart';
+import 'package:otzaria/history/history_repository.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+
+import '../helpers/memory_settings_cache.dart';
+
+Bookmark _entry(int i) => Bookmark(
+  ref: 'בראשית פרק $i פסוק ${i % 30}',
+  label: i.isEven ? 'הערה $i' : null,
+  book: TextBook(title: 'ספר ${i % 400}', categoryPath: 'תנך, תורה, ${i % 7}'),
+  index: i,
+  workspaceId: 'w${i % 30}',
+  createdAt: DateTime(2026, 1, 1).add(Duration(minutes: i)),
+);
+
+Future<(int, int)> _timed(Future<void> Function() op) async {
+  var last = DateTime.now();
+  var maxGap = Duration.zero;
+  final ticker = Timer.periodic(const Duration(milliseconds: 1), (_) {
+    final now = DateTime.now();
+    final gap = now.difference(last);
+    if (gap > maxGap) maxGap = gap;
+    last = now;
+  });
+  final sw = Stopwatch()..start();
+  await op();
+  sw.stop();
+  ticker.cancel();
+  return (sw.elapsedMilliseconds, maxGap.inMilliseconds);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  final n = int.parse(Platform.environment['N'] ?? '1000');
+  final tag = Platform.environment['TAG'] ?? '?';
+  late Directory dir;
+  late UserStateDatabase db;
+  late UserStateListStore store;
+  setUp(() async {
+    await Settings.init(cacheProvider: MemorySettingsCache());
+    dir = Directory.systemTemp.createTempSync('lscale_');
+    db = UserStateDatabase.openAt('${dir.path}/s.db');
+    store = UserStateListStore(database: db);
+  });
+  tearDown(() {
+    store.dispose();
+    db.close();
+    dir.deleteSync(recursive: true);
+  });
+
+  test('bookmark add', () async {
+    final repo = BookmarkRepository(store: store);
+    await repo.overwrite([for (var i = 0; i < n; i++) _entry(i)]);
+    final bloc = BookmarkBloc(repo);
+    await bloc.stream.firstWhere((s) => s.bookmarks.length == n);
+    for (var run = 0; run < 6; run++) {
+      final (t, g) = await _timed(() async {
+        await bloc.addBookmarkAndSave(
+          ref: 'חדש $run',
+          book: TextBook(title: 'ספר חדש'),
+          index: 100000 + run,
+        );
+      });
+      // ignore: avoid_print
+      print('ROW\t$tag\tbm-add\t$n\t$run\t$t\t$g');
+    }
+    await bloc.close();
+  });
+
+  test('history remove', () async {
+    final repo = HistoryRepository(store: store);
+    await repo.overwrite([for (var i = 0; i < n; i++) _entry(i)]);
+    final bloc = HistoryBloc(repo);
+    await bloc.stream.firstWhere(
+      (s) => s is HistoryLoaded && s.history.length == n,
+    );
+    for (var run = 0; run < 6; run++) {
+      final before = bloc.state.history.length;
+      final (t, g) = await _timed(() async {
+        bloc.add(RemoveHistory(run * 5));
+        await bloc.stream.firstWhere((s) => s.history.length < before);
+      });
+      // ignore: avoid_print
+      print('ROW\t$tag\thist-remove\t$n\t$run\t$t\t$g');
+    }
+    await bloc.close();
+  });
+}
