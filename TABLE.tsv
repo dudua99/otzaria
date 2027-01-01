@@ -1,0 +1,10 @@
+מקום	פעולה	מדידה (Linux, דיסק מקומי, 5,000 קובצי txt ב-300 תיקיות, addToDatabase כבוי)	אחרי	החלטה	בדיקה
+file_sync_service.dart syncCustomFoldersWithInputs	סנכרון ראשון של התיקייה	9.9 שניות, 5,000 ספרים נוספו (ב-isolate של הרקע בעלייה, או מהכפתור סרוק מחדש)	-	לא נגעתי: כל קובץ מומר פעם אחת	-
+file_sync_service.dart _processFileWithPrefix: await file.stat()	סריקה מחדש בלי שינוי: stat לכל קובץ	כ-530 מ"ש מתוך 770-900 (5,000 קריאות stat אסינכרוניות; statSync היה 12 מ"ש)	-	לא נגעתי: זה זיהוי השינוי עצמו. מעבר ל-statSync הוא החלפת מנגנון, לא הסרת עבודה	-
+file_sync_service.dart _findNewFiles	מעבר על עץ התיקייה + בדיקת סוג לכל קובץ	כ-125 מ"ש	-	לא נגעתי: נחוץ	-
+user_sidecar_sync.dart applyForFolder	מעבר שני על כל עץ התיקייה, רק כדי למצוא קובצי כותרות/גרסאות/קישורים	כ-25 מ"ש (מעבר שני שלם על 300 תיקיות)	0 מעברים נוספים	הוסר: הרשימה מהמעבר הראשון עוברת לקבצים הנלווים	file_sync_single_folder_walk_test.dart: ב-dev Expected 1 Actual 2
+file_sync_service.dart _buildPersonalBooksSnapshot + prune + compaction	אחרי הסריקה	פחות מ-10 מ"ש יחד	-	לא נגעתי	-
+user_books_catalog_reader.dart readUserBooksCatalogInIsolate	עץ הספרייה: קריאת 5,000 ספרים ו-302 קטגוריות	33-40 מ"ש ב-isolate (כולל existsSync לכל קובץ לזיהוי ספרייה שהוזזה)	-	לא נגעתי: זול ונחוץ	-
+custom_folders_bloc.dart _onRescan	RefreshLibrary גם כשהסריקה לא מצאה שינוי	לא נמדד	-	לא נגעתי: FileSyncResult לא מדווח ספרים שנמחקו (prune) או קבצים נלווים שהשתנו, ולכן אי אפשר לדלג בלי מצב חדש	-
+main_window_screen.dart _initializeBackgroundSync	סנכרון רקע בעלייה	אותה סריקה מחדש, ב-isolate, 2 שניות אחרי טעינת הספרייה; רענון רק כשיש ספרים חדשים או מעודכנים	-	לא נגעתי: לא על ה-UI	-
+סך הכול	סריקה מחדש בלי שינוי, 9 חזרות	dev: חציון 795 ו-801 מ"ש	ענף: חציון 839 ו-793 מ"ש	בתוך הרעש בדיסק מקומי	-
