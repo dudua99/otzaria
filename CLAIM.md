@@ -4,3 +4,10 @@ instructions: WORKER.md + FIX.md + notes/jan01.md speed43-45 rules + notes/round
 wip: wip/fix-speed69 (none yet)
 next: read older TABLE.tsv (speed* rows about menus/popups), then measure click->first frame on dev
 heartbeat: 2027-01-01T09:26:59Z
+done so far:
+- read speed54 (text reader right-click: nothing to remove) and dialog8480b (merged: reading screen no longer rebuilds on menu/dialog)
+- probe test/qa_probe/menu_probe.dart (marks existing elements at start, counts rebuilt-old vs new)
+- tab strip context menu (top + side, 12 tabs): 18 old elements rebuilt on open (overlay + region), ~500 new = the menu. Nothing to remove.
+- candidate: simple_text_viewer.dart onSecondaryTapDown (~line 4071) setState of 3 fields that no build reads -> measuring
+next: probe page-shape column right-click (harness simple_text_viewer_context_menu_test), then daf, PDF, library, TOC
+heartbeat: 2027-01-01T09:35:57Z
