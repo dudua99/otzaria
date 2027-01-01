@@ -11,6 +11,7 @@ import 'package:otzaria/search/bloc/search_event.dart';
 import 'package:otzaria/search/bloc/search_state.dart';
 import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/models/search_engine_types.dart';
+import 'package:otzaria/search/models/search_preview_target.dart';
 import 'package:otzaria/search/view/tantivy_search_results.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
@@ -20,9 +21,8 @@ import 'package:otzaria/tabs/models/searching_tab.dart';
 
 import '../test_helpers/memory_cache_provider.dart';
 
-/// שינוי רוחב של רשימת התוצאות (פתיחת התצוגה המקדימה וסגירתה מונפשות,
-/// וגרירת הגבול שלה) פורס מחדש את הכרטיסים, אבל אינו בונה אותם מחדש בכל
-/// פריים.
+/// פתיחת התצוגה המקדימה וסגירתה מונפשות, ובכל פריים משתנה רוחב רשימת
+/// התוצאות. רוחב חדש פורס מחדש את הכרטיסים, אבל אינו בונה אותם מחדש.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -30,7 +30,7 @@ void main() {
     await Settings.init(cacheProvider: MemoryCacheProvider());
   });
 
-  testWidgets('שינוי רוחב הרשימה אינו בונה מחדש את כרטיסי התוצאות', (
+  testWidgets('אנימציית התצוגה המקדימה אינה בונה מחדש את כרטיסי התוצאות', (
     tester,
   ) async {
     const bookCount = 6;
@@ -82,8 +82,6 @@ void main() {
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
-    final width = ValueNotifier<double>(1200);
-    addTearDown(width.dispose);
     await tester.pumpWidget(
       MaterialApp(
         home: MultiBlocProvider(
@@ -92,13 +90,9 @@ void main() {
             BlocProvider<SettingsBloc>.value(value: settingsBloc),
           ],
           child: Scaffold(
-            body: ValueListenableBuilder<double>(
-              valueListenable: width,
-              builder: (context, value, child) => Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: SizedBox(width: value, child: child),
-              ),
-              child: TantivySearchResults(tab: searchingTab),
+            body: TantivySearchResults(
+              tab: searchingTab,
+              showPreviewPane: true,
             ),
           ),
         ),
@@ -120,21 +114,35 @@ void main() {
     };
     addTearDown(() => debugOnRebuildDirtyWidget = previous);
 
-    // שנים-עשר פריימים של אנימציית החלונית: הרשימה מצטמצמת ואז חוזרת.
-    for (var frame = 1; frame <= 12; frame++) {
-      width.value = 1200 - frame * 40.0;
-      await tester.pump();
-    }
-    for (var frame = 1; frame <= 12; frame++) {
-      width.value = 720 + frame * 40.0;
-      await tester.pump();
-    }
+    double cardWidth() =>
+        tester.getSize(find.byType(EngineResultCard).first).width;
+    final fullWidth = cardWidth();
 
-    expect(
-      tester.getSize(find.byType(TantivySearchResults)).width,
-      1200,
-      reason: 'הרשימה אכן חזרה לרוחב המלא',
+    // החלונית נפתחת בלי לטעון ספר: תוצאה שהסינון הסתיר מציגה בקשה לבחור.
+    final target = SearchPreviewTarget(
+      book: TextBook(title: 'ספר 1'),
+      title: 'ספר 1',
+      reference: 'ספר 1, פרק א',
+      segment: 1,
+      isPdf: false,
+      filePath: 'id:1',
     );
+    searchingTab.filteredOutPreview.value = target;
+    searchingTab.previewTarget.value = target;
+    final openWidths = <double>{};
+    for (var frame = 0; frame < 40; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
+      openWidths.add(cardWidth());
+    }
+    expect(cardWidth(), lessThan(fullWidth), reason: 'החלונית נפתחה');
+    expect(openWidths.length, greaterThan(3), reason: 'הרוחב השתנה בהדרגה');
+
+    searchingTab.previewTarget.value = null;
+    for (var frame = 0; frame < 40; frame++) {
+      await tester.pump(const Duration(milliseconds: 16));
+    }
+    expect(cardWidth(), fullWidth, reason: 'החלונית נסגרה');
+
     expect(
       cardBuilds,
       0,
