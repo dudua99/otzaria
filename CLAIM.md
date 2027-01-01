@@ -22,3 +22,6 @@ next: commentators_tab_screen (2), combined_book_screen (2), pdf_commentary_pane
 heartbeat: 2027-01-01T09:31:48Z
 - DONE commentators_tab (4774->0), combined card+_inTextColumn (5292->0); on wip/fix-speed67
 next: pdf_commentary_panel, simple_text_viewer (3), page_shape_screen, talmud_daf_strategy; then related tests branch vs base etc.
+heartbeat: 2027-01-01T09:35:13Z
+- DONE pdf_commentary_panel (1246->0), simple_text_viewer (6398->0)
+next: page_shape_screen 3377, talmud_daf_strategy 911; then related tests branch vs base etc.
