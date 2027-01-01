@@ -12,3 +12,4 @@ progress 2027-01-01T14:42:26Z: wip/fix-smokepdf0101 1e2624d
 - finding: the otzaria_search engine builds the WHOLE library index (needsLibraryBuild -> _buildLibraryIndex) whatever books RunIndexing gets, so a small index is not possible in the app; full build running (~30 min) in run6 (ONLY=search)
 next: after run6 -> #8481 #8445 results; then write TABLE.tsv / BODY / VERDICT to prbody/smokepdf0101-fix
 heartbeat: 2027-01-01T14:50:37Z (loop, search run with index of a small library)
+heartbeat: 2027-01-01T15:05:40Z (loop, search run with index of a small library)
