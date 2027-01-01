@@ -433,3 +433,7 @@ test/tabs/bloc/tabs_bloc_location_title_reads_test.dart | kept | T2 01.01 full r
 test/tabs/reading_screen_background_resize_test.dart | kept | T2 01.01 diff read (+2 cases, touch/desktop): 20 swipe frames over 10 tabs → page closeTo 0.25 and rebuilds inside _BackgroundTabMediaQuery only in frame {1} (the incoming tab). The neighbouring 'לשונית הנכנסת בהחלקה מקבלת מיד את מדדי החלון' checks the incoming tab's metrics, not rebuild counts — unique.
 test/services/target_line_links_service_test.dart | skipped(open PR #8588) | T2 01.01
 T2 01.01: no commits in ta10. 3 files green on dev 0f5df3b1c (in the 163/0/0 run).
+
+## RUN T2 01.01 21:47Z — upstream/dev 0f5df3b1c → d568bacbf (#8679)
+T2 01.01 21:55Z: no test file of ta10 changed on dev in this range; all in the ledger. No commits.
+target_line_links_service_test still skipped (open PR #8588).
