@@ -8,3 +8,4 @@ heartbeat: 2027-01-01T01:19:05Z
 wip: wip/fix-speed47 33c4523557
 done so far: per switch: 1 write + 1 full readSettings (40-100us) = nothing to gain; sliders write only onChangeEnd (dialog applies live by design). Finding: settings page stays alive (KeepAlivePage); pane width saves at drag end rebuild the whole open settings tab (design 655, text 451 elements). d08e2f894 count test (fails on dev), 33c452355 buildWhen SettingsState.changedBesidesPaneLayout on 6 builders in lib/settings
 next: related tests branch vs dev (test/settings), analyze, ui_lint, merge-tree, TABLE/BODY/VERDICT -> prbody/speed47-fix
+done: prbody/speed47-fix 31eb888e8 (2027-01-01T01:26:46Z) READY perf/settings-0101 @ 33c452355
