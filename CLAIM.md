@@ -11,3 +11,4 @@ running: flutter test -j 1 test/pdf_book test/tabs test/navigation on branch (lo
 next: compare counts; review AppLifecycleListener assert risk in other tests; merge-tree vs open PRs; write prbody/speed91-qa
 heartbeat: 2027-01-01T22:49:35Z (loop)
 heartbeat: 2027-01-01T23:04:37Z (loop)
+done: prbody/speed91-qa c0da05328 (2027-01-01T23:07:47Z)
