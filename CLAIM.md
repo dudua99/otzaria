@@ -9,3 +9,4 @@ heartbeat: 2027-01-01T20:42:27Z
 done so far:
 - own Inno probe on windows-2025 (run 53196360280, out tmp/qa-lowpath0101-out-53196360280): mechanism + fix confirmed, no regression ASCII/Latin-1
 next: flutter test test/installer branch vs base (running), merge-tree, prbody
+done: prbody/lowpath0101-qa 5ccbc08 2027-01-01T20:46:26Z (READY, no new commits; tmp/qa-lowpath0101-run1 + -out-53196360280 need manual delete)
