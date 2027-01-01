@@ -1,0 +1,101 @@
+name: tmp winpdfrx0101
+on:
+  push:
+    branches: ['tmp/winpdfrx0101-run*']
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: windows-latest
+    timeout-minutes: 80
+    strategy:
+      fail-fast: false
+      matrix:
+        side: [dev, pr]
+    env:
+      FLUTTER_INAPPWEBVIEW_WINDOWS_FORCE_HWND: '0'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+      CARGO_BUILD_JOBS: '2'
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 0}
+      - name: Merge PR 8741 onto dev
+        if: matrix.side == 'pr'
+        run: |
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git fetch https://github.com/Otzaria/otzaria "pull/8741/head"
+          git merge --no-edit FETCH_HEAD
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - run: |
+          New-Item -ItemType Directory -Force C:\out, C:\work | Out-Null
+          "side=${{ matrix.side }} head=$(git rev-parse HEAD)" | Tee-Object C:\out\info.txt
+          git log --oneline -3 | Tee-Object C:\out\info.txt -Append
+          Select-String -Path pubspec.lock -Pattern '^  pdfrx' -Context 0,7 | Out-String | Tee-Object C:\out\info.txt -Append
+      - uses: ./.github/actions/setup-flutter
+        with:
+          flutter-version: 3.50.4
+          cache: false
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-python@v7.1.0
+        with:
+          python-version: '3.15'
+      - name: Test PDF (120 pages)
+        run: |
+          python -m pip install --quiet reportlab
+          python tool/wpdfrx/make_pdf.py C:\work\book120.pdf
+      - run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --mode debug
+      - name: Search engine from source (pinned commit)
+        uses: ./.github/actions/seforim-engine-from-source
+      - name: Build the harness
+        timeout-minutes: 40
+        run: |
+          flutter build windows --debug -t integration_test/wpdfrx/wpdfrx_main.dart `
+            "--dart-define=OUT_DIR=C:\out" "--dart-define=SHOT_PS1=$PWD\tool\wpdfrx\shot.ps1" `
+            "--dart-define=DIALOG_PS1=$PWD\tool\wpdfrx\dialog.ps1" `
+            "--dart-define=PHASE=${{ matrix.side }}" "--dart-define=PDF=C:\work\book120.pdf" 2>&1 | Tee-Object C:\out\build.log | Select-Object -Last 25
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Run A (open, page 57, normal close)
+        timeout-minutes: 8
+        continue-on-error: true
+        run: |
+          $exe = Resolve-Path build\windows\x64\runner\Debug\otzaria.exe
+          $p = Start-Process -FilePath $exe -PassThru -RedirectStandardOutput C:\out\appA-stdout.txt -RedirectStandardError C:\out\appA-stderr.txt
+          $end = (Get-Date).AddMinutes(6)
+          while (-not $p.HasExited -and (Get-Date) -lt $end) { Start-Sleep 3 }
+          "A exited=$($p.HasExited) code=$(if ($p.HasExited) { $p.ExitCode } else { 'n/a' }) phaseA=$(Test-Path C:\out\phaseA.txt)" | Tee-Object C:\out\runA.txt
+          if (-not $p.HasExited) { & "$PWD\tool\wpdfrx\shot.ps1" C:\out\timeoutA-screen.png; Get-Process otzaria -ErrorAction SilentlyContinue | Stop-Process -Force }
+          Start-Sleep 3
+      - name: Run B (restart, refresh, selection, print)
+        timeout-minutes: 15
+        continue-on-error: true
+        run: |
+          $exe = Resolve-Path build\windows\x64\runner\Debug\otzaria.exe
+          $p = Start-Process -FilePath $exe -PassThru -RedirectStandardOutput C:\out\appB-stdout.txt -RedirectStandardError C:\out\appB-stderr.txt
+          $end = (Get-Date).AddMinutes(12)
+          while (-not $p.HasExited -and -not (Test-Path C:\out\finished.txt) -and (Get-Date) -lt $end) { Start-Sleep 5 }
+          Start-Sleep 3
+          "exited=$($p.HasExited) finished=$(if (Test-Path C:\out\finished.txt) { Get-Content C:\out\finished.txt } else { 'no' })" | Tee-Object C:\out\run.txt
+          if (-not (Test-Path C:\out\finished.txt)) { & "$PWD\tool\wpdfrx\shot.ps1" C:\out\timeout-screen.png }
+          Get-Process otzaria -ErrorAction SilentlyContinue | Stop-Process -Force
+          if (Test-Path C:\out\log.txt) { Get-Content C:\out\log.txt | Select-Object -Last 80 }
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/out
+          cp -r "$APPDATA/otzaria/logs" /c/out/app-logs 2>/dev/null || true
+          cd /c/out
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "winpdfrx0101 ${{ matrix.side }} ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/winpdfrx0101-out-${{ github.run_id }}-${{ matrix.side }}
