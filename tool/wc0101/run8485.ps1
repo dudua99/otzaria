@@ -58,3 +58,10 @@ cmd /c mklink /J "$r\books" "$real\data" | Out-Null; NewLib $r; Run 's6-junction
 W "== s6 real target after:"; W (Tree $real | Out-String)
 # S7: גיבוי קודם באותו שם כבר קיים
 $r = 'C:\p85\s7'; OldLib $r; NewLib $r; Mk "$r\.otzaria-books-backup\old.txt" 'previous backup'; Run 's7-existing-backup' $r
+
+# אבחון: אילו פריטים נחשבים "של התוכנה"
+$diag = Join-Path (Split-Path $probe) 'diag8485.exe'
+$r = 'C:\p85\d1'; OldLib $r
+$log = Join-Path $out 'diag.inno.log'
+Start-Process $diag -ArgumentList "/VERYSILENT","/SUPPRESSMSGBOXES","/ROOT=`"$r\books`"","/LOG=`"$log`"" -Wait | Out-Null
+Select-String -LiteralPath $log -Pattern 'D85' | ForEach-Object { W "  diag: $($_.Line)" }

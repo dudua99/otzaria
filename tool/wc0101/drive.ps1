@@ -61,10 +61,15 @@ public static class U {
     EnumWindows((h, p) => { int w; GetWindowThreadProcessId(h, out w); if ((pid == 0 || w == pid) && IsWindowVisible(h)) l.Add(h); return true; }, IntPtr.Zero);
     return l;
   }
+  public static List<IntPtr> AllWindows(int pid) {
+    var l = new List<IntPtr>();
+    EnumWindows((h, p) => { int w; GetWindowThreadProcessId(h, out w); if (w == pid) l.Add(h); return true; }, IntPtr.Zero);
+    return l;
+  }
   public static string Describe(IntPtr h) {
     var c = new StringBuilder(256); GetClassName(h, c, 256); var t = new StringBuilder(256); GetWindowText(h, t, 256);
     RECT r; GetWindowRect(h, out r); int cloak = 0; DwmGetWindowAttribute(h, 14, out cloak, 4); int pid; GetWindowThreadProcessId(h, out pid);
-    return String.Format("{0} pid={1} class={2} title='{3}' rect=({4},{5})-({6},{7}) iconic={8} cloaked={9}", h, pid, c, t, r.L, r.T, r.R, r.B, IsIconic(h), cloak);
+    return String.Format("{0} pid={1} class={2} title='{3}' rect=({4},{5})-({6},{7}) iconic={8} cloaked={9} visible={10}", h, pid, c, t, r.L, r.T, r.R, r.B, IsIconic(h), cloak, IsWindowVisible(h));
   }
   public static int Pid(IntPtr h) { int p; GetWindowThreadProcessId(h, out p); return p; }
   public static int Tid(IntPtr h) { int p; return GetWindowThreadProcessId(h, out p); }
@@ -104,10 +109,17 @@ $err0 = ErrLen
 $p = Start-Process -FilePath $exe -PassThru
 W "started pid=$($p.Id)"
 $h = [IntPtr]::Zero
-for ($i = 0; $i -lt 120; $i++) { Start-Sleep 1; $h = Main $p.Id; if ($h -and [U]::Area($h) -gt 300000) { break } }
-if (-not $h) { W 'NO WINDOW'; exit 1 }
+for ($i = 0; $i -lt 90; $i++) { Start-Sleep 1; $h = Main $p.Id; if ($h -and [U]::Area($h) -gt 40000) { break } }
+W "after wait: main=$h exited=$($p.HasExited) MainWindowHandle=$($p.MainWindowHandle)"
+[U]::AllWindows($p.Id) | ForEach-Object { W ("all-window " + [U]::Describe($_)) }
+[System.Windows.Forms.Screen]::PrimaryScreen.Bounds | ForEach-Object { W "screen $($_.Width)x$($_.Height)"; $b = New-Object System.Drawing.Bitmap $_.Width, $_.Height; $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($_.Location, [System.Drawing.Point]::Empty, $_.Size); $b.Save((Join-Path $out 's0-screen.png')); W "screen stats $([U]::Stats($b))" }
+if (-not $h -or [U]::Area($h) -le 40000) {
+  $cand = [U]::AllWindows($p.Id) | Sort-Object { -[U]::Area($_) } | Select-Object -First 1
+  if ($cand) { W "using the largest window even if hidden: $([U]::Describe($cand))"; [U]::ShowWindow($cand, 5) | Out-Null; Start-Sleep 3; $h = $cand }
+}
+if (-not $h) { W 'NO WINDOW'; $p | Stop-Process -Force -ErrorAction SilentlyContinue; exit 1 }
 Start-Sleep 25
-$h = Main $p.Id
+$h2 = Main $p.Id; if ($h2 -and [U]::Area($h2) -gt 40000) { $h = $h2 }
 [U]::Windows($p.Id) | ForEach-Object { W ("window " + [U]::Describe($_)) }
 Front $h
 $s0 = [U]::Shot($h); $s0.Save((Join-Path $out 's0-start.png')); W "start shot $([U]::Stats($s0)) foreground=$([U]::GetForegroundWindow() -eq $h)"
@@ -192,5 +204,6 @@ W '=== close'
 $exited = $p.WaitForExit(30000)
 W "exited=$exited code=$(if ($exited) { $p.ExitCode } else { 'n/a' })"
 if (-not $exited) { $p | Stop-Process -Force }
+Get-Process otzaria -ErrorAction SilentlyContinue | Stop-Process -Force
 $all = ErrSince $err0; $all | Set-Content -LiteralPath (Join-Path $out 'errors-new.txt') -Encoding UTF8
 W "errors.txt new total bytes: $($all.Length)"

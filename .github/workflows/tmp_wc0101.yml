@@ -33,6 +33,7 @@ jobs:
         run: |
           New-Item -ItemType Directory -Force C:\wc | Out-Null
           & $env:ISCC tool\wc0101\probe8485.iss 2>&1 | Tee-Object -FilePath C:\wc\probe8485-compile.log | Select-Object -Last 15
+          & $env:ISCC tool\wc0101\diag8485.iss 2>&1 | Tee-Object -FilePath C:\wc\diag8485-compile.log | Select-Object -Last 5
           .\tool\wc0101\run8485.ps1 -probe (Resolve-Path tool\wc0101\probe8485.exe) -out C:\wc\p8485
       - uses: ./.github/actions/setup-flutter
         with: {flutter-version: 3.50.1}
@@ -69,6 +70,7 @@ jobs:
         timeout-minutes: 10
         continue-on-error: true
         run: |
+          & ./tool/release/fetch_assistant_art.ps1 2>&1 | Tee-Object -FilePath C:\wc\art.log | Select-Object -Last 5
           & $env:ISCC installer\otzaria.iss 2>&1 | Tee-Object -FilePath C:\wc\otzaria-iss-compile.log | Select-Object -Last 20
           "exit=$LASTEXITCODE" | Tee-Object -FilePath C:\wc\otzaria-iss-compile.log -Append
           Get-ChildItem installer\*.exe | ForEach-Object { "$($_.Name) $($_.Length)" } | Tee-Object -FilePath C:\wc\otzaria-iss-compile.log -Append
@@ -77,6 +79,7 @@ jobs:
         timeout-minutes: 25
         continue-on-error: true
         run: |
+          Get-Process otzaria -ErrorAction SilentlyContinue | Stop-Process -Force
           flutter test integration_test/minimized_window_lifecycle_windows_test.dart -d windows -r expanded --timeout 5m 2>&1 | Tee-Object -FilePath C:\wc\lifecycle-test.log | Select-Object -Last 40
           "exit=$LASTEXITCODE" | Tee-Object -FilePath C:\wc\lifecycle-test.log -Append
       - name: Push results
