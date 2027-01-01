@@ -13,3 +13,8 @@ next: read the artifacts (summary.txt), related tests branch vs dev, BODY/VERDIC
 heartbeat: 2027-01-01T08:11:59Z
 - Y-PLONI's 2nd complaint (notes/new29.md re8307 qa: stale pick moves the PageDown target) REPRODUCED on the branch (Expected 2, Actual 6): test 10e5cda452, fix d5fade15e1 (PdfLocationHistory.hasPreviousAt checked in the list's go before _travelToLocation). Pushed to fix/pdf-back-touch-targets-8234.
 running: Actions run 53111116223 (tmp/android8234, both matrix jobs building), related tests branch vs dev (local)
+heartbeat: 2027-01-01T08:55:12Z
+- run 1 (53111116223): emulator API 34 started in both jobs; real-device sizes: closed-8307 67x40, branch 101x48 (320x640 dpr 1 screen); host taps did not happen (flutter test shows device prints only at the end) -> all 'landed=null'
+- run 2 (53115870896): tapper reads adb logcat live, emulator profile pixel_6
+- related tests: branch +924 0 fail (31 files), dev +860 -1 (29 files; the -1 = daf_selection_actions_test does not compile on dev); analyze/format/ui_lint clean; merge-tree clean vs dev 1eb40eb62, 19 open PRs touching the files: no new conflict
+next: read run 2 artifacts, BODY/VERDICT -> prbody/android8234-fix, delete tmp/android8234
