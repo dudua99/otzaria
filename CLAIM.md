@@ -328,3 +328,7 @@ T1 01.01: ta11 done for dev 1c6c0fe91; no commits; green.
 
 ## RUN T1 01.01 18:21Z (helping; ta1/ta2/ta4/ta5 done) — upstream/dev b4e720777 → 8bd2d6a12
 CLAIM T1 01.01 18:48Z (dev 8bd2d6a12): test/core/personal_data_missing_warning_test.dart, test/core/windowing/windows_system_caret_test.dart (new) (mac_menu_bar_test: open PRs #8621 #8679 — skipped) — auditing now.
+test/core/personal_data_missing_warning_test.dart | kept | T1 01.01 diff read (#8673): the issue #2610 test now adds a newer _reset_manual backup and still expects the regular latest one — stronger, nothing to change.
+test/core/windowing/windows_system_caret_test.dart | kept | T1 01.01 full read (15, new #8598): every case a distinct path (focus/typing/newline/RTL/scroll/park/resume/rejected retry/stale reply/marked-rect order/resize/IME commit+cancel/read-only/dialog/not Windows), exact expectedCaret or exact call counts.
+test/core/windowing/mac_menu_bar_test.dart | skipped(open PR #8621 #8679) | T1 01.01 (changed on dev)
+T1 01.01: ta11 done for dev 8bd2d6a12; no commits. Green on dev with ta12/ta13/ta14 files: 152/0/0.
