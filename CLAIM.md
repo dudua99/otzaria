@@ -8,3 +8,4 @@ heartbeat: 2027-01-01T09:57:07Z
 done so far: diff read line by line (3 files, move only; one doc-comment ref nit in typedef _TocRow). flutter 3.50.1 in ~/flutter. base worktree /home/user/base @ c64795f63.
 running: related tests (197 entries, list = test importers of the 3 files + test/find_ref test/tzurat_hadaf test/tools/shamor_zachor + grep tocCache/findRef/markShamorZachorProgress/buildDafPrintPdf) branch then base: /work/run_rel.sh <dir> <log>; heartbeat loop on
 next: flutter analyze, format, ui_lint, merge-tree vs dev + open PRs, targeted tests of the moved logic
+heartbeat: 2027-01-01T10:12:10Z (loop)
