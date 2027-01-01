@@ -30,3 +30,4 @@ next: proposal branch wip/wincheck-8485 (FPC probe emulates Inno Lowercase -> fa
 heartbeat: 2027-01-01T18:20:43Z (loop, waiting on run 53170388623)
 
 progress 2027-01-01T18:21:37Z: proposal branch wip/wincheck-8485 c7917c2c2 (failing FPC test emulating Inno Lowercase: dev 59 pass/13 fail -> fix 72/72; test/installer +571 ~23 -3 same as dev). run3 drive: #8536 5 rounds ok; #8464 menu 17s no false AppHang, suspend without pending input = no hang (expected); run3 lifecycle fail caused by my UIA (SemanticsHandle). run5 53179766367: hang with pending input. next: read tmp/wc0101-out-53179766367, write prbody.
+heartbeat: 2027-01-01T18:35:45Z (loop, waiting on run 53170388623)
