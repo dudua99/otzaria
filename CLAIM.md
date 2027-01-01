@@ -13,3 +13,4 @@ progress 2027-01-01T04:09:30Z: 30 open PRs (27 + new 8684-8686). threads read fo
 running: /home/user/an.sh (flutter analyze of dev+PR merge, one by one), results /tmp/an.tsv
 next: collect analyze, run 8684-8686, write TABLE + BODY, push prbody/prcheck0101-qa
 heartbeat: 2027-01-01T04:20:29Z (loop, analyze on merges running)
+done: 2027-01-01T04:30:25Z prbody/prcheck0101-qa dd342a6 (READY, check only)
