@@ -1,0 +1,12 @@
+קובץ	מתודה	שורות לפני	שורות אחרי	מתודות חדשות (שורות)	מה עבר לשם	commit
+lib/plugins/services/plugin_installer_service.dart	PluginInstallerService._finalizeInstall	137	78	_checkPermissionDecisions (20), _newInstalledPlugin (29), _savePluginRecord (35), _deleteReplacedRelease (21)	בדיקה שהחלטות ההרשאה תואמות בדיוק את המניפסט; בניית רשומת התוסף המותקן (שומרת השבתה, הצמדה וסדר של גרסה קודמת); שמירת הרשומה באחד משלושת המסלולים (התקנה חדשה, שמירה, שדרוג); מחיקת תיקיית הגרסה הקודמת. ה-try/finally, הדגל installCommitted ומאגר האמון נשארו במקום	1d7e92303
+lib/update/signature/release_data.dart	crossCheckLegacyManifest	128	70	_legacyManifestComponents (40), _checkSplitAsset (33)	קריאת מניפסט הגרסה ובדיקת הכותרת שלו (גודל, JSON, גרסת סכמה, תג, רשימת רכיבים); הבדיקות של נכס מפוצל (manifestAsset וכל החלקים). הפונקציה המקומית expect עוברת כפרמטר, ולכן המונה checked נספר באותו מקום ובאותו סדר	7e543af59
+lib/tools/tikkun_korim/export/tikkun_pdf_writer.dart	TikkunVectorPdfWriter._writePage	143	58	_writeTextOp (106)	ציור מילה אחת, מ-saveContext ועד restoreContext (חיתוך, Artifact, שיקוף, הטיה, מתיחה, צבע, הדגשה סינתטית, הציור והקו התחתון), באותה צורה כמו _writeWordSpace הסמוכה. זרמי התוכן של ה-PDF זהים בייט-בייט ל-dev בבדיקת אפיון שמפעילה את כל האפשרויות	b96408d2b
+lib/plugins/view/plugin_sdk_scripts.dart	buildPluginBootScript	206	206	—	לא נגעתי: מחרוזת JavaScript אחת, אין מה לחלק בלי לשנות את הטקסט	—
+lib/search/view/full_text_settings_widgets.dart	_SearchTermsDisplayState._buildFormattedTextSpans	204	204	—	לא נגעתי: חיפוש, שייך לעץ התצוגה של מסך החיפוש	—
+lib/tabs/models/searching_tab.dart	SearchingTab.fromJson	198	198	—	לא נגעתי (כמו ב-func37): רוב השורות הן קריאת שדות	—
+lib/tools/tikkun_korim/engine/tikkun_processor.dart	_fitPageBudgets	191	191	—	לא נגעתי: לולאה אחת עם מצב משותף רב (תקציבי עמודים); הוצאה תעביר את כל המצב	—
+lib/library/bloc/library_state.dart	LibraryState.initial	174	174	—	לא נגעתי: בנאי של ערכי התחלה בלבד	—
+lib/plugins/bridge/plugin_bridge_handler.dart	PluginBridgeHandler._dispatchRpc	164	164	—	לא נגעתי: switch של שיטות RPC; חלוקה רק מזיזה את המורכבות	—
+lib/attached_libraries/repository/attached_library_portability.dart	AttachedLibraryPortability._prepare	143	143	—	לא נגעתי: ארבע לולאות על אותן רשימות משותפות (rewritten, candidates, movedFolders)	—
+lib/tabs/bloc/tabs_bloc.dart	TabsBloc._onOpenOrFocusTab	144	144	—	לא נגעתי: חלונות ולשוניות, התחום של speed43 שעובד עכשיו	—

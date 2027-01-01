@@ -1,0 +1,91 @@
+
+MISSING code: 3
+  x1 final plugin = InstalledPlugin(
+  x1 final oldInstallDir =
+  x1 existingPlugin == null || existingPlugin.isDevelopment
+
+MISSING imports/comments/brackets: 0
+
+ADDED code: 74
+  x2 }) async {
+  x2 manifest,
+  x1 expectedPlugin: expectedPlugin,
+  x1 expectedPermissions: expectedPermissions,
+  x1 _checkPermissionDecisions(manifest, grantedPermissions);
+  x1 final plugin = _newInstalledPlugin(
+  x2 existingPlugin,
+  x1 await _savePluginRecord(
+  x1 plugin,
+  x1 grantedPermissions,
+  x1 requireNewInstallation: requireNewInstallation,
+  x1 await _deleteReplacedRelease(
+  x1 canonicalPath: canonicalPath,
+  x1 stagedInstallDir: stagedInstallDir,
+  x1 void _checkPermissionDecisions(
+  x3 PluginManifest manifest,
+  x1 Map<String, bool> grantedPermissions,
+  x3 ) {
+  x1 InstalledPlugin _newInstalledPlugin(
+  x2 InstalledPlugin? existingPlugin, {
+  x1 required String installPath,
+  x1 required int? userOrder,
+  x2 }) {
+  x1 return InstalledPlugin(
+  x1 installPath: installPath,
+  x1 userOrder: userOrder,
+  x1 Future<void> _savePluginRecord(
+  x1 InstalledPlugin plugin,
+  x1 Map<String, bool> grantedPermissions, {
+  x1 required InstalledPlugin? expectedPlugin,
+  x1 required Map<String, bool> expectedPermissions,
+  x1 required bool requireNewInstallation,
+  x1 Future<void> _deleteReplacedRelease(
+  x1 required String canonicalPath,
+  x1 required Directory stagedInstallDir,
+  x1 final oldInstallDir = existingPlugin == null || existingPlugin.isDevelopment
+  x1 g,
+  x1 font,
+  x1 op,
+  x1 originX: originX,
+  x1 top: top,
+  x1 scale: scale,
+  x1 _writeTextOp(
+  x1 run,
+  x1 syntheticBold: syntheticBold,
+  x1 void _writeTextOp(
+  x1 PdfGraphics g,
+  x1 _ExportFont font,
+  x1 ShapedRun run,
+  x1 TikkunTextOp op, {
+  x1 required bool syntheticBold,
+  x1 required double originX,
+  x1 required double top,
+  x1 required double scale,
+  x1 Uint8List manifestBytes,
+  x1 final components = _legacyManifestComponents(manifestBytes, releaseTag);
+  x1 _checkSplitAsset(asset, name, signedSums, expect);
+  x1 List<dynamic> _legacyManifestComponents(
+  x1 String releaseTag,
+  x1 return components;
+  x1 void _checkSplitAsset(
+  x1 Map<String, dynamic> asset,
+  x1 String name,
+  x1 Map<String, String> signedSums,
+  x1 void Function(String name, Object? sha, String where) expect,
+
+ADDED imports/parts/extensions/comments/brackets: 11
+  x7 }
+  x4 );
+
+RUNS
+
+NAMES top-level: 46 -> 48
+  gone: []
+  new: ['_checkSplitAsset', '_legacyManifestComponents']
+
+SIZES
+  lib/plugins/services/plugin_installer_service.dart: 555 -> 605
+  lib/tools/tikkun_korim/export/tikkun_pdf_writer.dart: 420 -> 442
+  lib/update/signature/release_data.dart: 805 -> 822
+
+RESULT: CHECK: something is missing
