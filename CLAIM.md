@@ -13,3 +13,4 @@ done so far:
 - no open PR touches lib/work_status; merge-tree: no new conflict (13 PRs conflict with dev already)
 running: /work/chain.sh = run.sh fix probe 760; dev noprobe 760; fix noprobe 760 (marker /work/chain.done). analysis: python3 /work/analyze.py /work/out/<run>
 next: TABLE.tsv + BODY + VERDICT; related tests (test/work_status test/widgets/work_status_overlay_test.dart test/indexing/indexing_panel_steady_test.dart test/design_system/responsive/personal_tools_responsive_test.dart) branch vs /work/dev
+heartbeat: 2027-01-01T23:45:27Z (loop)
