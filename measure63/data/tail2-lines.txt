@@ -1,0 +1,379 @@
+[COMM] רש"י על בראשית | רמב"ן על בראשית | אבן עזרא על בראשית | ספורנו על בראשית
+[PANE] בראשית active=4 panel=1 links=21228
+[STATE] בראשית +36ms visible,visibleLinks,title
+[STATE] בראשית +116ms visible,visibleLinks
+[STATE] בראשית +208ms visible,visibleLinks
+[STATE] בראשית +303ms visible,visibleLinks
+[STATE] בראשית +405ms visible,visibleLinks,title
+[STATE] בראשית +500ms visible,visibleLinks,title
+[STATE] בראשית +600ms visible,visibleLinks
+[STATE] בראשית +702ms visible,visibleLinks
+[STATE] בראשית +716ms visible,visibleLinks
+[STATE] בראשית +894ms visible,visibleLinks,title
+[STATE] בראשית +1052ms visible,visibleLinks
+[STATE] בראשית +1052ms linksLoading=true
+[STATE] בראשית +1118ms visible,visibleLinks
+[STATE] בראשית +1309ms visible,visibleLinks,title
+[STATE] בראשית +1595ms visible,visibleLinks
+[STATE] בראשית +1696ms visible,visibleLinks
+[STATE] בראשית +1735ms visible,visibleLinks
+[STATE] בראשית +1898ms visible,visibleLinks,title
+[STATE] בראשית +1999ms visible,visibleLinks
+[STATE] בראשית +2229ms visible,visibleLinks,title
+[STATE] בראשית +2521ms visible,visibleLinks
+[STATE] בראשית +2711ms visible,visibleLinks
+[STATE] בראשית +2907ms visible,visibleLinks
+[STATE] בראשית +3113ms visible,visibleLinks
+[STATE] בראשית +3215ms visible,visibleLinks
+[STATE] בראשית +3327ms visible,visibleLinks
+[THREADS] בראשית sec=1 llvmpipe-1=1990, llvmpipe-0=1960, llvmpipe-2=1900, DartWorker=750, otzaria=670, io.flutter.rast=110
+[STATE] בראשית +4017ms visible,visibleLinks
+[STATE] בראשית +4434ms linksLoading=false,linksByLine(21228->27538),links,visibleLinks
+[THREADS] בראשית sec=2 llvmpipe-0=2370, llvmpipe-1=2360, llvmpipe-2=2290, DartWorker=960, otzaria=830, io.flutter.rast=140
+[THREADS] בראשית sec=3 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, DartWorker=1110, otzaria=920, io.flutter.rast=150, dart:io EventHa=20
+[THREADS] בראשית sec=4 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, DartWorker=1110, otzaria=990, io.flutter.rast=150, dart:io EventHa=40
+[THREADS] בראשית sec=5 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, DartWorker=1110, otzaria=1060, io.flutter.rast=150, dart:io EventHa=70
+[THREADS] בראשית sec=6 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1140, DartWorker=1110, io.flutter.rast=150, dart:io EventHa=90
+[THREADS] בראשית sec=7 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1220, DartWorker=530, io.flutter.rast=150, dart:io EventHa=120
+[THREADS] בראשית sec=8 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1290, io.flutter.rast=150, dart:io EventHa=140
+[THREADS] בראשית sec=9 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1370, dart:io EventHa=170, io.flutter.rast=150
+[THREADS] בראשית sec=10 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1430, dart:io EventHa=190, io.flutter.rast=150
+[THREADS] בראשית sec=11 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1500, dart:io EventHa=210, io.flutter.rast=150
+[THREADS] בראשית sec=12 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1560, dart:io EventHa=230, io.flutter.rast=150
+[THREADS] בראשית sec=13 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1630, dart:io EventHa=250, io.flutter.rast=150
+[THREADS] בראשית sec=14 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1700, dart:io EventHa=280, io.flutter.rast=150
+[THREADS] בראשית sec=15 llvmpipe-0=2600, llvmpipe-1=2600, llvmpipe-2=2550, otzaria=1770, dart:io EventHa=290, io.flutter.rast=150
+[FRAME] בראשית +-1798786368422ms build=66.7 raster=109.0
+[FRAME] בראשית +-1798786368306ms build=47.1 raster=93.1
+[FRAME] בראשית +-1798786368201ms build=34.6 raster=85.1
+[FRAME] בראשית +-1798786368103ms build=41.2 raster=83.3
+[FRAME] בראשית +-1798786368019ms build=22.8 raster=79.0
+[FRAME] בראשית +-1798786367935ms build=28.4 raster=69.9
+[FRAME] בראשית +-1798786367662ms build=35.6 raster=116.5
+[FRAME] בראשית +-1798786367405ms build=52.5 raster=85.9
+[FRAME] בראשית +-1798786367259ms build=97.0 raster=74.1
+[FRAME] בראשית +-1798786367031ms build=92.7 raster=71.8
+[FRAME] בראשית +-1798786366651ms build=20.5 raster=86.2
+[FRAME] בראשית +-1798786366555ms build=86.9 raster=69.8
+[FRAME] בראשית +-1798786366267ms build=20.4 raster=70.6
+[FRAME] בראשית +-1798786366138ms build=87.5 raster=73.3
+[FRAME] בראשית +-1798786365228ms build=63.0 raster=95.5
+[FRAME] בראשית +-1798786364751ms build=185.5 raster=89.7
+[FRAME] בראשית +-1798786364334ms build=74.2 raster=72.6
+[FRAME] בראשית +-1798786364230ms build=83.0 raster=92.3
+[FRAME] בראשית +-1798786364013ms build=69.7 raster=76.2
+[FRAME] בראשית +-1798786363935ms build=72.9 raster=98.6
+[TAIL] בראשית t0=1798790474030417 frames=35 perSecond={0: 11, 1: 8, 2: 4, 3: 5, 4: 7}
+[TAIL] בראשית sec=0 builds=14225 Listener=924, Semantics=689, RepaintBoundary=416, Padding=404, RawGestureDetector=395, SelectionRegistrarScope=375, MouseRegion=338, KeyedSubtree=322, _GestureSemantics=293, AutomaticKeepAlive=283, KeepAlive=283, NotificationListener<KeepAliveNotification>=283, _SelectionKeepAlive=283, IndexedSemantics=283, SizedBox=274, Builder=258, GestureDetector=237, CustomPaint=218, DecoratedBox=184, LayoutBuilder=180, DefaultSelectionStyle=174, Column=174, _FocusInheritedScope=167, IconTheme=164, Focus=163
+[TAIL] בראשית sec=1 builds=13357 Semantics=785, Listener=688, RepaintBoundary=388, Padding=357, KeyedSubtree=353, SelectionRegistrarScope=344, MouseRegion=306, AutomaticKeepAlive=305, KeepAlive=305, NotificationListener<KeepAliveNotification>=305, _SelectionKeepAlive=305, IndexedSemantics=305, RawGestureDetector=301, SizedBox=247, Builder=227, _FocusInheritedScope=195, GestureDetector=194, DefaultSelectionStyle=194, Focus=191, _GestureSemantics=186, IconTheme=182, CustomPaint=181, _ActionsScope=139, Actions=139, Center=137
+[TAIL] בראשית sec=2 builds=4635 Semantics=280, Listener=251, Padding=126, RepaintBoundary=126, MouseRegion=113, RawGestureDetector=109, KeyedSubtree=106, SelectionRegistrarScope=97, IndexedSemantics=94, _SelectionKeepAlive=94, NotificationListener<KeepAliveNotification>=94, KeepAlive=94, AutomaticKeepAlive=94, SizedBox=83, Builder=79, DefaultSelectionStyle=73, GestureDetector=70, IconTheme=70, _GestureSemantics=68, CustomPaint=66, _FocusInheritedScope=64, Focus=63, _ActionsScope=50, Actions=50, ConstrainedBox=50
+[TAIL] בראשית sec=3 builds=2422 Padding=157, Listener=154, ConstrainedBox=106, Semantics=97, RawGestureDetector=73, MouseRegion=63, _GestureSemantics=57, FutureBuilder<String>=52, DecoratedBox=49, GestureDetector=48, KeyedSubtree=47, LimitedBox=46, Container=46, RepaintBoundary=40, FractionallySizedBox=39, Column=38, SelectionRegistrarScope=37, SizedBox=31, _SelectionKeepAlive=31, NotificationListener<KeepAliveNotification>=31, KeepAlive=31, AutomaticKeepAlive=31, IndexedSemantics=31, DefaultSelectionStyle=27, IconTheme=24
+[TAIL] בראשית sec=4 builds=9392 Listener=709, Padding=348, RawGestureDetector=335, FutureBuilder<String>=311, Semantics=287, MouseRegion=284, _GestureSemantics=281, SelectionRegistrarScope=263, GestureDetector=214, SizedBox=208, Column=201, KeyedSubtree=178, SelectionContainer=162, RepaintBoundary=161, ConstrainedBox=161, BlocBuilder<SettingsBloc, SettingsState>=160, BlocListener<SettingsBloc, SettingsState>=160, DecoratedBox=124, IndexedSemantics=110, SelectionFillRichText=110, NotificationListener<KeepAliveNotification>=110, Builder=110, AutomaticKeepAlive=110, KeepAlive=110, _SelectionKeepAlive=110
+[COMM] רש"י על בראשית | רמב"ן על בראשית | אבן עזרא על בראשית | ספורנו על בראשית
+[PANE] בראשית active=4 panel=1 links=21228
+[STATE] בראשית +312ms visible,visibleLinks,title
+[STATE] בראשית +504ms visible,visibleLinks
+[STATE] בראשית +580ms visible,visibleLinks
+[STATE] בראשית +719ms visible,visibleLinks
+[STATE] בראשית +732ms visible,visibleLinks
+[STATE] בראשית +831ms visible,visibleLinks,title
+[STATE] בראשית +988ms visible,visibleLinks,title
+[STATE] בראשית +1109ms visible,visibleLinks
+[STATE] בראשית +1130ms visible,visibleLinks
+[STATE] בראשית +1216ms visible,visibleLinks,title
+[STATE] בראשית +1344ms visible,visibleLinks,title
+[STATE] בראשית +1453ms visible,visibleLinks
+[STATE] בראשית +1456ms linksLoading=true
+[STATE] בראשית +1800ms visible,visibleLinks,title
+[STATE] בראשית +1982ms visible,visibleLinks
+[STATE] בראשית +2007ms visible,visibleLinks
+[STATE] בראשית +2201ms visible,visibleLinks,title
+[STATE] בראשית +2410ms visible,visibleLinks
+[STATE] בראשית +2491ms visible,visibleLinks
+[STATE] בראשית +2605ms visible,visibleLinks
+[STATE] בראשית +2795ms visible,visibleLinks
+[STATE] בראשית +3314ms visible,visibleLinks
+[THREADS] בראשית sec=1 llvmpipe-0=1850, llvmpipe-2=1740, llvmpipe-1=1690, DartWorker=640, otzaria=580, io.flutter.rast=100
+[THREADS] בראשית sec=2 llvmpipe-0=2270, llvmpipe-1=2130, llvmpipe-2=2130, DartWorker=970, otzaria=710, io.flutter.rast=110
+[STATE] בראשית +4797ms linksLoading=false,linksByLine(21228->28008),links,visibleLinks
+[THREADS] בראשית sec=3 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, DartWorker=1230, otzaria=840, io.flutter.rast=130
+[THREADS] בראשית sec=4 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, DartWorker=1240, otzaria=910, io.flutter.rast=130, dart:io EventHa=30
+[THREADS] בראשית sec=5 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, DartWorker=1240, otzaria=980, io.flutter.rast=130, dart:io EventHa=60
+[THREADS] בראשית sec=6 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, DartWorker=1240, otzaria=1060, io.flutter.rast=130, dart:io EventHa=80
+[THREADS] בראשית sec=7 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1130, io.flutter.rast=130, dart:io EventHa=100
+[THREADS] בראשית sec=8 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1200, io.flutter.rast=130, dart:io EventHa=120
+[THREADS] בראשית sec=9 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1270, dart:io EventHa=140, io.flutter.rast=130
+[THREADS] בראשית sec=10 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1340, dart:io EventHa=170, io.flutter.rast=130
+[THREADS] בראשית sec=11 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1410, dart:io EventHa=190, io.flutter.rast=130
+[THREADS] בראשית sec=12 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1480, dart:io EventHa=210, io.flutter.rast=130
+[THREADS] בראשית sec=13 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1560, dart:io EventHa=230, io.flutter.rast=130
+[THREADS] בראשית sec=14 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1630, dart:io EventHa=250, io.flutter.rast=130
+[THREADS] בראשית sec=15 llvmpipe-0=2660, llvmpipe-1=2520, llvmpipe-2=2520, otzaria=1700, dart:io EventHa=280, io.flutter.rast=130
+[FRAME] בראשית +-1798786368248ms build=76.5 raster=96.7
+[FRAME] בראשית +-1798786368061ms build=96.8 raster=79.7
+[FRAME] בראשית +-1798786367566ms build=85.1 raster=82.4
+[FRAME] בראשית +-1798786367150ms build=25.0 raster=83.8
+[FRAME] בראשית +-1798786367038ms build=24.9 raster=106.3
+[FRAME] בראשית +-1798786366946ms build=175.9 raster=110.2
+[FRAME] בראשית +-1798786366581ms build=27.8 raster=98.9
+[FRAME] בראשית +-1798786366360ms build=91.5 raster=91.9
+[FRAME] בראשית +-1798786366144ms build=78.6 raster=106.8
+[FRAME] בראשית +-1798786365662ms build=197.3 raster=100.9
+[FRAME] בראשית +-1798786364980ms build=36.7 raster=87.9
+[FRAME] בראשית +-1798786364868ms build=86.4 raster=102.0
+[FRAME] בראשית +-1798786363646ms build=74.4 raster=77.3
+[TAIL] בראשית t0=1798790500645739 frames=32 perSecond={0: 8, 1: 7, 2: 7, 3: 4, 4: 3, 5: 3}
+[TAIL] בראשית sec=0 builds=13887 Listener=884, Semantics=688, RepaintBoundary=401, Padding=395, RawGestureDetector=379, SelectionRegistrarScope=360, MouseRegion=330, KeyedSubtree=315, _GestureSemantics=277, AutomaticKeepAlive=276, KeepAlive=276, NotificationListener<KeepAliveNotification>=276, _SelectionKeepAlive=276, IndexedSemantics=276, SizedBox=266, Builder=250, GestureDetector=229, CustomPaint=210, DecoratedBox=176, DefaultSelectionStyle=174, LayoutBuilder=172, _FocusInheritedScope=167, Column=166, IconTheme=164, Focus=163
+[TAIL] בראשית sec=1 builds=13894 Listener=795, Semantics=733, RepaintBoundary=434, SelectionRegistrarScope=402, KeyedSubtree=376, Padding=366, RawGestureDetector=343, AutomaticKeepAlive=328, KeepAlive=328, NotificationListener<KeepAliveNotification>=328, _SelectionKeepAlive=328, IndexedSemantics=328, MouseRegion=314, SizedBox=264, Builder=246, _GestureSemantics=236, GestureDetector=212, CustomPaint=198, _FocusInheritedScope=185, Focus=181, DefaultSelectionStyle=178, IconTheme=166, LayoutBuilder=161, DecoratedBox=156, Column=139
+[TAIL] בראשית sec=2 builds=4750 Semantics=289, Listener=237, Padding=149, MouseRegion=126, KeyedSubtree=111, RawGestureDetector=111, RepaintBoundary=100, SelectionRegistrarScope=97, SizedBox=91, AutomaticKeepAlive=86, IndexedSemantics=86, _SelectionKeepAlive=86, NotificationListener<KeepAliveNotification>=86, KeepAlive=86, GestureDetector=77, DefaultSelectionStyle=75, ConstrainedBox=72, IconTheme=70, _FocusInheritedScope=69, Focus=67, _GestureSemantics=67, Builder=63, _ActionsScope=54, Actions=54, CustomPaint=49
+[TAIL] בראשית sec=3 builds=3401 Listener=234, FutureBuilder<String>=172, MouseRegion=118, RawGestureDetector=116, Padding=115, Semantics=113, _GestureSemantics=95, SelectionRegistrarScope=93, GestureDetector=78, Column=76, SizedBox=70, KeyedSubtree=70, ConstrainedBox=63, BlocBuilder<SettingsBloc, SettingsState>=60, BlocListener<SettingsBloc, SettingsState>=60, SelectionContainer=60, CommentaryContent=47, FutureBuilder<Map<int, List<PersonalNote>>>=44, RepaintBoundary=39, IndexedSemantics=37, _SelectionKeepAlive=37, NotificationListener<KeepAliveNotification>=37, KeepAlive=37, AutomaticKeepAlive=37, RichText=36
+[TAIL] בראשית sec=4 builds=7593 Listener=611, RawGestureDetector=287, Semantics=248, _GestureSemantics=240, MouseRegion=238, SelectionRegistrarScope=226, FutureBuilder<String>=219, Padding=194, GestureDetector=182, SizedBox=174, Column=152, KeyedSubtree=148, BlocListener<SettingsBloc, SettingsState>=146, BlocBuilder<SettingsBloc, SettingsState>=146, RepaintBoundary=142, SelectionContainer=138, Builder=103, SelectionFillRichText=100, SmartTextWidget=98, SelectionFillText=97, IndexedSemantics=93, KeepAlive=93, NotificationListener<KeepAliveNotification>=93, AutomaticKeepAlive=93, _SelectionKeepAlive=93
+[COMM] רש"י על בראשית | רמב"ן על בראשית | אבן עזרא על בראשית | ספורנו על בראשית
+[PANE] בראשית active=4 panel=1 links=21228
+[STATE] בראשית +28ms visible,visibleLinks,title
+[STATE] בראשית +169ms visible,visibleLinks
+[STATE] בראשית +184ms visible,visibleLinks
+[STATE] בראשית +305ms visible,visibleLinks
+[STATE] בראשית +408ms visible,visibleLinks,title
+[STATE] בראשית +525ms visible,visibleLinks
+[STATE] בראשית +560ms visible,visibleLinks
+[STATE] בראשית +682ms visible,visibleLinks,title
+[STATE] בראשית +806ms visible,visibleLinks,title
+[STATE] בראשית +809ms linksLoading=true
+[STATE] בראשית +972ms visible,visibleLinks
+[STATE] בראשית +1123ms visible,visibleLinks
+[STATE] בראשית +1140ms visible,visibleLinks
+[STATE] בראשית +1424ms visible,visibleLinks,title
+[STATE] בראשית +1607ms visible,visibleLinks
+[STATE] בראשית +1710ms visible,visibleLinks
+[STATE] בראשית +1729ms visible,visibleLinks
+[STATE] בראשית +1999ms visible,visibleLinks,title
+[STATE] בראשית +2317ms visible,visibleLinks
+[STATE] בראשית +2616ms visible,visibleLinks
+[STATE] בראשית +2823ms visible,visibleLinks
+[STATE] בראשית +2932ms visible,visibleLinks,title
+[STATE] בראשית +3537ms visible,visibleLinks
+[STATE] בראשית +3711ms visible,visibleLinks
+[THREADS] בראשית sec=1 llvmpipe-0=1770, llvmpipe-1=1770, llvmpipe-2=1740, DartWorker=800, otzaria=610, io.flutter.rast=90
+[STATE] בראשית +3809ms visible,visibleLinks
+[STATE] בראשית +3925ms linksLoading=false,linksByLine(21228->27613),links,visibleLinks
+[STATE] בראשית +4030ms visible,visibleLinks
+[STATE] בראשית +4240ms visible,visibleLinks
+[THREADS] בראשית sec=2 llvmpipe-1=2530, llvmpipe-0=2520, llvmpipe-2=2480, DartWorker=920, otzaria=790, io.flutter.rast=130, dart:io EventHa=20
+[THREADS] בראשית sec=3 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, DartWorker=1000, otzaria=860, io.flutter.rast=130, dart:io EventHa=30
+[THREADS] בראשית sec=4 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, DartWorker=1000, otzaria=920, io.flutter.rast=130, dart:io EventHa=60
+[THREADS] בראשית sec=5 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1000, DartWorker=1000, io.flutter.rast=130, dart:io EventHa=70
+[THREADS] בראשית sec=6 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1060, DartWorker=540, io.flutter.rast=130, dart:io EventHa=100
+[THREADS] בראשית sec=7 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1140, DartWorker=540, io.flutter.rast=130, dart:io EventHa=120
+[THREADS] בראשית sec=8 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1210, DartWorker=550, dart:io EventHa=150, io.flutter.rast=130
+[THREADS] בראשית sec=9 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1280, DartWorker=550, dart:io EventHa=170, io.flutter.rast=130
+[THREADS] בראשית sec=10 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1350, DartWorker=550, dart:io EventHa=180, io.flutter.rast=130
+[THREADS] בראשית sec=11 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1420, DartWorker=550, dart:io EventHa=210, io.flutter.rast=130
+[THREADS] בראשית sec=12 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1490, DartWorker=550, dart:io EventHa=240, io.flutter.rast=130
+[THREADS] בראשית sec=13 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1560, DartWorker=550, dart:io EventHa=260, io.flutter.rast=130
+[THREADS] בראשית sec=14 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1630, dart:io EventHa=280, DartWorker=210, io.flutter.rast=130
+[THREADS] בראשית sec=15 llvmpipe-1=2590, llvmpipe-0=2580, llvmpipe-2=2530, otzaria=1690, dart:io EventHa=300, DartWorker=210, io.flutter.rast=130
+[FRAME] בראשית +-1798786368100ms build=37.7 raster=97.8
+[FRAME] בראשית +-1798786368008ms build=63.4 raster=114.6
+[FRAME] בראשית +-1798786367711ms build=22.3 raster=74.7
+[FRAME] בראשית +-1798786367640ms build=90.1 raster=94.6
+[FRAME] בראשית +-1798786367115ms build=68.1 raster=89.7
+[FRAME] בראשית +-1798786367030ms build=84.9 raster=75.8
+[FRAME] בראשית +-1798786366838ms build=82.8 raster=71.8
+[FRAME] בראשית +-1798786366343ms build=97.1 raster=93.2
+[FRAME] בראשית +-1798786366044ms build=97.8 raster=94.4
+[FRAME] בראשית +-1798786365746ms build=95.4 raster=100.8
+[FRAME] בראשית +-1798786365626ms build=89.5 raster=75.4
+[FRAME] בראשית +-1798786365161ms build=115.3 raster=107.2
+[FRAME] בראשית +-1798786364828ms build=72.9 raster=76.3
+[FRAME] בראשית +-1798786364728ms build=72.0 raster=95.9
+[FRAME] בראשית +-1798786364523ms build=73.8 raster=79.6
+[TAIL] בראשית t0=1798790526724951 frames=33 perSecond={0: 11, 1: 7, 2: 4, 3: 3, 4: 8}
+[TAIL] בראשית sec=0 builds=16981 Listener=1071, Semantics=833, RepaintBoundary=506, Padding=475, SelectionRegistrarScope=466, RawGestureDetector=459, KeyedSubtree=406, MouseRegion=397, AutomaticKeepAlive=355, KeepAlive=355, NotificationListener<KeepAliveNotification>=355, _SelectionKeepAlive=355, IndexedSemantics=355, _GestureSemantics=336, SizedBox=328, Builder=307, GestureDetector=277, CustomPaint=255, DecoratedBox=216, LayoutBuilder=212, DefaultSelectionStyle=207, _FocusInheritedScope=206, Focus=201, Column=201, IconTheme=194
+[TAIL] בראשית sec=1 builds=6043 Listener=368, Semantics=335, RepaintBoundary=170, Padding=164, RawGestureDetector=157, MouseRegion=150, KeyedSubtree=129, SelectionRegistrarScope=129, IndexedSemantics=117, _SelectionKeepAlive=117, NotificationListener<KeepAliveNotification>=117, KeepAlive=117, AutomaticKeepAlive=117, SizedBox=110, _GestureSemantics=108, Builder=106, GestureDetector=97, CustomPaint=93, DefaultSelectionStyle=89, IconTheme=86, _FocusInheritedScope=74, Focus=73, LayoutBuilder=68, ConstrainedBox=62, Column=61
+[TAIL] בראשית sec=2 builds=4413 Semantics=253, Listener=250, RepaintBoundary=124, Padding=119, RawGestureDetector=108, MouseRegion=106, KeyedSubtree=103, SelectionRegistrarScope=101, NotificationListener<KeepAliveNotification>=91, _SelectionKeepAlive=91, IndexedSemantics=91, AutomaticKeepAlive=91, KeepAlive=91, SizedBox=81, Builder=77, _GestureSemantics=71, GestureDetector=68, DefaultSelectionStyle=65, CustomPaint=64, IconTheme=62, _FocusInheritedScope=59, Focus=58, LayoutBuilder=48, _ActionsScope=45, Actions=45
+[TAIL] בראשית sec=3 builds=7365 Listener=478, Semantics=389, RawGestureDetector=205, Padding=203, RepaintBoundary=194, MouseRegion=179, SelectionRegistrarScope=172, KeyedSubtree=151, _GestureSemantics=148, SizedBox=147, Builder=142, AutomaticKeepAlive=127, KeepAlive=127, NotificationListener<KeepAliveNotification>=127, _SelectionKeepAlive=127, IndexedSemantics=127, GestureDetector=124, CustomPaint=115, _FocusInheritedScope=97, DefaultSelectionStyle=96, Focus=95, LayoutBuilder=95, DecoratedBox=91, IconTheme=90, Column=83
+[TAIL] בראשית sec=4 builds=5424 Listener=440, FutureBuilder<String>=279, RawGestureDetector=216, MouseRegion=194, _GestureSemantics=188, Semantics=161, SelectionRegistrarScope=152, GestureDetector=144, KeyedSubtree=128, Padding=125, Column=119, BlocBuilder<SettingsBloc, SettingsState>=116, BlocListener<SettingsBloc, SettingsState>=116, SizedBox=114, SelectionContainer=92, RepaintBoundary=72, CommentaryContent=70, FutureBuilder<Map<int, List<PersonalNote>>>=70, IndexedSemantics=68, _SelectionKeepAlive=68, NotificationListener<KeepAliveNotification>=68, KeepAlive=68, AutomaticKeepAlive=68, AppFutureBuilder<String>=56, ContextMenuRegion=56
+[COMM] רש"י על בראשית | רמב"ן על בראשית | אבן עזרא על בראשית | ספורנו על בראשית
+[PANE] בראשית active=4 panel=1 links=21228
+[STATE] בראשית +59ms visible,visibleLinks,title
+[STATE] בראשית +144ms visible,visibleLinks
+[STATE] בראשית +183ms visible,visibleLinks
+[STATE] בראשית +330ms visible,visibleLinks
+[STATE] בראשית +445ms visible,visibleLinks,title
+[STATE] בראשית +543ms visible,visibleLinks,title
+[STATE] בראשית +666ms visible,visibleLinks
+[STATE] בראשית +680ms visible,visibleLinks
+[STATE] בראשית +814ms visible,visibleLinks
+[STATE] בראשית +945ms visible,visibleLinks,title
+[STATE] בראשית +949ms linksLoading=true
+[STATE] בראשית +1168ms visible,visibleLinks
+[STATE] בראשית +1262ms visible,visibleLinks,title
+[STATE] בראשית +1456ms visible,visibleLinks
+[STATE] בראשית +1584ms visible,visibleLinks
+[STATE] בראשית +1772ms visible,visibleLinks
+[STATE] בראשית +2056ms visible,visibleLinks,title
+[STATE] בראשית +2452ms visible,visibleLinks
+[STATE] בראשית +2666ms visible,visibleLinks
+[STATE] בראשית +2769ms visible,visibleLinks
+[STATE] בראשית +2970ms visible,visibleLinks
+[STATE] בראשית +3244ms visible,visibleLinks,title
+[STATE] בראשית +3271ms visible,visibleLinks
+[STATE] בראשית +3748ms visible,visibleLinks
+[STATE] בראשית +3956ms visible,visibleLinks
+[STATE] בראשית +4144ms visible,visibleLinks
+[THREADS] בראשית sec=1 llvmpipe-2=2140, llvmpipe-1=2130, llvmpipe-0=2110, otzaria=650, DartWorker=650, io.flutter.rast=120
+[STATE] בראשית +4444ms linksLoading=false,linksByLine(21228->27965),links,visibleLinks
+[THREADS] בראשית sec=2 llvmpipe-0=2830, llvmpipe-1=2800, llvmpipe-2=2780, DartWorker=840, otzaria=820, io.flutter.rast=160
+[THREADS] בראשית sec=3 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, DartWorker=910, otzaria=890, io.flutter.rast=160, dart:io EventHa=30
+[THREADS] בראשית sec=4 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=960, DartWorker=910, io.flutter.rast=160, dart:io EventHa=50
+[THREADS] בראשית sec=5 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1030, DartWorker=910, io.flutter.rast=160, dart:io EventHa=80
+[THREADS] בראשית sec=6 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1100, DartWorker=630, io.flutter.rast=160, dart:io EventHa=100
+[THREADS] בראשית sec=7 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1170, io.flutter.rast=160, dart:io EventHa=120
+[THREADS] בראשית sec=8 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1220, io.flutter.rast=160, dart:io EventHa=140
+[THREADS] בראשית sec=9 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1290, io.flutter.rast=160, dart:io EventHa=160
+[THREADS] בראשית sec=10 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1360, dart:io EventHa=180, io.flutter.rast=160
+[THREADS] בראשית sec=11 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1420, dart:io EventHa=200, io.flutter.rast=160
+[THREADS] בראשית sec=12 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1490, dart:io EventHa=220, io.flutter.rast=160
+[THREADS] בראשית sec=13 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1550, dart:io EventHa=240, io.flutter.rast=160
+[THREADS] בראשית sec=14 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1610, dart:io EventHa=260, io.flutter.rast=160
+[THREADS] בראשית sec=15 llvmpipe-0=2840, llvmpipe-1=2810, llvmpipe-2=2790, otzaria=1680, dart:io EventHa=280, io.flutter.rast=160
+[FRAME] בראשית +-1798786368399ms build=24.0 raster=114.6
+[FRAME] בראשית +-1798786368174ms build=36.4 raster=105.4
+[FRAME] בראשית +-1798786368082ms build=31.5 raster=82.7
+[FRAME] בראשית +-1798786367982ms build=25.5 raster=74.7
+[FRAME] בראשית +-1798786367682ms build=28.1 raster=106.3
+[FRAME] בראשית +-1798786367573ms build=22.4 raster=159.4
+[FRAME] בראשית +-1798786367395ms build=90.7 raster=99.2
+[FRAME] בראשית +-1798786367292ms build=87.0 raster=73.2
+[FRAME] בראשית +-1798786367077ms build=63.1 raster=77.8
+[FRAME] בראשית +-1798786366902ms build=22.0 raster=91.5
+[FRAME] בראשית +-1798786366498ms build=86.8 raster=95.6
+[FRAME] בראשית +-1798786366281ms build=178.9 raster=101.1
+[FRAME] בראשית +-1798786365901ms build=82.5 raster=82.7
+[FRAME] בראשית +-1798786365781ms build=79.8 raster=68.6
+[FRAME] בראשית +-1798786365584ms build=76.5 raster=106.1
+[FRAME] בראשית +-1798786365317ms build=33.4 raster=71.7
+[FRAME] בראשית +-1798786365216ms build=20.3 raster=75.9
+[FRAME] בראשית +-1798786364895ms build=105.2 raster=94.4
+[FRAME] בראשית +-1798786364481ms build=89.4 raster=98.0
+[FRAME] בראשית +-1798786363935ms build=30.7 raster=102.3
+[FRAME] בראשית +-1798786363763ms build=21.3 raster=110.3
+[TAIL] בראשית t0=1798790377681446 frames=33 perSecond={0: 10, 1: 6, 2: 4, 3: 6, 4: 7}
+[TAIL] בראשית sec=0 builds=14908 Listener=1003, Semantics=689, RepaintBoundary=447, RawGestureDetector=427, Padding=419, SelectionRegistrarScope=406, MouseRegion=355, KeyedSubtree=338, _GestureSemantics=325, AutomaticKeepAlive=299, KeepAlive=299, NotificationListener<KeepAliveNotification>=299, _SelectionKeepAlive=299, IndexedSemantics=299, SizedBox=289, Builder=276, GestureDetector=253, CustomPaint=233, DecoratedBox=199, LayoutBuilder=196, Column=190, DefaultSelectionStyle=174, _FocusInheritedScope=167, IconTheme=164, Focus=163
+[TAIL] בראשית sec=1 builds=7616 Semantics=452, Listener=405, RepaintBoundary=215, Padding=207, KeyedSubtree=188, SelectionRegistrarScope=181, MouseRegion=178, RawGestureDetector=176, IndexedSemantics=164, _SelectionKeepAlive=164, NotificationListener<KeepAliveNotification>=164, KeepAlive=164, AutomaticKeepAlive=164, SizedBox=140, Builder=129, DefaultSelectionStyle=114, GestureDetector=113, _GestureSemantics=110, _FocusInheritedScope=108, IconTheme=108, CustomPaint=107, Focus=106, _ActionsScope=80, Actions=80, LayoutBuilder=79
+[TAIL] בראשית sec=2 builds=4265 Semantics=253, Listener=231, RepaintBoundary=117, Padding=116, MouseRegion=103, RawGestureDetector=100, KeyedSubtree=99, SelectionRegistrarScope=94, AutomaticKeepAlive=87, IndexedSemantics=87, _SelectionKeepAlive=87, NotificationListener<KeepAliveNotification>=87, KeepAlive=87, SizedBox=79, Builder=72, DefaultSelectionStyle=65, GestureDetector=64, _GestureSemantics=63, IconTheme=62, CustomPaint=61, _FocusInheritedScope=59, Focus=58, Actions=45, _ActionsScope=45, LayoutBuilder=44
+[TAIL] בראשית sec=3 builds=4599 Semantics=287, Listener=238, Padding=130, RepaintBoundary=115, MouseRegion=112, RawGestureDetector=105, KeyedSubtree=103, SelectionRegistrarScope=90, IndexedSemantics=89, _SelectionKeepAlive=89, NotificationListener<KeepAliveNotification>=89, KeepAlive=89, AutomaticKeepAlive=89, SizedBox=80, Builder=74, DefaultSelectionStyle=74, IconTheme=70, _FocusInheritedScope=69, GestureDetector=68, Focus=67, _GestureSemantics=62, CustomPaint=60, ConstrainedBox=58, _ActionsScope=54, Actions=54
+[TAIL] בראשית sec=4 builds=10621 Listener=834, Padding=411, RawGestureDetector=399, FutureBuilder<String>=379, _GestureSemantics=337, Semantics=326, MouseRegion=323, SelectionRegistrarScope=292, GestureDetector=260, KeyedSubtree=214, SizedBox=214, Column=210, ConstrainedBox=190, RepaintBoundary=175, SelectionContainer=171, BlocListener<SettingsBloc, SettingsState>=171, BlocBuilder<SettingsBloc, SettingsState>=171, DecoratedBox=137, AutomaticKeepAlive=126, IndexedSemantics=126, _SelectionKeepAlive=126, NotificationListener<KeepAliveNotification>=126, KeepAlive=126, ContextMenuRegion=119, AppContextMenuRegion=119
+[COMM] רש"י על בראשית | רמב"ן על בראשית | אבן עזרא על בראשית | ספורנו על בראשית
+[PANE] בראשית active=4 panel=1 links=21228
+[STATE] בראשית +34ms visible,visibleLinks,title
+[STATE] בראשית +65ms visible,visibleLinks
+[STATE] בראשית +181ms visible,visibleLinks
+[STATE] בראשית +282ms visible,visibleLinks,title
+[STATE] בראשית +388ms visible,visibleLinks,title
+[STATE] בראשית +476ms visible,visibleLinks,title
+[STATE] בראשית +570ms visible,visibleLinks
+[STATE] בראשית +657ms visible,visibleLinks,title
+[STATE] בראשית +663ms linksLoading=true
+[STATE] בראשית +869ms visible,visibleLinks
+[STATE] בראשית +1080ms visible,visibleLinks,title
+[STATE] בראשית +1169ms visible,visibleLinks
+[STATE] בראשית +1387ms visible,visibleLinks
+[STATE] בראשית +1477ms visible,visibleLinks,title
+[STATE] בראשית +1758ms visible,visibleLinks
+[STATE] בראשית +1774ms visible,visibleLinks
+[STATE] בראשית +1894ms visible,visibleLinks
+[STATE] בראשית +2080ms visible,visibleLinks,title
+[STATE] בראשית +2558ms visible,visibleLinks
+[STATE] בראשית +3177ms visible,visibleLinks
+[STATE] בראשית +3364ms visible,visibleLinks
+[THREADS] בראשית sec=1 llvmpipe-0=1640, llvmpipe-1=1640, llvmpipe-2=1520, DartWorker=780, otzaria=540, io.flutter.rast=90
+[STATE] בראשית +3598ms linksLoading=false,linksByLine(21228->27639),links,visibleLinks
+[THREADS] בראשית sec=2 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, DartWorker=770, otzaria=690, io.flutter.rast=110
+[THREADS] בראשית sec=3 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, DartWorker=780, otzaria=750, io.flutter.rast=110, dart:io EventHa=30
+[THREADS] בראשית sec=4 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=820, DartWorker=780, io.flutter.rast=110, dart:io EventHa=50
+[THREADS] בראשית sec=5 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=880, DartWorker=790, io.flutter.rast=110, dart:io EventHa=70
+[THREADS] בראשית sec=6 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=940, DartWorker=300, io.flutter.rast=110, dart:io EventHa=80
+[THREADS] בראשית sec=7 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1000, io.flutter.rast=110, dart:io EventHa=100
+[THREADS] בראשית sec=8 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1060, dart:io EventHa=130, io.flutter.rast=110
+[THREADS] בראשית sec=9 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1130, dart:io EventHa=150, io.flutter.rast=110
+[THREADS] בראשית sec=10 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1200, dart:io EventHa=170, io.flutter.rast=110
+[THREADS] בראשית sec=11 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1270, dart:io EventHa=190, io.flutter.rast=110
+[THREADS] בראשית sec=12 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1320, dart:io EventHa=210, io.flutter.rast=110
+[THREADS] בראשית sec=13 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1390, dart:io EventHa=230, io.flutter.rast=110
+[THREADS] בראשית sec=14 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1450, dart:io EventHa=250, io.flutter.rast=110
+[THREADS] בראשית sec=15 llvmpipe-1=2140, llvmpipe-0=2100, llvmpipe-2=1940, otzaria=1520, dart:io EventHa=270, io.flutter.rast=110
+[FRAME] בראשית +-1798786368425ms build=22.9 raster=112.3
+[FRAME] בראשית +-1798786368116ms build=25.0 raster=114.1
+[FRAME] בראשית +-1798786368032ms build=40.9 raster=84.1
+[FRAME] בראשית +-1798786367920ms build=24.3 raster=78.2
+[FRAME] בראשית +-1798786367703ms build=100.4 raster=74.2
+[FRAME] בראשית +-1798786367474ms build=83.8 raster=100.1
+[FRAME] בראשית +-1798786367379ms build=78.4 raster=80.9
+[FRAME] בראשית +-1798786367171ms build=89.3 raster=83.0
+[FRAME] בראשית +-1798786366872ms build=96.3 raster=106.8
+[FRAME] בראשית +-1798786366505ms build=106.6 raster=73.8
+[FRAME] בראשית +-1798786366183ms build=197.9 raster=90.5
+[FRAME] בראשית +-1798786365467ms build=169.1 raster=105.2
+[FRAME] בראשית +-1798786365269ms build=86.1 raster=103.8
+[FRAME] בראשית +-1798786364974ms build=71.4 raster=103.7
+[FRAME] בראשית +-1798786364780ms build=27.1 raster=82.8
+[TAIL] בראשית t0=1798790404567326 frames=29 perSecond={0: 10, 1: 7, 2: 4, 3: 7, 4: 1}
+[TAIL] בראשית sec=0 builds=19125 Listener=1153, Semantics=977, RepaintBoundary=567, Padding=532, SelectionRegistrarScope=528, RawGestureDetector=497, KeyedSubtree=474, MouseRegion=440, AutomaticKeepAlive=411, KeepAlive=411, NotificationListener<KeepAliveNotification>=411, _SelectionKeepAlive=411, IndexedSemantics=411, SizedBox=368, _GestureSemantics=353, Builder=341, GestureDetector=304, CustomPaint=278, _FocusInheritedScope=245, DefaultSelectionStyle=240, Focus=239, DecoratedBox=235, LayoutBuilder=231, IconTheme=224, Column=214
+[TAIL] בראשית sec=1 builds=8986 Listener=540, Semantics=480, RepaintBoundary=265, Padding=242, RawGestureDetector=231, SelectionRegistrarScope=225, MouseRegion=215, KeyedSubtree=213, AutomaticKeepAlive=189, KeepAlive=189, NotificationListener<KeepAliveNotification>=189, IndexedSemantics=189, _SelectionKeepAlive=189, SizedBox=170, _GestureSemantics=161, Builder=160, GestureDetector=142, CustomPaint=136, DefaultSelectionStyle=122, IconTheme=116, _FocusInheritedScope=113, Focus=111, LayoutBuilder=105, DecoratedBox=97, Column=92
+[TAIL] בראשית sec=2 builds=3556 Semantics=233, Listener=163, Padding=96, KeyedSubtree=88, MouseRegion=86, RepaintBoundary=86, SelectionRegistrarScope=76, RawGestureDetector=74, IndexedSemantics=73, _SelectionKeepAlive=73, NotificationListener<KeepAliveNotification>=73, KeepAlive=73, AutomaticKeepAlive=73, SizedBox=65, _FocusInheritedScope=59, DefaultSelectionStyle=58, Focus=57, IconTheme=54, Builder=53, GestureDetector=50, _ActionsScope=44, Actions=44, CustomPaint=41, ConstrainedBox=40, _GestureSemantics=39
+[TAIL] בראשית sec=3 builds=10926 Listener=872, RawGestureDetector=418, FutureBuilder<String>=389, MouseRegion=367, _GestureSemantics=353, SelectionRegistrarScope=340, Semantics=338, Padding=280, GestureDetector=270, SizedBox=246, Column=232, KeyedSubtree=230, BlocListener<SettingsBloc, SettingsState>=221, BlocBuilder<SettingsBloc, SettingsState>=221, SelectionContainer=211, RepaintBoundary=183, SelectionFillRichText=134, IndexedSemantics=134, _SelectionKeepAlive=134, NotificationListener<KeepAliveNotification>=134, KeepAlive=134, AutomaticKeepAlive=134, SmartTextWidget=132, SelectionFillText=131, ContextMenuRegion=125
+[COMM] רש"י על בראשית | רמב"ן על בראשית | אבן עזרא על בראשית | ספורנו על בראשית
+[PANE] בראשית active=4 panel=1 links=21228
+[STATE] בראשית +24ms visible,visibleLinks,title
+[STATE] בראשית +70ms visible,visibleLinks
+[STATE] בראשית +166ms visible,visibleLinks
+[STATE] בראשית +233ms visible,visibleLinks,title
+[STATE] בראשית +364ms visible,visibleLinks,title
+[STATE] בראשית +456ms visible,visibleLinks
+[STATE] בראשית +546ms visible,visibleLinks,title
+[STATE] בראשית +662ms visible,visibleLinks
+[STATE] בראשית +758ms visible,visibleLinks,title
+[STATE] בראשית +765ms linksLoading=true
+[STATE] בראשית +1158ms visible,visibleLinks,title
+[STATE] בראשית +1365ms visible,visibleLinks
+[STATE] בראשית +1464ms visible,visibleLinks
+[STATE] בראשית +1673ms visible,visibleLinks,title
+[STATE] בראשית +1874ms visible,visibleLinks
+[STATE] בראשית +1964ms visible,visibleLinks
+[STATE] בראשית +2167ms visible,visibleLinks
+[STATE] בראשית +2191ms visible,visibleLinks
+[STATE] בראשית +2393ms visible,visibleLinks
+[STATE] בראשית +2756ms visible,visibleLinks
+[STATE] בראשית +2872ms visible,visibleLinks
+[THREADS] בראשית sec=1 llvmpipe-0=1750, llvmpipe-2=1670, llvmpipe-1=1640, DartWorker=690, otzaria=560, io.flutter.rast=90
+[STATE] בראשית +3480ms linksLoading=false,linksByLine(21228->29231),links,visibleLinks
+[THREADS] בראשית sec=2 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, DartWorker=900, otzaria=730, io.flutter.rast=110
+[THREADS] בראשית sec=3 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, DartWorker=910, otzaria=800, io.flutter.rast=110, dart:io EventHa=30
+[THREADS] בראשית sec=4 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, DartWorker=920, otzaria=860, io.flutter.rast=110, dart:io EventHa=50
+[THREADS] בראשית sec=5 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=920, DartWorker=920, io.flutter.rast=110, dart:io EventHa=70
+[THREADS] בראשית sec=6 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=990, io.flutter.rast=110, dart:io EventHa=90
+[THREADS] בראשית sec=7 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1060, io.flutter.rast=110, dart:io EventHa=110
+[THREADS] בראשית sec=8 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1110, dart:io EventHa=130, io.flutter.rast=110
+[THREADS] בראשית sec=9 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1180, dart:io EventHa=150, io.flutter.rast=110
+[THREADS] בראשית sec=10 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1250, dart:io EventHa=160, io.flutter.rast=110
+[THREADS] בראשית sec=11 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1310, dart:io EventHa=180, io.flutter.rast=110
+[THREADS] בראשית sec=12 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1370, dart:io EventHa=200, io.flutter.rast=110
+[THREADS] בראשית sec=13 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1440, dart:io EventHa=220, io.flutter.rast=110
+[THREADS] בראשית sec=14 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1490, dart:io EventHa=240, io.flutter.rast=110
+[THREADS] בראשית sec=15 llvmpipe-0=2300, llvmpipe-2=2210, llvmpipe-1=2190, otzaria=1550, dart:io EventHa=250, io.flutter.rast=110
+[FRAME] בראשית +-1798786368149ms build=30.7 raster=109.5
+[FRAME] בראשית +-1798786367505ms build=123.3 raster=89.8
+[FRAME] בראשית +-1798786367195ms build=25.5 raster=83.2
+[FRAME] בראשית +-1798786366893ms build=22.1 raster=82.7
+[FRAME] בראשית +-1798786366770ms build=96.6 raster=99.8
+[FRAME] בראשית +-1798786366583ms build=82.4 raster=95.2
+[FRAME] בראשית +-1798786366371ms build=73.6 raster=103.0
+[FRAME] בראשית +-1798786365289ms build=86.7 raster=74.1
+[FRAME] בראשית +-1798786364927ms build=36.2 raster=100.8
+[TAIL] בראשית t0=1798790431169289 frames=28 perSecond={0: 10, 1: 6, 2: 5, 3: 7}
+[TAIL] בראשית sec=0 builds=18503 Listener=1115, Semantics=977, Padding=527, RepaintBoundary=515, RawGestureDetector=481, SelectionRegistrarScope=476, MouseRegion=432, KeyedSubtree=428, AutomaticKeepAlive=365, KeepAlive=365, NotificationListener<KeepAliveNotification>=365, _SelectionKeepAlive=365, IndexedSemantics=365, SizedBox=362, _GestureSemantics=337, Builder=331, GestureDetector=296, CustomPaint=273, _FocusInheritedScope=245, DefaultSelectionStyle=240, Focus=239, DecoratedBox=229, IconTheme=224, LayoutBuilder=223, Column=207
+[TAIL] בראשית sec=1 builds=7754 Listener=443, Semantics=425, RepaintBoundary=229, Padding=207, SelectionRegistrarScope=201, KeyedSubtree=194, RawGestureDetector=191, MouseRegion=181, IndexedSemantics=170, _SelectionKeepAlive=170, NotificationListener<KeepAliveNotification>=170, KeepAlive=170, AutomaticKeepAlive=170, SizedBox=147, Builder=136, _GestureSemantics=129, GestureDetector=119, CustomPaint=112, DefaultSelectionStyle=106, _FocusInheritedScope=103, Focus=101, IconTheme=100, LayoutBuilder=88, DecoratedBox=82, Column=75
+[TAIL] בראשית sec=2 builds=1992 Semantics=135, Listener=114, MouseRegion=57, Padding=56, RawGestureDetector=49, RepaintBoundary=42, DefaultSelectionStyle=40, IconTheme=40, Builder=33, GestureDetector=32, CustomPaint=31, SizedBox=31, ConstrainedBox=30, _GestureSemantics=29, AutomaticKeepAlive=26, KeyedSubtree=26, IndexedSemantics=26, KeepAlive=26, _SelectionKeepAlive=26, NotificationListener<KeepAliveNotification>=26, NotificationListener<ScrollMetricsNotification>=25, _FocusInheritedScope=25, Focus=25, _ActionsScope=25, Actions=25
+[TAIL] בראשית sec=3 builds=9905 Listener=761, RawGestureDetector=360, FutureBuilder<String>=350, Semantics=324, MouseRegion=310, _GestureSemantics=299, SelectionRegistrarScope=284, Padding=283, SizedBox=237, GestureDetector=230, Column=204, KeyedSubtree=192, BlocListener<SettingsBloc, SettingsState>=183, BlocBuilder<SettingsBloc, SettingsState>=183, SelectionContainer=175, RepaintBoundary=171, Builder=119, IndexedSemantics=118, _SelectionKeepAlive=118, NotificationListener<KeepAliveNotification>=118, KeepAlive=118, AutomaticKeepAlive=118, SelectionFillRichText=118, SmartTextWidget=116, SelectionFillText=115

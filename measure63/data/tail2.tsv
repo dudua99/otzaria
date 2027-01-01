@@ -1,0 +1,7 @@
+cpu	run	calibration_ms	action	phase	rep	reaction_ms	content_ms	quiet_ms	ui_block_ms	frames	frames_over16	frames_over50	rebuilds	cpu_ms	rss_mb	read_kb	write_kb	syscr	syscw	error	lag_ms	lag_at_ms	lag_run_ms	lag_wait_ms	lag_throttled_ms	ui_cpu_ms	max_build_ms	max_raster_ms	stalls_over100
+weak	1	270.5	after scroll בראשית	cold	0	146.9	146.9	18366.7	488.1	33	33	33		11850.0	896.6	0	44	47036	14031		488.1	3761.2	68.2	421.0	298.1	1699.3	178.9	159.4	18
+weak	1	270.5	after scroll בראשית	warm	1	134.7	134.7	17484.1	299.2	28	28	28		9150.0	895.0	0	40	46775	14066		299.2	2558.7	31.5	240.3	181.8	1537.3	197.9	155.6	14
+weak	1	270.5	after scroll בראשית	warm	2	112.3	112.3	17385.7	301.5	27	27	27		9640.0	915.0	0	40	46863	14120		301.5	1159.0	44.0	223.2	178.0	1570.2	123.3	112.4	10
+weak	2	183.3	after scroll בראשית	cold	0	137.0	137.0	17825.6	305.8	34	34	34		11210.0	916.3	0	32	45875	13670		305.8	4017.3	35.3	271.5	181.4	1794.8	185.5	130.5	14
+weak	2	183.3	after scroll בראשית	warm	1	387.6	387.6	17603.3	403.5	31	31	31		11120.0	923.1	0	36	44418	13111		403.5	4295.9	60.2	336.1	238.3	1718.9	197.3	181.5	17
+weak	2	183.3	after scroll בראשית	warm	2	118.6	118.6	17833.0	393.9	32	32	32		10930.0	931.9	0	36	46147	13920		393.9	3605.7	35.6	347.0	243.3	1709.6	115.3	114.6	13
