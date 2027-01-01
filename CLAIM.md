@@ -12,3 +12,4 @@ done so far:
 - FINDING: real TabsBloc switch (TickerMode from currentTabIndex, like ReadingScreen) -> PdfBookScreen 4 builds / 3,952 widgets on BOTH base and branch: the _isShown BlocListener setState (pdf_book_screen.dart ~4625) rebuilds it anyway. Only the extra didChangeDependencies is saved. PdfCommentatorsTabScreen saving is real: 2,738 -> 50 widgets (2 round trips).
 - pushed QA commit on perf/tabswitch-0101: comment + test name corrected (no logic change)
 next: related tests branch vs base (test/pdf_book test/tabs attached_external_links), merge-tree vs dev + open PRs, write prbody/speed81-qa
+heartbeat: 2027-01-01T18:14:16Z (loop, related tests running: /work/suite.sh)
