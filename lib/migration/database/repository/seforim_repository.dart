@@ -4009,7 +4009,7 @@ void _sortAltTocForBook<T>(
   entries.sort(compareSegments);
 }
 
-/// שורה של tocEntry עם הטקסט שלה ומיקום השורה ([SeforimRepository._readTocRows]).
+/// שורה של tocEntry עם הטקסט שלה ומיקום השורה ([BookAcronymRepository._readTocRows]).
 typedef _TocRow = ({
   int id,
   String text,
