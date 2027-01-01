@@ -7,7 +7,7 @@ dev בזמן הסקירה: 2504df15e (01.01.2027 11:02Z).
 |---|---|---|---|
 | 1eb40eb62 | #8638 | CI ו-SDK של WPE בלבד | לא רלוונטי לאפליקציה |
 | 32216a1b2 | (ypl) | תיקון הבדיקה cover במקום pairs | בדיקה בלבד |
-| 319824b27 | #8661 | hasDafPages, ‏_stepBy בתצוגת ספר, תוויות החצים, ‏registry בסרגל | תקין. attachNavigation נקרא ב-initState, וההודעה על registry עוברת ב-microtask, אז אין setState בזמן build. הפוקוס עם ObjectKey(pages): ה-pages נקבעים פעם אחת ל-bloc, ו-bloc חדש (מפתח dbPath, tract) מתחיל ב-Loading. לכן ה-dispose של הקורא הישן (detachNavigation ו-detachViewport, שלא בודקים זהות) קורה לפני שהקורא החדש מתחבר. |
+| 319824b27 | #8661 | hasDafPages, ‏_stepBy בתצוגת ספר, תוויות החצים, ‏registry בסרגל | תקין. attachNavigation נקרא ב-initState, וההודעה על registry עוברת ב-microtask, אז אין setState בזמן build. המפתח ObjectKey(pages): ה-pages נקבעים פעם אחת ל-bloc, ו-bloc חדש (מפתח dbPath, tract) מתחיל ב-Loading. לכן ה-dispose של הקורא הישן (detachNavigation ו-detachViewport, שלא בודקים זהות) קורה לפני שהקורא החדש מתחבר. |
 | 672cd162e | #8667 | בחירת הערך בלחיצה הראשונה בשדה ההמרה | תקין. Listener רושם את הפוקוס לפני ה-onTap. מקלדת (Tab) לא בוחרת, ולא נדרש. |
 | ddd4dd63e | #8615 | הסימון + בקובץ, ‏MarkStart, ‏CanMark בקובץ מוגן, ‏success:true לכל דיווח | תקין. נבדק מול הקוד הציבורי של Otzaria/Otzaria_Website: ‏src/lib/corrections/reporting-handler.js, ‏src/lib/app-reports/service.js ‏(replyFor), ‏src/lib/plugin-reports/service.js: כל 200 מחזיר success:true, גם בכפילות. |
 | 2bb43aed6 | #8704 | Kotlin של בדיקת Android בלבד | לא רלוונטי לאפליקציה |
