@@ -20,3 +20,4 @@ heartbeat: 2027-01-01T21:49:46Z (loop)
 - real app (Linux profile, v44, full build 1049s): 3000 pending keys (smallest books) -> dev behaviour 117s run (engine 30ms, prep 39ms), fix run < 20s (no slow record)
 - running: /tmp/w/allmeasure.sh (dev/fix x visible/minimized, IDXW END lines in /tmp/w/out/app-*.log)
 next: collect numbers, push tools to wip, write prbody/idxwait0101-fix
+heartbeat: 2027-01-01T22:04:49Z (loop)
