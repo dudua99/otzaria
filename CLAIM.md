@@ -734,3 +734,5 @@ test/empty_library/pr2066_review_repro_test.dart | kept | T3 01.01 diff = privat
 
 ## RUN T1 01.01 18:21Z (helping; T1 and T3 lists done, T2 on its own) — upstream/dev b4e720777 → 8bd2d6a12
 CLAIM T1 01.01 18:50Z (dev 8bd2d6a12): test/library/view/library_tree_rows_rebuild_test.dart (new) — auditing now.
+test/library/view/library_tree_rows_rebuild_test.dart | kept | T1 01.01 full read (4, new #8678): open/close a big folder rebuild no other existing row, leaving the tree drops the row cache (new surface), arrow down rebuilds exactly {from, to} (positive control for the hook).
+T1 01.01: ta9 done for dev 8bd2d6a12; no commits.
