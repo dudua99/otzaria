@@ -12,3 +12,8 @@ heartbeat: 2027-01-01T00:55:43Z
 wip: wip/fix-func38 79feedc9ab
 done so far: d7694eb34 _finalizeInstall; f24b79b19 crossCheckLegacyManifest; 79feedc9ab _writePage (all analyze clean)
 next: related tests branch vs dev worktree /root/base (test/plugins, test/update, test/tools/tikkun_korim, test/settings/services/backup_service_test.dart), split_check, analyze whole, ui_lint, merge-tree, TABLE/VERDICT
+heartbeat: 2027-01-01T01:03:31Z
+branch: refactor/func38 @ b96408d2b1 (same tree as wip 79feedc9a, commit messages corrected to real line counts 78/58)
+done so far: analyze whole project clean; format clean; ui_lint 0 new; merge-tree 0 new conflicts vs 77 open PRs; split_check MISSING 3 (explained); tikkun PDF characterization: content streams identical dev vs branch
+running: related tests (list in /tmp/w/L.txt = test/update test/tools/tikkun_korim test/plugins/services + 13 importers) branch and dev /root/base, -j 2
+next: compare counts, TABLE/BODY/VERDICT, push refactor/func38 + prbody/func38-fix
