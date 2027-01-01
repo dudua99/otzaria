@@ -430,3 +430,7 @@ T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
 
 ## RUN T2 31.12 21:47Z (helping) — upstream/dev 0cb9cc1b4
 test/widgets/lists/nav_tree_tile_compact_density_test.dart | kept | T2 31.12 22:15Z — freed (#8156 and #8046 closed; none of the 71 open PRs, heads fetched 22:05Z, edits it). Read fully on dev 0cb9cc1b4 (5 cases, #7855 in the header): heading row windows/android × children — exact regular height (42 / 48 / 56), exact minTapTarget (40 / kMinInteractiveDimension), compact = exactly minTap or unchanged when already ≤ minTap, expand button inside the row and same size on touch; category row unchanged by density. No other test pumps NavTreeTile with compactMenuMode: true (git grep over the 48 importers) — unique. Nothing to change (not run here; read-only verdict).
+
+## RUN T2 01.01 00:47Z — upstream/dev ca66bd5a2
+test/helpers/inline_worker_mutation.dart | helper | T2 01.01 new shared mixin (#8650): runs the repository's worker mutation inline for fakes; used by ~10 test fakes (find_ref, app_scope, utils, design_system, history). Not a test file.
+test/helpers/inline_bookmark_removal.dart | helper | T2 01.01 new shared mixin (#8650) for fake BookmarkRepository removal; used by plugin_bridge_reader_tools_api_test + bookmarks tests. Not a test file.
