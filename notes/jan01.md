@@ -294,3 +294,27 @@ The list is at the end of prbody/fresh0101j-fix. Rules of fresh0101f.
 
 ## speed75 / speed76
 Rules of speed43 to speed45; older TABLE.tsv first; 11:10Z above (only work that is removed, without new state).
+
+## 13:10Z
+Opened: #8719 (8711), #8720 (8670), #8721 (in place of #8697), #8722 (DB backup), #8713, #8714. #8678 head is 0b92e019ed now, under automerge: base for speed rows, nobody pushes there. #7883: the plan was sent as a question to Y-PLONI; no code before his answer. 8715, 8716, 8717, 8718: crash or hang reports, do not touch.
+
+## android8234b
+Read prbody/android8234-fix. Only the taps are open. Use flutter drive (output in real time), or adb shell input tap with the coordinates that are computed from the size of the view and a page number written to the title or to a debug log that comes out with adb logcat. Branch fix/pdf-back-touch-targets-8234 @ d5fade15e1; rebase on the newest dev first and drop 0865514317 (dev is repaired). Result: a table, every point of the button, regular and compact: what opened. When all is right: BODY for a new PR in place of #8307. Delete tmp/android8234 or say that it could not be deleted.
+
+## histws0101
+prbody/hist0101-fix, tests in wip/fix-hist0101. The first way there (no capture in the listener of reading_screen while isChangingTabs). Check that the tab that is left is still captured with the right workspace.
+
+## next7839
+prbody/fresh0101k-fix and wip/freshk-1. Only depth == 0. Look at the other users of the same listener.
+
+## flake0101
+Job 164552124550 of run 53099584742 in Otzaria/otzaria (public log). After 36 seconds the fake download is still "downloading". Find what it waits for (not only a longer timeout). Repeat 20 times on windows-latest in the fork before and after. It goes into #8691 as one commit, by the coordinator.
+
+## smoke0101
+List of our merged PRs: gh is blocked, use git log --first-parent dev since 30.12 (Merge pull request ... from dudua99). For each one: one action in the real app (Xvfb, library v44 or v45) that shows that it works, and no new line in errors.txt. Table. A fault becomes a failing test on wip/smoke-<n>. Accessibility items: only look, no change.
+
+## sweep0101c
+Not: crash, hang, accessibility, suggestions without a yes of a maintainer, assigned to palmoni5, and all that is in QUEUE.md as WAIT. For each issue one line: fixable now / waits for whom / already repaired (commit). At most ten with "fixable now", with the cause in the code.
+
+## speed77 / speed78
+Rules of speed43 to speed45; older TABLE.tsv first; 11:10Z above.
