@@ -473,3 +473,6 @@ T1 31.12: no commits (kept). ta1/ta5: no test file changed in this range. T1 31.
 ## RUN T1 01.01 00:21Z — upstream/dev b4d907044 → 6bc207ac2
 CLAIM T1 01.01 00:55Z: test/tool/perf_probe/pdf_book_reader_probe_native_test.dart test/tool/perf_probe/pdf_reader_probe_native_test.dart (changed only by #8630: local _TabsRepository → shared EmptyTabsRepository) — auditing now.
 T1 01.01 note (not an audit): test/tool/perf_probe/pdf_book_reader_probe_native_test.dart and pdf_reader_probe_native_test.dart changed only by #8630 (local _TabsRepository → shared EmptyTabsRepository, identical). Test bodies unchanged; green on 6bc207ac2. ta2/ta5: no test file changed on b4d907044..6bc207ac2. All 68 changed test files of this range run together on 6bc207ac2: 620 pass / 0 fail / 0 skip. No commits.
+
+## RUN T3 01.01 01:50Z (helping; ta11–ta14 done) — upstream/dev 23f98fdfd
+CLAIM T3 01.01 01:50Z: test/tools/biography_card_test.dart test/tools/biography_sources_label_test.dart — changed on dev after the last read (ca66bd5a2), no open PR head touches it; auditing now.
