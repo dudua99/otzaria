@@ -31,15 +31,17 @@ class RawAssetJob {
 }
 
 /// [done] ו-[total] הם בייטים שנקראו מהמקור, בכל הנכסים יחד.
-typedef RawAssetProgress =
-    void Function(LibraryComponent component, int done, int total);
+typedef RawAssetProgress = void Function(
+  LibraryComponent component,
+  int done,
+  int total,
+);
 
-typedef RawAssetRunner =
-    Future<void> Function(
-      RawAssetJob job, {
-      required RawAssetProgress onProgress,
-      required ZstdCancelFlag cancel,
-    });
+typedef RawAssetRunner = Future<void> Function(
+  RawAssetJob job, {
+  required RawAssetProgress onProgress,
+  required ZstdCancelFlag cancel,
+});
 
 /// מריץ את [job] ב-isolate נפרד; ביטול דרך [cancel] נבדק בין נתחים.
 Future<void> runRawAssetJobInIsolate(
