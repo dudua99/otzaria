@@ -415,3 +415,6 @@ T2 01.01: no other ta10 test file changed on dev. ta10/ta10b/ta10c merge-tree wi
 ## RUN T2 01.01 06:47Z — upstream/dev 1c6c0fe91 (unchanged)
 T2 01.01 06:55Z: no test file of ta10 changed on dev since the 03:47Z run; all in the ledger. No commits. Details: claim/ta7 run line 01.01 06:47Z.
 link_target_report_dialog_test still skipped (open PR #8613).
+
+## RUN T2 01.01 09:47Z — upstream/dev 32216a1b2 (unchanged)
+T2 01.01 10:00Z: no test file of ta10 changed on dev since the last run; all in the ledger. No commits. Details: claim/ta7 run line 01.01 09:47Z.
