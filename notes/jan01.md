@@ -54,3 +54,6 @@ The failures that return in every QA (root, pwsh missing, release/installer, fla
 
 ## When a push of a result is refused
 Do not look for another way. Write the exact message and the verdict in two lines into the claim if that push is allowed, and stop. The coordinator reports it to the owner.
+
+## dev at cc6608c2c does not compile one test
+test/tzurat_hadaf/daf_selection_actions_test.dart uses DafBookLayout.pairs, removed by #8577. The repair is in #8584 of Y-PLONI. Not a fault of your branch, do not open a PR for it. PR #8678 (perf/round-0101) has a new head: rebased, speed44 46 47 added.
