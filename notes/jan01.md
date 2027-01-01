@@ -201,3 +201,25 @@ Files and methods not touched by an open PR or by split42 / func45.
 
 ## 09:35Z, split rows: the baseline
 The CI job "ui_lint baseline growth" fails when a record moves to another file in tool/ui_lint/baseline.json, even if the sum is the same. Code that has a record there STAYS in its file. The split of app_info_dialog.dart (7ff16c3916) was reverted in #8693, now at bcb90552c1. split42, split43: base = bcb90552c1, do not change baseline.json, and check before the READY: `git diff <dev> HEAD -- tool/ui_lint/baseline.json` is empty.
+
+## 10:25Z, for everybody
+- dev compiles again (32216a1b29 holds the cover line). New branches: no repair line any more.
+- #8678 is now at 19862762c7 and holds speed59, 62, 64, 65, 66. New speed rows: base = that head.
+
+## libback8708
+Backspace went up a folder on purpose: cb95a46107 (issue #899). 5acf9a271a (the panels of Y-PLONI) removed it. First read the PR of 5acf9a271a and #899: was it removed by decision? If yes: no code, say so. If not: failing test, then the smallest return in lib/library/view/library_panel.dart: only when the search field is EMPTY; an open folder that is marked closes, otherwise the mark moves to the parent folder. With text in the field Backspace deletes text, always. Also check that nobody else takes the key before (the reader behind the panel, IME, key repeat must not close half of the tree after deleting text: a held key that emptied the field does not go on to the tree). The list stays a tree (#8492 was decided). Nothing for the arrow left, nothing for screen readers. Fixes #8708.
+
+## tocamud6457
+Read prbody/fresh0101g-qa. toc_filter.dart _amudQueryKey reads the word "עמוד" as a Hebrew number (120). Test is on wip/freshg-1. Look for other heading words with the same fault (a word that is itself a number in descending order: "רמז", "קמה"): list them, repair by rule and not by a list when that is possible. Refs #6457.
+
+## scope8706
+On dev, real app or widget test, library v44 or v45. #8706: open the filter of the search with the default "כל הספרים", mark one folder: is exactly that folder chosen in one click, in the panel and in the page of the scope? Name the commit that did it, and whether a test keeps it. #8705: where is "שמור את הבחירה הנוכחית" shown, can a user who never saved find it while everything is chosen? No code. Result: FIXED with the commit, or what is missing.
+
+## fresh0101i
+Compare the keys, menus and buttons of the old library screen, source finder and search dialog (the parent of 5acf9a271a) with the panels of dev. Table: what was, is it there today, was it dropped by decision (link). No code. Not accessibility.
+
+## speed70 / speed71
+Rules of speed43 to speed45; older TABLE.tsv first.
+
+## split44 / func47
+Files and methods not touched by an open PR or by the rows before. baseline.json stays as it is.
