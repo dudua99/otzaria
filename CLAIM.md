@@ -11,3 +11,4 @@ heartbeat: 2027-01-01T01:04:28Z
 done: QA test commit 559e15213 pushed to feat/workspaces-drag-autoscroll-8467 (4 edge tests, pass)
 running: related tests (/tmp/related.txt) branch /home/user/qa and base 6584a7626 /home/user/base, logs /tmp/rel_*.log
 next: counts, analyze whole project, ui_lint, merge-tree vs dev + open PRs, BODY/VERDICT
+done: prbody/grip8467f-qa 56c62c0 (READY; branch feat/workspaces-drag-autoscroll-8467 @ 559e15213) 2027-01-01T01:20:46Z
