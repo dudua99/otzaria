@@ -1331,7 +1331,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
       // אחד), ולא לכפתור ⋮ שני לידו.
       mergeFoldedIntoTrailingMenu: true,
       leadingItems: [
-        AppTopBarItem(widget: _buildMenuButton()),
+        AppTopBarItem(widget: _buildMenuButton(context, state)),
         AppTopBarItem(
           priority: AppTopBarPriority.normal,
           menuAction: AppTopBarMenuAction(
@@ -1463,7 +1463,8 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     );
   }
 
-  Widget _buildMenuButton() {
+  // המצב של הבנייה אינו מתעדכן בפתיחת החלונית: הכפתור קורא אותה בעצמו.
+  Widget _buildMenuButton(BuildContext _, TextBookLoaded _) {
     // Builder: רק הכפתור תלוי ביעד הסיור ובחלונית, לא כל הסרגל העליון.
     return Builder(
       builder: (context) {
