@@ -735,3 +735,6 @@ T1 01.01: no other test file changed in this dev range. Port: nothing. QA: nothi
 Port: nothing. QA: nothing free (every READY -g-fix has -g-qa; ta7 IN PROGRESS; ta4e NOT READY waits #6319). All 3133 test files on dev are in a ledger (ta6/ta7/ta10: 681).
 T2 01.01 10:00Z: ta7 blockers #8224 #3036 #8337 still open (+ #8584 #8606 #8620 #8661 on tzurat_hadaf files; link_target_report_dialog_test: #8613 open). 83 open PRs, heads fetched: #8156 (pdf_reader_position_test), #8620 #8661 (talmud_daf_view_test), #8678 (bookmark_bloc_test) touch files of test/audit-ta7 — git merge-tree of each head with test/audit-ta7 aeb1bf26e: clean; test/audit-ta7 vs dev 32216a1b2: clean. No commits; prbody/ta7-g-fix stays IN PROGRESS. No QUEUE CLOSE line.
 test/tzurat_hadaf/talmud_daf_view_test.dart | skipped(open PR #8620) | T3 01.01 10:21Z: changed again by #8661 (merged 10:13Z, dev 672cd162e, +45) — still touched by open PR #8620; not read. No commits.
+
+## RUN T2 01.01 12:47Z — upstream/dev 32216a1b2 → b06af8482 (#8613 #8615 #8627 #8661 #8667 #8674 #8701 #8704)
+CLAIM T2 01.01 12:55Z: test/pdf_book/pdf_zoom_bar_first_scroll_test.dart (new, #8701) — no open PR head (69, fetched 12:50Z) touches it; auditing now. Any change → NEW group test/audit-ta7b (test/audit-ta7 stays as it is).
