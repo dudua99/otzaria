@@ -139,73 +139,84 @@ class NavRailItem extends StatelessWidget {
     return SizedBox(
       key: tourItemKey,
       width: railWidth,
-      child: Padding(
-        padding: EdgeInsets.symmetric(
-          vertical: compact ? AppTokens.space2XS : AppTokens.spaceXS,
-        ),
-        // התווית שמתחת לכפתור היא שמו הנגיש; ה-tooltip הוא קיצור המקשים.
-        child: MergeSemantics(
-          child: Semantics(
-            selected: isSelected,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                // ── Active Indicator ────────────────────────────────────────
-                AnimatedScale(
-                  scale: isSelected ? 1.0 : 0.95,
-                  duration: AppMotion.duration(context, AppTokens.animNormal),
-                  curve: Curves.easeInOutCubicEmphasized,
-                  child: AnimatedContainer(
+      // הפריט כולו, כולל התווית והרווח שמעליה, הוא אזור לחיצה אחד, כמו
+      // ב-NavigationRail שהיה כאן עד 779e0b85f. לחיצה על הכפתור עצמו נקלטת
+      // בו ולא כאן, כך ש-onTap נקרא פעם אחת. הפעולה הנגישה באה מהכפתור.
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        excludeFromSemantics: true,
+        onTap: onTap,
+        child: Padding(
+          padding: EdgeInsets.symmetric(
+            vertical: compact ? AppTokens.space2XS : AppTokens.spaceXS,
+          ),
+          // התווית שמתחת לכפתור היא שמו הנגיש; ה-tooltip הוא קיצור המקשים.
+          child: MergeSemantics(
+            child: Semantics(
+              selected: isSelected,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  // ── Active Indicator ────────────────────────────────────────
+                  AnimatedScale(
+                    scale: isSelected ? 1.0 : 0.95,
                     duration: AppMotion.duration(context, AppTokens.animNormal),
                     curve: Curves.easeInOutCubicEmphasized,
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? cs.secondaryContainer
-                          : isTourHighlighted
-                          ? cs.primary.withAlpha((0.08 * 255).round())
-                          : Colors.transparent,
-                      borderRadius: AppTokens.borderRadiusAll,
-                    ),
-                    // ui-lint: allow UIL-003 — השם הנגיש הוא התווית שמתחת (MergeSemantics)
-                    child: IconButton(
-                      key: tourTargetKey,
-                      onPressed: onTap,
-                      icon: iconWidget,
-                      style: IconButton.styleFrom(
-                        backgroundColor: Colors.transparent,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: AppTokens.borderRadiusAll,
-                        ),
-                        minimumSize: Size(
-                          compact ? _compactIndicatorWidth : _indicatorWidth,
-                          25,
+                    child: AnimatedContainer(
+                      duration: AppMotion.duration(
+                        context,
+                        AppTokens.animNormal,
+                      ),
+                      curve: Curves.easeInOutCubicEmphasized,
+                      decoration: BoxDecoration(
+                        color: isSelected
+                            ? cs.secondaryContainer
+                            : isTourHighlighted
+                            ? cs.primary.withAlpha((0.08 * 255).round())
+                            : Colors.transparent,
+                        borderRadius: AppTokens.borderRadiusAll,
+                      ),
+                      // ui-lint: allow UIL-003 — השם הנגיש הוא התווית שמתחת (MergeSemantics)
+                      child: IconButton(
+                        key: tourTargetKey,
+                        onPressed: onTap,
+                        icon: iconWidget,
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.transparent,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: AppTokens.borderRadiusAll,
+                          ),
+                          minimumSize: Size(
+                            compact ? _compactIndicatorWidth : _indicatorWidth,
+                            25,
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-                const SizedBox(height: _labelGap),
-                // ── תווית ──────────────────────────────────────────────────
-                AnimatedDefaultTextStyle(
-                  duration: AppMotion.duration(context, AppTokens.animNormal),
-                  curve: Curves.easeInOutCubicEmphasized,
-                  style: Theme.of(context).textTheme.labelSmall!.copyWith(
-                    color: isSelected
-                        ? cs.onSecondaryContainer
-                        : isTourHighlighted
-                        ? cs.primary
-                        : cs.onSurfaceVariant,
-                    fontWeight: isTourHighlighted
-                        ? FontWeight.bold
-                        : FontWeight.normal,
+                  const SizedBox(height: _labelGap),
+                  // ── תווית ──────────────────────────────────────────────────
+                  AnimatedDefaultTextStyle(
+                    duration: AppMotion.duration(context, AppTokens.animNormal),
+                    curve: Curves.easeInOutCubicEmphasized,
+                    style: Theme.of(context).textTheme.labelSmall!.copyWith(
+                      color: isSelected
+                          ? cs.onSecondaryContainer
+                          : isTourHighlighted
+                          ? cs.primary
+                          : cs.onSurfaceVariant,
+                      fontWeight: isTourHighlighted
+                          ? FontWeight.bold
+                          : FontWeight.normal,
+                    ),
+                    child: Text(
+                      label,
+                      textAlign: TextAlign.center,
+                      overflow: TextOverflow.ellipsis,
+                    ),
                   ),
-                  child: Text(
-                    label,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
