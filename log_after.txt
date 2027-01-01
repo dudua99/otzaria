@@ -1,0 +1,119 @@
+phase=after lib=/root/.local/share/otzaria/books exists=false db=false
+rail labels: [ספרייה, איתור, עיון, חיפוש, כלים, הרחבות, הגדרות]
+== start texts=21 snackbars=0
+  HIT: ספרייה
+  HIT: לא נמצאה ספריית ספרים
+  HIT: ניתן להוריד את הספרייה מהאינטרנט, להצביע על ספרייה קיימת שכבר יש במחשב, או לייבא אותה מהתיקייה שבה נמצאים קובצי הספרייה.
+  HIT: בחר מיקום או הורד ספרייה
+  big icons: [U+f4d3 size=64 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB)]
+  texts:  |  |  | עיון |  | ספרייה |  | איתור |  |  | חיפוש |  | כלים |  | הרחבות |  | הגדרות | לא נמצאה ספריית ספרים | ניתן להוריד את הספרייה מהאינטרנט, להצביע על ספרייה קיימת שכבר יש במחשב, או לייבא | בחר מיקום או הורד ספרייה | 
+rail "חיפוש" found=1
+search fields=2
+== search nolib texts=34 snackbars=0
+  HIT: ספרייה
+  HIT: 0/0 תוצאות
+  HIT: לא נמצאה ספרייה
+  big icons: [U+e02c size=44 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB), U+f4d3 size=56 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB)]
+  texts:  |  |  |  |  | ברכות |  |  |  |  | ספרייה |  | איתור |  | עיון |  | חיפוש |  | כלים |  | הרחבות | הגדרות |  |  | 0/0 תוצאות |  |  | לפי סדר הדורות | ללא איחוד | איתור ספר… | ספריית אוצריא |  | לא נמצאה ספרייה | ערוך חיפוש
+ready search_nolib window=1280x800 indexing=0 snackbars=0 dialogs=0
+tikkun_korim nolib spinners at 6s=0
+tikkun_korim nolib spinners=0 after extra 29ms
+== tikkun_korim nolib texts=30 snackbars=0
+  HIT: ספרייה
+  HIT: לא נמצאה ספרייה
+  big icons: [U+f3f2 size=56 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB)]
+  texts:  |  |  |  |  | תיקון קוראים |  |  |  |  | ספרייה |  | איתור |  | עיון |  | חיפוש |  | כלים |  | הרחבות | הגדרות | תורה | רמ"ה | שמות | כל הפרשה |  |  |  | לא נמצאה ספרייה
+ready tikkun_korim_nolib window=1280x800 indexing=0 snackbars=0 dialogs=0
+shamor_zachor nolib spinners at 6s=0
+shamor_zachor nolib spinners=0 after extra 24ms
+== shamor_zachor nolib texts=34 snackbars=0
+  HIT: ספרייה
+  HIT: לא נמצאה ספרייה
+  big icons: [U+e02e size=44 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB), U+f4d3 size=56 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB)]
+  texts:  |  |  |  |  | שמור וזכור |  |  |  |  | ספרייה |  | איתור |  | עיון |  | חיפוש |  | כלים |  | הרחבות | הגדרות |  |  | בתהליך |  | הושלם |  | הכל | חפש... |  | לא נמצאה ספרייה |  | נסה שוב
+ready shamor_zachor_nolib window=1280x800 indexing=0 snackbars=0 dialogs=0
+builtin.gematria fields=1
+gematria nolib spinners at 6s=0
+gematria nolib spinners=0 after extra 14ms
+== gematria nolib texts=29 snackbars=0
+  HIT: ספרייה
+  HIT: נמצאו 0 תוצאות
+  HIT: לא נמצאה ספרייה
+  big icons: [U+e080 size=56 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB)]
+  texts:  |  |  |  |  | גימטריה |  |  |  |  | ספרייה |  | איתור |  | עיון |  | חיפוש |  | כלים |  | הרחבות | הגדרות | חפש גימטריה... |  | ערך גימטריה | 26 | נמצאו 0 תוצאות | גימטריה רגילה | לא נמצאה ספרייה
+ready gematria_nolib window=1280x800 indexing=0 snackbars=0 dialogs=0
+copied library rc=0 size=4441571328
+nav empty=false
+== after install texts=21 snackbars=0
+  HIT: ספרייה
+  HIT: פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד
+  HIT: דפדף בספרייה
+  big icons: []
+  texts:  |  |  | עיון |  | ספרייה |  | איתור |  |  | חיפוש |  | כלים |  | הרחבות |  | הגדרות | אוצריא | פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד | דפדף בספרייה | איתור מקור
+rail "חיפוש" found=1
+search fields=0
+== search lib NO FIELD texts=32 snackbars=0
+  HIT: ספרייה
+  HIT: פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד
+  HIT: דפדף בספרייה
+  HIT: חיפוש בספרייה
+  HIT: הגדרות ספרייה
+  big icons: [U+e02c size=40 color=Color(alpha: 1.0000, red: 0.3882, green: 0.2471, blue: 0.0000, colorSpace: ColorSpace.sRGB), U+e02c size=64 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB)]
+  texts:  |  |  | עיון |  | ספרייה |  | איתור |  |  | חיפוש |  | כלים |  | הרחבות |  | הגדרות | אוצריא | פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד | דפדף בספרייה | איתור מקור |  | חיפוש בספרייה | בתוך הטקסט של כל הספרים |  | אינדקס החיפוש לא קיים | כדי לחפש בתוכן הספרים יש לבנות תחילה את אינדקס החיפוש. הבנייה רצה ברקע, וניתן לה |  | בנה אינדקס | הגדרות ספרייה |  | חפש
+  txt: 
+  txt: 
+  txt: 
+  txt: עיון
+  txt: 
+  txt: ספרייה
+  txt: 
+  txt: איתור
+  txt: 
+  txt: 
+  txt: חיפוש
+  txt: 
+  txt: כלים
+  txt: 
+  txt: הרחבות
+  txt: 
+  txt: הגדרות
+  txt: אוצריא
+  txt: פותחים ספר מהספרייה או מהאיתור ומתחילים ללמוד
+  txt: דפדף בספרייה
+  txt: איתור מקור
+  txt: 
+  txt: חיפוש בספרייה
+  txt: בתוך הטקסט של כל הספרים
+  txt: 
+  txt: אינדקס החיפוש לא קיים
+  txt: כדי לחפש בתוכן הספרים יש לבנות תחילה את אינדקס החיפוש. הבנייה רצה ברקע, וניתן להמשיך לעיין בספרים בינתיים.
+  txt: 
+  txt: בנה אינדקס
+  txt: הגדרות ספרייה
+  txt: 
+  txt: חפש
+ready search_lib window=1280x800 indexing=0 snackbars=0 dialogs=0
+tikkun_korim lib spinners at 6s=1
+tikkun_korim lib spinners=0 after extra 1549ms
+== tikkun_korim lib texts=265 snackbars=0
+  HIT: ספרייה
+  big icons: []
+  texts:  |  |  |  |  | תיקון קוראים |  |  |  |  | ספרייה |  | איתור |  | עיון |  | חיפוש |  | כלים |  | הרחבות | הגדרות |  | עמוד | 61 | מתוך 245 |  |  |  | תורה | רמ"ה | שמות | כל הפרשה | ואלה | בני | ישראל | הבאים | מצרימה | את | יעקב
+ready tikkun_korim_lib window=1280x800 indexing=0 snackbars=0 dialogs=0
+shamor_zachor lib spinners at 6s=0
+shamor_zachor lib spinners=0 after extra 28ms
+== shamor_zachor lib texts=43 snackbars=0
+  HIT: ספרייה
+  big icons: [U+e02e size=44 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB), U+e22f size=56 color=Color(alpha: 1.0000, red: 0.3098, green: 0.2706, blue: 0.2235, colorSpace: ColorSpace.sRGB)]
+  texts:  |  |  |  |  | שמור וזכור |  |  |  |  | ספרייה |  | איתור |  | עיון |  | חיפוש |  | כלים |  | הרחבות | הגדרות |  |  | בתהליך |  | הושלם |  | הכל | חפש... |  | כל הספרים |  | תלמוד בבלי | תנ״ך | משנה | תלמוד ירושלמי | מדרש | הלכה | תוספתא
+ready shamor_zachor_lib window=1280x800 indexing=0 snackbars=0 dialogs=0
+builtin.gematria fields=1
+gematria lib spinners at 6s=0
+gematria lib spinners=0 after extra 11ms
+== gematria lib texts=48 snackbars=0
+  HIT: ספרייה
+  HIT: הוגבל ל-100 תוצאות
+  big icons: []
+  texts:  |  |  |  |  | גימטריה |  |  |  |  | ספרייה |  | איתור |  | עיון |  | חיפוש |  | כלים |  | הרחבות | הגדרות | חפש גימטריה... |  | ערך גימטריה | 26 | הוגבל ל-100 תוצאות | גימטריה רגילה | 1 | בראשית, פרק ב, פסוק ד |  |  | בְּהִבָּֽרְאָ֑ם בְּי֗וֹם עֲשׂ֛וֹת יְקֹוָ֥ק אֱלֹהִ֖ים אֶ֥רֶץ וְשָׁמָֽיִם׃ | 2 | בראשית, פרק ב, פסוק ה | כִּי֩ לֹ֨א הִמְטִ֜יר יְקֹוָ֤ק אֱלֹהִים֙ עַל הָאָ֔רֶץ | 3 | בראשית, פרק ב, פסוק ז | וַיִּ֩יצֶר֩ יְקֹוָ֨ק אֱלֹהִ֜ים אֶת הָֽאָדָ֗ם | 4
+ready gematria_lib window=1280x800 indexing=0 snackbars=0 dialogs=0
+finished
