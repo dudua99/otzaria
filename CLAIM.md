@@ -3,3 +3,4 @@ will: merge0101 per notes/jan01.md section merge0101 (full suite on dev b4e72077
 instructions: notes/jan01.md merge0101 + FIX.md
 2027-01-01T16:58:20Z progress: full suite running (flutter test -j 2 on dev b4e7207779 as user tester per prbody/tests0101-fix RECIPE.md; script /work/out/suite.sh, needs rustup toolchain 1.99.0). next: linux build env per SHOTS.md, real app checks with prbody/smoke0101-fix smoke0101_test.dart as base
 2027-01-01T17:02:28Z progress: suite at ~3000 tests. linux build env ready (/work/out/env.sh, v45 DB + talmud PDFs in /root/.local/share/otzaria/books), warm build running. next: harness merge0101_test.dart from smokepdf0101_test.dart
+2027-01-01T17:07:56Z progress: harness /work/app/integration_test/merge0101_test.dart (copy goes to prbody), run1 running (all groups, index build ~30 min). re-run: bash /work/out/run.sh <outdir> [--dart-define=ONLY=find,notes]
