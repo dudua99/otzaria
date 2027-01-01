@@ -457,3 +457,6 @@ test/find_ref/find_ref_result_title_test.dart | kept | T1 31.12 read fully (new,
 test/find_ref/global_alt_toc_prune_test.dart | kept | T1 31.12 diff = fake worker matches with withParashaKeys like the real index (#8617)
 test/indexing/indexing_panel_steady_test.dart | kept | T1 31.12 read fully (new, #8546, 6: run of PDF states ×3 variants — card never shrinks and buttons fixed while card unchanged; collapse returns to collapsed height; narrow→wide window returns to wide size; finished second job → same size as indexing alone — exact Rect/Size)
 T1 31.12: no commits (all kept). T1 31.12 run on dev b4d907044: green.
+
+## RUN T2 01.01 00:50Z (helping) — upstream/dev b4d907044 → ca66bd5a2
+CLAIM T2 01.01 00:52Z: test/indexing/services/release_index_builder_cli_test.dart (+35, #8650 progress log) — auditing now.
