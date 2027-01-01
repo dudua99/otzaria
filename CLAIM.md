@@ -10,3 +10,4 @@ next: setup flutter, read notes, check test fails on base
 done so far: test fails on base 0b92e019e (Expected 0, Actual 10); code review of _applySearchState: generation only reaches reports, bloc ignores reports with empty query
 next: branch run, own adversarial tests, related tests branch vs base
 heartbeat: 2027-01-01T12:55:07Z
+done: prbody/speed75-qa 8d18253 (2027-01-01T13:09:41Z)
