@@ -21,3 +21,4 @@ heartbeat: 2027-01-01T01:19:28Z
 - local 47 related test files: dev +942 ~3, branch +942 ~3. flutter build linux --debug OK, app ran 70s under Xvfb (he_IL), 0 FLUTTER ERROR.
 - drafts in container only: BODY/TABLE (waiting for CI runs 53066170223 / 53066172750)
 next: CI results -> push prbody/split37-fix
+done: prbody/split37-fix dbb598b (branch refactor/split37 @ dfedccc3c8) 2027-01-01T01:26:55Z
