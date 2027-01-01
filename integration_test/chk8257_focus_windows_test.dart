@@ -51,6 +51,10 @@ final _setForeground = _u
     .lookupFunction<Int32 Function(IntPtr), int Function(int)>(
       'SetForegroundWindow',
     );
+final _showWindow = _u
+    .lookupFunction<Int32 Function(IntPtr, Int32), int Function(int, int)>(
+      'ShowWindow',
+    );
 final _windowRect = _u
     .lookupFunction<
       Int32 Function(IntPtr, Pointer<Int32>),
@@ -158,6 +162,9 @@ void main() {
 
     final runner = _find('FLUTTER_RUNNER_WIN32_WINDOW');
     final view = _find('FLUTTERVIEW', parent: runner);
+    // ה-runner נוצר מוסתר, והאפליקציה האמיתית מציגה אותו מ-Dart.
+    _showWindow(runner, 5);
+    await Future<void>.delayed(const Duration(seconds: 1));
     _key(0x12, 0, 0, 0);
     _setForeground(runner);
     _key(0x12, 0, 2, 0);
@@ -183,6 +190,10 @@ void main() {
     final center = tester.getCenter(find.byKey(const ValueKey('web')));
     final x = rect[0] + (center.dx * dpr).round();
     final y = rect[1] + ((center.dy - 100) * dpr).round();
+    // ignore: avoid_print
+    print(
+      'P8257 view rect ${rect[0]},${rect[1]}-${rect[2]},${rect[3]} click $x,$y dpr=$dpr',
+    );
     calloc.free(rect);
     _setCursor(x, y);
     _mouse(0x0002, 0, 0, 0, 0);
