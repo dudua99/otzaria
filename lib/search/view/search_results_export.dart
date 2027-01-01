@@ -97,84 +97,12 @@ class SearchResultsExportAction extends StatelessWidget {
 
     if (!isOwnerActive()) return;
     final settings = context.read<SettingsBloc>().state;
-    final formatter = SearchResultsExportFormatter(
-      settings: settings,
-      unavailableText: context.settingsText('טקסט השורה אינו זמין כעת'),
-      loadProtection: (result) async {
-        final book = (await search.resolveBookForIndexedPath(
-          result.filePath,
-          indexedTitle: result.title,
-        )).book;
-        if (book == null) throw const SearchSnapshotChanged();
-        return BookProtectionRepository.instance.forBook(
-          book,
-          requireAvailable: true,
-        );
-      },
-      loadDisplay: (result) async {
-        final book = (await search.resolveBookForIndexedPath(
-          result.filePath,
-          indexedTitle: result.title,
-        )).book;
-        return book == null
-            ? SearchResultBookDisplay.general
-            : SearchResultBookDisplay.load(
-                book,
-                perBookSettingsEnabled: settings.enablePerBookSettings,
-              );
-      },
-    );
+    final formatter = _exportFormatter(context, search, settings);
     final export = search.createResultsExport(formatResult: formatter.format);
     if (export == null) return;
-    final printBuilder = SearchResultsPrintBuilder(
-      settings: settings,
-      unavailableText: context.settingsText('טקסט השורה אינו זמין כעת'),
-      loadSource: (result) async {
-        final book = (await search.resolveBookForIndexedPath(
-          result.filePath,
-          indexedTitle: result.title,
-        )).book;
-        if (book == null) throw const SearchSnapshotChanged();
-        final protection = await BookProtectionRepository.instance.forBook(
-          book,
-          requireAvailable: true,
-        );
-        final display = await SearchResultBookDisplay.load(
-          book,
-          perBookSettingsEnabled: settings.enablePerBookSettings,
-        );
-        return SearchResultsPrintSource(
-          identity: BookIdentity.indexedFilePath(book),
-          protection: protection,
-          profile: TextDisplayResolver.resolve(
-            slot: TextDisplaySlot.root.copyWith(channel: TextChannel.export),
-            layers: [
-              display.bookLayer,
-              ...settings.textDisplayPolicy.layersFor(
-                isTanach: display.isTanach,
-              ),
-            ],
-          ),
-        );
-      },
-    );
+    final printBuilder = _printBuilder(context, search, settings);
     final printTitle = context.settingsText('תוצאות חיפוש באוצריא');
-    final reservedPrintText = [
-      // הכותרת מופיעה גם ברצועת העמוד וגם בגוף המסמך.
-      printTitle,
-      printTitle,
-      context.settingsText('שאילתה: {query}', args: {'query': export.query}),
-      context.settingsText(
-        'נאספו {count} מתוך {total} תוצאות',
-        args: {
-          'count': SearchResultsPrintBuilder.maxResults,
-          'total': export.total,
-        },
-      ),
-      context.settingsText('פלט חלקי'),
-      for (final warning in SearchResultsExportWarning.values)
-        _exportWarning(context, warning, printing: true),
-    ].map(const HtmlEscape().convert).join('\n\n');
+    final reservedPrintText = _reservedPrintText(context, printTitle, export);
     final printExport = search.createPreparedResultsExport(
       prepareResult: printBuilder.prepare,
       maxResults: SearchResultsPrintBuilder.maxResults,
@@ -207,6 +135,105 @@ class SearchResultsExportAction extends StatelessWidget {
       await export.close();
       await printExport?.close();
     }
+  }
+
+  /// מעצב כל תוצאה לייצוא: הגנת הספר ותצוגת הטקסט נטענות לפי הספר.
+  SearchResultsExportFormatter _exportFormatter(
+    BuildContext context,
+    SearchBloc search,
+    SettingsState settings,
+  ) {
+    return SearchResultsExportFormatter(
+      settings: settings,
+      unavailableText: context.settingsText('טקסט השורה אינו זמין כעת'),
+      loadProtection: (result) async {
+        final book = (await search.resolveBookForIndexedPath(
+          result.filePath,
+          indexedTitle: result.title,
+        )).book;
+        if (book == null) throw const SearchSnapshotChanged();
+        return BookProtectionRepository.instance.forBook(
+          book,
+          requireAvailable: true,
+        );
+      },
+      loadDisplay: (result) async {
+        final book = (await search.resolveBookForIndexedPath(
+          result.filePath,
+          indexedTitle: result.title,
+        )).book;
+        return book == null
+            ? SearchResultBookDisplay.general
+            : SearchResultBookDisplay.load(
+                book,
+                perBookSettingsEnabled: settings.enablePerBookSettings,
+              );
+      },
+    );
+  }
+
+  /// בונה את קטעי ההדפסה: לכל תוצאה המקור, ההגנה ופרופיל התצוגה של הייצוא.
+  SearchResultsPrintBuilder _printBuilder(
+    BuildContext context,
+    SearchBloc search,
+    SettingsState settings,
+  ) {
+    return SearchResultsPrintBuilder(
+      settings: settings,
+      unavailableText: context.settingsText('טקסט השורה אינו זמין כעת'),
+      loadSource: (result) async {
+        final book = (await search.resolveBookForIndexedPath(
+          result.filePath,
+          indexedTitle: result.title,
+        )).book;
+        if (book == null) throw const SearchSnapshotChanged();
+        final protection = await BookProtectionRepository.instance.forBook(
+          book,
+          requireAvailable: true,
+        );
+        final display = await SearchResultBookDisplay.load(
+          book,
+          perBookSettingsEnabled: settings.enablePerBookSettings,
+        );
+        return SearchResultsPrintSource(
+          identity: BookIdentity.indexedFilePath(book),
+          protection: protection,
+          profile: TextDisplayResolver.resolve(
+            slot: TextDisplaySlot.root.copyWith(channel: TextChannel.export),
+            layers: [
+              display.bookLayer,
+              ...settings.textDisplayPolicy.layersFor(
+                isTanach: display.isTanach,
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+
+  /// הטקסט הקבוע של מסמך ההדפסה, שנשמר לו מקום מתוך מגבלת התווים.
+  String _reservedPrintText(
+    BuildContext context,
+    String printTitle,
+    SearchResultsExportCubit export,
+  ) {
+    return [
+      // הכותרת מופיעה גם ברצועת העמוד וגם בגוף המסמך.
+      printTitle,
+      printTitle,
+      context.settingsText('שאילתה: {query}', args: {'query': export.query}),
+      context.settingsText(
+        'נאספו {count} מתוך {total} תוצאות',
+        args: {
+          'count': SearchResultsPrintBuilder.maxResults,
+          'total': export.total,
+        },
+      ),
+      context.settingsText('פלט חלקי'),
+      for (final warning in SearchResultsExportWarning.values)
+        _exportWarning(context, warning, printing: true),
+    ].map(const HtmlEscape().convert).join('\n\n');
   }
 
   @override
