@@ -5,3 +5,6 @@ instructions: FIX.md + notes/jan01.md winpdfrx0101
 - plan: tmp workflow on windows-latest (copied from tmp_win8734.yml pattern), matrix side=dev|pr(8741 merged on dev 0f5df3b1c), harness integration_test/wpdfrx/ : generated 120-page PDF (reportlab, outline), phase A: open, goto page 57, exit; phase B (restart): restored page, library refresh keeps page, mouse drag selection text, PrintingScreen preview sheets, printer 'Microsoft Print to PDF' listed
 - wip: wip/fix-winpdfrx0101 (not yet)
 next: write harness + workflow, push tmp/winpdfrx0101-run1
+2027-01-01T20:18:30Z progress: wip: wip/fix-winpdfrx0101 88c7bc49d (harness integration_test/wpdfrx, tool/wpdfrx, .github/workflows/tmp_winpdfrx0101.yml)
+- run1 pushed: tmp/winpdfrx0101-run1 (matrix dev|pr, results to tmp/winpdfrx0101-out-<run>-<side>)
+next: read outputs (log.txt RESULT lines, pngs), rerun if harness bug, write prbody/winpdfrx0101-fix; delete tmp/winpdfrx0101-* at the end
