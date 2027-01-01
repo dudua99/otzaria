@@ -1,3 +1,4 @@
 claim: 2027-01-01T16:47:11Z worker 00-E
 will: merge0101 per notes/jan01.md section merge0101 (full suite on dev b4e7207779 vs known list, then real app checks per merged PR)
 instructions: notes/jan01.md merge0101 + FIX.md
+2027-01-01T16:58:20Z progress: full suite running (flutter test -j 2 on dev b4e7207779 as user tester per prbody/tests0101-fix RECIPE.md; script /work/out/suite.sh, needs rustup toolchain 1.99.0). next: linux build env per SHOTS.md, real app checks with prbody/smoke0101-fix smoke0101_test.dart as base
