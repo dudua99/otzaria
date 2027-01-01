@@ -1,3 +1,10 @@
 claim: 2027-01-01T16:52:55Z worker 00-F
 will: pdfrx390 per notes/jan01.md section pdfrx390 (compare pin b6f5330 with pdfrx 3.9.0, then pubspec)
 instructions: FIX.md + notes/jan01.md pdfrx390
+2027-01-01T16:59:59Z progress:
+wip: wip/fix-pdfrx390 10f539d6a
+done so far:
+- pin b6f53307 = one commit over 5ac52cd8 (in 3.9.0); identical hunks to 0cfe4095 (#939, merged 9d5dbaf8, in 3.9.0); test file byte-identical. No missing commit.
+- Otzaria/pdfrx#26 (ours, #8332) is based on b6f53307 and does NOT cherry-pick on 3.9.0 (pdf_viewer.dart split into part files upstream).
+- pubspec: override removed, pdfrx ^3.9.0, pdfrx_engine ^0.11.0; lock -> pdfrx 3.9.1 hosted, engine 0.11.1 (window_manager quoting kept). flutter analyze clean.
+next: flutter test of pdf/printing tests on branch and on base b4e720777, then prbody/pdfrx390-fix
