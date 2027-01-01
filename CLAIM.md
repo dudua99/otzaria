@@ -9,3 +9,7 @@ next: read notes/in/8257.md, notes/in/8179.md (or -input), find candidate commit
 - candidate fix: #8586 (4d037fe13) bumps flutter_inappwebview 7db7001 -> 1a6691c, which has Otzaria/flutter_inappwebview#92 (33f8bf43: releaseFocusFromHost when a composition-mode WebView is hidden/paused, "Otzaria/otzaria#8257"). #8598 = Windows system caret, not focus.
 - plan: integration test on windows-2025 (composition mode, FLUTTER_INAPPWEBVIEW_WINDOWS_FORCE_HWND=0): InAppWebView with input, focus it natively, controller.pause() like PluginWebViewRuntime nativePause, then GetGUIThreadInfo focus == FLUTTERVIEW? + keybd_event reaches HardwareKeyboard. Run on dev 8bd2d6a12 and with the pins of 4d037fe13^1.
 next: write integration_test/chk8257_focus_windows_test.dart + .github/workflows/tmp_chk8257.yml on tmp/chk8257-run1 (from dev)
+2027-01-01T18:23:37Z progress:
+wip: wip/fix-chk8257 ebc95730a (dev 8bd2d6a12 + integration_test/chk8257_focus_windows_test.dart + .github/workflows/tmp_chk8257.yml)
+done so far: probe written; run1 = actions run 53179951523 on tmp/chk8257-run1 (dev pins, then 7db7001 pins); results pushed to tmp/chk8257-out-53179951523
+next: read the P8257 lines of both steps; write prbody/chk8257-fix (FIXED/NOT per issue); delete tmp/chk8257-run1 and -out-* branches at the end
