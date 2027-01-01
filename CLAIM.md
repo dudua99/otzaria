@@ -15,3 +15,7 @@ heartbeat: 2027-01-01T09:35:57Z
 - note: a right-click that clears an existing selection still rebuilds (via _handleSelectionChange, _savedSelectedText is read in build) = needed
 next: probe daf (talmud_daf_view), PDF (pdf_book_screen), library (library_panel), TOC, reader popups (AppPopupMenuButton in text_book_screen)
 heartbeat: 2027-01-01T09:41:23Z
+- WIN 2 pushed @ perf/menus-0101: test 47f03c5a8 (daf_selection_host_view_test 'a caret or a wider drag rebuilds no page': caret 2 -> 0, 4 drag moves 8 -> 0; + copy button positive test) + fix (talmud_daf_view _selectionChanged setState only when the own toolbar copy button changes; app path focusKey!=null never)
+- daf probe (toolbar path): right click 217 old elements rebuilt (the whole pager incl. toolbar)
+next: PDF, library, TOC, popup buttons; then related suites branch vs dev, merge-tree, BODY/TABLE
+heartbeat: 2027-01-01T09:45:43Z
