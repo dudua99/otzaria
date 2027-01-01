@@ -1,0 +1,15 @@
+query="שלום" round=1 totalMs=7994 firstResultsMs=276 countDoneMs=1454 total=60496 shown=100 states=11 countTicks=4 buildsAll=5493 buildsInTickFrames=2728
+query="שלום" round=2 totalMs=6387 firstResultsMs=65 countDoneMs=91 total=60496 shown=100 states=5 countTicks=0 buildsAll=4200 buildsInTickFrames=0
+query="אברהם" round=1 totalMs=6744 firstResultsMs=306 countDoneMs=375 total=121084 shown=100 states=5 countTicks=0 buildsAll=4659 buildsInTickFrames=0
+query="אברהם" round=2 totalMs=6740 firstResultsMs=38 countDoneMs=63 total=121084 shown=100 states=5 countTicks=0 buildsAll=3596 buildsInTickFrames=0
+query="משה רבינו" round=1 totalMs=60018 firstResultsMs=2530 countDoneMs=null total=12818 shown=100 states=6 countTicks=3 buildsAll=3882 buildsInTickFrames=1642
+query="משה רבינו" round=2 totalMs=60235 firstResultsMs=2480 countDoneMs=59874 total=18439 shown=100 states=11 countTicks=4 buildsAll=5719 buildsInTickFrames=2098
+query="תורה" round=1 totalMs=9587 firstResultsMs=699 countDoneMs=3345 total=270011 shown=100 states=25 countTicks=4 buildsAll=6195 buildsInTickFrames=2720
+query="תורה" round=2 totalMs=6248 firstResultsMs=56 countDoneMs=88 total=270011 shown=100 states=5 countTicks=0 buildsAll=4200 buildsInTickFrames=0
+query="ירושלים" round=1 totalMs=7173 firstResultsMs=422 countDoneMs=617 total=29482 shown=100 states=5 countTicks=0 buildsAll=6439 buildsInTickFrames=0
+query="ירושלים" round=2 totalMs=6743 firstResultsMs=60 countDoneMs=86 total=29482 shown=100 states=5 countTicks=0 buildsAll=3874 buildsInTickFrames=0
+query="בית המקדש" round=1 totalMs=60087 firstResultsMs=2435 countDoneMs=null total=5035 shown=100 states=6 countTicks=3 buildsAll=3351 buildsInTickFrames=1642
+query="בית המקדש" round=2 totalMs=60002 firstResultsMs=10174 countDoneMs=null total=5035 shown=100 states=7 countTicks=3 buildsAll=2733 buildsInTickFrames=1663
+query="שבת" round=1 totalMs=11913 firstResultsMs=1825 countDoneMs=5180 total=260838 shown=100 states=26 countTicks=6 buildsAll=7644 buildsInTickFrames=4505
+query="שבת" round=2 totalMs=7141 firstResultsMs=49 countDoneMs=82 total=260838 shown=100 states=5 countTicks=0 buildsAll=4200 buildsInTickFrames=0
+DONE
