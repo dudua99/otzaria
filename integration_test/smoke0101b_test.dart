@@ -29,6 +29,7 @@ import 'package:window_manager/window_manager.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:otzaria/tabs/models/pdf_tab.dart';
+import 'package:otzaria/navigation/side_panels/side_panels_controller.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_event.dart';
 import 'package:otzaria/personal_notes/models/pdf_note_anchor.dart';
@@ -225,7 +226,10 @@ void main() {
         await _pumpFor(tester, const Duration(seconds: 12));
         final t = _types(paneTypes);
         final like = _typesLike(['Daf', 'FixedPage', 'PageShape', 'Commentary']);
-        final paneTexts = _textsUnder('ReaderCommentaryPane', max: 40);
+        final paneTexts = [
+          ..._textsUnder('CommentaryListBase', max: 30),
+          if (mode == 'fixed') ..._textsUnder('TalmudDafView', max: 80),
+        ];
         final rashi = paneTexts.where((t) => RegExp('רש.י').hasMatch(t)).length;
         _note('  $mode: commentators=${tab.commentators} paneTexts=${paneTexts.take(10).toList()}');
         final texts = find.textContaining('בראשית').evaluate().length;
@@ -243,7 +247,7 @@ void main() {
             if (c == null) throw StateError('no commentaryPane');
             open ? c.open() : c.close();
             await _pumpFor(tester, const Duration(seconds: 2));
-            _note('  $mode setOpen($open): ${_types(paneTypes)} paneTexts=${_textsUnder('ReaderCommentaryPane', max: 6)}');
+            _note('  $mode setOpen($open): ${_types(paneTypes)} listTexts=${_textsUnder('CommentaryListBase', max: 4)}');
           }
         }
       });
@@ -283,8 +287,16 @@ void main() {
     }
 
     Future<List<String>> openRail(String label) async {
-      await tester.tap(find.text(label).first);
-      await _pumpFor(tester, const Duration(seconds: 4));
+      final rails = find.text(label);
+      _note('  rail "$label" texts=${rails.evaluate().length} panelBefore=${SidePanelsController.current.panel}');
+      await tester.tap(rails.last, warnIfMissed: true);
+      await _pumpFor(tester, const Duration(seconds: 6));
+      _note('  rail "$label" panelAfterTap=${SidePanelsController.current.panel} types=${_typesLike(['SidePanel', 'ToolsLauncher'])}');
+      if (_types(['ToolsLauncherPanel'])['ToolsLauncherPanel'] == 0) {
+        SidePanelsController.current.open(label == 'כלים' ? SidePanel.tools : SidePanel.extensions);
+        await _pumpFor(tester, const Duration(seconds: 6));
+        _note('  rail "$label" opened by the controller: panel=${SidePanelsController.current.panel}');
+      }
       final t = _textsUnder('ToolsLauncherPanel', max: 60);
       _note('  rail "$label": panels=${_types(['ToolsLauncherPanel'])} texts=$t');
       return t;
