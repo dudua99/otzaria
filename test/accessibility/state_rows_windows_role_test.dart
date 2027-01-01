@@ -196,6 +196,11 @@ void main() {
       );
       final d = tester.getSemantics(node.first).getSemanticsData();
       expect(windowsRole(d), 'switch', reason: 'מקושר=$linked');
+      expect(
+        d.flagsCollection.isToggled,
+        linked ? Tristate.isTrue : Tristate.isFalse,
+        reason: 'מקושר=$linked',
+      );
       expect(d.label, isNotEmpty);
       expect(d.hasAction(SemanticsAction.tap), isTrue);
     }
