@@ -11,3 +11,4 @@ next: harness shots_oldvec_main.dart (settings card + smart search panel, he/en;
 heartbeat: 2027-01-01T23:15:06Z
 running: /tmp/w/run.sh vec before (flutter test -d linux, first linux build, dev d568bacbf); library v44 seforim.db in ~/.local/share/otzaria/books; OXV set in ~/.local/share/otzaria/vectors
 next: run en before; then after builds (fix/old-vectors-text-0101 @ cee440ad6; 8740 commits cherry-picked on dev as local en-after)
+heartbeat: 2027-01-01T23:30:09Z (loop)
