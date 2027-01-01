@@ -7,3 +7,4 @@ next: read speed81-qa, find _isPdfVisible/_isShown listener in pdf_book_screen.d
 - root: 30571f7a9 (PR #3013) setState in _isShown listener
 next: related tests branch vs base (test/pdf_book test/tabs), analyze/format/ui_lint, merge-tree with open PRs (#8737!), write prbody/speed87-fix
 heartbeat: 2027-01-01T20:03:34Z (loop, running test/pdf_book test/tabs branch+base)
+heartbeat: 2027-01-01T20:18:37Z (loop, running test/pdf_book test/tabs branch+base)
