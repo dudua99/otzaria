@@ -3116,59 +3116,11 @@ extension BookAcronymRepository on SeforimRepository {
     if (!(await _capabilities).hasToc) return _TocBookCache.empty;
 
     final db = await _database.database;
-    // ספר חיצוני (קובץ בתיקייה אישית) שומר את המיקום ב-tocEntry.lineIndex.
-    final tocLineIndex = (await _capabilities).hasTocEntryLineIndex
-        ? 't.lineIndex'
-        : 'NULL';
-
-    final rawRows = db
-        .select(
-          '''
-        SELECT t.id, tt.text, t.level, t.textId, t.lineId, t.parentId,
-               $tocLineIndex
-        FROM tocEntry t
-        JOIN tocText tt ON t.textId = tt.id
-        WHERE t.bookId = ?
-      ''',
-          [bookId],
-        )
-        .rows;
-
-    if (rawRows.isEmpty) {
+    final tocEntries = await _readTocRows(db, bookId);
+    if (tocEntries.isEmpty) {
       _putTocCache(bookId, _TocBookCache.empty);
       return _TocBookCache.empty;
     }
-
-    final lineIndexes = _lineIndexesForBook(db, bookId, [
-      for (final r in rawRows)
-        if (r[4] case final int lineId) lineId,
-    ]);
-    final tocEntries = [
-      for (final r in rawRows)
-        (
-          id: r[0] as int,
-          text: r[1] as String,
-          level: r[2] as int,
-          textId: r[3] as int,
-          lineId: r[4] as int?,
-          parentId: r[5] as int?,
-          // כמו COALESCE(l.lineIndex, t.lineIndex, t.lineId) ב-TocQueries.sq.
-          lineIndex: lineIndexes[r[4]] ?? r[6] as int? ?? r[4] as int?,
-        ),
-    ];
-    // כמו `ORDER BY lineIndex, level` (NULL ראשון), ו-`id` שובר שוויון.
-    tocEntries.sort((a, b) {
-      final ai = a.lineIndex;
-      final bi = b.lineIndex;
-      if (ai != bi) {
-        if (ai == null) return -1;
-        if (bi == null) return 1;
-        return ai.compareTo(bi);
-      }
-      final levelCompare = a.level.compareTo(b.level);
-      if (levelCompare != 0) return levelCompare;
-      return a.id.compareTo(b.id);
-    });
 
     // מפות עזר לבניית נתיב אבות ומבנה היררכי.
     final entryTexts = <int, String>{};
@@ -3180,45 +3132,8 @@ extension BookAcronymRepository on SeforimRepository {
       entryParentIds[e.id] = e.parentId;
     }
 
-    // קיצור מותר רק לשם הספר; כותרת עם הקשר נוסף נשארת בכתובת. השם יכול
-    // להיות מקוצר (#8423): "בית מאיר יורה דעה" ב"בית מאיר על שולחן ערוך יורה
-    // דעה" — כל מילה בשם הספר, לפי הסדר, ומאותה מילה ראשונה ("חלק ראשון"
-    // ב"ימי מוהרנת חלק ראשון" הוא כותרת תוכן).
-    String titleKey(String text) =>
-        normalizeForFindRefMatch(text)
-            .replaceFirst(RegExp(r'^(?:(?:ספר|שות) )+'), '')
-            .replaceAll('על מסכת ', 'על ')
-            .split(' ')
-            .map((word) => word == 'חידושי' ? 'חדושי' : word)
-            .join(' ');
-    final title = titleKey(bookTitle);
-    final titleWords = title.split(' ');
-    bool isTitleName(String heading) {
-      final words = titleKey(heading).split(' ');
-      if (words.first != titleWords.first) return false;
-      var at = 0;
-      for (final word in words) {
-        at = titleWords.indexOf(word, at) + 1;
-        if (at == 0) return false;
-      }
-      return true;
-    }
-
-    final roots = tocEntries
-        .where((e) {
-          final parentLevel = entryLevels[e.parentId];
-          return e.level != 0 && (parentLevel == null || parentLevel == 0);
-        })
-        .toList(growable: false);
-    final titleHeadingId =
-        roots.length == 1 &&
-            roots.single.level == 1 &&
-            roots.single.parentId == null &&
-            roots.single.lineIndex == 0 &&
-            title.isNotEmpty &&
-            isTitleName(roots.single.text)
-        ? roots.single.id
-        : null;
+    final title = _titleKey(bookTitle);
+    final titleHeadingId = _titleHeadingId(tocEntries, entryLevels, title);
 
     final pathById = <int, String>{};
     String buildPath(int? id) {
@@ -3294,26 +3209,9 @@ extension BookAcronymRepository on SeforimRepository {
           (e) => e.id != titleHeadingId && _isResponsaUnitHeading(e.ownTokens),
         ) &&
         db.select(_responsaBookSql, [bookId]).isNotEmpty;
-    final responsaAppendices = <String>{};
-    if (unitAsSiman) {
-      // באותו ספר יש סימנים גם בנספחים (למשל מפתחות רב פעלים). מסמנים את
-      // הענף כולו פעם אחת כדי ש"תשובה" לא תגיע אליו אף ש"סימן" יכול להגיע.
-      void collectAppendices(_CachedTocEntry entry, bool inAppendix) {
-        final excluded =
-            inAppendix ||
-            (entry.id != titleHeadingId &&
-                _isResponsaAppendix(entry.ownTokens));
-        if (excluded) responsaAppendices.add(entry.reference);
-        for (final child
-            in childrenByParentId[entry.id] ?? const <_CachedTocEntry>[]) {
-          collectAppendices(child, excluded);
-        }
-      }
-
-      for (final root in rootEntries) {
-        collectAppendices(root, false);
-      }
-    }
+    final responsaAppendices = unitAsSiman
+        ? _responsaAppendices(rootEntries, childrenByParentId, titleHeadingId)
+        : <String>{};
 
     final cache = _TocBookCache(
       all: built,
@@ -3332,6 +3230,132 @@ extension BookAcronymRepository on SeforimRepository {
     );
     _putTocCache(bookId, cache);
     return cache;
+  }
+
+  /// ערכי ה-TOC של [bookId] עם מיקום השורה שלהם, בסדר של TocQueries.sq.
+  Future<List<_TocRow>> _readTocRows(sqlite3.Database db, int bookId) async {
+    // ספר חיצוני (קובץ בתיקייה אישית) שומר את המיקום ב-tocEntry.lineIndex.
+    final tocLineIndex = (await _capabilities).hasTocEntryLineIndex
+        ? 't.lineIndex'
+        : 'NULL';
+
+    final rawRows = db
+        .select(
+          '''
+        SELECT t.id, tt.text, t.level, t.textId, t.lineId, t.parentId,
+               $tocLineIndex
+        FROM tocEntry t
+        JOIN tocText tt ON t.textId = tt.id
+        WHERE t.bookId = ?
+      ''',
+          [bookId],
+        )
+        .rows;
+
+    if (rawRows.isEmpty) return const [];
+
+    final lineIndexes = _lineIndexesForBook(db, bookId, [
+      for (final r in rawRows)
+        if (r[4] case final int lineId) lineId,
+    ]);
+    final tocEntries = <_TocRow>[
+      for (final r in rawRows)
+        (
+          id: r[0] as int,
+          text: r[1] as String,
+          level: r[2] as int,
+          textId: r[3] as int,
+          lineId: r[4] as int?,
+          parentId: r[5] as int?,
+          // כמו COALESCE(l.lineIndex, t.lineIndex, t.lineId) ב-TocQueries.sq.
+          lineIndex: lineIndexes[r[4]] ?? r[6] as int? ?? r[4] as int?,
+        ),
+    ];
+    // כמו `ORDER BY lineIndex, level` (NULL ראשון), ו-`id` שובר שוויון.
+    tocEntries.sort((a, b) {
+      final ai = a.lineIndex;
+      final bi = b.lineIndex;
+      if (ai != bi) {
+        if (ai == null) return -1;
+        if (bi == null) return 1;
+        return ai.compareTo(bi);
+      }
+      final levelCompare = a.level.compareTo(b.level);
+      if (levelCompare != 0) return levelCompare;
+      return a.id.compareTo(b.id);
+    });
+    return tocEntries;
+  }
+
+  // קיצור מותר רק לשם הספר; כותרת עם הקשר נוסף נשארת בכתובת. השם יכול
+  // להיות מקוצר (#8423): "בית מאיר יורה דעה" ב"בית מאיר על שולחן ערוך יורה
+  // דעה" — כל מילה בשם הספר, לפי הסדר, ומאותה מילה ראשונה ("חלק ראשון"
+  // ב"ימי מוהרנת חלק ראשון" הוא כותרת תוכן).
+  static String _titleKey(String text) =>
+      normalizeForFindRefMatch(text)
+          .replaceFirst(RegExp(r'^(?:(?:ספר|שות) )+'), '')
+          .replaceAll('על מסכת ', 'על ')
+          .split(' ')
+          .map((word) => word == 'חידושי' ? 'חדושי' : word)
+          .join(' ');
+
+  /// הכותרת היחידה בראש הספר כשהיא שם הספר ([title], אחרי [_titleKey]).
+  static int? _titleHeadingId(
+    List<_TocRow> tocEntries,
+    Map<int, int> entryLevels,
+    String title,
+  ) {
+    final titleWords = title.split(' ');
+    bool isTitleName(String heading) {
+      final words = _titleKey(heading).split(' ');
+      if (words.first != titleWords.first) return false;
+      var at = 0;
+      for (final word in words) {
+        at = titleWords.indexOf(word, at) + 1;
+        if (at == 0) return false;
+      }
+      return true;
+    }
+
+    final roots = tocEntries
+        .where((e) {
+          final parentLevel = entryLevels[e.parentId];
+          return e.level != 0 && (parentLevel == null || parentLevel == 0);
+        })
+        .toList(growable: false);
+    return roots.length == 1 &&
+            roots.single.level == 1 &&
+            roots.single.parentId == null &&
+            roots.single.lineIndex == 0 &&
+            title.isNotEmpty &&
+            isTitleName(roots.single.text)
+        ? roots.single.id
+        : null;
+  }
+
+  // באותו ספר יש סימנים גם בנספחים (למשל מפתחות רב פעלים). מסמנים את
+  // הענף כולו פעם אחת כדי ש"תשובה" לא תגיע אליו אף ש"סימן" יכול להגיע.
+  Set<String> _responsaAppendices(
+    List<_CachedTocEntry> rootEntries,
+    Map<int, List<_CachedTocEntry>> childrenByParentId,
+    int? titleHeadingId,
+  ) {
+    final responsaAppendices = <String>{};
+    void collectAppendices(_CachedTocEntry entry, bool inAppendix) {
+      final excluded =
+          inAppendix ||
+          (entry.id != titleHeadingId && _isResponsaAppendix(entry.ownTokens));
+      if (excluded) responsaAppendices.add(entry.reference);
+      for (final child
+          in childrenByParentId[entry.id] ?? const <_CachedTocEntry>[]) {
+        collectAppendices(child, excluded);
+      }
+    }
+
+    for (final root in rootEntries) {
+      collectAppendices(root, false);
+    }
+    return responsaAppendices;
   }
 
   bool _isTocNumber(String token) =>
@@ -3984,6 +4008,17 @@ void _sortAltTocForBook<T>(
   entries.sort(compareKeys);
   entries.sort(compareSegments);
 }
+
+/// שורה של tocEntry עם הטקסט שלה ומיקום השורה ([SeforimRepository._readTocRows]).
+typedef _TocRow = ({
+  int id,
+  String text,
+  int level,
+  int textId,
+  int? lineId,
+  int? parentId,
+  int? lineIndex,
+});
 
 /// מה שחישוב טווח קטע צריך מכותרת: מיקומה ורמתה.
 abstract interface class _TocSpan {
