@@ -10,3 +10,4 @@ done so far:
 - count test: dev 2 fail (Expected 0, Actual 9), branch 3/3 pass
 - own 4 scenarios (empty message, note added after non-refreshing scroll, search while scrolling, lines from parent): pass on dev and branch
 next: related tests branch vs dev, analyze/format/ui_lint, merge-tree vs open PRs, write prbody/speed59-qa
+done: prbody/speed59-qa acfdf21 (READY, no QA commits; branch head a1f4b5149) 2027-01-01T07:27:55Z
