@@ -17,3 +17,4 @@ next: build 0.9.98.3 linux debug (running), run MODE=create, snapshot data, buil
 2027-01-01T18:00:24Z heartbeat: check2 running (dev reindex of the whole v41 library after the old index was dropped). Finding so far: search during reindex shows 'לא נמצאו תוצאות'; banner to be verified in check3
 2027-01-01T18:18:31Z heartbeat: check2 still reindexing (2.1G new index)
 2027-01-01T18:26:46Z progress: fault 1 = errors.txt 'Processed: 0/0' after a full rebuild (failing test wip/firstup-1 @ 600d6665b). check3 showed my first 'no results' was the TOC filter, not the search (no fault). next: check4 = the real search panel during reindex
+2027-01-01T18:30:36Z done: prbody/firstup0101-fix 1e73e33826a667fce973d5a37967f57c5d6fa9b8
