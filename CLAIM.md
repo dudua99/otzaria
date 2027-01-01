@@ -459,3 +459,6 @@ test/design_system/contracts/book_layout_action_test.dart | skipped(open PR #862
 test/settings/tabs/about_sources_links_test.dart | skipped(open PR #8620) | T2 01.01.
 T2 01.01 05:20Z: NEW group test/audit-ta8f @ f8fcbd275 (1 commit, +5); prbody/ta8f-g-fix 894e476c9 READY — needs QA by T1/T3.
 T2 01.01 04:05Z correction: the times '04:40Z' / '05:20Z' in this run's lines (and '04:30Z' in claim/ta6) were estimates — the run's real pushes were 03:57Z–04:05Z. T2 run done: ta6 −0, ta7 −0, ta10 −0 (all new dev files kept or skipped(open PR)); new group ta8f READY for QA (not T2).
+test/settings/panels/tikkun_korim_settings_panel_test.dart | changed | T1 01.01 (supersedes T2's 'kept' line above; T1 and T2 ran ta8 at the same time) → test/audit-ta8f 0a6261d98: strengthened 'שינוי בתוך הכלי מופיע במסך ההגדרות שנשאר פתוח' (only findsNothing of the old subtitle → switch value false→true + new subtitle). Mutations tikkun_korim_settings_panel.dart:188 value: false and :186 other enabled subtitle: old file 7/7 passes, new fails.
+test/theme/system_motion_test.dart | kept | T1 01.01 full read, agrees with T2.
+T1 01.01: group test/audit-ta8f now 2 commits @ 0a6261d98 (T2 f8fcbd275 + T1 0a6261d98); prbody/ta8f-g-fix 654ba0f4f READY — QA must be T3 (T1 and T2 both wrote commits). test/settings/panels + system_motion 177/0/0 = 177/0/0, coverage 9450 = 9450.
