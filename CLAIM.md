@@ -4,3 +4,6 @@ instructions: WORKER.md + QA.md + notes/jan01.md speed55 + notes/round29.md perf
 progress 2027-01-01T05:07:38Z: code review done (diff 4 lines lib, setState only when protection changes; _pageLines readers covered by _refreshCommentary in page scope)
 running: flutter test -j 2 test/tzurat_hadaf test/text_book in /home/user/qa55 (branch 513425a1f) and /home/user/base55 (dev 1c6c0fe91 + new test copied), logs /home/user/t55-*.log
 next: compare counts, analyze/format/ui_lint, merge-tree vs open PRs, own scenarios (protection change with banner, pane open page scope, segment scope), prbody/speed55-qa
+progress 2027-01-01T05:15:33Z: new test fails on dev [1,1,1], passes on branch; own probe (tab host, banner, pane open/closed) /home/user/probe55 -> banners [0,1,0,1,0] same on dev+branch; builds pane closed dev [1,1,1,1,1] branch [0,1,1,1,1]; pane open (page scope) [1,1,1,1,1] both (_refreshCommentary) -> BODY claim to correct. analyze/format/ui_lint clean; merge-tree vs 70 open PRs: no new conflict. env: needed apt libgtk-3-dev + rustup reinstall 1.99.0
+running: flutter test -j 2 -r expanded test/tzurat_hadaf test/text_book in /home/user/qa55 then /home/user/base55, logs /home/user/t55-{branch,base}.log
+next: counts, BODY/VERDICT, prbody/speed55-qa
