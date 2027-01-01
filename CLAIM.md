@@ -6,3 +6,4 @@ done so far: env (Flutter 3.50.1, WPE 2.48.7+lunar libs, libjpeg62), library v44
 next: build+run integration_test/shots_8669_test.dart before/after, push qa-shots/8669, prbody/shots8669-fix
 heartbeat: 2027-01-01T00:27:17Z
 done: prbody/shots8669-fix ac5e7337625549aa5d5bab26fd410ab9134915fe (qa-shots/8669 b3eeece8e)
+heartbeat: 2027-01-01T00:42:44Z (loop, linux build/shots running)
