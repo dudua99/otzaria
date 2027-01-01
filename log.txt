@@ -1,0 +1,54 @@
+phase=dev windows=1
+prepared: dialogs=0 texts=[, , , אוצריא, , ספרייה, , איתור, , חיפוש, , כלים, , הרחבות, , הגדרות, לא נמצאה ספריית ספרים, ניתן להוריד את הספרייה מהאינטרנט, להצביע על ספרייה קיימת שכבר יש במחשב, או לייבא אותה מהתיקייה שבה נמצאים קובצי הספרייה., בחר מיקום או הורד ספרייה, ]
+pdf=C:\work\book120.pdf exists=true
+page=57 from=Offset(120.3, 228.1) to=Offset(452.0, 228.1) blank=Offset(452.0, 694.7) dpr=1.0
+KEY KeyDownEvent logical=Alt Left physical=Key with ID 0x1600000000 ctrl=false
+KEY KeyUpEvent logical=Alt Left physical=Key with ID 0x1600000000 ctrl=false
+0 after click on the page: focus=FocusNode < FocusNode < FocusTraversalGroup < FocusNode < FocusTraversalGroup < FocusNode editable=false
+shot 0_page: 1024x768
+1 sending Ctrl+F
+KEY KeyDownEvent logical=Control Left physical=Control Left ctrl=true
+KEY KeyDownEvent logical=Key F physical=Key F ctrl=true
+KEY KeyUpEvent logical=Key F physical=Key F ctrl=true
+KEY KeyUpEvent logical=Control Left physical=Control Left ctrl=false
+1 RESULT ctrl_f focus=FocusNode < FocusNode < FocusNode < FocusTraversalGroup < navPanelContent < FocusNode editable=true
+shot 1_after_ctrl_f: 1024x768
+KEY KeyDownEvent logical=Escape physical=Escape ctrl=false
+KEY KeyUpEvent logical=Escape physical=Escape ctrl=false
+1 after Esc + click: focus=FocusNode < FocusNode < FocusTraversalGroup < FocusNode < FocusTraversalGroup < FocusNode editable=false
+real drag screen Offset(88.1, 184.9) -> Offset(308.8, 184.9) (origin Offset(8.0, 1.0) dpr 1.0)
+2 selection has=true text="Page 57 alpha bravo charlie delt" focus=FocusNode < FocusNode < FocusTraversalGroup < FocusNode < FocusTraversalGroup < FocusNode editable=false
+shot 2_selection: 1024x768
+3 sending Ctrl+C with keybd_event scan=0 (the old harness)
+KEY KeyDownEvent logical=Control Left physical=Control Left ctrl=true
+KEY KeyDownEvent logical=Key C physical=Key with ID 0x1600000000 ctrl=true
+KEY KeyUpEvent logical=Alt Left physical=Key with ID 0x1600000000 ctrl=true
+KEY KeyUpEvent logical=Control Left physical=Control Left ctrl=false
+3 RESULT ctrl_c_scan0 clipboard="empty" has=true
+4 selection has=true text="Page 57 alpha bravo charlie delt" focus=FocusNode < FocusNode < FocusTraversalGroup < FocusNode < FocusTraversalGroup < FocusNode editable=false
+4 sending Ctrl+C with SendInput + scan codes
+KEY KeyDownEvent logical=Control Left physical=Control Left ctrl=true
+KEY KeyDownEvent logical=Key C physical=Key C ctrl=true
+KEY KeyUpEvent logical=Key C physical=Key C ctrl=true
+KEY KeyUpEvent logical=Control Left physical=Control Left ctrl=false
+4 RESULT ctrl_c clipboard="Page 57 alpha bravo charlie delt" has=true focus=FocusNode < FocusNode < FocusTraversalGroup < FocusNode < FocusTraversalGroup < FocusNode editable=false
+shot 4_after_ctrl_c: 1024x768
+real drag screen Offset(88.1, 184.9) -> Offset(308.8, 184.9) (origin Offset(8.0, 1.0) dpr 1.0)
+5 selection has=true text="Page 57 alpha bravo charlie delt" focus=FocusNode < FocusNode < FocusTraversalGroup < FocusNode < FocusTraversalGroup < FocusNode editable=false
+KEY KeyDownEvent logical=Control Left physical=Control Left ctrl=true
+KEY KeyDownEvent logical=Key C physical=Key C ctrl=true
+KEY KeyUpEvent logical=Key C physical=Key C ctrl=true
+KEY KeyUpEvent logical=Control Left physical=Control Left ctrl=false
+5 RESULT ctrl_c_again clipboard="Page 57 alpha bravo charlie delt"
+6 selection has=true text="Page 57 alpha bravo charlie delt" focus=FocusNode < FocusNode < FocusTraversalGroup < FocusNode < FocusTraversalGroup < FocusNode editable=false
+6 sending Ctrl+P
+KEY KeyDownEvent logical=Control Left physical=Control Left ctrl=true
+KEY KeyDownEvent logical=Key P physical=Key P ctrl=true
+KEY KeyUpEvent logical=Key P physical=Key P ctrl=true
+KEY KeyUpEvent logical=Control Left physical=Control Left ctrl=false
+6 RESULT ctrl_p printing_screen=true after 723 ms
+shot 6_after_ctrl_p: 1024x768
+6 after cancel closed=true ready=true page=57
+shot 6_after_cancel: 1024x768
+RESULT errors=""
+finished ok
