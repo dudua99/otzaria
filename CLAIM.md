@@ -14,3 +14,4 @@ next: related tests branch vs dev; own characterization (segments fuzz, executor
 heartbeat: 2027-01-01T03:13:05Z
 - related tests branch: +4478 ~1 -0 (test/text_book, test/plugins/declarative, test/android_update, plugin_text_reader_navigation)
 next: same on dev (running in ../base), then own fuzz test (scratchpad func40_qa_char_test.dart) dev vs branch, analyze/format/ui_lint, merge-tree with open PRs
+done: prbody/func40-qa e2e9072 (READY, no QA commits) 2027-01-01T03:29:22Z
