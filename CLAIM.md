@@ -8,3 +8,4 @@ next: write harness + workflow, push tmp/winpdfrx0101-run1
 2027-01-01T20:18:30Z progress: wip: wip/fix-winpdfrx0101 88c7bc49d (harness integration_test/wpdfrx, tool/wpdfrx, .github/workflows/tmp_winpdfrx0101.yml)
 - run1 pushed: tmp/winpdfrx0101-run1 (matrix dev|pr, results to tmp/winpdfrx0101-out-<run>-<side>)
 next: read outputs (log.txt RESULT lines, pngs), rerun if harness bug, write prbody/winpdfrx0101-fix; delete tmp/winpdfrx0101-* at the end
+heartbeat: 2027-01-01T20:33:45Z (loop, waiting on actions run 53193905097)
