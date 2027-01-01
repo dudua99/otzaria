@@ -1,0 +1,49 @@
+before 10 rc=0 232 s
+15:[FLAKE]   currentUserSid 54 ms
+16:[FLAKE]   restrictToOwner 22 ms
+17:[FLAKE]   currentUserSid 24 ms
+18:[FLAKE]   readSddl 735 ms
+19:[FLAKE]   currentUserSid 27 ms
+20:[FLAKE]   restrictToOwner 22 ms
+21:[FLAKE]   currentUserSid 25 ms
+22:[FLAKE]   readSddl 346 ms
+23:[FLAKE]   currentUserSid 30 ms
+24:[FLAKE]   readSddl 386 ms
+170:[FLAKE]   readSddl 331 ms
+172:[FLAKE]   currentUserSid 23 ms
+173:[FLAKE]   restrictToOwner 19 ms
+174:[FLAKE]   currentUserSid 22 ms
+175:[FLAKE]   readSddl 298 ms
+176:[FLAKE]   currentUserSid 23 ms
+177:[FLAKE]   readSddl 280 ms
+179:[FLAKE]   currentUserSid 23 ms
+180:[FLAKE]   restrictToOwner 19 ms
+181:[FLAKE]   currentUserSid 23 ms
+182:[FLAKE]   readSddl 347 ms
+183:[FLAKE]   currentUserSid 25 ms
+184:[FLAKE]   readSddl 322 ms
+186:[FLAKE]   currentUserSid 28 ms
+187:[FLAKE]   restrictToOwner 20 ms
+188:[FLAKE]   currentUserSid 24 ms
+189:[FLAKE]   readSddl 303 ms
+190:[FLAKE]   currentUserSid 25 ms
+191:[FLAKE]   readSddl 328 ms
+197:[FLAKE] 0 ms start
+198:[FLAKE] 18 ms differential done (false)
+199:[FLAKE] 21 ms url
+200:[FLAKE] 24 ms verifier
+201:[FLAKE] 137 ms verifyRelease
+202:[FLAKE]   currentUserSid 30 ms
+203:[FLAKE]   readSddl 358 ms
+204:[FLAKE] 544 ms installer file + portable
+205:[FLAKE] 584 ms download+verifyFile
+207:[FLAKE] 0 ms start
+208:[FLAKE] 21 ms differential done (false)
+209:[FLAKE] 23 ms url
+210:[FLAKE] 25 ms verifier
+211:[FLAKE] 25 ms verifyRelease
+212:[FLAKE]   currentUserSid 52 ms
+213:[FLAKE]   readSddl 338 ms
+214:[FLAKE] 438 ms installer file + portable
+216:[FLAKE] 458 ms download+verifyFile
+508:🎉 391 tests passed, 5 skipped.
