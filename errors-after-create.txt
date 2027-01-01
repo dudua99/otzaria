@@ -1,0 +1,17 @@
+=== Library changes notes 2027-01-01T20:08:53.453656 ===
+Version: 0.9.98+99803
+Exception: Bad state: No element
+
+Stack:
+#0      Stream.firstWhere.<anonymous closure> (dart:async/stream.dart:1790:32)
+<asynchronous suspension>
+#1      MainWindowScreenState._tourFinished (package:otzaria/navigation/view/main_window_screen.dart:1049:5)
+<asynchronous suspension>
+#2      LibraryChangesNotes.showPending (package:otzaria/library_update/changes_notes/library_changes_notes.dart:86:7)
+<asynchronous suspension>
+#3      LibraryChangesNotes.onStartup (package:otzaria/library_update/changes_notes/library_changes_notes.dart:67:7)
+<asynchronous suspension>
+#4      _runDeferredLibraryChangesNotes (package:otzaria/main.dart:1208:5)
+<asynchronous suspension>
+
+

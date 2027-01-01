@@ -1,0 +1,115 @@
+mode=create home=/work/בית root=/work/בית/.local/share/otzaria lib=/work/בית/.local/share/otzaria/books errors=/work/בית/.local/share/otzaria/logs/errors.txt size0=0
+TEXT t=1s: ספרייה
+TEXT t=1s: איתור
+TEXT t=1s: עיון
+TEXT t=1s: חיפוש
+TEXT t=1s: כלים
+TEXT t=1s: הגדרות
+TEXT t=1s: תנ״ך
+TEXT t=1s: מדרש
+TEXT t=1s: משנה
+TEXT t=1s: תלמוד בבלי
+TEXT t=1s: תלמוד ירושלמי
+TEXT t=1s: תוספתא
+TEXT t=1s: הלכה
+TEXT t=1s: שו״ת
+TEXT t=1s: קבלה
+TEXT t=1s: סדר התפילה
+TEXT t=1s: מחשבת ישראל
+TEXT t=1s: חסידות
+TEXT t=1s: ספרי מוסר
+TEXT t=1s: לימוד יומי
+TEXT t=1s: ספרות עזר
+TEXT t=1s: ספריית אוצריא
+TEXT t=1s: 16 תיקיות
+TEXT t=1s: איתור ספר או מחבר בספריית אוצריא
+TEXT t=1s: כ״ב טבת תשפ״ז
+TEXT t=1s: תמורה יב
+TEXT t=1s: ברוכים הבאים לאוצריא
+TEXT t=1s: ספרייה תורנית דיגיטלית חינמית ופתוחה. האם תרצה סיור קצר שיכיר לך את הפיצ׳רים המרכזיים? (כ-2 דקות)
+TEXT t=1s: דלג — אגלה לבד
+TEXT t=1s: בוא נתחיל
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=2s: 0%
+TEXT t=2s: אינדוקס ספרים
+TEXT t=2s: התוכנה בתהליך אינדוקס
+TEXT t=2s: התקדמות: 1/8270
+TEXT t=2s: השהה
+TEXT t=2s: מצב חסכוני
+TEXT t=2s: 
+TEXT t=2s: 
+TEXT t=3s: כ״ג טבת תשפ״ז
+TEXT t=3s: תמורה יג
+TEXT t=3s: התקדמות: 17/8270
+TEXT t=4s: התקדמות: 43/8270
+TEXT t=5s: התקדמות: 79/8270
+TEXT t=6s: 1%
+TEXT t=6s: התקדמות: 165/8270
+TEXT t=7s: 3%
+TEXT t=7s: התקדמות: 299/8270
+TEXT t=19s: התקדמות: 315/8270
+TEXT t=20s: 6%
+TEXT t=20s: התקדמות: 545/8270
+folders after add: [/work/בית/ספרים אישיים db=false]
+import files: []
+attached: [ספרייה-מצורפת "ספרייה מצורפת" /work/בית/ספרייה מצורפת/ספרייה מצורפת.db mode=AttachedLibraryMode.link] notice=המסד "ספרייה מצורפת" צורף לספרייה
+semantic at start: phase=SemanticAvailabilityPhase.consentRequired consent=false hidden=null failure=null staged=false usable=false
+semantic consent granted: phase=SemanticAvailabilityPhase.needsDownload consent=true hidden=null failure=null staged=true usable=false
+semantic after install (52s): phase=SemanticAvailabilityPhase.ready consent=true hidden=null failure=null staged=false usable=true
+LIB books=8275 personal=BookSource(u) sub=BookSource(u) imported=null pdf=PdfBook:/work/בית/ספרים אישיים/קובץ פדף בדיקה.pdf attached="בראשית" key=בראשית|db:ספרייה-מצורפת
+bookmark ספר אישי ראשון saved=true
+bookmark בראשית saved=true
+SETTING tour_status = skipped
+SETTING key-auto-index-update = false
+SETTING key-restore-all-windows = false
+SETTING key-offline-mode = false
+FOLDERS n=1 syncing=false
+FOLDER "/work/בית/ספרים אישיים" db=false merge=null hidden=false exists=true
+ATTACHED n=1 notice=המסד "ספרייה מצורפת" צורף לספרייה
+ATTACHED "ספרייה מצורפת" slug=ספרייה-מצורפת path=/work/בית/ספרייה מצורפת/ספרייה מצורפת.db exists=true mode=AttachedLibraryMode.link hidden=false
+TABS n=4 current=3
+TAB TextBookTab "ספר אישי ראשון" index=1 source=BookSource(u)
+TAB TextBookTab "ספר בתת תיקייה" index=1 source=BookSource(u)
+TAB TextBookTab "בראשית" index=1 source=BookSource(d:ספרייה-מצורפת)
+TAB PdfBookTab "קובץ פדף בדיקה" page=2 path=/work/בית/ספרים אישיים/קובץ פדף בדיקה.pdf exists=true
+BOOKMARKS n=2
+BOOKMARK "ספר אישי ראשון סימנייה" book="ספר אישי ראשון" source=BookSource(u) index=2
+BOOKMARK "בראשית סימנייה" book="בראשית" source=BookSource(d:ספרייה-מצורפת) index=2
+NOTES books=4
+NOTE בראשית|db:ספרייה-מצורפת line=1 "הערה על ספר מצורף"
+NOTE-LOADED בראשית|db:ספרייה-מצורפת n=1 [1:PersonalNoteStatus.located]
+NOTE ספר אישי ראשון|user line=3 "הערה על ספר אישי"
+NOTE-LOADED ספר אישי ראשון|user n=1 [3:PersonalNoteStatus.located]
+NOTE ספר בתת תיקייה|user line=2 "הערה על ספר בתת תיקייה"
+NOTE-LOADED ספר בתת תיקייה|user n=1 [2:PersonalNoteStatus.located]
+NOTE קובץ פדף בדיקה|user line=2 "הערה על עמוד 2 של PDF"
+NOTE-LOADED קובץ פדף בדיקה|user n=1 [2:PersonalNoteStatus.located]
+SEMANTIC phase=SemanticAvailabilityPhase.ready consent=true hidden=null failure=null staged=false usable=true
+SEMANTIC vectors SemanticVectorsSummary(true, 0e87cbd9570c35cdf4c9163310b08cd1508bc22dbd8f7baf8cb9aff2920043f3, otzaria/Meivin-Embed-QA491-native256, 41, v41-20261126162443, [SemanticSegmentSummary(a770746a3b0c9ca0ff7574b6ac3f27df, base, 0, 41, 2041049540)], 2041049540, false, false)
+SEMANTIC search: total=131 results=20 executed=SemanticExecutedMode.hybrid semanticAvailable=true fallback=null
+TEXT end: 17 תיקיות
+TEXT end: 76%
+TEXT end: התקדמות: 6309/8270
+ERRORS-ADDED 0
+DONE
