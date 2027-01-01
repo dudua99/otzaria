@@ -10,3 +10,5 @@ next: read prbody/stack0101b-fix + smoke0101d-fix, build merge
 - wip: wip/smoke0102a @ 3d7af3a75 = dev d568bacbf + 23 PRs (stack0101b order + 8744 8745 8746 8747; heads from refs/pull/N/head 01.01 ~23:45Z; 8737 @ 43910283cb, 8740 @ 60bc48b3b2). No conflicts.
 - env setup running (apt, Flutter 3.50.4 tarball, WPE 2.48.7 + lunar libs, library v45-20261229144852 schema8)
 next: write integration_test/smoke0102a_test.dart (template prbody/smoke0101c-fix), build linux debug, run phases
+2027-01-01T23:47:09Z progress: harness integration_test/smoke0102a_test.dart on wip/smoke0102a; running PHASE=he (flutter test ... -d linux --dart-define=OUT=/tmp/w/out --dart-define=PHASE=he), then en, then empty (HOME=empty dir, PUB_CACHE=/root/.pub-cache)
+next: collect RESULT lines, TABLE.tsv, BODY, VERDICT
