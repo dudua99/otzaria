@@ -1,0 +1,76 @@
+name: tmp-flake0101
+on:
+  push:
+    branches: ['tmp/flake0101-run*']
+permissions:
+  contents: write
+jobs:
+  reset:
+    runs-on: windows-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    env:
+      OTZARIA_E2E_REQUIRED: '1'
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with: {persist-credentials: false}
+      - shell: bash
+        run: git config --global core.longpaths true
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: bash
+        run: |
+          echo "C:\Program Files\Git\usr\bin" >> "$GITHUB_PATH"
+      - run: flutter pub get
+      - uses: ./.github/actions/seforim-engine-from-source
+      - name: Cold powershell / whoami timings
+        shell: bash
+        run: |
+          mkdir -p /c/fl
+          for i in 1 2 3; do s=$(date +%s%N); powershell.exe -NoProfile -NonInteractive -Command '1' >/dev/null; e=$(date +%s%N); echo "powershell $(( (e-s)/1000000 )) ms" | tee -a /c/fl/proc.txt; done
+          for i in 1 2 3; do s=$(date +%s%N); whoami /user /fo csv /nh >/dev/null; e=$(date +%s%N); echo "whoami $(( (e-s)/1000000 )) ms" | tee -a /c/fl/proc.txt; done
+      - name: Reset test alone x5
+        shell: bash
+        continue-on-error: true
+        run: |
+          for i in 1 2 3 4 5; do
+            s=$(date +%s)
+            flutter test test/update/signed_ready_to_install_reset_test.dart -r expanded > /c/fl/solo-$i.log 2>&1; rc=$?
+            echo "solo $i rc=$rc $(( $(date +%s)-s )) s" | tee -a /c/fl/summary.txt
+            grep -E 'FLAKE' /c/fl/solo-$i.log | tee -a /c/fl/summary.txt
+          done
+      - name: Full CI set once (same concurrency as signing_update_e2e.yml)
+        shell: bash
+        continue-on-error: true
+        run: |
+          s=$(date +%s)
+          flutter test \
+            test/update/signed_update_e2e_test.dart \
+            test/update/verified_artifact_test.dart \
+            test/update/differential_update_service_test.dart \
+            test/update/download_verification_test.dart \
+            test/update/portable_zip_update_test.dart \
+            test/update/updater_swap_test.dart \
+            test/update/swap_recovery_guard_test.dart \
+            test/update/private_directory_check_test.dart \
+            test/update/signed_ready_to_install_reset_test.dart \
+            test/update/update_trust_regression_test.dart \
+            test/update/signature > /c/fl/full.log 2>&1; rc=$?
+          echo "full rc=$rc $(( $(date +%s)-s )) s" | tee -a /c/fl/summary.txt
+          grep -E 'FLAKE' /c/fl/full.log | tee -a /c/fl/summary.txt
+          tail -3 /c/fl/full.log | tee -a /c/fl/summary.txt
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/fl && cd /c/fl
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "flake0101 shard ${{ matrix.shard }} run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/flake0101-out-${{ github.run_id }}-${{ matrix.shard }}

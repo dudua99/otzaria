@@ -285,13 +285,17 @@ void main() {
           await tester.runAsync(() async {
             update.startUpdate();
           });
-          for (var i = 0; i < 1200; i++) {
+          final waitSw = Stopwatch()..start();
+          var iterations = 0;
+          for (var i = 0; i < 100000 && waitSw.elapsed.inSeconds < 240; i++) {
+            iterations = i;
             await tester.runAsync(
               () => Future<void>.delayed(const Duration(milliseconds: 5)),
             );
             await tester.pump();
             if (update.status == UpdatStatus.readyToInstall) break;
           }
+          print('[FLAKE] READY after ${waitSw.elapsedMilliseconds} ms, iterations $iterations (old limit 1200)');
           expect(
             update.status,
             UpdatStatus.readyToInstall,
