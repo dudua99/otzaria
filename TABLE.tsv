@@ -1,0 +1,8 @@
+run	where	mode	order	indexing_s	merge_s	total_s	work_s	rest_s	syncs_after_commit	sync_s	ui_softgl_cpu_s	note
+harness-id	flutter test, LibraryIndexJob (idxtime0101)	normal	id	452	115	567	-	0	-	-	0	no app
+harness-id	flutter test, LibraryIndexJob (idxtime0101)	economy	id	858	126	984	~429	~429	-	-	0	no app
+harness-app	flutter test, LibraryIndexJob	normal	app (catalog)	421	134	555	-	0	-	-	0	order of the app, dumped from the app
+app	real Linux debug app, Xvfb, no test binding	normal (explicitNormal)	app	508	163	680	507	0.03	41	2.4	812	
+app	real Linux debug app, Xvfb, no test binding	automatic=economy (lowCpu, 4 cpu)	app	1022	144	1166	510	510.5	41	1.2	956	errors.txt Duration: 1022s
+app-nospin	real app, merge spinner frozen (local patch)	normal	app	518	133	651	517	0.05	41	2.6	388	llvmpipe 2.7 cores -> 0 in merge
+firstup0101	integration test (test binding, 3 open books, search, old index)	automatic=economy	app	1495	-	1470+	-	-	-	-	-	errors.txt Duration: 1495s; not measured here
