@@ -119,9 +119,9 @@ jobs:
           sed -i "s/^# *he_IL.UTF-8/he_IL.UTF-8/" /etc/locale.gen && locale-gen >/dev/null
           export LANG=he_IL.UTF-8 LC_ALL=he_IL.UTF-8 LANGUAGE=he HOME=/tmp/apphome
           mkdir -p $HOME
-          timeout 80 xvfb-run -a -s "-screen 0 1400x900x24" dbus-run-session -- build/linux/x64/debug/bundle/otzaria > /tmp/app.log 2>&1; echo "exit $?"
-          wc -l /tmp/app.log; tail -60 /tmp/app.log
-          echo "FLUTTER ERROR lines: $(grep -c "FLUTTER ERROR\|EXCEPTION CAUGHT\|Unhandled Exception" /tmp/app.log)"
+          timeout 80 xvfb-run -a -s "-screen 0 1400x900x24" dbus-run-session -- build/linux/x64/debug/bundle/otzaria > /tmp/app.log 2>&1 && echo "exit 0" || echo "exit $? (124 = still running after 80 s)"
+          wc -l /tmp/app.log; tail -80 /tmp/app.log || true
+          echo "FLUTTER ERROR lines: $(grep -c "FLUTTER ERROR\|EXCEPTION CAUGHT\|Unhandled Exception" /tmp/app.log || true)"
 
       - uses: actions/upload-artifact@v4
         if: always()
