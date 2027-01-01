@@ -7,3 +7,6 @@ heartbeat: 2027-01-01T14:07:11Z
 wip: wip/fix-fix7883 d07f5f03d (implementation on top of pr-8686 b62ba3cdd; not split into test/fix commits yet)
 done so far: events carry acceptedUnsaved; bloc checks registry.instancesOf before disable/uninstall/detach; RemoveTab(rememberClosed:false) for auto-close; newlyDisabledPluginIds + _loadedPlugins in main window listener; warning lib/plugins/view/plugin_tabs_close_warning.dart used by toggle, bulk disable, delete dialog, dev detach, duplicate dialog; safe mode: no warning, no close.
 next: tests per finding (test/plugins/view/plugin_tabs_close_7883_test.dart + bloc test), then reorder commits test-first, related suites branch vs base
+heartbeat: 2027-01-01T14:11:28Z
+done so far: branch fix/disabled-plugin-tabs-7883-v6 @ ac4578ae8 (test f0e227aab, fix ac4578ae8) pushed; new tests 14+7 pass. wip/fix-fix7883 is superseded by the fix branch.
+next: related suites branch vs base (pr-8686), analyze whole project, merge-tree, prbody/fix7883-fix
