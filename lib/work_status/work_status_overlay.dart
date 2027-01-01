@@ -44,88 +44,94 @@ class WorkStatusOverlay extends StatelessWidget {
         // עבודה יחידה נשארת בתצוגה המלאה; כמה עבודות מוצגות בשורות אחידות.
         final isSingle = items.length == 1;
 
-        return Align(
-          alignment: alignment,
-          child: Padding(
-            padding: padding,
-            child: Material(
-              color: Colors.transparent,
-              borderRadius: AppTokens.borderRadiusAll,
-              clipBehavior: Clip.antiAlias,
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  color: colorScheme.surface.withValues(alpha: 0.96),
+        // אילוצים הדוקים ו-RepaintBoundary: עדכון של המד (כ-10 פעמים בשנייה
+        // באינדוקס) פורס ומצייר מחדש רק את הכרטיס, ולא את כל החלון.
+        return SizedBox.expand(
+          child: RepaintBoundary(
+            child: Align(
+              alignment: alignment,
+              child: Padding(
+                padding: padding,
+                child: Material(
+                  color: Colors.transparent,
                   borderRadius: AppTokens.borderRadiusAll,
-                  border: Border.all(color: colorScheme.outlineVariant),
-                  boxShadow: AppShadows.floating(colorScheme),
-                ),
-                child: Stack(
-                  children: [
-                    Padding(
-                      // בשורות האחידות המרווח בצד כפתור הסגירה מוגדל כדי שלא יכסה את החץ.
-                      padding: isSingle
-                          ? const EdgeInsets.symmetric(
-                              horizontal: 20,
-                              vertical: 16,
-                            )
-                          : EdgeInsets.fromLTRB(
-                              closeOnRight ? 16 : 32,
-                              12,
-                              closeOnRight ? 32 : 16,
-                              12,
-                            ),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 380),
-                        // בחלון נמוך או בהודעה ארוכה הכרטיס מוגבל לגובה החלון,
-                        // והתוכן נגלל.
-                        child: SingleChildScrollView(
-                          child: isSingle
-                              ? _PrimaryItemRow(item: items.single)
-                              : Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    for (final (index, item)
-                                        in items.indexed) ...[
-                                      if (index > 0)
-                                        Divider(
-                                          height: 13,
-                                          color: colorScheme
-                                              .surfaceContainerHighest,
-                                        ),
-                                      _WorkItemRow(
-                                        key: ValueKey(item.id),
-                                        item: item,
-                                      ),
-                                    ],
-                                  ],
+                  clipBehavior: Clip.antiAlias,
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      color: colorScheme.surface.withValues(alpha: 0.96),
+                      borderRadius: AppTokens.borderRadiusAll,
+                      border: Border.all(color: colorScheme.outlineVariant),
+                      boxShadow: AppShadows.floating(colorScheme),
+                    ),
+                    child: Stack(
+                      children: [
+                        Padding(
+                          // בשורות האחידות המרווח בצד כפתור הסגירה מוגדל כדי שלא יכסה את החץ.
+                          padding: isSingle
+                              ? const EdgeInsets.symmetric(
+                                  horizontal: 20,
+                                  vertical: 16,
+                                )
+                              : EdgeInsets.fromLTRB(
+                                  closeOnRight ? 16 : 32,
+                                  12,
+                                  closeOnRight ? 32 : 16,
+                                  12,
                                 ),
+                          child: ConstrainedBox(
+                            constraints: const BoxConstraints(maxWidth: 380),
+                            // בחלון נמוך או בהודעה ארוכה הכרטיס מוגבל לגובה החלון,
+                            // והתוכן נגלל.
+                            child: SingleChildScrollView(
+                              child: isSingle
+                                  ? _PrimaryItemRow(item: items.single)
+                                  : Column(
+                                      mainAxisSize: MainAxisSize.min,
+                                      children: [
+                                        for (final (index, item)
+                                            in items.indexed) ...[
+                                          if (index > 0)
+                                            Divider(
+                                              height: 13,
+                                              color: colorScheme
+                                                  .surfaceContainerHighest,
+                                            ),
+                                          _WorkItemRow(
+                                            key: ValueKey(item.id),
+                                            item: item,
+                                          ),
+                                        ],
+                                      ],
+                                    ),
+                            ),
+                          ),
                         ),
-                      ),
-                    ),
-                    Positioned(
-                      top: 8,
-                      right: closeOnRight ? 8 : null,
-                      left: closeOnRight ? null : 8,
-                      child: IconButton(
-                        icon: const Icon(
-                          FluentIcons.dismiss_24_regular,
-                          size: 16,
+                        Positioned(
+                          top: 8,
+                          right: closeOnRight ? 8 : null,
+                          left: closeOnRight ? null : 8,
+                          child: IconButton(
+                            icon: const Icon(
+                              FluentIcons.dismiss_24_regular,
+                              size: 16,
+                            ),
+                            color: colorScheme.onSurfaceVariant,
+                            tooltip:
+                                !showCollapsed &&
+                                    items.any((item) => item.chipLabel != null)
+                                ? 'כווץ לשורת הכותרת'
+                                : _closeTooltip(items),
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(),
+                            onPressed: () {
+                              final cubit = context.read<WorkStatusCubit>();
+                              showCollapsed ? cubit.hide() : cubit.dismiss();
+                            },
+                          ),
                         ),
-                        color: colorScheme.onSurfaceVariant,
-                        tooltip:
-                            !showCollapsed &&
-                                items.any((item) => item.chipLabel != null)
-                            ? 'כווץ לשורת הכותרת'
-                            : _closeTooltip(items),
-                        padding: EdgeInsets.zero,
-                        constraints: const BoxConstraints(),
-                        onPressed: () {
-                          final cubit = context.read<WorkStatusCubit>();
-                          showCollapsed ? cubit.hide() : cubit.dismiss();
-                        },
-                      ),
+                      ],
                     ),
-                  ],
+                  ),
                 ),
               ),
             ),
