@@ -5,3 +5,4 @@ candidates (files < 800 lines, so not split41's): _CategoryQueryResolver._facets
 next: read each, do 3-5, one commit per method
 progress 2027-01-01T07:40:51Z: wip/fix-func44 @ 9bd3c5deeb: 3 commits (requestPermissions 141->19, _readPage 163->85, _facetsForName 174->134)
 next: related tests branch vs base 439a34939, analyze, format, ui_lint, split_check, merge-tree, prbody
+done: prbody/func44-fix cbe5dc14f (READY, branch refactor/func44 @ 9bd3c5dee) 2027-01-01T07:48:45Z
