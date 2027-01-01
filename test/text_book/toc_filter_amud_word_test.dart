@@ -1,7 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/models/books.dart';
 import 'package:otzaria/text_book/view/toc_filter.dart';
-import 'package:otzaria/text_book/view/toc_navigator_internals.dart';
 
 TocEntry _book(List<(String, int)> titles) {
   final root = TocEntry(text: 'תלמוד בבלי חולין', index: 0, level: 1);
