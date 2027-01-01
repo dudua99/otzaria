@@ -16,3 +16,4 @@ final branch: perf/openbook-0101 @ 7d5c0d53a (test moved to NEW file test/tabs/b
 running: related tests -j 1 (test/tabs history navigation bookmarks find_ref text_book + 23 files that use OpenOrFocusTab/ensureLocationTitle) branch=/home/user/otzaria (same lib) log /tmp/w/branch.log, base=/home/user/base log /tmp/w/base.log; script /tmp/w/run.sh <dir> <log>
 next: compare counts, prbody/speed52-fix with TABLE.tsv
 2027-01-01T04:03:38Z heartbeat: related tests still running (branch +4951 ~7 -1, base +4594 ~7 -2 so far; only failure = root-only navigation_repository_test on both + the new test on base); TABLE.tsv drafted
+2027-01-01T04:29:57Z heartbeat: related tests still running (branch +8271 ~8 -1, base +8250 ~8 -2)
