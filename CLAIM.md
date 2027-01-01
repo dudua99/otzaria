@@ -14,3 +14,4 @@ progress 2027-01-01T22:00:50Z:
 - llvmpipe (software GL in Xvfb) 812 s CPU in 700 s: work-status overlay progress every 100 ms, and indeterminate spinner during merge (indexing_work_status.dart isFinalizing) = 2.7 cores
 - app order != id order (stamp ef7a2ad vs 15fc796f)
 next: econ run (running), then rebuild with IDXNOANIM + order dump, app normal IDXNOANIM run, harness with app order; then prbody
+heartbeat: 2027-01-01T22:03:45Z (loop: real-app index runs /work/run.sh)
