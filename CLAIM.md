@@ -7,3 +7,4 @@ next: read notes, older TABLE.tsv
 - candidates need a separate builder / second comparison (11:10Z rule) -> likely NO CHANGE
 - running: /tmp/w/run93.sh (integration probe in /home/user/meas2, real app v44: count ticks per real query)
 next: read /tmp/w/out/s93.txt, write prbody/speed93-fix (TABLE.tsv, VERDICT no change or candidate)
+done: prbody/speed93-fix 490cd5e (2027-01-01T22:37:23Z) NO CHANGE; engine finding: two-word count >= 60 s on v44
