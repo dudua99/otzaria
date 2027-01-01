@@ -26,3 +26,4 @@ next: read tmp/rr7881-out-53130828144 rects.txt, then TABLE.tsv + BODY + prbody/
 - side: PowerShell EnumWindows scriptblock output is lost -> hwnd_rects.ps1 of prbody/7881z-fix prints nothing
 - run 2 (delays 0..2000 ms, child rects fixed): tmp/rr7881-run2
 next: read run 2 output, finish TABLE/BODY, push prbody/rerepro0101-fix, delete tmp/rr7881-run1/run2 (keep out branches for the coordinator)
+done: prbody/rerepro0101-fix a7d1e13 (READY scout; 7881 + 8670 reproduced; run on PR 8707 blocked by session permission) 2027-01-01T11:45:05Z
