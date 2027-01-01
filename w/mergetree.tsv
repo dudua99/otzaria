@@ -1,0 +1,27 @@
+7417	71bf16eb2	ahead=2	behind=135	files=5	rc=0	
+7939	9ac844d4a	ahead=12	behind=175	files=15	rc=0	
+8144	3f217aee9	ahead=7	behind=175	files=14	rc=0	
+8322	b73449c5f	ahead=8	behind=696	files=6	rc=0	
+8397	2438a0820	ahead=2	behind=673	files=4	rc=0	
+8428	49442182d	ahead=9	behind=71	files=7	rc=0	
+8440	6415911fa	ahead=3	behind=549	files=5	rc=0	
+8482	626bb6fd1	ahead=5	behind=496	files=3	rc=0	
+8510	404db347b	ahead=57	behind=34	files=73	rc=0	
+8588	727226e8c	ahead=9	behind=204	files=15	rc=0	
+8589	784899f1b	ahead=2	behind=696	files=2	rc=0	
+8590	e25f43b7c	ahead=9	behind=180	files=3	rc=0	
+8593	db707b445	ahead=6	behind=180	files=3	rc=0	
+8594	559e15213	ahead=25	behind=180	files=10	rc=0	
+8598	494e4475f	ahead=8	behind=221	files=9	rc=0	
+8600	fe4b7b46b	ahead=6	behind=180	files=8	rc=0	
+8613	5f1f4d37f	ahead=4	behind=180	files=6	rc=0	
+8620	43514c652	ahead=8	behind=221	files=47	rc=1	lib/text_book/view/splited_view/splited_view_screen.dart lib/tzurat_hadaf/view/talmud_daf_strategy.dart lib/widgets/layout/side_pane_specs.dart test/design_system/side_pane_specs_test.dart test/tzurat_hadaf/daf_reader_connections_test.dart 
+8627	68f6c6009	ahead=4	behind=180	files=2	rc=0	
+8641	c90f96000	ahead=27	behind=175	files=43	rc=0	
+8649	85d56b795	ahead=5	behind=175	files=8	rc=0	
+8660	5a59050bf	ahead=3	behind=175	files=5	rc=0	
+8661	52d1e40f0	ahead=4	behind=175	files=5	rc=0	
+8675	8a8e1c18d	ahead=3	behind=132	files=2	rc=0	
+8676	b16a9d044	ahead=2	behind=132	files=6	rc=0	
+8677	b895a09b1	ahead=3	behind=132	files=5	rc=0	
+8678	dc82e4774	ahead=37	behind=34	files=39	rc=0	
