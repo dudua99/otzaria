@@ -1,0 +1,407 @@
+diff --git a/lib/data/cache/acronyms_cache.dart b/lib/data/cache/acronyms_cache.dart
+index ce826e717..b55e998f1 100644
+--- a/lib/data/cache/acronyms_cache.dart
++++ b/lib/data/cache/acronyms_cache.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:isolate';
+ 
+ import 'package:flutter/foundation.dart';
+@@ -241,6 +242,7 @@ class AcronymsCache {
+   }
+ 
+   Future<void> _loadInternal() async {
++    p89('cache.acronyms.load');
+     final myGen = _generation;
+     final repository = SqliteDataProvider.instance.repository;
+     if (repository == null) {
+diff --git a/lib/data/cache/books_cache.dart b/lib/data/cache/books_cache.dart
+index c4f40318d..71098168e 100644
+--- a/lib/data/cache/books_cache.dart
++++ b/lib/data/cache/books_cache.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:collection';
+ 
+ import 'package:flutter/foundation.dart';
+@@ -85,6 +86,7 @@ class BooksCache {
+   }
+ 
+   Future<void> _loadInternal() async {
++    p89('cache.books.load');
+     final myGen = _generation;
+     final repository = SqliteDataProvider.instance.repository;
+     if (repository == null) {
+diff --git a/lib/data/cache/generation_cache.dart b/lib/data/cache/generation_cache.dart
+index 6952a2390..286063422 100644
+--- a/lib/data/cache/generation_cache.dart
++++ b/lib/data/cache/generation_cache.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ import 'dart:isolate';
+ 
+@@ -90,6 +91,7 @@ class GenerationCache {
+   }
+ 
+   Future<void> _loadInternal() async {
++    p89('cache.generation.load');
+     final myGen = _generation;
+     final repository = SqliteDataProvider.instance.repository;
+     if (repository == null) {
+diff --git a/lib/data/data_providers/file_system_data_provider.dart b/lib/data/data_providers/file_system_data_provider.dart
+index 843a064ea..257afaf76 100644
+--- a/lib/data/data_providers/file_system_data_provider.dart
++++ b/lib/data/data_providers/file_system_data_provider.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:io';
+ import 'dart:isolate';
+ import 'dart:convert';
+@@ -166,6 +167,7 @@ class FileSystemData {
+   /// בונה קטלוג עם קריאת מטא־נתונים חדשה. בטעינה ראשונית בלבד,
+   /// [sharePendingReaderMetadata] מאפשר להצטרף לקריאה ממתינה של הקורא.
+   Future<Library> getLibrary({bool sharePendingReaderMetadata = false}) async {
++    p89('fs.getLibrary');
+     final tTotal = DateTime.now();
+     final rootPath = libraryPath;
+     final libraryDir = Directory(rootPath);
+diff --git a/lib/data/data_providers/sqlite_data_provider.dart b/lib/data/data_providers/sqlite_data_provider.dart
+index 99847a059..acb65f7c9 100644
+--- a/lib/data/data_providers/sqlite_data_provider.dart
++++ b/lib/data/data_providers/sqlite_data_provider.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ 
+ import 'package:otzaria/tzurat_hadaf/repository/talmud_daf_repository.dart';
+@@ -74,6 +75,7 @@ class SqliteDataProvider {
+ 
+   /// Initializes the database connection
+   Future<void> initialize() async {
++    p89('sqlite.initialize');
+     if (_isInitialized) {
+       return;
+     }
+diff --git a/lib/data/data_providers/tantivy_data_provider.dart b/lib/data/data_providers/tantivy_data_provider.dart
+index 4fec72c05..90505c2c0 100644
+--- a/lib/data/data_providers/tantivy_data_provider.dart
++++ b/lib/data/data_providers/tantivy_data_provider.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ import 'dart:io';
+ 
+@@ -201,6 +202,7 @@ class TantivyDataProvider {
+   /// also a library that is open where it should be. After [dispose] only
+   /// [force] opens it.
+   Future<bool> reopenIndex({bool force = false}) {
++    p89('tantivy.reopenIndex');
+     if (force) {
+       // before the gate: a reopen that runs in it may wait for this
+       _endHold?.call();
+diff --git a/lib/data/repository/data_repository.dart b/lib/data/repository/data_repository.dart
+index 67bacdc40..153b14393 100644
+--- a/lib/data/repository/data_repository.dart
++++ b/lib/data/repository/data_repository.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ import 'dart:typed_data';
+ 
+@@ -200,6 +201,7 @@ class DataRepository {
+   /// Returns a [Future] that completes with a [Library] object containing
+   /// the full library structure and metadata
+   Future<Library> _getLibrary() async {
++    p89('data.getLibrary');
+     return _fileSystemData.getLibrary(sharePendingReaderMetadata: true);
+   }
+ 
+diff --git a/lib/find_ref/repository/reference_books_cache.dart b/lib/find_ref/repository/reference_books_cache.dart
+index 70beb3a53..f098d9b80 100644
+--- a/lib/find_ref/repository/reference_books_cache.dart
++++ b/lib/find_ref/repository/reference_books_cache.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ import 'dart:io';
+ import 'dart:isolate';
+@@ -134,6 +135,7 @@ class ReferenceBooksCache {
+   }
+ 
+   Future<void> _loadInternal() async {
++    p89('cache.referenceBooks.load');
+     final myGen = _generation;
+     try {
+       // Warm up shared caches
+diff --git a/lib/indexing/repository/indexing_repository.dart b/lib/indexing/repository/indexing_repository.dart
+index 89f0323ae..23de028e7 100644
+--- a/lib/indexing/repository/indexing_repository.dart
++++ b/lib/indexing/repository/indexing_repository.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'package:otzaria/indexing/models/pdf_indexing_progress.dart';
+ import 'package:otzaria/indexing/models/indexing_resource_policy.dart';
+ import 'package:otzaria/search/models/search_engine_types.dart';
+@@ -2840,6 +2841,7 @@ class IndexingRepository {
+   /// סדר הקטלוג והדורות של כל ספר בר-אינדוקס בעץ [library], לפי מפתח האינדקס.
+   /// [library] חייב להיות העץ המלא: ספר שחסר במיפוי ממוין בסוף התוצאות.
+   static Future<List<BookOrderEntry>> buildBookOrder(Library library) async {
++    p89('idx.buildBookOrder.call');
+     final cached = _lastOrder;
+     if (cached != null && identical(cached.library, library)) {
+       return cached.entries;
+@@ -2859,6 +2861,7 @@ class IndexingRepository {
+   }
+ 
+   static Future<List<BookOrderEntry>> _buildBookOrder(Library library) async {
++    p89('idx.buildBookOrder.real');
+     final generation = _orderGeneration;
+     await Future.wait([
+       GenerationCache.instance.warmUp(),
+@@ -2905,6 +2908,7 @@ class IndexingRepository {
+ 
+   /// נקרא בכל טעינת ספרייה בכל חלון; הסדר נבנה מחדש כשיידרש.
+   static void invalidateBookOrder() {
++    p89('idx.invalidateBookOrder');
+     _orderGeneration++;
+     _lastOrder = null;
+     _pendingOrder = null;
+@@ -2940,6 +2944,7 @@ class IndexingRepository {
+ 
+   /// מעדכן במנוע את מיפוי הסדר; מיון התוצאות משתנה בלי אינדוקס מחדש.
+   Future<void> syncBookOrder(Library library) async {
++    p89('idx.syncBookOrder');
+     try {
+       final entries = await buildBookOrder(library);
+       final engine = await _writer();
+@@ -3094,6 +3099,7 @@ class IndexingRepository {
+   }
+ 
+   Future<bool> dropHiddenIndexEntries(Library library) async {
++    p89('idx.dropHidden');
+     final hidden = hiddenStore.load();
+     if (hidden.isEmpty) return true;
+     if (!await _tantivyDataProvider.indexedBooksReady()) return false;
+@@ -3167,6 +3173,7 @@ class IndexingRepository {
+   /// מחזיר את מספר הספרים שהוסרו.
+   Future<int> dropOrphanedIndexEntries(
+     Library library, {
++    p89('idx.dropOrphaned');
+     bool compact = false,
+     @visibleForTesting List<CustomFolder>? customFolders,
+     @visibleForTesting Set<String>? preservedHiddenUserBookKeys,
+diff --git a/lib/indexing/utils/book_facet_metadata_cache.dart b/lib/indexing/utils/book_facet_metadata_cache.dart
+index 651eb18ff..96d2d5bf6 100644
+--- a/lib/indexing/utils/book_facet_metadata_cache.dart
++++ b/lib/indexing/utils/book_facet_metadata_cache.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:isolate';
+ 
+ import 'package:flutter/foundation.dart';
+@@ -68,6 +69,7 @@ class BookFacetMetadataCache {
+   }
+ 
+   Future<void> _loadInternal(int generation) async {
++    p89('cache.facetMetadata.load');
+     // התקופה מגיעה מ-GenerationCache — מחומם יחד כדי שהאינדוקס לא ירוץ
+     // לפני שהדורות נטענו (ואז כל הספרים היו נטבעים בלי /era).
+     await GenerationCache.instance.warmUp();
+diff --git a/lib/library/bloc/library_bloc.dart b/lib/library/bloc/library_bloc.dart
+index fbdd39bed..075fcc081 100644
+--- a/lib/library/bloc/library_bloc.dart
++++ b/lib/library/bloc/library_bloc.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'package:otzaria/data/book_identity.dart';
+ 
+ import 'dart:async';
+@@ -47,6 +48,7 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
+   /// ⚠️ הסינון כאן ולא ב-[DataRepository]: העץ שם משותף עם גשר התוספים ועם
+   /// קוד התחזוקה, שצריכים גם ספר מוסתר.
+   Future<Library> _visibleLibrary() async {
++    p89('libbloc.visibleLibrary');
+     var pending = _repository.library;
+     var base = await pending;
+     while (true) {
+@@ -388,6 +390,7 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
+     RefreshLibrary event,
+     Emitter<LibraryState> emit,
+   ) async {
++    p89('libbloc.runRefresh');
+     emit(
+       state.copyWith(
+         isLoading: true,
+@@ -466,6 +469,7 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
+         changedAttachedSlugs: const {},
+       );
+ 
++      p89('libbloc.snapshotNull=${previousLibrary == null} new=${newBooksToIndex.length} changed=${changedBooksToIndex.length} check=${booksToCheckForIndex.length}');
+       final library = await _visibleLibrary();
+       final hadResults = _showsSearch;
+       emit(
+diff --git a/lib/library_update/services/library_runtime_refresh_service.dart b/lib/library_update/services/library_runtime_refresh_service.dart
+index 969d3c2fc..8c5011988 100644
+--- a/lib/library_update/services/library_runtime_refresh_service.dart
++++ b/lib/library_update/services/library_runtime_refresh_service.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'package:otzaria/core/app_runtime_reset.dart';
+ import 'package:otzaria/core/messages/library_messages.dart';
+ import 'package:otzaria/data/data_providers/db_read_worker.dart';
+@@ -9,6 +10,7 @@ class LibraryRuntimeRefreshService {
+ 
+   /// קוראים אחרי החלפת/עדכון `seforim.db`, בתוך אותו תור פעולות ה-DB.
+   Future<void> refreshAfterDbUpdate() async {
++    p89('upd.refreshAfterDbUpdate');
+     try {
+       await resetLibraryRuntimeState();
+     } on LibraryDbNotReleased catch (_, stackTrace) {
+diff --git a/lib/search/bloc/search_bloc.dart b/lib/search/bloc/search_bloc.dart
+index bac86e705..1687c0ea8 100644
+--- a/lib/search/bloc/search_bloc.dart
++++ b/lib/search/bloc/search_bloc.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'package:otzaria/data/book_identity.dart';
+ import 'package:otzaria/search/models/search_engine_types.dart';
+ 
+@@ -265,6 +266,7 @@ class SearchBloc extends Bloc<SearchEvent, SearchState> {
+     UpdateSearchQuery event,
+     Emitter<SearchState> emit,
+   ) async {
++    p89('search.updateQuery');
+     if (isClosed) return;
+     final requestId = ++_searchRequestId;
+     _lastCompletion = null;
+diff --git a/lib/search/seforim/library_index_job.dart b/lib/search/seforim/library_index_job.dart
+index d18ad4239..bbdcee1a4 100644
+--- a/lib/search/seforim/library_index_job.dart
++++ b/lib/search/seforim/library_index_job.dart
+@@ -2,6 +2,7 @@
+ // needs ([prepareLibraryIndex]), and the one job that brings it to the
+ // database it stands beside ([LibraryIndexJob]): book by book, so that a first
+ // build that stopped goes on where it was, and searches run meanwhile.
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ import 'dart:convert';
+ import 'dart:ffi';
+@@ -85,6 +86,7 @@ Future<LibraryIndexNeeds> prepareLibraryIndex(
+   IndexOptions options,
+   List<int> order,
+ ) => Isolate.run(() {
++    p89('seforim.prepareLibraryIndex');
+   final db = LibraryIndexSource(dbPath, order);
+   try {
+     return _needsOf(_usablePayload(dir, options, db), db);
+@@ -102,6 +104,7 @@ Future<LibraryIndexNeeds?> openLibraryIndexNeeds(
+   IndexOptions options,
+   List<int> order,
+ ) => Isolate.run(() {
++    p89('seforim.openLibraryIndexNeeds');
+   final payload = _payloadOf(info, options);
+   if (payload == null) return null;
+   final db = LibraryIndexSource(dbPath, order);
+diff --git a/lib/search/seforim/seforim_backend.dart b/lib/search/seforim/seforim_backend.dart
+index 165828809..3f337aecd 100644
+--- a/lib/search/seforim/seforim_backend.dart
++++ b/lib/search/seforim/seforim_backend.dart
+@@ -2,6 +2,7 @@
+ // (seforim.db + its own index), keeps the index at the database behind the
+ // searches, and maps the app's book identities and facets onto the engine's
+ // book ids.
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ import 'dart:convert' show latin1;
+ import 'dart:io';
+@@ -196,6 +197,7 @@ class BookCatalog {
+ 
+   /// Takes the books of [library], the app's library as it is now.
+   Future<void> refresh(Library library) async {
++    p89('seforim.catalog.refresh');
+     await BookFacetMetadataCache.instance.warmUp();
+     final official = <int, CatalogBook>{};
+     final others = <String, CatalogBook>{};
+@@ -745,6 +747,7 @@ class SeforimBackend {
+   /// update another process made) and, once a second at most, the index
+   /// (Kitvei HaKodesh uses the same one).
+   Future<void> _follow(_OpenIndex open) async {
++    p89('seforim.follow');
+     final library = DataRepository.instance.lastSuccessfulLibrary;
+     final libraryChanged =
+         library != null && !identical(library, open.catalog.library);
+@@ -782,6 +785,7 @@ class SeforimBackend {
+   Future<void> _synced = Future.value();
+ 
+   Future<void> _syncNow(_OpenIndex open, {required bool update}) async {
++    p89('seforim.syncNow');
+     if (!identical(open, _ready)) return;
+     await open.lib.reload();
+     _generation++;
+diff --git a/lib/tabs/bloc/tabs_bloc.dart b/lib/tabs/bloc/tabs_bloc.dart
+index 82fe3e8e7..d1ed10f2a 100644
+--- a/lib/tabs/bloc/tabs_bloc.dart
++++ b/lib/tabs/bloc/tabs_bloc.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'dart:async';
+ import 'dart:collection';
+ import 'dart:math';
+@@ -558,6 +559,7 @@ class TabsBloc extends Bloc<TabsEvent, TabsState> {
+     RefreshCatalogTitles event,
+     Emitter<TabsState> emit,
+   ) {
++    p89('tabs.refreshCatalogTitles');
+     final refreshed = _repository.refreshCatalogTitles(state.tabs);
+     final replaced = [
+       for (var i = 0; i < refreshed.length; i++)
+diff --git a/lib/text_book/bloc/text_book_bloc.dart b/lib/text_book/bloc/text_book_bloc.dart
+index adf9e1f05..cf5fd9c72 100644
+--- a/lib/text_book/bloc/text_book_bloc.dart
++++ b/lib/text_book/bloc/text_book_bloc.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'package:otzaria/text_book/repository/book_notes_repository.dart';
+ import 'package:otzaria/text_book/models/book_notes.dart';
+ import 'package:otzaria/text_book/view/page_shape/utils/page_shape_default_commentators.dart';
+@@ -879,6 +880,7 @@ class TextBookBloc extends Bloc<TextBookEvent, TextBookState> {
+     LoadContent event,
+     Emitter<TextBookState> emit,
+   ) async {
++    p89('text.loadContent');
+     TextBook book;
+     Future<EnrichedBookData>? enrichment;
+     String searchText;
+diff --git a/lib/text_book/view/text_book_screen.dart b/lib/text_book/view/text_book_screen.dart
+index 8fa4c525e..d8cfcb155 100644
+--- a/lib/text_book/view/text_book_screen.dart
++++ b/lib/text_book/view/text_book_screen.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/probe89.dart';
+ import 'package:otzaria/navigation/side_panels/content_covered.dart';
+ import 'package:otzaria/text_book/utils/view_mode_preferences.dart';
+ import 'package:otzaria/migration/models/alt_toc_structure.dart';
+@@ -762,6 +763,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
+   /// (~300ms CPU), ולכן הוא נדחה לכאן כדי לא לחנוק את שאילתת תוכן הספר
+   /// בעלייה. עד שיתבצע, הלחצן פשוט מוסתר.
+   Future<void> _resolveCompanionPdf() async {
++    p89('text.resolveCompanionPdf');
+     if (_hasResolvedCompanionPdf) return;
+     _hasResolvedCompanionPdf = true;
+     try {
+diff --git a/pubspec.lock b/pubspec.lock
+index f6f2ef503..90235e078 100644
+--- a/pubspec.lock
++++ b/pubspec.lock
+@@ -2138,8 +2138,8 @@ packages:
+     dependency: "direct main"
+     description:
+       path: "packages/window_manager"
+-      ref: "a318dc7a0fe7eba386aa2862bf4c88e2dfe24454"
+-      resolved-ref: "a318dc7a0fe7eba386aa2862bf4c88e2dfe24454"
++      ref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454
++      resolved-ref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454
+       url: "https://github.com/Otzaria/window_manager"
+     source: git
+     version: "0.5.2"

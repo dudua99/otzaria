@@ -1,0 +1,21 @@
+{
+ "formatVersion": 1,
+ "repositories": {
+  "Otzaria/SeforimLibrary": {
+   "releases": "releases.json",
+   "latest": "v45-20261229144852"
+  }
+ },
+ "files": {
+  "https://github.com/Otzaria/SeforimLibrary/releases/download/v45-20261229144852/patch-v44-v45.db.zst": {
+   "path": "files/patch-v44-v45.db.zst",
+   "size": 81989606,
+   "sha256": "a22bdab62c7201826264aa5438831521d0be6596fd34923d5478b2c6f8a2b8ab"
+  },
+  "https://github.com/Otzaria/SeforimLibrary/releases/download/v45-20261229144852/patch-v44-v45.db.zst.manifest.json": {
+   "path": "files/patch-v44-v45.db.zst.manifest.json",
+   "size": 8922,
+   "sha256": "ba2f8775bf78693584122f5e9a9108ec2c3e399a59f5c32db095ec3a142c8ab0"
+  }
+ }
+}
