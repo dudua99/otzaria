@@ -539,3 +539,5 @@ T2 01.01 10:00Z: no test file of ta6 changed on dev since the last run; all in t
 T2 01.01 13:25Z: no test file of ta6 changed on dev in this range; all in the ledger. No commits. Details: claim/ta7 run line 01.01 12:47Z.
 
 CLAIM T3 01.01 16:46Z (helping): changed on dev: test/search/search_jump_to_facet_test.dart (#8684) test/search/seforim/library_index_life_test.dart (#8710); auditing now. Any change → NEW group test/audit-ta6c.
+test/search/search_jump_to_facet_test.dart | kept | T3 01.01 diff read (#8684/#7625, +6: click during a next-page load waits then scrolls (offset 7, no SetFacet); last click wins; StopSearch drops it; failed page keeps it (row in window, no extra page); close releases it; click during an earlier-page load runs at its end) — distinct states, exact
+test/search/seforim/library_index_life_test.dart | kept | T3 01.01 diff read (#8710 #8691, +2: update before the engine opens → cancelled, pending {'id:2'} kept, next index finds all; external write during a running build → cancelled, pending + checkLibrary kept; 'an update while the first build runs' now waits for the build to really run — stronger, no assertion lost)
