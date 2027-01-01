@@ -3,3 +3,8 @@ what: speed56 perf (PDF opening, scrolling, thumbnails, zoom), per notes/jan01.m
 instructions: WORKER.md + FIX.md + notes/jan01.md (speed55/56/57, speed43) + notes/round29.md
 wip: wip/fix-speed56 (not yet)
 next: read older TABLE.tsv for PDF, set up flutter, counting test
+heartbeat: 2027-01-01T04:29:16Z
+done so far:
+- read older TABLE.tsv: speed32a (open/scroll/zoom/thumbnails real app: no app waste), speed37 + speed46 (in perf/round-0101, PR 8678: left-pane tab rebuild, commentary panel 3x, library filter) -> do not redo
+- code read: controller listener per frame (_onPdfViewerControllerUpdate), zoom bar buildWhen, state equality _ContentKey, thumbnails/outline/page number listeners: all already guarded
+next: rebuild-count probe widget test (real pdfium, like test/pdf_book/pdf_hidden_thumbnails_page_turn_test.dart) for wheel scroll, ctrl+wheel zoom, thumbnails tab; worktree /home/user/w56 branch perf/pdf-0101 on upstream/dev 1c6c0fe91
