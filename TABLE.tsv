@@ -1,0 +1,52 @@
+repo	issue	title (short)	solvable_by_us	size	open_pr	evidence / next
+otzaria-library	3135	typos Aspaklaria A-M (2 places)	YES	XS	none	both words still in the file at main 6c068e6 (grep: 2 hits); library PR like our #3206
+otzaria-library	3134	typos Dor HaMelaktim OC (3 places)	YES	XS	none	all 3 still in the file at 6c068e6 (grep: 3 hits)
+otzaria-library	2977	typos Aspaklaria N-T (4 places)	YES	XS	none	2 of the 4 checked by grep still there; same PR as 3135
+otzaria-library	1980	Kli Yakar on Neviim in the folder of Kli Yakar on Torah	YES (after a yes from a library maintainer)	S	none	file still at pninimToOtzaria/.../כלי יקר/נביאים/כלי יקר על נביאים.txt; a move changes the category path -> ask whether book id/links survive (same question as 1068)
+otzaria-library	2514	1,580 suspected OCR errors in 18 books (Y-PLONI)	PARTLY	L	none	CSV of Y-PLONI; each place needs a check against the scan; only "estimate=high" rows are mechanical
+otzaria-library	1589	Zohar vol. 3: daf 116 and daf 302 missing in the daf TOC	MAYBE	S	none	needs the source text to find where the daf starts; data only
+otzaria-library	2197	Sefer HaRazim / Maayan HaChochma in "לא רלוונטי"	NO (question)	XS	none	maintainer decision; files still in OnYourWayToOtzaria/ספרים/לא רלוונטי/
+otzaria-library	2200	Chabad books partly present	NO (question)	-	none	maintainer / permissions question
+otzaria-library	2198	Chabad library books: ask for permission?	NO	-	none	permissions, not code
+otzaria-library	2005	separate Neofiti and Syriac Targum shelf	NO (decision)	S	none	content decision of the maintainers
+otzaria-library	1979	Mishnat Eretz Israel (filtered) came back in the update	MAYBE	S	none	filter list of the Sefaria import; needs the maintainers' filter rule (pipeline of other sessions?)
+otzaria-library	1588	add Otzrot Chaim	NO	-	none	needs a source text with rights
+otzaria-library	1366	Tosefta Lieberman commentaries not built into the DB	NO (excluded)	M	none	SeforimLibrary build = excluded by the row
+otzaria-library	1947	pipeline speed-up, 35 tasks	NO (excluded)	L	none	pipeline of other sessions
+otzaria-library	1068	Ohel Moshe titles, keep the id	NO (question)	-	none	question to Y-PLONI
+otzaria-library	722	short/long text also for shelves	NO	M	none	feature of the catalog format, waits for maintainers
+otzaria-library	693	private description of shelf volumes	NO (question)	-	none	question
+otzaria-library	640	594 text files not in the library	NO (question)	-	none	question
+otzaria-library	282	CI check: line 2 == author	YES if a maintainer says yes	S	none	proposal waits for an answer since 18.10
+otzaria-library	199	move to ubuntu 26 - preparation	CLOSE	-	none	all 23 jobs in the 16 workflows are pinned to ubuntu-24.04 -> nothing breaks; can be closed
+Otzaria_Offline_update	517	old plugin versions are not removed (1.5 GB)	PARTLY / decision	S	none	code prunes superseded builds after 7 days (plugin_mirror_sync.dart _pruneSupersededBuilds, supersededBuildRetention) and not after a partial sync; #445 (merged 1.1, 395abb50) now KEEPS old versions on purpose -> how many to keep is a maintainer decision; size of the gap needs the report
+Otzaria_Offline_update	427	delete files no longer needed (plugins, old deltas)	PARTLY	S	none	plugins: as 517; library deltas: needs the reporter's folder list
+Otzaria_Offline_update	436	smart search: old set left next to the new one (42 and 43)	RETEST	S	none	the drive mirror is pruned (_pruneKeyed in semantic_search_assets_keyed.dart); the format changed 27.12 (keyed vectors, e99468a3) -> first retest on the current build; the reporter's folder is on the Otzaria PC
+Otzaria_Offline_update	445	choose a version from the history	CLOSE	-	merged #515	395abb50 (30.12) "התקנת גרסה קודמת ששמורה בכונן (#445)" merged 1.1
+Otzaria_Offline_update	305	protect the drive from viruses, keep the reports	MOSTLY DONE	-	merged #424	2fd4d965 (mirror locked, data open) + 68171934 (Defender updates) merged; ask the author what is left
+Otzaria_Offline_update	302	store does not know Otzaria 0.9.98.3	COVERED	-	otzaria-plugin-store #6 #7 (yeuda-zaksh)	open PRs cover it; nothing for us
+Otzaria_Offline_update	471	store v7 only in Hebrew	NO (decision)	M	none	native/web/js/strings.js in otzaria-plugin-store says Hebrew only was decided (v7 = be4fbfb 21.10); English needs a maintainer yes
+Otzaria_Offline_update	470	plugin update offered although it needs a newer Otzaria	NEEDS REPORT	S	none	which Otzaria version and plugin version; code check of the min-version filter possible after that
+Otzaria_Offline_update	366	3 small: image in the report, byte count text, Win+V paste	PARTLY	S	none	byte text and image = small UI fixes; Win+V (clipboard history) = Flutter/Windows behaviour; #419 (merged 21.12) changed text fields -> retest
+Otzaria_Offline_update	454	"error loading plugins" after the tool sends them	NEEDS REPORT	M	none	admin-only report + log needed
+Otzaria_Offline_update	435	smart search "not on the drive"	NEEDS REPORT	-	none	many semantic fixes since 13.12 (#483 #450 keyed vectors) -> retest + report
+Otzaria_Offline_update	413	smart search does not match Otzaria	NEEDS REPORT	-	none	as 435
+Otzaria_Offline_update	400	unregistered computers not updated	NEEDS REPORT / decision	M	none	reporter unsure; the partial-update rule ("all registered computers") is by design per CHANGELOG
+Otzaria_Offline_update	417	cannot download two plugins	NEEDS REPORT	-	none	0360687b (29.12) puts only offline-capable plugins on the drive - may be by design, do not guess
+Otzaria_Offline_update	516	installing an unofficial Otzaria build fails	NO	-	none	unofficial fork release; needs the report, probably not supported
+Otzaria_Offline_update	459	message to the local gemach owner	NO (decision)	M	none	feature, no maintainer yes
+Otzaria_Offline_update	430	links to the git pages in the tool	NO (decision)	XS	none	feature, no maintainer yes
+Otzaria_Offline_update	416	crash opening Temple plugins	NO (excluded)	-	none	crash = no new work (31.12)
+Otzaria_Offline_update	340	the tool disappears from the drive	NO	-	none	antivirus; code signing = owner/organisation
+Otzaria_Offline_update	320	antivirus / SmartScreen warning	NO	-	none	needs a signing certificate (organisation)
+Otzaria_Offline_update	319	detected as a virus	NO	-	none	as 320
+otzaria-plugin-validator	11	font-family inherit / @font-face / wrong token hints	CLOSE	-	none	fixed on main: designRules from spec.json, test/run.js "design rules allow inherited/system UI fonts..." and "font-face is a definition..."
+otzaria-plugin-validator	4	renovate dashboard	-	-	-	bot
+otzaria_library_updater	25	renovate dashboard	-	-	-	bot
+otzaria-plugins-store	6	performance plan of the store	MAYBE	L	#5 #9 (ours, 2.16.2)	big plan; our PR #9 waits; take single measured items only after #9
+Otzaria_Website	241	9 restored uploads disappeared (isDeleted)	CODE DONE	XS	none	src/app/api/admin/uploads/restore/route.js now $set isDeleted:false; the one-time DB update needs an admin
+Otzaria_Website	443	unified labels in all repos	NO	-	#442 (mmichaelush)	org admin
+Otzaria_Website	402	owner/admin requests	NO	-	-	org admin
+Otzaria_Website	294	dangerous-mail warning	NO	-	-	not code
+Otzaria_Website	267	OCR work offline	NO (decision)	L	-	feature of the site, needs the OCR/site maintainers
+Otzaria_Website	226	training for tzurat hadaf: answer options	NO (decision)	S	-	content question, not published yet
