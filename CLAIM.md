@@ -8,3 +8,4 @@ next: read merge0101 finding 1, find why the PDF is loaded twice (git log), fail
 next: fix in onViewerReady (reuse tab.outline when documentRef is the same), related tests branch vs base
 2027-01-01T20:30:04Z progress: wip/fix-pdftwice0101 d51259911: test, fix (reuse tab.outline when same documentRef), adapted pdf_reader_position_test (mutation-checked). running: related 148 files -j 2 branch + base (/home/user/base). 
 next: counts, check on pdfrx 3.9.1 (refs/pr/8741), prbody/pdftwice0101-fix
+2027-01-01T20:45:04Z done: prbody/pdftwice0101-fix 9270d1312 (branch fix/pdf-loaded-twice-0101 @ d51259911)
