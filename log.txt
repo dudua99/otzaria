@@ -1,0 +1,60 @@
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=3900
+  #8540 before: [otzaria_book_order.json, otzaria_book_numbers.json, otzaria_book_order.lock] indexing=IndexingInitial
+  #8540 after 33s: [] indexing=IndexingInProgress
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+  findRefs "פרשת בשלח" n=20 top=שמות :: שמות בשלח || מדרש אגדה :: מדרש אגדה בשלח || תרגום אונקלוס על שמות :: תרגום אונקלוס על שמות בשלח || תרגום ותפסיר רס״ג :: תרגום ותפסיר רס״ג בשלח || חזקוני :: חזקוני בשלח || מדרש לקח טוב :: מדרש לקח טוב בשלח || רא"ש על התורה :: רא"ש על התורה בשלח || צרור המור על התורה :: צרור המור על התורה בשלח || הדר זקנים על התורה :: הדר זקנים על התורה בשלח || תולדות יצחק על התורה :: תולדות יצחק על התורה בשלח || רלב"ג ביאור המלות על התורה :: רלב"ג ביאור המלות על התורה בשלח || רש"י על שמות :: רש"י על שמות בשלח
+  findRefs "רש"י פרשת בשלח" n=1 top=רש"י על שמות :: רש"י על שמות בשלח
+RESULT	#8625	PASS	"פרשת בשלח" / "רש"י פרשת בשלח" bring parasha בשלח
+  findRefs "תשובות הרשבא תשובה קלג" n=11 top=שו"ת הרשב"א חלק ד :: שו"ת הרשב"א חלק ד תשובה קלג || שו"ת הרשב"א חלק ה :: שו"ת הרשב"א חלק ה תשובה קלג || שו"ת הרשב"א חלק ו :: שו"ת הרשב"א חלק ו תשובה קלג || שו"ת הרשב"א חלק ז :: שו"ת הרשב"א חלק ז תשובה קלג || תשובות הרשב"א מיוחס להרמב"ן :: תשובות הרשב"א מיוחס להרמב"ן תשובה קלג || הערות שוליים על תשובות הרשב"א מיוחס להרמב"ן :: הערות שוליים על תשובות הרשב"א מיוחס להרמב"ן תשובה קלג || שו״ת הרשב״א חלק ב :: שו״ת הרשב״א חלק ב סימן קלג || שו״ת הרשב״א חלק א :: שו״ת הרשב״א חלק א סימן קלג || שו״ת הרשב״א חלק ג :: שו״ת הרשב״א חלק ג סימן קלג || שו״ת הרשב״א חלק א :: שו״ת הרשב״א חלק א סימן אלף קלג || תשובות הרשב"ש :: תשובות הרשב"ש תשובה טז
+RESULT	#8511	PASS	רשב"א חלק א (סימן) is offered for "תשובה קלג"
+  findRefs "שבת כג ב בגמרא" n=26 top=שבת :: שבת דף כג: || תלמוד ירושלמי שבת :: תלמוד ירושלמי שבת כירה דף כג: || רי"ף שבת :: רי"ף שבת דף כג: || רש"י על שבת :: רש"י על שבת דף כג: || רשב״א על שבת :: רשב״א על שבת דף כג: || מאירי על שבת :: מאירי על שבת דף כג: || תוספות על שבת :: תוספות על שבת דף כג: || המאור הקטן על שבת :: המאור הקטן על שבת דף כג: || תוספות הרי"ד על שבת :: תוספות הרי"ד על שבת דף כג: || חידושי הרמב"ן על שבת :: חידושי הרמב"ן על שבת דף כג: || רבנו חננאל על מסכת שבת :: רבנו חננאל על מסכת שבת דף כג: || חידושי אגדות למהר״ל שבת :: חידושי אגדות למהר״ל שבת פרק במה מדליקין דף כג:
+  findRefs "שבת כג ב במשנה" n=1 top=משנה שבת :: משנה שבת, כג, ב
+RESULT	#8459	PASS	גמרא-only / משנה-only by the deciding word
+  findRefs "שיעורי רבי דוד פוברסקי ב"ק" n=1 top=שיעורי רבי דוד פוברסקי על בבא קמא :: שיעורי רבי דוד פוברסקי על בבא קמא
+RESULT	#8437	PASS	tractate initials after a long name
+  findRefs "חידושי הר"ן על פסחים" n=2 top=קובץ שיטות קמאי על פסחים :: קובץ שיטות קמאי על פסחים כל שעה חידושי הר"ן || קובץ שיטות קמאי על פסחים :: קובץ שיטות קמאי על פסחים אלו עוברין חידושי הר"ן
+RESULT	#8432	PASS	"על" before the host title keeps the match
+  findRefs "בית מאיר יורה דעה קי" n=2 top=בית מאיר על שולחן ערוך יורה דעה :: בית מאיר על שולחן ערוך יורה דעה הלכות תערובות סימן קי || בית מאיר על שולחן ערוך יורה דעה :: בית מאיר על שולחן ערוך יורה דעה הלכות תערובות קונטרס לדיני קבוע סימן קי
+RESULT	#8431	PASS	book name not doubled in the reference
+  findRefs "צל"ח מעילה דף קמח" n=0 top=
+  findRefs "פסקי הרא"ש על בבא מציעא דף כה" n=1 top=פסקי הרא"ש על בבא מציעא :: פסקי הרא"ש על בבא מציעא
+  findRefs "מסכת שקלים דף יח" n=0 top=
+RESULT	#8385	PASS	missing daf: no far fuzzy book, the found book stays
+  library "פלא": shelves=[] books=[פלא יועץ, הפלאה שבערכין, הפלאה על כתובות, פירוש הפלאה על הגדה של פסח, הפלאה שבערכין על ספר הערוך] folders=25
+RESULT	#8299	PASS	shelf "ספר הפלאה" not before the books, פלא יועץ in top 5
+  toc "תלמוד ירושלמי ברכות" "א, ב" -> n=1 [פרק א, הלכה ב]
+RESULT	#8627	PASS	book "תלמוד ירושלמי ברכות": "א, ב" first leaf starts with "פרק א, הלכה ב"
+  toc "ביאור הגר"א על שולחן ערוך אורח חיים" "כא, ב" -> n=1 [סימן כא, סעיף ב]
+RESULT	#8627	PASS	book "ביאור הגר"א על שולחן ערוך אורח חיים": "כא, ב" first leaf starts with "סימן כא, סעיף ב"
+  toc "ביאור הגר"א על שולחן ערוך אורח חיים" "סימן כא, סעיף" -> n=4 [סימן כא, סעיף א, סימן כא, סעיף ב, סימן כא, סעיף ג, סימן כא, סעיף ד]
+RESULT	#8627	PASS	book "ביאור הגר"א על שולחן ערוך אורח חיים": "סימן כא, סעיף" first leaf starts with "סימן כא, סעיף"
+  workspaces=1 active="שולחן עבודה 1" textShown=0
+  after add: workspaces=2 active="שולחן עבודה 1" textShown=1
+RESULT	#8587	PASS	name hidden with one workspace, shown with two
+  cleanup: workspaces=1
+  open בראשית: tabs=4 textsWithבראשית=6
+RESULT	open-book	PASS	בראשית opens and shows text
+RESULT	#8480	PASS	dialog over an open book and closed, book still shown
+RESULT	#8540	PASS	old engine book-order files removed from /root/.local/share/otzaria/index (left: [])
+errors.txt size 3900 -> 5200
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T13:33:00.775335Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+RESULT	errors.txt	FAIL	no new line in errors.txt during the session
