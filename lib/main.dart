@@ -11,6 +11,13 @@ import 'package:window_manager/window_manager.dart';
 const _hidden = bool.fromEnvironment('HIDDEN', defaultValue: true);
 const _out = String.fromEnvironment('OUT', defaultValue: r'C:\f81');
 const _anim = bool.fromEnvironment('ANIM', defaultValue: false);
+// Frames wider than 1010 logical px are slow on the raster thread (as the
+// full Otzaria UI is on a weak machine), smaller frames are cheap.
+const _heavy = int.fromEnvironment('HEAVY', defaultValue: 0);
+const _quickMs = int.fromEnvironment('QUICK', defaultValue: 1000);
+
+String _sz(Size s) => '${s.width.toInt()}x${s.height.toInt()}';
+String _rc(Rect r) => '(${r.left.toInt()},${r.top.toInt()})-(${r.right.toInt()},${r.bottom.toInt()})';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -27,7 +34,11 @@ Future<void> main() async {
 class _Probe extends StatelessWidget {
   const _Probe();
   @override
-  Widget build(BuildContext context) => Directionality(
+  Widget build(BuildContext context) => MediaQuery.fromView(
+      view: View.of(context),
+      child: Builder(builder: (context) => _body(context)));
+
+  Widget _body(BuildContext context) => Directionality(
         textDirection: TextDirection.ltr,
         child: Container(
           color: const Color(0xFF3366CC),
@@ -46,6 +57,8 @@ class _Probe extends StatelessWidget {
                     width: 40,
                     height: 40,
                     child: ColoredBox(color: Color(0xFF00FF00)))),
+            if (_heavy > 0 && MediaQuery.sizeOf(context).width > 1010)
+              const Positioned.fill(child: CustomPaint(painter: _Heavy())),
             if (_anim)
               const Center(
                   child: SizedBox(
@@ -55,6 +68,26 @@ class _Probe extends StatelessWidget {
           ]),
         ),
       );
+}
+
+class _Heavy extends CustomPainter {
+  const _Heavy();
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = Paint()
+      ..color = const Color(0x103366CC)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 24);
+    for (var i = 0; i < _heavy; i++) {
+      canvas.drawCircle(
+          Offset(100 + (i * 37) % (size.width - 200),
+              100 + (i * 53) % (size.height - 200)),
+          40,
+          p);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
 
 Future<void> _pause(int ms) => Future<void>.delayed(Duration(milliseconds: ms));
@@ -73,8 +106,8 @@ Future<void> _run() async {
     await _pause(1200);
     step++;
     final view = WidgetsBinding.instance.platformDispatcher.views.first;
-    w('== $step $label | view ${view.physicalSize} '
-        'bounds ${await windowManager.getBounds()} '
+    w('== $step $label | view ${_sz(view.physicalSize)} '
+        'bounds ${_rc(await windowManager.getBounds())} '
         'fs ${await windowManager.isFullScreen()} '
         'max ${await windowManager.isMaximized()}');
     final r = await Process.run('powershell', [
@@ -102,13 +135,14 @@ Future<void> _run() async {
   }
 
   await dump('start');
-  for (var i = 1; i <= 4; i++) {
+  for (var i = 1; i <= 6; i++) {
+    final ms = i <= 3 ? 1000 : _quickMs;
     await enter();
-    await _pause(1000);
+    await _pause(ms);
     w('-- in full screen round $i: view '
-        '${WidgetsBinding.instance.platformDispatcher.views.first.physicalSize}');
+        '${_sz(WidgetsBinding.instance.platformDispatcher.views.first.physicalSize)}');
     await leave();
-    await dump('normal round $i: enter, 1 s, leave');
+    await dump('normal round $i: enter, $ms ms, leave');
   }
   await windowManager.setSize(const Size(1001, 701));
   await windowManager.setSize(const Size(1000, 700));

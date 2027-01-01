@@ -12,13 +12,11 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {variant: dev, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
-          - {variant: pre10, wmref: 3e9fe24, defs: ''}
-          - {variant: noforce, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
-          - {variant: order, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
-          - {variant: ordernoforce, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: ''}
-          - {variant: dev-normaltitle, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=HIDDEN=false'}
-          - {variant: dev-anim, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=ANIM=true'}
+          - {variant: dev-heavy, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=HEAVY=600 --dart-define=QUICK=100'}
+          - {variant: pre10-heavy, wmref: 3e9fe24, defs: '--dart-define=HEAVY=600 --dart-define=QUICK=100'}
+          - {variant: noforce-heavy, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=HEAVY=600 --dart-define=QUICK=100'}
+          - {variant: ordernoforce-heavy, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=HEAVY=600 --dart-define=QUICK=100'}
+          - {variant: dev-heavy3000, wmref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454, defs: '--dart-define=HEAVY=3000 --dart-define=QUICK=100'}
     env:
       FLUTTER_SUPPRESS_ANALYTICS: 'true'
     steps:
