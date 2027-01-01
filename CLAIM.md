@@ -8,3 +8,4 @@ progress 2027-01-01T05:15:33Z: new test fails on dev [1,1,1], passes on branch; 
 running: flutter test -j 2 -r expanded test/tzurat_hadaf test/text_book in /home/user/qa55 then /home/user/base55, logs /home/user/t55-{branch,base}.log
 next: counts, BODY/VERDICT, prbody/speed55-qa
 heartbeat: 2027-01-01T05:22:40Z (loop, tests running)
+progress 2027-01-01T05:31:22Z: branch suite test/tzurat_hadaf+test/text_book: +4923 ~9 -1 (daf_selection_actions_test load error, known dev). dev suite running -> /home/user/t55-base.log
