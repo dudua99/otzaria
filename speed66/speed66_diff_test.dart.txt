@@ -1,0 +1,31 @@
+// LOCAL differential check, never committed.
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/text_display/text_display_exports.dart';
+import 'package:otzaria/utils/text/copy_utils.dart';
+
+void main() {
+  test('diff', () {
+    final lines = (jsonDecode(File('/tmp/lib/diff_lines.json').readAsStringSync()) as List).cast<String>();
+    final out = StringBuffer();
+    var kept = 0, dropped = 0;
+    String strip(String h) => h.replaceAll(RegExp(r'<br\s*/?>'), ' ').replaceAll(RegExp(r'<[^>]*>'), '').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&').replaceAll('&lt;', '<').replaceAll('&gt;', '>').replaceAll('&quot;', '"');
+    final profiles = <TextDisplayProfile?>[null, const TextDisplayProfile(nikud: MarkVisibility.hide), const TextDisplayProfile(punctuation: MarkVisibility.hide, anchorMarkers: MarkVisibility.hide)];
+    for (var i = 0; i < lines.length; i++) {
+      final html = i % 3 == 0 && i + 2 < lines.length ? '${lines[i]}\n${lines[i + 1]}\n${lines[i + 2]}' : lines[i];
+      final plains = [strip(html), strip(html).replaceAll(RegExp(r'\s+'), ' ')];
+      for (final plain in plains) {
+        for (final p in profiles) {
+          final r = CopyUtils.applyCopyPreferencesForClipboard(plainText: plain, htmlText: html, replaceHolyNames: true, removeNikud: p == null && i.isOdd, profile: p);
+          if (r.htmlText == r.plainText) { dropped++; } else { kept++; }
+          out.writeln(base64.encode(utf8.encode('${r.plainText}\u0001${r.htmlText}')).hashCode ^ r.htmlText.length);
+        }
+      }
+    }
+    File(Platform.environment['OUT']!).writeAsStringSync(out.toString());
+    // ignore: avoid_print
+    print('DIFF cases=${kept + dropped} kept=$kept dropped=$dropped');
+  }, timeout: const Timeout(Duration(minutes: 20)));
+}

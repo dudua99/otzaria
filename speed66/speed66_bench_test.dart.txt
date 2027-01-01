@@ -1,0 +1,141 @@
+import 'dart:convert';
+import 'dart:io';
+import 'dart:math';
+
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/book_common/selection/selected_text_restore.dart';
+import 'package:otzaria/book_common/utils/link_anchor_markers.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/models/links.dart';
+import 'package:otzaria/settings/engine/settings_state.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/text_book/view/selection/selected_text_copy.dart';
+import 'package:otzaria/text_display/text_display_exports.dart';
+import 'package:otzaria/widgets/smart_text/render_settings.dart';
+
+const _words = [
+  'בְּרֵאשִׁית', 'בָּרָא', 'אֱלֹהִים', 'אֵת', 'הַשָּׁמַיִם', 'וְאֵת', 'הָאָרֶץ',
+  'וְהָאָרֶץ', 'הָיְתָה', 'תֹהוּ', 'וָבֹהוּ', 'וְחֹשֶׁךְ', 'עַל־פְּנֵי', 'תְהוֹם',
+  'וְרוּחַ', 'מְרַחֶפֶת', 'הַמָּיִם', 'וַיֹּאמֶר', 'יְהִי', 'אוֹר', 'וַיְהִי',
+];
+
+void main() {
+  final fixture = Platform.environment['FIX'];
+  var lines = int.tryParse(const String.fromEnvironment('N', defaultValue: '200')) ?? 200;
+  final first0 = int.tryParse(const String.fromEnvironment('START', defaultValue: '0')) ?? 0;
+  final rnd = Random(1);
+  final content = <String>[];
+  final links = <Link>[];
+  final byLine = <int, List<Link>>{};
+  var commentators = ['רש"י', 'רמב"ן', 'אבן עזרא', 'ספורנו', 'אור החיים', 'כלי יקר'];
+  if (fixture != null) {
+    final j = jsonDecode(File(fixture).readAsStringSync()) as Map;
+    final all = (j['lines'] as List).cast<String>();
+    content.addAll(all.skip(first0).take(lines));
+    lines = content.length;
+    final counts = <String, int>{};
+    for (final l in (j['links'] as List)) {
+      final idx = (l[0] as int) - first0;
+      if (idx < 0 || idx >= lines) continue;
+      final link = Link(heRef: '${l[1]} ${l[2]}', index1: idx + 1, path2: l[1] as String, index2: (l[2] as int) + 1, connectionType: l[3] as String, anchorStart: l[4] as int, anchorLabel: l[5] as String?);
+      links.add(link);
+      (byLine[idx + 1] ??= []).add(link);
+      counts[l[1] as String] = (counts[l[1]] ?? 0) + 1;
+    }
+    commentators = (counts.entries.toList()..sort((a, b) => b.value - a.value)).take(6).map((e) => e.key).toList();
+  } else {
+  for (var i = 0; i < lines; i++) {
+    final w = [for (var k = 0; k < 60; k++) _words[rnd.nextInt(_words.length)]];
+    final line = '<b>${w.take(2).join(' ')}</b> ${w.skip(2).join(' ')}';
+    content.add(line);
+    final lineLinks = <Link>[];
+    for (var c = 0; c < commentators.length; c++) {
+      final pos = line.indexOf(' ', 20 + c * 60);
+      final link = Link(
+        heRef: '${commentators[c]} ${i + 1}',
+        index1: i + 1,
+        path2: commentators[c],
+        index2: i + 1,
+        connectionType: 'commentary',
+        anchorStart: pos,
+        anchorLabel: 'א',
+      );
+      lineLinks.add(link);
+      links.add(link);
+    }
+    byLine[i + 1] = lineLinks;
+  }
+  }
+  TextBookLoaded state(TextDisplayPatch copy) => TextBookLoaded(
+    book: TextBook(title: 'ספר בדיקה'),
+    showLeftPane: false,
+    content: content,
+    fontSize: 18,
+    showSplitView: false,
+    showPageShapeView: false,
+    activeCommentators: commentators,
+    commentatorGroups: const [],
+    availableCommentators: commentators,
+    links: links,
+    linksByLine: byLine,
+    shownCommentators: commentators.toSet(),
+    tableOfContents: const [],
+    removeNikud: false,
+    visibleIndices: const [0],
+    selectedIndex: 0,
+    searchText: '',
+    displayPolicy: TextDisplayPolicy.empty.merged(
+      TextDisplayBookClass.general,
+      const TextDisplaySlot(
+        target: TextTarget.body,
+        view: TextView.regular,
+        channel: TextChannel.copy,
+      ),
+      copy,
+    ),
+  );
+  final styles = anchorStyleIndexByCommentator(links);
+  final shown = [
+    for (var i = 0; i < lines; i++)
+      renderSelectionLineWithMarkers(
+        rawText: injectLinkAnchorMarkers(
+          rawLine: content[i],
+          anchorLinks: [for (final l in byLine[i + 1] ?? const <Link>[]) if (isBodyAnchorLink(l, commentators.toSet())) l],
+          styleIndexByCommentator: styles,
+          lineIndex: i,
+        ),
+        settings: const RenderSettings(),
+      ),
+  ];
+  final selected = shown.map((l) => l.text).join('\n');
+  for (final (name, patch) in [
+    ('markers shown', const TextDisplayPatch()),
+    ('markers hidden', const TextDisplayPatch(anchorMarkers: MarkVisibility.hide)),
+  ]) {
+    test('copy $lines lines, $name', () async {
+      final s = state(patch);
+      final source = SourceSelection.strip(shownText: selected, lines: shown, startColumn: 0);
+      Future<({String plainText, String htmlText})?> run() => buildSelectedTextCopy(
+        plainText: selected,
+        selectedIndex: 0,
+        selectionLineStart: 0,
+        selectionLineEnd: lines - 1,
+        sourceContent: content,
+        textBookState: s,
+        settingsState: SettingsState.initial(),
+        copyTarget: TextTarget.body,
+        source: source,
+      );
+      final first = await run();
+      final times = <int>[];
+      for (var r = 0; r < 7; r++) {
+        final sw = Stopwatch()..start();
+        await run();
+        times.add(sw.elapsedMilliseconds);
+      }
+      times.sort();
+      // ignore: avoid_print
+      print('BENCH ${Platform.environment['TAG']} $name n=$lines median=${times[3]}ms all=$times html=${first!.htmlText.length} plain=${first.plainText.length}');
+    });
+  }
+}

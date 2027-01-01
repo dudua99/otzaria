@@ -1,0 +1,16 @@
+BENCH all base markers shown n=200 median=82ms all=[76, 81, 81, 82, 85, 87, 106] html=97204 plain=32453
+BENCH all base markers hidden n=200 median=39ms all=[38, 39, 39, 39, 40, 45, 48] html=28633 plain=27199
+BENCH all otzaria markers shown n=200 median=69ms all=[67, 67, 69, 69, 72, 75, 94] html=97204 plain=32453
+BENCH all otzaria markers hidden n=200 median=37ms all=[37, 37, 37, 37, 37, 38, 39] html=28633 plain=27199
+BENCH all base markers shown n=1000 median=440ms all=[400, 430, 433, 440, 450, 453, 489] html=514884 plain=175911
+BENCH all base markers hidden n=1000 median=214ms all=[210, 211, 212, 214, 215, 226, 234] html=155757 plain=148281
+BENCH all otzaria markers shown n=1000 median=409ms all=[395, 399, 404, 409, 412, 416, 422] html=514884 plain=175911
+BENCH all otzaria markers hidden n=1000 median=221ms all=[198, 209, 213, 221, 223, 225, 230] html=155757 plain=148281
+BENCH one base markers shown n=200 median=99ms all=[87, 89, 94, 99, 104, 113, 171] html=97204 plain=32453
+BENCH one base markers hidden n=200 median=42ms all=[39, 41, 42, 42, 43, 44, 59] html=28633 plain=27199
+BENCH one otzaria markers shown n=200 median=90ms all=[78, 84, 85, 90, 100, 102, 167] html=97204 plain=32453
+BENCH one otzaria markers hidden n=200 median=41ms all=[39, 40, 41, 41, 41, 42, 57] html=28633 plain=27199
+BENCH one base markers shown n=1000 median=577ms all=[489, 502, 569, 577, 584, 593, 603] html=514884 plain=175911
+BENCH one base markers hidden n=1000 median=246ms all=[189, 200, 212, 246, 267, 271, 272] html=155757 plain=148281
+BENCH one otzaria markers shown n=1000 median=464ms all=[430, 454, 455, 464, 465, 469, 520] html=514884 plain=175911
+BENCH one otzaria markers hidden n=1000 median=233ms all=[199, 212, 230, 233, 262, 279, 282] html=155757 plain=148281
