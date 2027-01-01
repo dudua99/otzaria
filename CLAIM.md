@@ -11,3 +11,8 @@ next: read older TABLE.tsv (speed81.., libupd*), set up dev
 - older rows read: speed48 (startup after a replaced file: no change; 2nd line scan 0.2% declined) -> not measured again
 - env: Flutter 3.50.4 /opt/flutter, v44 db + patch-v44-v45 downloading to /tmp/w/lib and /tmp/mirror
 next: probe diff, linux debug build, MODE=v44 index build (~27 min), then MODE=upd with counters
+2027-01-01T20:31:49Z progress:
+- wip: wip/fix-speed89 cc4d68d8f (measure89/: all_probes.diff = local probe, s89_test.dart harness, run89.sh, setup.sh, env.sh, fetch_real_library.sh (v44 = schema7), mirror json)
+- running: run89.sh v44 (linux debug build + index build on v44, ~30 min); data root /root/.local/share/otzaria, clean v44 copy /tmp/w/lib/v44-20261218123905/books
+- candidate from the code: resetLibraryRuntimeState clears _lastSuccessfulLibrary, so LibraryBloc._runRefresh's snapshot may be null -> every book "new" (probe libbloc.snapshotNull)
+next: snapshot data root after v44, run89.sh upd, read /tmp/w/out/p89-60s.json
