@@ -10,3 +10,4 @@ findings: resolveBook (book_database_resolver.dart) loads ALL candidate repos up
 done so far: test commit 81e380a95 (book_database_resolver_test: databases dir not created; fails on base); fix in progress (lazy candidates in resolveBook)
 next: commit fix, push wip/fix-speed74, related tests branch vs base, analyze, merge-tree, prbody
 2027-01-01T11:38:03Z running: related tests (461 files importing users of book_database_resolver, list /tmp/w/rel_tests.txt = grep of test/ for package imports of the 23 lib files that import book_database_resolver.dart) on branch bbcd34db7 and on base worktree ../base74 (f56d59296): flutter test -j 2 -r expanded $(cat list) > log. ~30-60 min.
+heartbeat: 2027-01-01T11:52:57Z (loop)
