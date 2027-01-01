@@ -318,3 +318,7 @@ Not: crash, hang, accessibility, suggestions without a yes of a maintainer, assi
 
 ## speed77 / speed78
 Rules of speed43 to speed45; older TABLE.tsv first; 11:10Z above.
+
+## caldate0101
+lib/tools/calendar/helpers/calendar_date_helpers.dart: _tryParseHebrewTokens, hebrewNumberToInt, hebrewYearToInt add up letters without a check. Proved on dev with parseCalendarDate(currentJewishYear 5787): "אחד ניסן" → 13 Nisan, "חג ניסן" → 11, "זה ניסן" → 12, "בא ניסן" → 3, "טוב אדר" → 17, "אב אב" → 3 Av, "ו ניסן הבא" → year 5003 (1243), "ו ניסן הזה" → 5012, "ו ניסן שנה" → 5355. Wanted: null (the dialog says that the date is not valid), never another date.
+Must stay: "חי אלול" and "ח\"י אלול" (18), ט\"ו and ט\"ז, final letters (תש\"ך, תש\"ם, תש\"ף), years in another order (תרח\"צ, ער\"ב, תשע\"ר kind), short years (פו), with ה in front. Existing rule for numbers: readsAsHebrewNumber (find_ref_text_matching.dart); use it for the day, plus חי, and do not write a third parser. For the year a smaller guard: a full year has hundreds. "שנה" as a year is a correct spelling (355): say what you do with it. Also look at who else calls gematriaToNumber on text that a user typed (git grep), one line for each. "ל אייר" → 29 Iyar: only report, do not change. Smallest change that does it.
