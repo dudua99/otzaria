@@ -428,3 +428,7 @@ test/personal_notes/widgets/personal_notes_sidebar_estimated_place_test.dart | s
 - Closed since 19:00Z: 19 PRs incl. #8156 #8046 (unmerged) — freed files handled by T2 (claim/ta3, ta8). 72 open PRs (heads fetched): every skipped-only file on dev is still touched by an open PR (#8337 #3036 #6319 #6283 #8224 #6220); ta11–ta14 skipped files all wait for #8337/#3036.
 - All 49 test/audit-ta* branches merge-tree clean with 0cb9cc1b4; new open PRs #8653–#8668 overlap only #8661 ↔ test/audit-ta7 (talmud_daf_view_test): clean.
 - Audit: no unaudited unblocked file in ta11–ta14 or any other area. No commits on group branches.
+
+## RUN T3 01.01 01:20Z–02:30Z — upstream/dev 0cb9cc1b4 → 23f98fdfd (#8650 #8657 #8433 #8587 #8597 #8614 #8651). 73 open PRs (search API, heads fetched).
+- Port: nothing. QA: every READY -g-fix has a READY -g-qa (ta12e/ta13e included); ta3e/ta4e NOT READY, ta7 IN PROGRESS. No QUEUE CLOSE line.
+- Changed tests of ta11–ta14: reader_location_tracker_pdf_page_test (only the shared EmptyTabsRepository swap, e2ea36a85 — no body change), plugin_protocol_registration_service_test / release_index_builder_cli_test / find_ref ×3 (T2 00:50Z, kept), app_virtual_window_frame_test (T3, kept, claim/ta11), semantic_facet_tree_counts_test (T3 → NEW group test/audit-ta13f, 1 duplicate removed; prbody/ta13f-g-fix READY, needs QA). No ta14 test file changed.
