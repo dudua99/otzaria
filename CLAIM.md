@@ -25,3 +25,6 @@ next: pdf_commentary_panel, simple_text_viewer (3), page_shape_screen, talmud_da
 heartbeat: 2027-01-01T09:35:13Z
 - DONE pdf_commentary_panel (1246->0), simple_text_viewer (6398->0)
 next: page_shape_screen 3377, talmud_daf_strategy 911; then related tests branch vs base etc.
+heartbeat: 2027-01-01T09:37:36Z
+- DONE page_shape_screen _CommentaryPane (38276->0)
+next: talmud_daf_strategy 911; then related tests branch vs base etc.
