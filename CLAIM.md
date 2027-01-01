@@ -13,3 +13,5 @@ done so far:
 - related tests (58 files): branch-with-measures 1206 pass 6 skip; base + final running (/root/rel_*.log)
 next: BODY/VERDICT/TABLE -> prbody/speed44-fix
 old: gematria typing (setState of whole screen for live value), measures unit change, acronyms/aramaic typing; then related tests branch vs base, analyze, ui_lint, BODY/VERDICT/TABLE
+
+done: prbody/speed44-fix 5d427b0e7 (final branch perf/tools-0101 @ 7b06b460a; side branch perf/tools-0101-measures waits for #8623/#8672) 2027-01-01T01:25:41Z
