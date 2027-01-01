@@ -8,3 +8,6 @@ plan: free long files = plugin_webview_host (one mixin), full_text_settings_widg
 - full_text_settings_widgets.dart: WordOrderCheckbox -> word_order_checkbox.dart (real, exported), FuzzyDistance -> part (uses private _ScopeAndMatchMenu which has baseline)
 wip: wip/fix-split38
 next: do the moves on refactor/split38
+heartbeat: 2027-01-01T01:35:17Z
+- wip/fix-split38 @ be0b4ff47a: 3 move commits on upstream/dev 23f98fdfd: search_navigation_tree 970->714 (+part rows 259), full_text_settings_widgets 1024->728 (word_order_checkbox.dart 96 real+export, part fuzzy_distance 217). split_check OK (ADDED code 0, NAMES 21->21). docs path of FuzzyDistance updated.
+next: flutter analyze, ui_lint, ref counts, tests branch vs dev (fork CI + local related), merge-tree, Xvfb start, BODY/VERDICT/TABLE
