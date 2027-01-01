@@ -17,3 +17,7 @@ heartbeat: 2027-01-01T01:07:50Z
 - fork CI dispatched: branch run 53066170223 (refactor/split37 dfedccc3c), dev run 53066172750 (tmp/split36-dev fast-forwarded to ca66bd5a2)
 - local: 47 related test files running branch then ../base (logs /tmp/test_*.log); WPE SDK set up in /opt/wpe-sdk for the app start proof
 next: collect CI + local counts, flutter build linux --debug + Xvfb start 70s, BODY/VERDICT/TABLE
+heartbeat: 2027-01-01T01:19:28Z
+- local 47 related test files: dev +942 ~3, branch +942 ~3. flutter build linux --debug OK, app ran 70s under Xvfb (he_IL), 0 FLUTTER ERROR.
+- drafts in container only: BODY/TABLE (waiting for CI runs 53066170223 / 53066172750)
+next: CI results -> push prbody/split37-fix
