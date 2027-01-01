@@ -3,3 +3,8 @@ item: keyed8239 fix per FIX.md + notes/jan01.md section keyed8239
 instructions: FIX.md + notes/jan01.md keyed8239 + prbody/fresh0101d-qa VERDICT.md
 wip: wip/fix-keyed8239 (none yet)
 next: read fresh0101d-qa, reproduce
+heartbeat: 2027-01-01T06:25:43Z
+wip: wip/fix-keyed8239 ee838fd58 (test 40d1bcd9c + fix)
+done so far:
+- fix in _compute ready phase; keyed_update+panel_offline+staged_import +102 pass
+next: compare related semantic tests branch vs base (running), merge-tree vs #8510, prbody
