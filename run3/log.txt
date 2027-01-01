@@ -1,0 +1,37 @@
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=3074 only="pdftime,plugins"
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+books=8359 pdf=38
+pdftime no interaction, 30s: [3824ms documentRef=1030613443, 3844ms ready, 4657ms outline=598231373, 16044ms outline=516259596]
+pdftime leaves: [דף ב.@1, דף ב:@2, דף ג.@3, דף ג:@4, דף ד.@5, דף ד:@6, דף ה.@7, דף ה:@8, דף ו.@9, דף ו:@10, דף ז.@11, דף ז:@12]
+pdftime paging after collapse: [collapsed page=5 rows=2, page=6 rows=2, page=7 rows=19, page=8 rows=19, page=9 rows=19, page=10 rows=19]; timeline now: [3824ms documentRef=1030613443, 3844ms ready, 4657ms outline=598231373, 16044ms outline=516259596]
+plugins: installed merge0101.a (PluginSystemLoaded)
+plugins: installed merge0101.b (PluginSystemLoaded)
+plugins: [merge0101.a enabled=true dev=false measurable=true required=false, merge0101.b enabled=true dev=false measurable=true required=false]
+plugins #8686 unused a=merge0101.a:true b=merge0101.b:true
+plugins #8686 selection ids={merge0101.b, merge0101.a} chosenInUse={merge0101.a} unused now a=false b=false
+plugins #8686 after uninstall: a present=false b present=true
+RESULT	#8686	PASS	bulk uninstall: a plugin in use that the user ticked is removed; one used after it was ticked as unused is kept
+plugins #8686 reseed: a present=false
+indexing states: [18:06:12 IndexingComplete null/null]
+errors.txt size 3074 -> 4374
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T18:06:13.568870Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+RESULT	errors.txt	FAIL	no new line in errors.txt during the session
