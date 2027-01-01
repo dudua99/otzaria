@@ -9,3 +9,7 @@ done so far:
 - counting tests on dev: fail 40/40/2; on branch +38 pass
 running: 138 related test files (list: grep of importers + test/tzurat_hadaf + page_shape) on branch /work/qa and base /work/dev, flutter test -j 1
 next: compare counts, analyze/format/ui_lint, merge-tree vs dev + open PRs, Y-PLONI checklist, BODY/VERDICT
+heartbeat: 2027-01-01T10:17:49Z
+- own scenario (right-click line A, Esc, right-click line B, choose commentator -> index B; orders 1-2, 2-1, 2-2): pass on branch and dev (local test, not committed)
+- ui_lint exit 0 no new; analyze/format clean; merge-tree clean vs dev 319824b27; 83 open PRs: no new conflict (8510: 1 hunk with dev, 1 with branch)
+next: related test counts, BODY/VERDICT
