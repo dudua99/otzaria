@@ -15,3 +15,4 @@ next: flutter test of pdf/printing tests on branch and on base b4e720777, then p
 2027-01-01T17:47:49Z heartbeat: branch full list +2757 -2; tests adapted a55ccaeae (both pass); waiting base run in /tmp/base
 2027-01-01T18:03:22Z heartbeat: base +2759 -0; branch rerun running; BODY drafted
 2027-01-01T18:13:08Z heartbeat: branch rerun at +1574 -0
+done: prbody/pdfrx390-fix 420d7855f (READY, fix/pdfrx-390 @ a55ccaeae)
