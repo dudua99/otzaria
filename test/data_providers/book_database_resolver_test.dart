@@ -693,6 +693,100 @@ void main() {
       expect(resolved?.source, BookSource.user);
     });
 
+    // QA של speed74: הטעינה העצלה שומרת על סדר ההכרעה של resolveBook.
+    group('סדר ההכרעה עם טעינה עצלה של המסדים', () {
+      Future<void> addBook(
+        SeforimRepository repo,
+        String title, {
+        String category = 'תורה',
+      }) async {
+        final catId = await repo.insertCategory(
+          migration_models.Category(title: category),
+        );
+        final sourceId = await repo.insertSource('qa', -1);
+        await repo.insertBook(
+          migration_models.Book(
+            categoryId: catId,
+            sourceId: sourceId,
+            title: title,
+            fileType: 'txt',
+          ),
+        );
+      }
+
+      test('שם ישן של ספר רשמי: ספר אישי בשם המדויק גובר', () async {
+        await addBook(seforimRepo, 'שו״ת באר מרדכי');
+        await seforimRepo.executeRawQuery('UPDATE book SET id = 7458');
+        final userRepo = await UserBooksDatabaseHolder.instance.repository;
+        await addBook(userRepo, 'שות באר מרדכי', category: 'ספרים אישיים');
+
+        final resolved = await BookDatabaseResolver.resolveBook(
+          title: 'שות באר מרדכי',
+          fileType: 'txt',
+        );
+
+        expect(resolved?.source, BookSource.user);
+        expect(resolved?.book.title, 'שות באר מרדכי');
+      });
+
+      test('שם ישן של ספר רשמי בלי ספר אישי מוצא את הרשמי', () async {
+        await addBook(seforimRepo, 'שו״ת באר מרדכי');
+        await seforimRepo.executeRawQuery('UPDATE book SET id = 7458');
+
+        final resolved = await BookDatabaseResolver.resolveBook(
+          title: 'שות באר מרדכי',
+          fileType: 'txt',
+        );
+
+        expect(resolved?.source, BookSource.official);
+        expect(resolved?.book.title, 'שו״ת באר מרדכי');
+      });
+
+      test('אותו שם בשני המסדים: המקור המועדף נבחר', () async {
+        await addBook(seforimRepo, 'ספר משותף');
+        final userRepo = await UserBooksDatabaseHolder.instance.repository;
+        await addBook(userRepo, 'ספר משותף', category: 'ספרים אישיים');
+
+        expect(
+          (await BookDatabaseResolver.resolveBook(title: 'ספר משותף'))?.source,
+          BookSource.official,
+        );
+        expect(
+          (await BookDatabaseResolver.resolveBook(
+            title: 'ספר משותף',
+            preferSource: BookSource.user,
+          ))?.source,
+          BookSource.user,
+        );
+      });
+
+      test('מקור מועדף אישי וספר רק ברשמי: נמצא ברשמי', () async {
+        await addBook(seforimRepo, 'ספר רשמי בלבד');
+        final userRepo = await UserBooksDatabaseHolder.instance.repository;
+        await addBook(userRepo, 'ספר אחר', category: 'ספרים אישיים');
+
+        final resolved = await BookDatabaseResolver.resolveBook(
+          title: 'ספר רשמי בלבד',
+          preferSource: BookSource.user,
+        );
+
+        expect(resolved?.source, BookSource.official);
+      });
+
+      test('officialOnly אינו מחפש במסד האישי', () async {
+        final userRepo = await UserBooksDatabaseHolder.instance.repository;
+        await addBook(userRepo, 'ספר אישי', category: 'ספרים אישיים');
+
+        expect(
+          await BookDatabaseResolver.resolveBook(
+            title: 'ספר אישי',
+            officialOnly: true,
+          ),
+          isNull,
+        );
+      });
+    });
+
     test('מסד מצורף אינו נופל לספר רשמי בשם זהה', () async {
       final catId = await seforimRepo.insertCategory(
         const migration_models.Category(title: 'תורה'),
