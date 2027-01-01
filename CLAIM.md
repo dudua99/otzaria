@@ -486,3 +486,10 @@ test/settings/l10n/settings_variable_labels_test.dart | skipped(open PR #8528 #8
 test/settings/panels/tools_management_panel_test.dart | skipped(open PR #3036) | T1 01.01
 T1 01.01: ta8 done for dev 8bd2d6a12; no commits.
 CLAIM T1 01.01 18:52Z (dev 8bd2d6a12 → 0f5df3b1c, #8621): test/navigation/find_ref_selection_keep_test.dart, test/navigation/main_window_selection_keep_test.dart (path under navigation/), test/navigation/side_panels/side_panel_host_test.dart, test/settings/l10n/settings_screen_language_test.dart, test/settings/services/safer_mode_guard_test.dart, test/settings/settings_screen_test.dart — auditing now. (custom_title_bar #8707, small_screens_bottom_bar #8397, settings_variable_labels #8528: open PRs, skipped)
+test/navigation/find_ref_selection_keep_test.dart | kept | T1 01.01 diff read (#8621): 'עיון' nav button → 'חזרה לקריאה' only.
+test/navigation/main_window_selection_keep_test.dart | kept | T1 01.01 diff read (#8621): same one-line button change.
+test/navigation/side_panels/side_panel_host_test.dart | kept | T1 01.01 diff read (#8621, +4): settings tap with a panel open stays on settings (both rounds), second tap closes settings (→ reading, twice), second tap returns to open search, Ctrl+R = button (from search), back item above the tabs + no 'עיון' in the rail (from reading). Distinct start screens / paths.
+test/settings/l10n/settings_screen_language_test.dart | kept | T1 01.01 diff read: title → exact 'חזרה לקריאה' / 'Back to Reading' findsOneWidget (stronger than findsWidgets).
+test/settings/services/safer_mode_guard_test.dart | kept | T1 01.01 diff read (+2): from the lock screen after cancel, back to reading at 1200 (text) and 400 (tooltip) — the guard screen, not the settings screen.
+test/settings/settings_screen_test.dart | kept | T1 01.01 diff read (#8621): desktop back item aligned with the tabs (2 sizes, exact rects + NavigateToScreen), mobile Esc/Backspace do not leave (verifyNever), tab → menu back arrow; the removed 'low window' test was replaced upstream by the 844×390 case.
+T1 01.01: ta8 done for dev 0f5df3b1c; no commits. Green on dev 0f5df3b1c: 6 files 64/0/0.
