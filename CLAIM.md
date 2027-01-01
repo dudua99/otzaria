@@ -19,3 +19,4 @@ done so far:
 - run2 53172987186 (tmp/wc0101-run2): diag8485 logs per-entry IsManagedLibraryEntry + literal length
 next: read tmp/wc0101-out-53172987186; explain the s1 finding; write prbody/wincheck0101-fix; delete tmp/wc0101-run1, -run2, -out-* or list them for manual deletion
 heartbeat: 2027-01-01T17:35:35Z (loop, waiting on run 53170388623)
+heartbeat: 2027-01-01T17:50:37Z (loop, waiting on run 53170388623)
