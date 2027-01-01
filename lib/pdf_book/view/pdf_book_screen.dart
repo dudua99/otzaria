@@ -6502,11 +6502,12 @@ class _PdfBookScreenState extends State<PdfBookScreen>
         personalNotesBookKey(widget.tab.book),
       );
       if (!mounted || generation != _pdfNotesLoadGeneration) return;
-      setState(() {
-        _pdfPointNotes = notes
-            .where((note) => note.pdfAnchor != null && note.hasLocation)
-            .toList();
-      });
+      final pointNotes = notes
+          .where((note) => note.pdfAnchor != null && note.hasLocation)
+          .toList();
+      // ברוב הספרים אין הערות: רשימה ריקה שוב אינה בונה מחדש את כל המסך.
+      if (listEquals(pointNotes, _pdfPointNotes)) return;
+      setState(() => _pdfPointNotes = pointNotes);
     } catch (error) {
       debugPrint('PDF note markers could not be refreshed: $error');
     }
