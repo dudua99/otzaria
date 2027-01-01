@@ -8,3 +8,4 @@ progress 2027-01-01T22:13:09Z: new test fails on dev (behavior, after removing t
 running: bash /tmp/w/run_tests.sh (related tests -j 1 branch then base, ~190 files)
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, Y-PLONI checklist, prbody/oldvectors0101-qa
 heartbeat: 2027-01-01T22:28:09Z (loop)
+done: prbody/oldvectors0101-qa e093020b3 (2027-01-01T22:42:47Z) READY, no new commits on fix/old-vectors-text-0101 @ cee440ad6
