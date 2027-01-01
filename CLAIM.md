@@ -14,3 +14,4 @@ heartbeat: 2027-01-01T11:22:29Z (loop)
 2027-01-01T11:31:07Z real app after fix: no red snack, IndexingBloc -> IndexingComplete, no BLoC error. running: related tests (76 files in /tmp/w/related2.txt) branch (/tmp/w/t_branch.log) vs base /tmp/w/now (/tmp/w/t_base.log), flutter test -j 1 --reporter expanded
 heartbeat: 2027-01-01T11:37:32Z (loop)
 heartbeat 2027-01-01T11:37:35Z: tests running; analyze/format/ui_lint clean; merge-tree: no new conflict (70 open PRs)
+2027-01-01T11:43:14Z done: prbody/noidx8711-fix 6466d94b08a39bab6e7d14b1d856d5e3e1ef65ca (branch fix/no-index-without-library-8711 @ efce97b47)
