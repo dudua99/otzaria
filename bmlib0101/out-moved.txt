@@ -1,0 +1,12 @@
+changed books in v44 767 lines 1973914
+moved or edited v44 lines in changed books 44268
+samples 200 truth known 190 books 36
+unknown truth 10
+shifted (truth!=old) 95 truth kinds Counter({'text-unique': 100, 'edited': 75, 'same-id': 15})
+index applicable 190 correct 95 | on shifted: 0 / 95
+heRef applicable 114 correct 67 | on shifted: 23 / 70
+toc applicable 190 correct 1 | on shifted: 1 / 95
+tocOffset applicable 190 correct 178 | on shifted: 86 / 95
+label applicable 190 correct 169 | on shifted: 80 / 95
+evidence applicable 190 correct 174 | on shifted: 83 / 95
+indexLabel applicable 190 correct 169 | on shifted: 80 / 95

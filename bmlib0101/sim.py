@@ -65,7 +65,7 @@ for b in books:
 pool=[b for b in sizes if sizes[b]]
 print('changed books in v44',len(pool),'lines',sum(sizes.values()))
 tot=sum(sizes[b] for b in pool)
-samples=[]; cache={}
+samples=[]; cache={}; cache2={}
 res=collections.Counter(); rows=[]
 tries=0
 moved=[]
@@ -77,7 +77,7 @@ if MODE=='moved':
         r=o.execute('select bookId,lineIndex from line where id=?',(i,)).fetchone()
         if r and r[0] in sizes: moved.append((r[0],r[1]))
     print('moved or edited v44 lines in changed books',len(moved))
-    rnd.shuffle(moved); moved=sorted(moved[:600])
+    rnd.shuffle(moved); moved=sorted(moved[:290])
 it=iter(moved)
 while len(samples)<200 and tries<5000:
     tries+=1
@@ -99,10 +99,24 @@ while len(samples)<200 and tries<5000:
     samples.append((b,x))
     # truth
     pos45={r[0]:r[1] for r in new}
+    if b not in cache2:
+        cache2.clear()
+        idx45=collections.defaultdict(list)
+        for k in new: idx45[letters(k[4])].append(k[1])
+        cnt44=collections.Counter(letters(k[4]) for k in old)
+        cache2[b]=(idx45,cnt44)
+    idx45,cnt44=cache2[b]
+    def uniq_map(i):
+        t=letters(old[i][4])
+        return idx45[t][0] if cnt44[t]==1 and len(idx45.get(t,()))==1 else None
     if L[0] in pos45: truth=pos45[L[0]]; tkind='same-id'
+    elif uniq_map(x) is not None: truth=uniq_map(x); tkind='text-unique'
     else:
-        lt=letters(L[4]); c=[r[1] for r in new if letters(r[4])==lt]
-        truth=min(c,key=lambda k:abs(k-x)) if c else None; tkind='edited' if not c else 'text'
+        # nearest unique unchanged neighbours on both sides, same gap -> same offset
+        a=next(((i,uniq_map(i)) for i in range(x-1,max(-1,x-60),-1) if uniq_map(i) is not None),None)
+        z=next(((i,uniq_map(i)) for i in range(x+1,min(len(old),x+60)) if uniq_map(i) is not None),None)
+        if a and z and (z[1]-a[1])==(z[0]-a[0]): truth=a[1]+(x-a[0]); tkind='edited' if letters(L[4]) not in idx45 else 'text-repeated'
+        else: truth=None; tkind=None
     if truth is None:
         res['truth-unknown']+=1; rows.append(dict(book=b,old=x,truth=None)); continue
     r=dict(book=b,old=x,truth=truth,tkind=tkind,shift=truth-x)
@@ -157,7 +171,7 @@ while len(samples)<200 and tries<5000:
 json.dump(rows,open('/tmp/bm/rows-%s.json'%MODE,'w'),ensure_ascii=False)
 ok=[r for r in rows if r.get('truth') is not None]
 print('samples',len(rows),'truth known',len(ok),'books',len({r['book'] for r in rows}))
-print('shifted (truth!=old)',sum(1 for r in ok if r['shift']!=0),'truth kinds',collections.Counter(r['tkind'] for r in ok))
+print('unknown truth',len(rows)-len(ok));print('shifted (truth!=old)',sum(1 for r in ok if r['shift']!=0),'truth kinds',collections.Counter(r['tkind'] for r in ok))
 for m in ['index','heRef','toc','tocOffset','label','evidence','indexLabel']:
     app=[r for r in ok if r.get(m) is not None]
     print(m,'applicable',len(app),'correct',sum(1 for r in app if r[m]),'| on shifted:',sum(1 for r in app if r[m] and r['shift']!=0),'/',sum(1 for r in app if r['shift']!=0))
