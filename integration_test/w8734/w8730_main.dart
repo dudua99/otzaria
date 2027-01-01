@@ -52,6 +52,25 @@ void main() => runGuarded(() async {
   );
   history.add(FlushHistory());
   await wait(const Duration(seconds: 3));
+  // כל שינוי של רשומות הבדיקה, ברגע שהוא נפלט (שכתוב מאוחר מסתיר את הרגע).
+  final seen = <String, String>{};
+  history.stream.listen((st) {
+    for (final e in st.history) {
+      if (e.book.title != _dstText && e.book.title != _srcText) continue;
+      final label = e.workspaceId == a.id
+          ? 'A'
+          : e.workspaceId == b.id
+          ? 'B'
+          : '${e.workspaceId}';
+      final v = '${e.workspaceName}/$label';
+      if (seen[e.book.title] != v) {
+        seen[e.book.title] = v;
+        note(
+          'LIVE "${e.book.title}" -> workspaceName=${e.workspaceName} id=$label active=${ws.state.activeWorkspace?.name}',
+        );
+      }
+    }
+  });
 
   void doSwitch(String from, String to) => ws.add(
     SwitchToWorkspace(

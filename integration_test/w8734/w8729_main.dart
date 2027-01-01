@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart' show find;
 import 'package:otzaria/tools/calendar/widgets/calendar_top_bar.dart';
 import 'package:otzaria/tools/open_tool_tab.dart';
+import 'package:otzaria/core/messages/tools_messages.dart';
 import 'package:otzaria/core/ui_snack.dart';
 
 import 'common.dart';
@@ -70,18 +71,25 @@ void main() => runGuarded(() async {
     await wait(const Duration(milliseconds: 500));
     final typed = w.controller.text;
     await tapKey(0x0D); // Enter
-    await wait(const Duration(milliseconds: 1200));
+    await wait(const Duration(milliseconds: 300));
+    // ההודעה היא overlay של UiSnack (3 שניות), לא SnackBar.
+    final msg = texts()
+        .where(
+          (t) =>
+              t.contains(ToolsMessages.dateParseFailed) ||
+              t.contains(ToolsMessages.dateOutOfRange),
+        )
+        .toList();
     note(
       'INPUT "$input" typed="${typed == input ? 'ok' : typed}" '
-      'selected $before -> ${_sel()} snack=${snackTexts()}',
+      'selected $before -> ${_sel()} message=$msg',
     );
-    if (first) {
-      await shot('${phase}_8729_${_inputs.indexOf(input)}');
+    if (first || input == 'ו ניסן הבא' || input == 'ו ניסן זה') {
+      await quickShot('${phase}_8729_${_inputs.indexOf(input)}');
       first = false;
     }
-    if (input == 'ו ניסן הבא') await shot('${phase}_8729_habba');
     UiSnack.hide();
-    await wait(const Duration(milliseconds: 600));
+    await wait(const Duration(milliseconds: 800));
   }
   finish('ok');
 });

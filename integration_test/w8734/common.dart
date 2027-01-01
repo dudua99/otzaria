@@ -119,6 +119,21 @@ String errorsSince(int pos) {
   return String.fromCharCodes(b.sublist(pos));
 }
 
+/// צילום מיד (הודעה של 3 שניות עוד על המסך).
+Future<void> quickShot(String name) async {
+  WidgetsBinding.instance.scheduleForcedFrame();
+  await wait(const Duration(milliseconds: 100));
+  final r = await Process.run('powershell', [
+    '-NoProfile',
+    '-ExecutionPolicy',
+    'Bypass',
+    '-File',
+    shotScript,
+    '$outDir\\$name.png',
+  ]);
+  note('quickShot $name: ${'${r.stdout}${r.stderr}'.trim()}');
+}
+
 Future<void> shot(String name) async {
   for (var i = 0; i < 6; i++) {
     WidgetsBinding.instance.scheduleForcedFrame();
