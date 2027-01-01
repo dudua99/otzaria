@@ -926,6 +926,38 @@ void main() {
       await _closeBlocAndAllowDeferredDispose(bloc);
     });
 
+    test('כותרת המיקום של טאב חדש נקראת פעם אחת כשאותו ספר כבר פתוח', () async {
+      var dbReads = 0;
+      final previousResolver = TextBookTab.locationTitleResolver;
+      TextBookTab.locationTitleResolver = (_, index) async {
+        dbReads++;
+        return index == 25 ? 'פרק ב' : 'פרק א';
+      };
+      addTearDown(() => TextBookTab.locationTitleResolver = previousResolver);
+
+      final bloc = _newBloc(_FakeTabsRepository());
+      bloc.add(
+        AddTab(
+          _createTextTab('ספר א', index: 0, categoryId: 1)
+            ..currentTitle.value = 'פרק א',
+        ),
+      );
+      await bloc.stream.firstWhere((s) => s.tabs.length == 1);
+
+      // כמו קישור או תוצאת איתור: בלי כותרת מפורשת, באותו ספר במקום אחר.
+      final book = _CountingTocBook(title: 'ספר א', categoryId: 1);
+      final targetTab = TextBookTab(book: book, index: 25);
+      bloc.add(OpenOrFocusTab(targetTab));
+      await bloc.stream.firstWhere((s) => s.tabs.length == 2);
+      // פס הכרטיסיות ממלא כותרת ריקה של טאב שטרם נטען.
+      await targetTab.ensureLocationTitle();
+
+      expect(targetTab.currentTitle.value, 'פרק ב');
+      expect(dbReads + book.tocLoads, 1);
+
+      await _closeBlocAndAllowDeferredDispose(bloc);
+    });
+
     test(
       'navigateToPositionIfReused ממקד טאב קיים של אותו ספר גם בכותרת אחרת',
       () async {
