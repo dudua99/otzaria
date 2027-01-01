@@ -1,3 +1,8 @@
 claimed: 2027-01-01T17:14:11Z UTC by worker 00-G
 what: stack0101
 instructions: WORKER.md + notes/jan01.md section stack0101
+progress 2027-01-01T17:15:11Z:
+wip: wip/stack0101 463f165f2 (dev b4e7207779 + 17 PRs merged in the notes order)
+done so far:
+- refs/pull/N/head fetched from upstream; all 17 merges are textually clean (no conflict) in the given order
+next: flutter 3.50.1, pub get, flutter analyze on wip/stack0101, full suite -j 2 on stack and failing files on dev b4e7207779; a test that fails only together = finding
