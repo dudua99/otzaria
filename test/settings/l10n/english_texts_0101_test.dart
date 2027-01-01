@@ -76,5 +76,13 @@ void main() {
       'The hidden commentaries and columns will apply to '
       '"\u2068בראשית\u2069" in every workspace',
     );
+    expect(
+      resolveSettingsText(
+        'המפרשים והטורים המוסתרים יחולו על "{book}" בשולחן העבודה הנוכחי בלבד',
+        language: SettingsLanguage.hebrew,
+        args: {'book': 'בראשית'},
+      ),
+      'המפרשים והטורים המוסתרים יחולו על "בראשית" בשולחן העבודה הנוכחי בלבד',
+    );
   });
 }

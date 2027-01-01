@@ -438,7 +438,7 @@ class TextBookDisplayPanel extends StatelessWidget {
               ),
           ],
           footer: settings.enablePerBookSettings
-              ? 'השינויים נשמרים לספר זה'
+              ? context.settingsText('השינויים נשמרים לספר זה')
               : context.settingsText(
                   'השינויים חלים על כרטיסייה זו בלבד; ציוני המפרשים נשמרים לספר',
                 ),
