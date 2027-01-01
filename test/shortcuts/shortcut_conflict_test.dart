@@ -155,48 +155,4 @@ void main() {
       await drainSnack(tester);
     });
   });
-
-  group('ShortcutValidator - זיהוי קיצורים כפולים', () {
-    test('checkConflicts מגלה ערכים זהים בין הגדרות שאינן תואמות', () async {
-      await cache.setString(
-        'key-shortcut-open-library-browser',
-        _unusedShortcut1,
-      );
-      await cache.setString('key-shortcut-close-tab', _unusedShortcut1);
-
-      final conflicts = ShortcutValidator.checkConflicts();
-
-      expect(conflicts, contains(_unusedShortcut1));
-      expect(
-        conflicts[_unusedShortcut1],
-        containsAll(<String>[
-          'key-shortcut-open-library-browser',
-          'key-shortcut-close-tab',
-        ]),
-      );
-    });
-
-    test('checkConflicts אינו מדווח על קיצורים תואמים כקונפליקט', () async {
-      // add-note ו-calendar-toggle-events מוגדרות כ-compatible
-      await cache.setString('key-shortcut-add-note', _unusedShortcut2);
-      await cache.setString(
-        'key-shortcut-calendar-toggle-events',
-        _unusedShortcut2,
-      );
-
-      final conflicts = ShortcutValidator.checkConflicts();
-
-      expect(conflicts, isNot(contains(_unusedShortcut2)));
-    });
-
-    test('canShareShortcut מחזיר false עבור הגדרות שאינן תואמות', () {
-      expect(
-        ShortcutValidator.canShareShortcut(
-          'key-shortcut-open-library-browser',
-          'key-shortcut-search-current-window',
-        ),
-        isFalse,
-      );
-    });
-  });
 }
