@@ -26,6 +26,7 @@ import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
 import 'package:otzaria/tour/models/tour_steps.dart';
 import 'package:window_manager/window_manager.dart';
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:otzaria/tabs/models/pdf_tab.dart';
@@ -215,8 +216,8 @@ void main() {
         await closeAll();
         final tab = TextBookTab(
           book: genesis,
-          index: 20,
-          commentators: const ['רש"י'],
+          index: 2,
+          commentators: const ['רש"י על בראשית'],
           openCommentaryPane: true,
           splitedView: mode == 'beside',
           showPageShapeView: mode == 'pageShape',
@@ -228,6 +229,7 @@ void main() {
         final like = _typesLike(['Daf', 'FixedPage', 'PageShape', 'Commentary']);
         final paneTexts = [
           ..._textsUnder('CommentaryListBase', max: 30),
+          if (mode == 'below') ..._textsUnder('TabbedCommentaryPanel', max: 30),
           if (mode == 'fixed') ..._textsUnder('TalmudDafView', max: 80),
         ];
         final rashi = paneTexts.where((t) => RegExp('רש.י').hasMatch(t)).length;
@@ -291,6 +293,15 @@ void main() {
       _note('  rail "$label" texts=${rails.evaluate().length} panelBefore=${SidePanelsController.current.panel}');
       await tester.tap(rails.last, warnIfMissed: true);
       await _pumpFor(tester, const Duration(seconds: 6));
+      _note('  rail "$label" panelAfterTextTap=${SidePanelsController.current.panel}');
+      if (SidePanelsController.current.panel == null) {
+        final icon = find.byIcon(label == 'כלים' ? FluentIcons.apps_24_regular : FluentIcons.puzzle_piece_24_regular);
+        _note('  rail "$label" icons=${icon.evaluate().length}');
+        if (icon.evaluate().isNotEmpty) {
+          await tester.tap(icon.first, warnIfMissed: true);
+          await _pumpFor(tester, const Duration(seconds: 6));
+        }
+      }
       _note('  rail "$label" panelAfterTap=${SidePanelsController.current.panel} types=${_typesLike(['SidePanel', 'ToolsLauncher'])}');
       if (_types(['ToolsLauncherPanel'])['ToolsLauncherPanel'] == 0) {
         SidePanelsController.current.open(label == 'כלים' ? SidePanel.tools : SidePanel.extensions);
