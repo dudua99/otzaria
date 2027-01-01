@@ -447,3 +447,6 @@ test/design_system/responsive/text_reader_responsive_test.dart | kept | T2 01.01
 
 ## RUN T1 01.01 (helping) — upstream/dev ca66bd5a2 → 1c6c0fe91
 CLAIM T1 01.01 03:56Z: test/settings/panels/tikkun_korim_settings_panel_test.dart (changed) test/theme/system_motion_test.dart (new) — auditing now. Skipped (open PR): design_system/contracts/book_layout_action_test (#8584 #8606 #8620; also protected contracts), design_system/side_pane_specs_test (#8584 #8606 #8620 #8623), navigation/custom_title_bar_test (#8621; openprs list), settings/tabs/about_sources_links_test (#8584 #8606 #8620).
+
+## RUN T2 01.01 04:40Z (helping; ta6/ta7/ta10 done) — upstream/dev 23f98fdfd → 1c6c0fe91
+CLAIM T2 01.01 04:40Z: test/accessibility/state_rows_windows_role_test.dart (new folder, #8595) test/settings/panels/tikkun_korim_settings_panel_test.dart (#8654) test/theme/system_motion_test.dart (#8576) test/test_helpers/notifying_cache_provider.dart (helper, #8654) — no open PR head touches them; auditing now. Any change → NEW group test/audit-ta8f.
