@@ -93,3 +93,27 @@ As func40; the candidates are in its TABLE.tsv.
 
 ## tests0101 and QA on root
 RECIPE.md of prbody/tests0101-fix: ordinary user, zstd, pwsh, clean PATH. Use it from now on for full suites.
+
+## dev does not compile one test (01.01)
+test/tzurat_hadaf/daf_selection_actions_test.dart:275 on dev 1c6c0fe91 (DafBookLayout.pairs). Every branch meant for a PR carries this one line repair (cover instead of pairs), as its own last commit, until #8584 or the revert #8690 is merged. Check dev first: if it compiles again, leave the line out.
+
+## noteline0101 / noteedge0101 / notemove0101
+Proofs: wip/freshb-2, wip/freshb-3, wip/freshb-4; mechanism in VERDICT.md of prbody/fresh0101b-qa (read it, it corrects the scout in two points). One problem = one branch, the failing test of the scout is the first commit. Our open work on the same files: none; #3036 and #8337 of mmichaelush touch the files, not these functions: small diff, merge-tree against both. notemove0101: first decide from the code what the user should see when the book file is missing (the same refusal as loadFailed?); if it is not clear, no code, write the two options.
+
+## outline8225
+Proof wip/freshc-2, mechanism in prbody/fresh0101c-qa. Compare the active entry for a path of any length. Keep: opening the chain when the entry really changed, two level behaviour, search in the outline.
+
+## wal8689
+Reproduce with the real close path (window_listener _closeWritableDatabases, UserStateDatabase.close, closeWithCheckpoint): which connection is still open (writer isolate, second window, reader)? Measure: size of -wal after the close, is there data in it that is not merged? Linux first, and a small windows-latest run on a tmp/* branch if Linux does not show it (time limit, no orphan runs). If the files stay empty and nothing is lost, say so plainly: then it may be no fault. Never touch the 15 seconds watchdog.
+
+## toc8627
+Run the two tests of wip/freshc-1 on the head of #8627. Pass: a branch with only the tests on top of that head. Fail: the smallest repair on top of that head. Do not push to the PR branch.
+
+## bar8397
+Nathaniel-260 asked whether the heights in the bottom bar are equal. Widget test that measures the height and the baseline of every label and icon at 320, 360, 420, 600 and 900 px, text scale 1.0, 1.3 and 2.0, before and after the branch of #8397. Table and screenshots to qa-shots/bar8397 (only links in the result). If they differ: the smallest repair on a wip branch.
+
+## fresh0101d
+Rules of fresh0101c, its BODY.md lists what was read. At most five faults, each with a failing test on wip/freshd-<n>.
+
+## split39 / func42
+Base: refactor/round-0101 (not dev), because twelve branches are waiting there. Files and methods not touched there or by func41. Rules of split33 and func32.
