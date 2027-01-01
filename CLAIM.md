@@ -21,3 +21,4 @@ findings 2027-01-01T17:21:24Z:
 - merge-tree vs 64 open PRs: no new conflict; #8707 touches view_window_native/opener but merges clean, no PR adds a caller of the removed symbols
 - real app probe on Xvfb+llvmpipe (OpenGL, Impeller; software renderer impossible: Impeller FATAL): branch crashed at cycle 1 (plugin tab, close at first frame); DEV ALSO crashes at cycle 3 (plugin tab: 'Unable to find texture' x10, then 'g_mutex_clear() called on uninitialised or locked mutex'). Every window logs 'unable to make OpenGL context current'. => env cannot certify 50x with plugin.
 next: PDF-only variant (PROBE_PLUGIN=0) 50x on both builds (rebuilding /tmp/build2.log, /tmp/build2_base.log), then several plugin runs each for crash statistics
+heartbeat: 2027-01-01T17:33:27Z (loop)
