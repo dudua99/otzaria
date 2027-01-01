@@ -5,3 +5,6 @@ instructions: FIX.md step 8 + notes/linuxshots/SHOTS.md + notes/jan01.md section
 wip: -
 done so far: -
 next: read notes, build linux app
+heartbeat: 2027-01-01T23:11:16Z
+done so far: linux build env (apt, clang-14, WPE 2.48.7 + lunar libs + libjpeg62) OK; tiny real OXV set made with SeforimSemanticSearch df78f24 segment_set tests (v29 base install) at /tmp/w/oxv (44K, gen-000001)
+next: harness shots_oldvec_main.dart (settings card + smart search panel, he/en; #8740 panels en), build dev + after
