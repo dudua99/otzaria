@@ -1,0 +1,11 @@
+pr	scenario	dev 0f5df3b1c4	dev+PR	result	run
+8734	disable, plugin tab in 2 real windows	no warning; both tabs stay ("מושבת")	one dialog listing both tabs; after המשך both closed, savedEnabled=false	PASS	53188901311
+8734	delete, plugin tab in 2 real windows	one dialog without tab lines; both closed	one dialog with tab lines; after מחק no 2nd dialog, uninstalled, both closed	PASS	53188901311
+8735	search ברכות, no library	"אירעה שגיאה בעת החיפוש" + errors.txt "seforim.db not found"	"לא נמצאה ספרייה", errors.txt empty	PASS	53188901311
+8735	tikkun korim, no library	"Exception: Book not found: בראשית"	"לא נמצאה ספרייה"	PASS	53188901311
+8735	shamor zachor, no library	"שגיאה בטעינת הנתונים"	"לא נמצאה ספרייה"	PASS	53188901311
+8735	gematria 26, no library	"לא נמצאו תוצאות"	"לא נמצאה ספרייה"	PASS	53188901311
+8730	switch A->B->A->B, search tabs, live history	B's tab written under A, A's tab under B (at B->A->B)	every entry under its own workspace	PASS	53191450301
+8729	9 word inputs (real typing + Enter)	jumps (אחד ניסן -> 13 Nisan, ו ניסן זה -> 5712)	date stays, "לא הצלחנו לפרש את התאריך."	PASS	53191450301
+8729	6 numeric controls	15/1, 18/6, 18/6, 25/13/5784, 6/1/5780, 6/1/5786	same	PASS	53191450301
+8731	inner commentary card scroll	not run (needs a library with שמואל)	not run	NOT RUN	-
