@@ -9,3 +9,4 @@ done so far:
 - running: 119 related test files (importers of resolveBook callers) branch and base, -j 4, logs /tmp/w/qa74_rel.log /tmp/w/base74_rel.log
 next: compare counts, analyze/format, merge-tree vs dev + open PRs, push QA test commit, prbody/speed74-qa
 heartbeat: 2027-01-01T12:38:45Z
+done: prbody/speed74-qa de402d7 (READY, no commits added; QA tests on wip/qa-speed74 a1f9a564a)
