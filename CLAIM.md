@@ -24,3 +24,4 @@ wip: wip/fix-android8234 d1156e1 (NOTES.md + BODY.draft.md)
 - run 2 53115870896: Pixel 6 dpr 2.625, branch button 101x48 in all 8 configs, but no real taps again (print of integration test not in logcat); closed job broke (fetch-depth too shallow)
 running: run 3 53120204187 on tmp/android8234 @ 78df83b82 (host reads the app file via run-as)
 next: when run 3 ends: gh api repos/dudua99/otzaria/actions/jobs/<id>/logs, grep [CFG]/[CAL]/[HIT]/[RESULT]; closed-8307 must fail, branch must pass; put the result in BODY.draft.md (@@ANDROID@@) -> prbody/android8234-fix (BODY.md + VERDICT.md, Fixes #8234); delete tmp/android8234 (git push origin :tmp/android8234; if refused say so)
+heartbeat: 2027-01-01T09:51:27Z waiting for run 3 53120204187
