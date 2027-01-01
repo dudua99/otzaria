@@ -12,3 +12,4 @@ heartbeat: 2027-01-01T23:15:06Z
 running: /tmp/w/run.sh vec before (flutter test -d linux, first linux build, dev d568bacbf); library v44 seforim.db in ~/.local/share/otzaria/books; OXV set in ~/.local/share/otzaria/vectors
 next: run en before; then after builds (fix/old-vectors-text-0101 @ cee440ad6; 8740 commits cherry-picked on dev as local en-after)
 heartbeat: 2027-01-01T23:30:09Z (loop)
+done: prbody/oldvecshots0101-fix 68651c653 (2027-01-01T23:35:05Z); shots qa-shots/oldvectors0101-real a092cb490, qa-shots/enrest0101-real 75b54e4d0
