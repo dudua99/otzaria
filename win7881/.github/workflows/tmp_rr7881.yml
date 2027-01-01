@@ -1,0 +1,48 @@
+name: tmp-rr7881
+on:
+  push:
+    branches: ['tmp/rr7881-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 75
+    env:
+      UseMultiToolTask: 'true'
+      EnforceProcessCountAcrossBuilds: 'true'
+      CMAKE_BUILD_PARALLEL_LEVEL: '4'
+      SENTRY_NATIVE_FETCH_METHOD: git
+      FLUTTER_SUPPRESS_ANALYTICS: 'true'
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 2}
+      - uses: ./.github/actions/setup-flutter
+        with: {flutter-version: 3.50.1}
+      - shell: pwsh
+        run: |
+          git config --global core.longpaths true
+          flutter pub get --enforce-lockfile
+      - uses: ./.github/actions/seforim-engine-from-source
+      - uses: dtolnay/rust-toolchain@stable
+      - shell: pwsh
+        run: python tool/ci/prepare_native_build_dependencies.py --platform windows --arch x64 --with-sentry
+      - name: Fullscreen probe on the real runner
+        shell: pwsh
+        continue-on-error: true
+        timeout-minutes: 40
+        run: |
+          New-Item -ItemType Directory -Force C:\r81 | Out-Null
+          flutter test integration_test/rr7881_windows_test.dart -d windows -r expanded --timeout 10m 2>&1 | Tee-Object -FilePath C:\r81\test.log | Select-Object -Last 120
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/r81
+          cd /c/r81
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "rr7881 run ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/rr7881-out-${{ github.run_id }}
