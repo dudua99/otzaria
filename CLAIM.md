@@ -14,3 +14,4 @@ next: counts, characterization (own: processTorah hash, sfnt bytes, locator erro
 - libgtk-3-dev installed (native asset build of super_native_extensions needs atk)
 running: /run2.sh-like: related tests branch then dev (-j 2), then own characterization test (processTorah 3 models x 4 methods x 2 traditions (+taam), readMetadataSync on all fonts + truncated/corrupt copies) on both
 heartbeat: 2027-01-01T02:18:32Z (loop)
+done: prbody/func39-qa 115bd4f97 (READY, no code change, branch refactor/func39 @ af25171d93)
