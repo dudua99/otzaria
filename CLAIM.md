@@ -16,3 +16,8 @@ next: instr-ten run with Zone counters; compare with idle32 two-windows and perf
 heartbeat: 2027-01-01T09:43:11Z
 - both windows open in the run (titles "בראשית (10)", "במדבר (2)"); running: plain-ten on :99 core 3, instr-ten (Zone counters) on :98 core 2; results to /work/res, will be pushed to wip
 next: read idle/hidden phases + counters, decide what (if anything) nobody needs
+heartbeat: 2027-01-01T09:56:06Z
+- plain-ten (dev 32216a1b2, 10 tabs + 2nd window): idle 600 s = 1.38 s CPU (0.23%), raster 1.07, UI 0.25; hidden 180 s = 0.05 s; same as perf29-idle (1.44 s)
+- strace 90 s idle: no file write (only event-loop pipe/eventfd)
+- running: instr-ten on :99 core 3 (ends ~10:10Z)
+next: counters -> TABLE.tsv, BODY/VERDICT
