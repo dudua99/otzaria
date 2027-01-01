@@ -9,3 +9,7 @@ next: write harness + workflow, push tmp/winpdfrx0101-run1
 - run1 pushed: tmp/winpdfrx0101-run1 (matrix dev|pr, results to tmp/winpdfrx0101-out-<run>-<side>)
 next: read outputs (log.txt RESULT lines, pngs), rerun if harness bug, write prbody/winpdfrx0101-fix; delete tmp/winpdfrx0101-* at the end
 heartbeat: 2027-01-01T20:33:45Z (loop, waiting on actions run 53193905097)
+2027-01-01T20:36:26Z progress: wip: wip/fix-winpdfrx0101 ec527c5fe
+- run1 53193905097 (out: tmp/winpdfrx0101-out-53193905097-dev|pr): both sides same: saved page 57 restored after restart, refresh keeps page+docRef, tab switch keeps page, real mouse drag selects "Page 57 alpha bravo charlie delt"; Ctrl+C did not reach (both); click-clears: dev has=true, pr has=false (one try); print: icon in overflow, harness failed
+- run2 53196087975 pushed (print via overflow, context-menu copy, click-clears x3)
+next: read run2 outputs, write prbody/winpdfrx0101-fix; delete tmp/winpdfrx0101-* at the end
