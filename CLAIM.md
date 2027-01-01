@@ -11,3 +11,4 @@ running: flutter test -j 1 on /tmp/qa_tests.txt (files importing pdfrx + test/pd
 next: compare counts, review initial-page change (#935) vs pdf_book_screen onViewerReady/_initialPageNumber guard, write prbody/pdfrx390-qa.
 heartbeat: 2027-01-01T19:01:11Z (loop, tests running)
 heartbeat: 2027-01-01T19:16:14Z (loop, tests running)
+done: prbody/pdfrx390-qa 2cd9c1b45 (READY, no commits needed)
