@@ -14,3 +14,4 @@ heartbeat: 2027-01-01T07:12:42Z
 - merge-tree vs dev 1c6c0fe91 clean; no open PR (83 refs/pull/*/merge) touches the 3 files
 - needed: apt libgtk-3-dev for super_native_extensions build
 running: related tests branch then base (same command as above)
+done: prbody/func43-qa e279efa (READY, refactor/func43 @ 5b32e57c7 unchanged) 2027-01-01T07:27:00Z
