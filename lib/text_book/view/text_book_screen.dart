@@ -1082,6 +1082,11 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
               // לפריט העליון הנראה כדי שהתצוגה לא תקפוץ בזרימה-מחדש.
               if (state.showLeftPane != _lastShowLeftPaneForReanchor) {
                 _lastShowLeftPaneForReanchor = state.showLeftPane;
+                // המסך אינו נבנה בגלל החלונית; בקשת הפוקוס של הבנייה נשארת.
+                final focusContent = _focusContentAfterFrame;
+                if (focusContent != null) {
+                  WidgetsBinding.instance.addPostFrameCallback(focusContent);
+                }
                 if (_paneUsesPushLayout) {
                   reanchorOnPaneToggleCount++;
                   widget.tab.lines.keepViewAcrossRelayout();
@@ -1458,20 +1463,30 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     );
   }
 
-  Widget _buildMenuButton(BuildContext context, TextBookLoaded state) {
-    // Builder: רק הכפתור תלוי ביעד הסיור, לא כל הסרגל העליון.
+  // המצב של הבנייה אינו מתעדכן בפתיחת החלונית: הכפתור קורא אותה בעצמו.
+  Widget _buildMenuButton(BuildContext _, TextBookLoaded _) {
+    // Builder: רק הכפתור תלוי ביעד הסיור ובחלונית, לא כל הסרגל העליון.
     return Builder(
-      builder: (context) => NavPanelToggleButton(
-        key: TourTargetsScope.enabledOf(context)
-            ? TourTargetKeys.of(context).textBookNavigation
-            : null,
-        isOpen: state.showLeftPane,
-        peek: _navPeek,
-        onToggle: () => context.read<TextBookBloc>().add(
-          ToggleLeftPane(!state.showLeftPane),
-        ),
-      ),
+      builder: (context) {
+        final isOpen = context.select(_showsLeftPane);
+        return NavPanelToggleButton(
+          key: TourTargetsScope.enabledOf(context)
+              ? TourTargetKeys.of(context).textBookNavigation
+              : null,
+          isOpen: isOpen,
+          peek: _navPeek,
+          onToggle: () =>
+              context.read<TextBookBloc>().add(ToggleLeftPane(!isOpen)),
+        );
+      },
     );
+  }
+
+  /// חלונית הניווט אינה בונה מחדש את המסך (shouldRebuildReader): רק הכפתור
+  /// והחלונית עצמה מאזינים לה.
+  static bool _showsLeftPane(TextBookBloc bloc) {
+    final state = bloc.state;
+    return state is TextBookLoaded && state.showLeftPane;
   }
 
   Widget _buildActions(BuildContext context, TextBookLoaded state) {
@@ -2775,27 +2790,44 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   }
 
   Widget _buildBody(BuildContext context, TextBookLoaded state) {
+    final paneContent = NavPanelSearchScope(
+      host: _searchHost,
+      child: _NavPanelTourTargetBuilder(child: _buildLeftPaneContent(state)),
+    );
+    final mainContent = CtrlWheelZoom(
+      onZoom: _zoomFromWheel,
+      child: TrackpadPinchListener(
+        onStart: _onPinchStart,
+        onUpdate: _onPinchScale,
+        onEnd: _onPinchEnd,
+        child: _buildHTMLViewer(state),
+      ),
+    );
+    return Builder(
+      builder: (context) {
+        final isOpen = context.select(_showsLeftPane);
+        _focusSearchWhenPaneOpens(isOpen);
+        return _buildNavSidePanel(context, isOpen, paneContent, mainContent);
+      },
+    );
+  }
+
+  Widget _buildNavSidePanel(
+    BuildContext context,
+    bool isOpen,
+    Widget paneContent,
+    Widget mainContent,
+  ) {
     return NavSidePanel(
-      isOpen: state.showLeftPane,
+      isOpen: isOpen,
       peek: _navPeek,
       alignment: AlignmentDirectional.centerEnd,
       paneWidth: _sidebarWidth.value,
       minMainContentWidth: _kNavMinMainContentWidth,
       onClose: () =>
           context.read<TextBookBloc>().add(const ToggleLeftPane(false)),
-      paneContent: NavPanelSearchScope(
-        host: _searchHost,
-        child: _NavPanelTourTargetBuilder(child: _buildLeftPaneContent(state)),
-      ),
-      mainContent: CtrlWheelZoom(
-        onZoom: _zoomFromWheel,
-        child: TrackpadPinchListener(
-          onStart: _onPinchStart,
-          onUpdate: _onPinchScale,
-          onEnd: _onPinchEnd,
-          child: _buildHTMLViewer(state),
-        ),
-      ),
+      paneContent: paneContent,
+      mainContent: mainContent,
       isResizable: true,
       minPaneWidth: SidePaneSpecs.textReaderNav.minPaneWidth,
       maxPaneWidth: SidePaneSpecs.textReaderNav.maxPaneWidth,
@@ -2913,10 +2945,10 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     );
   }
 
-  Widget _buildLeftPaneContent(TextBookLoaded state) {
+  void _focusSearchWhenPaneOpens(bool showLeftPane) {
     // מיקוד רק בפתיחה: בנייה בעקבות גלילה אינה לוקחת פוקוס מתוכן הספר.
     final focusDecision = resolveLeftPaneSearchFocus(
-      showLeftPane: state.showLeftPane,
+      showLeftPane: showLeftPane,
       wasShown: _wasLeftPaneShown,
     );
     _wasLeftPaneShown = focusDecision.wasShownNext;
@@ -2929,6 +2961,9 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
         });
       });
     }
+  }
+
+  Widget _buildLeftPaneContent(TextBookLoaded state) {
     return Column(
       children: [
         NavPanelTabHeader(

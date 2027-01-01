@@ -1,11 +1,11 @@
 import 'package:flutter/foundation.dart' show listEquals;
 import 'package:otzaria/text_book/bloc/text_book_state.dart';
 
-/// מסנן עדכוני גלילה ומטא-בחירה שאינם משנים את עץ הקורא. מחזיר `true`
-/// כשצריך לבנות מחדש.
+/// מסנן עדכוני גלילה, מטא-בחירה ופתיחת חלונית הניווט, שאינם משנים את עץ
+/// הקורא. מחזיר `true` כשצריך לבנות מחדש.
 ///
-/// התנאי לשימוש: אף חלק בתת-העץ אינו נגזר מ-`visibleIndices` או משדות
-/// הבחירה. מי שצריך את מיקום הגלילה קורא אותו חי מ-`LineScrollController.position`.
+/// התנאי לשימוש: אף חלק בתת-העץ אינו נגזר מ-`visibleIndices`, משדות
+/// הבחירה או מ-`showLeftPane`. מי שצריך את מיקום הגלילה קורא אותו חי מ-`LineScrollController.position`.
 ///
 /// חייב לעטוף גם כל פאנל מפרשים שמאזין ל-bloc בעצמו — `buildWhen` בהורה אינו
 /// מגן עליו, ובלעדיו כל תזוזת סימון בונה את כל המפרשים מחדש (issue #976).
@@ -27,6 +27,8 @@ bool shouldRebuildReader(TextBookState previous, TextBookState current) {
         visibleLinks: identical(previous.linksByLine, current.linksByLine)
             ? current.visibleLinks
             : null,
+        // משנה רק את הרוחב; הכפתור והחלונית מאזינים לו בעצמם.
+        showLeftPane: current.showLeftPane,
         clearSelectedText: true,
       ) !=
       current.copyWith(clearSelectedText: true);
