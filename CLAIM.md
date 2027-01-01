@@ -32,3 +32,4 @@ next: read after + load results; if the stall is not shown, VERDICT says what is
 heartbeat: 2027-01-01T13:36:49Z
 heartbeat: 2027-01-01T13:54:08Z after x20 (no load) 20/20 PASS, pipeline <=1 s; waiting on load runs 53145* (tmp/flake0101-ld1 after) and 53146843459 (ld2 before)
 heartbeat: 2027-01-01T14:11:31Z load runs finishing
+done: prbody/flake0101-fix 6c8a5bb (READY, fix/signed-ready-flake @ a6faa3c63) 2027-01-01T14:23:19Z
