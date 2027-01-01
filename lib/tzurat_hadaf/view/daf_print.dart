@@ -318,57 +318,17 @@ Future<Uint8List> buildDafPrintPdf({
           : null;
       // Page.generate רק רושם עמוד; addPage שומר את תכנית השרטוט עד save.
       // מציירים עכשיו ומשחררים את התכניות לפני טעינת הגיליון הבא.
-      final page = pw.Page(
-        pageFormat: format,
-        margin: pw.EdgeInsets.all(pageMargin),
-        theme: pw.ThemeData.withFont(base: footerFont),
-        build: (context) => pw.Column(
-          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
-          children: [
-            if (title != null)
-              pw.Padding(
-                padding: const pw.EdgeInsets.fromLTRB(12, 6, 12, 4),
-                child: pw.Text(
-                  title,
-                  textDirection: pw.TextDirection.rtl,
-                  textAlign: pw.TextAlign.center,
-                  style: pw.TextStyle(
-                    font: headerFont,
-                    fontFallback: [headerFallback],
-                    fontSize: 10,
-                    color: PdfColors.grey,
-                  ),
-                ),
-              ),
-            pw.Expanded(
-              child: pw.CustomPaint(
-                size: const PdfPoint(double.infinity, double.infinity),
-                painter: (canvas, size) => _paintSheet(canvas, size, slots),
-              ),
-            ),
-            pw.Padding(
-              padding: const pw.EdgeInsets.fromLTRB(12, 0, 12, 8),
-              child: pw.Column(
-                children: [
-                  if (credit.isNotEmpty)
-                    pw.Text(
-                      credit,
-                      textDirection: pw.TextDirection.rtl,
-                      textAlign: pw.TextAlign.center,
-                      style: const pw.TextStyle(fontSize: 8),
-                    ),
-                  buildOtzariaPrintFooter(
-                    context,
-                    topMargin: 4,
-                    fontSize: 8,
-                    pageNumber: sheetIndex + 1,
-                    pagesCount: sheets.length,
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
+      final page = _sheetPage(
+        format: format,
+        pageMargin: pageMargin,
+        footerFont: footerFont,
+        title: title,
+        headerFont: headerFont,
+        headerFallback: headerFallback,
+        slots: slots,
+        credit: credit,
+        pageNumber: sheetIndex + 1,
+        pagesCount: sheets.length,
       );
       page.generate(doc);
       page.postProcess(doc);
@@ -381,6 +341,73 @@ Future<Uint8List> buildDafPrintPdf({
   } finally {
     fonts.dispose();
   }
+}
+
+/// עמוד ההדפסה של גיליון: כותרת, העמודים ב-[slots], שורת המקור והכותרת התחתונה.
+pw.Page _sheetPage({
+  required PdfPageFormat format,
+  required double pageMargin,
+  required pw.Font footerFont,
+  required String? title,
+  required pw.Font headerFont,
+  required pw.Font headerFallback,
+  required List<_Slot?> slots,
+  required String credit,
+  required int pageNumber,
+  required int pagesCount,
+}) {
+  return pw.Page(
+    pageFormat: format,
+    margin: pw.EdgeInsets.all(pageMargin),
+    theme: pw.ThemeData.withFont(base: footerFont),
+    build: (context) => pw.Column(
+      crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+      children: [
+        if (title != null)
+          pw.Padding(
+            padding: const pw.EdgeInsets.fromLTRB(12, 6, 12, 4),
+            child: pw.Text(
+              title,
+              textDirection: pw.TextDirection.rtl,
+              textAlign: pw.TextAlign.center,
+              style: pw.TextStyle(
+                font: headerFont,
+                fontFallback: [headerFallback],
+                fontSize: 10,
+                color: PdfColors.grey,
+              ),
+            ),
+          ),
+        pw.Expanded(
+          child: pw.CustomPaint(
+            size: const PdfPoint(double.infinity, double.infinity),
+            painter: (canvas, size) => _paintSheet(canvas, size, slots),
+          ),
+        ),
+        pw.Padding(
+          padding: const pw.EdgeInsets.fromLTRB(12, 0, 12, 8),
+          child: pw.Column(
+            children: [
+              if (credit.isNotEmpty)
+                pw.Text(
+                  credit,
+                  textDirection: pw.TextDirection.rtl,
+                  textAlign: pw.TextAlign.center,
+                  style: const pw.TextStyle(fontSize: 8),
+                ),
+              buildOtzariaPrintFooter(
+                context,
+                topMargin: 4,
+                fontSize: 8,
+                pageNumber: pageNumber,
+                pagesCount: pagesCount,
+              ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
 }
 
 /// עמודים שכבר נבדקו בבקשת הדפסה, בלי למנוע את איסופם מהזיכרון.
