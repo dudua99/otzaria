@@ -8,3 +8,5 @@ next: related tests branch vs dev, format/ui_lint, merge-tree vs open PRs, real 
 2027-01-01T18:32:48Z progress: wip/fix-re7372 08e75b7f0. Found on dev: ed261f0a7 casts targetBook (null for missing link) -> dialog crashed; 7de35c5b3 renamed link buttons + generic Sefaria notice. Fixed in 08e75b7f0 (+ service test f6ee2bf5b for old server). Env: /work/setup.sh done (WPE, lunar libs, library v44 at ~/.local/share/otzaria/books).
 running: related tests (110 files) branch /tmp/branch_tests2.log and base /home/user/base /tmp/base_tests.log
 next: counts, fail-on-base, format/ui_lint/merge-tree, real shots with harness from prbody/7372w-fix:REPORT-shots.md, prbody/re7372-fix
+2027-01-01T18:48:00Z progress: tests branch 1629 pass/32 skip/1 fail (test/support/issue6516_notes_marker_fixture.dart, no main) vs base 1615/32/1 same; new tests fail to compile on dev; format/analyze/ui_lint clean; merge-tree vs dev clean, no new conflict vs 62 open PRs.
+running: real shots BEFORE on /home/user/base (bash /work/shots.sh /home/user/base before; Xvfb :99) then AFTER (bash /work/shots.sh /home/user/otzaria after). Harness = REPORT-shots.md of prbody/7372w-fix.
