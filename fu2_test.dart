@@ -18,6 +18,8 @@ import 'package:otzaria/attached_libraries/bloc/attached_libraries_bloc.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
 import 'package:otzaria/core/app_paths.dart';
 import 'package:otzaria/core/error_log_file.dart';
+import 'package:otzaria/core/windowing/app_window_keys.dart';
+import 'package:otzaria/navigation/view/main_window_screen.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/history/bloc/history_bloc.dart';
 import 'package:otzaria/main.dart' as app;
@@ -356,6 +358,36 @@ void main() {
       }
     } catch (e) {
       _note('SEMANTIC EXCEPTION $e');
+    }
+    if (_mode == 'sem') {
+      // what the settings screen says about the smart search data
+      try {
+        for (final e in find.byType(Dialog).evaluate().toList()) {
+          Navigator.of(e, rootNavigator: true).maybePop();
+        }
+        await _pumpFor(tester, const Duration(seconds: 1));
+        final keys = AppWindowKeys.of(tester.element(find.byType(Scaffold).first));
+        final ok = await _await(
+          tester,
+          keys.mainWindowScreen.currentState!.handleInternalDeepLink('otzaria://open/settings/system'),
+        );
+        await _pumpFor(tester, const Duration(seconds: 4));
+        _note('SEM settings opened=$ok');
+        final seenSem = <String>{};
+        for (var i = 0; i < 40; i++) {
+          for (final t in _screenTexts()) {
+            if (seenSem.add(t) && (t.contains('חכם') || t.contains('הורד') || t.contains('נתוני') || t.contains('GB') || t.contains('וקטור'))) {
+              _note('SEM TEXT: $t');
+            }
+          }
+          final sc = find.byType(Scrollable);
+          if (sc.evaluate().isEmpty) break;
+          await tester.drag(sc.last, const Offset(0, -400), warnIfMissed: false);
+          await _pumpFor(tester, const Duration(milliseconds: 400));
+        }
+      } catch (e) {
+        _note('SEM EXCEPTION $e');
+      }
     }
     _dumpOverlays('end');
     for (final s in _screenTexts()) {
