@@ -418,3 +418,6 @@ link_target_report_dialog_test still skipped (open PR #8613).
 
 ## RUN T2 01.01 09:47Z — upstream/dev 32216a1b2 (unchanged)
 T2 01.01 10:00Z: no test file of ta10 changed on dev since the last run; all in the ledger. No commits. Details: claim/ta7 run line 01.01 09:47Z.
+
+## RUN T2 01.01 12:47Z — upstream/dev 32216a1b2 → b06af8482 (#8613 #8615 #8627 #8661 #8667 #8674 #8701 #8704)
+CLAIM T2 01.01 12:55Z: test/reports/link_target_report_dialog_test.dart (#8613 merged — free now), test/reports/reporting_visual_qa_test.dart (+170, #8613), test/services/offline_report_script_payload_test.dart (+123 −?, #8615), test/services/plugin_report_offline_images_test.dart (5, #8615) — no open PR head (69, fetched 12:50Z) touches them; auditing now. Any change → NEW group test/audit-ta10d.
