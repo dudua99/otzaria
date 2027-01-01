@@ -6,3 +6,4 @@ running: flutter test -j 1 on related files (test/pdf_book test/tabs + importers
 next: counts, analyze/format/ui_lint, merge-tree vs open PRs, prbody/speed87-qa
 heartbeat: 2027-01-01T20:50:49Z (loop, related tests)
 heartbeat: 2027-01-01T21:05:52Z (loop, related tests)
+2027-01-01T21:08:31Z done: prbody/speed87-qa 8535bd8
