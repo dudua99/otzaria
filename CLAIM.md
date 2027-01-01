@@ -6,3 +6,4 @@ done so far:
 - remaining: move a tab to an EXISTING window + builds in other windows on move/open/close
 next: flutter build linux --debug -t test_driver/speed86_probe.dart; flutter drive --use-application-binary build/linux/x64/debug/bundle/otzaria --driver test_driver/speed86_probe_test.dart (Xvfb :99, portable.marker)
 heartbeat: 2027-01-01T18:49:20Z
+done: prbody/speed86-fix 58d069d 2027-01-01T18:58:14Z (no change)
