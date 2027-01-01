@@ -35,9 +35,42 @@ begin
   end;
 end;
 
+function Ords(const S: String): String;
+var
+  I: Integer;
+begin
+  Result := 'len=' + IntToStr(Length(S)) + ' [';
+  for I := 1 to Length(S) do
+    Result := Result + IntToStr(Ord(S[I])) + ' ';
+  Result := Result + ']';
+end;
+
+procedure Diag();
+var
+  V, L, Needle: String;
+  Arr: array[0..1] of String;
+begin
+  V := 'D:\אב;';
+  SetPath(V);
+  V := GetPath();
+  L := Lowercase(V);
+  Log('LP d1 literal Lowercase: ' + Ords(Lowercase('D:\אב;')));
+  Log('LP d2 var(registry) raw: ' + Ords(V) + ' Lowercase: ' + Ords(L));
+  Needle := ';' + Lowercase('D:\אב') + ';';
+  Arr[0] := ';' + Lowercase('D:\אב') + ';';
+  Log('LP d3 needle var: ' + Ords(Needle) + ' needle array: ' + Ords(Arr[0]));
+  L := Lowercase(';' + V);
+  Log('LP d4 Lowercase(";"+var): ' + Ords(L) + ' Pos(needle)=' + IntToStr(Pos(Needle, L)) + ' Pos(array)=' + IntToStr(Pos(Arr[0], L)));
+  V := 'D:\אב';
+  Log('LP d5 Lowercase(var literal-assigned): ' + Ords(Lowercase(V)) + ' AnsiLowercase: ' + Ords(AnsiLowercase(V)));
+end;
+
 function InitializeSetup(): Boolean;
 begin
   Log('LP variant={#Variant} ACP=' + IntToStr(GetACP) + ' Lowercase=' + Q(Lowercase('D:\תוכנות\אוצריא')));
+  Diag();
+  RunCase('p10-hebrew-user', 'C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other', 'remove', 'C:\Users\משה\AppData\Local\Programs\Otzaria');
+  RunCase('p11-hebrew-user', 'C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other', 'contains', 'C:\Users\משה\AppData\Local\Programs\Otzaria');
   // PATH: תיקייה עברית אחרת באותו אורך ובאותו מבנה.
   RunCase('p1-install', 'C:\Tools;D:\תוכנות\פייתון;C:\Other', 'contains', 'D:\תוכנות\אוצריא');
   RunCase('p2-uninstall', 'C:\Tools;D:\תוכנות\פייתון;D:\תוכנות\אוצריא;C:\Other', 'remove', 'D:\תוכנות\אוצריא');
