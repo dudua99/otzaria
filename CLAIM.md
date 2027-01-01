@@ -15,3 +15,4 @@ done so far:
 - local probe (not committed): test_driver/lindestroy_probe.dart + _test.dart (copy in /tmp/probe; 50 cycles, window with PDF tab + plugin tab, modes: settle/first-frame/mid-render close)
 next: flutter build linux --profile -t test_driver/lindestroy_probe.dart, touch bundle/portable.marker, flutter drive --profile on Xvfb, 50 cycles; then unit tests branch vs base, merge-tree vs open PRs, prbody
 running: profile build (log /tmp/build.log) 2027-01-01T17:03:21Z
+heartbeat: 2027-01-01T17:18:24Z (loop)
