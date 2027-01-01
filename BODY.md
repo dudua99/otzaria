@@ -6,8 +6,8 @@
 
 ## מה השתנה
 שתי הפעולות עוברות דרך `mutateInWorker`, כמו שמירת ההיסטוריה (271ecac88) ומחיקת סימנייה (c9545be30): הפענוח, השינוי והקידוד רצים ב-isolate הכותב, ולממשק חוזרת רק הרשימה ששמורה.
-- **הוספת סימנייה:** `BookmarkRepository.addBookmarkUnlessPresent`. הסימנייה החדשה נשלחת ככתוב JSON, כי ה-Book שלה מצביע על עץ הקטגוריות של הספרייה. בחזרה היא מוחלפת באובייקט המקורי, כמו ב-dev. בדיקת הכפילות היא פונקציה אחת, `BookmarkRepository.duplicateOf`: אותה פונקציה בודקת מול ה-state (התשובה הסינכרונית) ומול הרשימה הטרייה במסד.
-- **מחיקת רשומת היסטוריה:** `_onRemoveHistory` שולח את הרשומה שנבחרה ככתוב JSON. ה-matcher הקיים (`_historyMatcher`) רץ בכותב על העותק המפוענח.
+- **הוספת סימנייה:** `BookmarkRepository.addBookmarkUnlessPresent`. הסימנייה החדשה נשלחת כטקסט JSON, כי ה-Book שלה מצביע על עץ הקטגוריות של הספרייה. בחזרה היא מוחלפת באובייקט המקורי, כמו ב-dev. בדיקת הכפילות היא פונקציה אחת, `BookmarkRepository.duplicateOf`: אותה פונקציה בודקת מול ה-state (התשובה הסינכרונית) ומול הרשימה הטרייה במסד.
+- **מחיקת רשומת היסטוריה:** `_onRemoveHistory` שולח את הרשומה שנבחרה כטקסט JSON. ה-matcher הקיים (`_historyMatcher`) רץ בכותב על העותק המפוענח.
 
 ## למה שום דבר אחר לא משתנה
 - שתי הפעולות עדיין חלות על הרשימה הטרייה במסד. כתיבה מחלון אחר בינתיים נשמרת, וסימנייה שחלון אחר כבר הוסיף אינה מוכפלת (גם סימנייה משותפת באותו מקום).
@@ -33,7 +33,7 @@ Refs #1692
 ## בדיקות
 - `test/bookmarks/bookmark_add_in_worker_test.dart` (חדש): הספירה נכשלת לפני השינוי (`Expected: <0> Actual: <3001>`) ועוברת אחריו. הבדיקה מוודאת גם שהסימנייה נשמרה במסד, שה-Book המקורי נשאר ב-state, ששמירה שחלון אחר כבר הוסיף אינה מוכפלת, ושסימנייה משותפת באותו מקום אינה מוכפלת בשולחן. שתי בדיקות הכפילות עוברות גם על dev.
 - `test/history/history_write_in_worker_test.dart` (בדיקה נוספת): המחיקה נכשלת לפני השינוי (`Expected: <0> Actual: <3000>`) ועוברת אחריו. הבדיקה מוודאת גם שהמסד וה-state זהים.
-- המימושים המדומים: ה-mixin ‏`InlineBookmarkRemoval` נקרא עכשיו `InlineBookmarkWrites` (`test/helpers/inline_bookmark_writes.dart`), והוא מוסיף גם דרך `mutateBookmarks`. הוא נוסף לארבעה מאגרים מדומים שמוסיפים סימניות. המאגר המדום של ההיסטוריה ב-`plugin_bridge_reader_tools_api_test` דורס עכשיו את `mutate` במקום `mutateHistory`, ומקבל את `InlineWorkerMutation` כמו שאר המאגרים המדומים של ההיסטוריה.
+- המימושים המדומים: ה-mixin ‏`InlineBookmarkRemoval` נקרא עכשיו `InlineBookmarkWrites` (`test/helpers/inline_bookmark_writes.dart`), והוא מוסיף גם דרך `mutateBookmarks`. הוא נוסף לארבעה מאגרים מדומים שמוסיפים סימניות. המאגר המדומה של ההיסטוריה ב-`plugin_bridge_reader_tools_api_test` דורס עכשיו את `mutate` במקום `mutateHistory`, ומקבל את `InlineWorkerMutation` כמו שאר המאגרים המדומים של ההיסטוריה.
 - 157 קבצי הבדיקה שמייבאים את `bookmark_bloc.dart`, ‏`bookmark_repository.dart`, ‏`history_bloc.dart`, ‏`history_repository.dart`, ‏`workspace_scope.dart` או את העזרים (`flutter test -j 2`): בענף 4,565 עברו, 1 דולגה, 1 נכשלה. בבסיס (794e94faf) ‏4,561 עברו, 1 דולגה, 1 נכשלה. הכישלון המשותף: `plugin_bridge_adapter_test` "כשל באמצע הכתיבה אינו פוגע בקובץ הקיים", שנכשל בריצה כ-root. ההפרש של 4 הוא הבדיקות החדשות.
 - `flutter analyze` על כל הפרויקט: נקי. `dart format`: נקי. `dart tool/ui_lint_cli.dart`: יציאה 0, ה-baseline לא השתנה.
 - `git merge-tree`: נקי מול dev ‏1c6c0fe91. מ-185 ה-PRs מ-#8300 ואילך, רק #8306 ו-#8337 נוגעים באותם קבצים, ושניהם מתנגשים גם מול dev.
