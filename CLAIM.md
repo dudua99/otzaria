@@ -16,3 +16,6 @@ heartbeat: 2026-12-31T23:30:09Z (loop; full suites running: /root/m/run.sh <tree
 heartbeat: 2026-12-31T23:45:12Z (loop; full suites running: /root/m/run.sh <tree> <out>)
 heartbeat: 2027-01-01T00:00:15Z (loop; full suites running: /root/m/run.sh <tree> <out>)
 heartbeat: 2027-01-01T00:15:18Z (loop; full suites running: /root/m/run.sh <tree> <out>)
+
+update: 2027-01-01T00:25:56Z
+done: prbody/func36-fix ae6d772a36 (branch refactor/func36 @ 3d91531505). Full suite dev +42321 ~452 -28; branch stopped at 37926 by an OOM kill (27 failures, all in dev's list) — QA must run the branch suite to the end.
