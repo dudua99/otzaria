@@ -434,6 +434,9 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
       _fitPending = true,
       _manualZoom = false;
   int? _mousePointer, _pressOnSelection;
+
+  /// מה שכפתור ההעתקה בסרגל הציג בבנייה האחרונה.
+  bool _toolbarHasSelection = false;
   Offset? _dragGlobal, _pressAt;
   DateTime _lastTurn = DateTime.fromMillisecondsSinceEpoch(0);
   int? _pendingEdge, _pendingEdgeTarget;
@@ -750,7 +753,12 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
   }
 
   void _selectionChanged() {
-    if (mounted) setState(() {});
+    // העמודים מציירים את הבחירה והידיות בעצמם; כאן רק כפתור ההעתקה בסרגל.
+    if (mounted &&
+        widget.focusKey == null &&
+        selection.hasSelection != _toolbarHasSelection) {
+      setState(() {});
+    }
     _sourceTimer?.cancel();
     final revision = ++_sourceRevision;
     if (widget.onTextSources == null) return;
@@ -2014,6 +2022,7 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
   }
 
   Widget _toolbar() {
+    _toolbarHasSelection = selection.hasSelection;
     final compact = AppDensity.of(context).isCompact;
     String t(String hebrew) => context.settingsText(hebrew);
     ActionButtonData action(
@@ -2098,7 +2107,7 @@ class TalmudDafPagerState extends State<TalmudDafPager> {
                   ),
               ],
             ),
-          if (selection.hasSelection)
+          if (_toolbarHasSelection)
             action(
               FluentIcons.copy_24_regular,
               t(DafToolbarLabels.copy),
