@@ -16,3 +16,4 @@ done so far:
 - refs of moved names equal before/after
 running: fork CI Flutter Tests 53108383528 (branch) / 53108385456 (base)
 next: full analyze, local related tests branch vs base, linux build + Xvfb start, merge-tree vs open PRs, TABLE.tsv, prbody/split41-fix; delete tmp/split41-base after CI
+heartbeat: 2027-01-01T07:54:32Z local related tests (96 files) branch done, base running; WPE SDK ready for linux build
