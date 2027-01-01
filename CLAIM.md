@@ -12,3 +12,8 @@ done so far: 4 firstrun tests fail on dev b06af8482, pass with fix; shared Datab
 next: related tests branch vs base (test/search test/tools test/shamor_zachor test/find_ref), analyze, ui_lint, merge-tree, prbody
 heartbeat: 2027-01-01T12:35:50Z (loop) running related tests /tmp/runrel.sh (488 files branch then base)
 heartbeat: 2027-01-01T12:50:53Z (loop) running related tests /tmp/runrel.sh (488 files branch then base)
+2027-01-01T12:51:50Z progress:
+- v1 (file check after every failure) broke 5 existing tests that fake a failure without a library -> v2: typed LibraryMissingError (extends StateError, same message) thrown at the source
+- clean branch: fix/no-library-state-0101b @ cb050f12a (test 7a53c6e9e fails on dev b06af8482 x4, fix cb050f12a). fix/no-library-state-0101 @ b9eadcd76 is the OLD v1, do not use.
+- wip/fix-nolib0101 4e0bf6fef = same tree as v2
+next: related tests (/tmp/rel.txt = grep of tests importing touched files, 488 files) on branch v2; base run in progress; then prbody
