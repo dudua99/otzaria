@@ -6,3 +6,5 @@ done so far:
 - pushed tmp/pdfctrlc0101-run1 at 22:11Z (windows-latest, 75 min limit); results go to tmp/pdfctrlc0101-out-<run_id>
 next: wait for the run, read log.txt from the out branch, write prbody/pdfctrlc0101-fix; re-run: push wip head to tmp/pdfctrlc0101-runN
 heartbeat: 2027-01-01T22:11:37Z
+
+done: prbody/pdfctrlc0101-fix e047f7c (2027-01-01T22:30:03Z)
