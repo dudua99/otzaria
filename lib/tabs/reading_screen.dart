@@ -127,6 +127,11 @@ class ReadingScreenState extends State<ReadingScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _lifecycleListener = AppLifecycleListener(
+      onInactive: _saveSession,
+      onHide: _saveSession,
+      onPause: _saveSession,
+    );
     PluginTextReaderRegistry.instance.addListener(_onTextReaderChanged);
     FocusManager.instance.addListener(_onPrimaryFocusChanged);
   }
@@ -436,6 +441,7 @@ class ReadingScreenState extends State<ReadingScreen>
     }
     _pageController?.dispose();
     _visiblePanes.dispose();
+    _lifecycleListener.dispose();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
   }
@@ -539,14 +545,13 @@ class ReadingScreenState extends State<ReadingScreen>
     );
   }
 
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.hidden ||
-        state == AppLifecycleState.inactive ||
-        state == AppLifecycleState.paused) {
-      context.read<HistoryBloc>().add(FlushHistory());
-      context.read<TabsBloc>().add(const SaveTabs());
-    }
+  /// שומר כשהחלון יורד (inactive, ‏hidden, ‏paused). בחזרה מהרקע החלון היה
+  /// מוסתר, ואין שינוי שלא נשמר.
+  late final AppLifecycleListener _lifecycleListener;
+
+  void _saveSession() {
+    context.read<HistoryBloc>().add(FlushHistory());
+    context.read<TabsBloc>().add(const SaveTabs());
   }
 
   @override
