@@ -1,0 +1,47 @@
+import 'dart:io';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/divine_names/models/divine_name_spans.dart';
+import 'package:otzaria/divine_names/utils/divine_name_markers.dart';
+import 'package:otzaria/utils/text/text_manipulation.dart';
+
+bool _taam(int c) => c >= 0x0591 && c <= 0x05AF;
+int _count(String s, bool Function(int) f) => s.codeUnits.where(f).length;
+
+void main() {
+  test('table', () {
+    final files = Directory('/tmp/tanach').listSync().whereType<File>().where((f) => f.path.contains('/p_')).toList();
+    final lines = <String>[];
+    for (final f in files) {
+      for (final l in f.readAsLinesSync()) {
+        if (l.codeUnits.any(_taam)) lines.add(l);
+      }
+    }
+    final out = StringBuffer('form\tpath\tnames\ttaam_before\ttaam_after\tmeteg_before\tmeteg_after\tsofpasuk_maqaf_changed\n');
+    for (final style in HolyNameStyle.values) {
+      var names = 0, tb = 0, ta = 0, mb = 0, ma = 0, other = 0;
+      var mnames = 0, mtb = 0, mta = 0, mmb = 0, mma = 0;
+      for (final l in lines) {
+        final matches = findReplaceableHolyNames(l);
+        for (final m in matches) {
+          final src = m[0]!;
+          final dst = replaceHolyNames(src, style: style);
+          names++;
+          tb += _count(src, _taam); ta += _count(dst, _taam);
+          mb += _count(src, (c) => c == 0x05BD); ma += _count(dst, (c) => c == 0x05BD);
+          final marked = '${divineNameMarkerOpen(DivineNameKind.hvyh)}$src</span>';
+          final viaDb = resolveDivineNameMarkers(' $marked ', substituteOtherNames: false, holyNameStyle: style).trim();
+          mnames++;
+          mtb += _count(src, _taam); mta += _count(viaDb, _taam);
+          mmb += _count(src, (c) => c == 0x05BD); mma += _count(viaDb, (c) => c == 0x05BD);
+          if (viaDb != dst) other++;
+        }
+        final whole = replaceHolyNames(l, style: style);
+        final punct = (String s) => _count(s, (c) => c == 0x05C3 || c == 0x05BE);
+        if (punct(whole) != punct(l)) other += 1000000;
+      }
+      out.writeln('${style.name}\tregex\t$names\t$tb\t$ta\t$mb\t$ma\t${other >= 1000000 ? 'yes' : 'no'}');
+      out.writeln('${style.name}\tdb-marker\t$mnames\t$mtb\t$mta\t$mmb\t$mma\tdiffers_from_regex=${other % 1000000}');
+    }
+    File('/tmp/names_table.tsv').writeAsStringSync(out.toString());
+  }, timeout: const Timeout(Duration(minutes: 10)));
+}

@@ -1,0 +1,9 @@
+form	path	names	taam_before	taam_after	meteg_before	meteg_after	sofpasuk_maqaf_changed
+kufKuf	regex	1820	1603	1603	220	220	no
+kufKuf	db-marker	1820	1603	1603	220	220	differs_from_regex=0
+hehApostrophe	regex	1820	1603	0	220	0	no
+hehApostrophe	db-marker	1820	1603	0	220	0	differs_from_regex=0
+doubleYod	regex	1820	1603	1603	220	220	no
+doubleYod	db-marker	1820	1603	1603	220	220	differs_from_regex=0
+daletDalet	regex	1820	1603	1603	220	220	no
+daletDalet	db-marker	1820	1603	1603	220	220	differs_from_regex=0

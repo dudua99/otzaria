@@ -1,0 +1,21 @@
+# Torah verses with cantillation from otzaria-library (OnYourWayToOtzaria/.../תורה לפי פרקים (פרשנים)), every Name that carries a taam.
+# letter: 1 = first yod, 2 = first heh, 3 = vav, 4 = last heh. No row for letter 2 = never a mark there.
+names with teamim: 1600
+letter 1	U+05A0	3
+letter 3	U+0591	145
+letter 3	U+0594	199
+letter 3	U+0596	383
+letter 3	U+0597	52
+letter 3	U+059B	89
+letter 3	U+059C	71
+letter 3	U+059E	13
+letter 3	U+05A1	6
+letter 3	U+05A3	162
+letter 3	U+05A4	60
+letter 3	U+05A5	135
+letter 3	U+05A7	36
+letter 3	U+05A8	37
+letter 4	U+0592	7
+letter 4	U+0599	184
+letter 4	U+05A9	3
+letter 4	U+05AE	18
