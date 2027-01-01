@@ -1,5 +1,5 @@
 diff --git a/lib/indexing/models/indexing_resource_policy.dart b/lib/indexing/models/indexing_resource_policy.dart
-index 150006558..023f62b47 100644
+index 1500065584..023f62b478 100644
 --- a/lib/indexing/models/indexing_resource_policy.dart
 +++ b/lib/indexing/models/indexing_resource_policy.dart
 @@ -17,9 +17,12 @@ enum IndexingResourceMode {
@@ -19,7 +19,7 @@ index 150006558..023f62b47 100644
  }
  
 diff --git a/lib/indexing/repository/indexing_repository.dart b/lib/indexing/repository/indexing_repository.dart
-index 89f0323ae..a4d3ec383 100644
+index 89f0323ae2..a4d3ec3839 100644
 --- a/lib/indexing/repository/indexing_repository.dart
 +++ b/lib/indexing/repository/indexing_repository.dart
 @@ -1,4 +1,5 @@
@@ -43,7 +43,7 @@ index 89f0323ae..a4d3ec383 100644
          _tantivyDataProvider.addBuiltLibraryKeys(keys);
        }
 diff --git a/lib/search/seforim/library_index_job.dart b/lib/search/seforim/library_index_job.dart
-index d18ad4239..4457fc475 100644
+index d18ad42390..4457fc4759 100644
 --- a/lib/search/seforim/library_index_job.dart
 +++ b/lib/search/seforim/library_index_job.dart
 @@ -15,6 +15,8 @@ import 'package:otzaria_search/seforim_db.dart';
@@ -103,7 +103,7 @@ index d18ad4239..4457fc475 100644
        if (_heldProgress case final held?) _sendProgress(held, now: true);
        _checkCancelled();
 diff --git a/lib/search/seforim/seforim_backend.dart b/lib/search/seforim/seforim_backend.dart
-index 165828809..06b582dd2 100644
+index 165828809c..c352e984cf 100644
 --- a/lib/search/seforim/seforim_backend.dart
 +++ b/lib/search/seforim/seforim_backend.dart
 @@ -7,6 +7,8 @@ import 'dart:convert' show latin1;
@@ -136,7 +136,7 @@ index 165828809..06b582dd2 100644
      if (!identical(open, _ready)) return;
      // the next open makes an index of ours in its place
      if (needs == null) return close();
-@@ -911,6 +920,10 @@ class SeforimBackend {
+@@ -911,6 +920,11 @@ class SeforimBackend {
      _jobBuilds = build;
      _jobOfRun = ofRun;
      Future<void>? committed;
@@ -144,10 +144,11 @@ index 165828809..06b582dd2 100644
 +      'jobStart',
 +      'build=$build economy=$economyIndexing order=${open.order.length} first=${open.order.take(5).toList()}',
 +    );
++    idxDumpOrder(open.order);
      final job = _job = LibraryIndexJob.start(
        dbPath: open.dbPath,
        dir: open.dir,
-@@ -919,12 +932,15 @@ class SeforimBackend {
+@@ -919,12 +933,15 @@ class SeforimBackend {
        build: build,
        economy: economyIndexing,
        onProgress: report,
@@ -169,7 +170,7 @@ index 165828809..06b582dd2 100644
      );
      job.paused = _paused;
      var databaseChanged = false, stopped = false;
-@@ -946,6 +962,7 @@ class SeforimBackend {
+@@ -946,6 +963,7 @@ class SeforimBackend {
        _jobEnded = null;
        ended.complete();
      }
@@ -177,27 +178,42 @@ index 165828809..06b582dd2 100644
      await committed;
      if (!identical(open, _ready)) {
        if (stopped) throw const IndexBuildCancelled();
-diff --git a/pubspec.lock b/pubspec.lock
-index f6f2ef503..90235e078 100644
---- a/pubspec.lock
-+++ b/pubspec.lock
-@@ -2138,8 +2138,8 @@ packages:
-     dependency: "direct main"
-     description:
-       path: "packages/window_manager"
--      ref: "a318dc7a0fe7eba386aa2862bf4c88e2dfe24454"
--      resolved-ref: "a318dc7a0fe7eba386aa2862bf4c88e2dfe24454"
-+      ref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454
-+      resolved-ref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454
-       url: "https://github.com/Otzaria/window_manager"
-     source: git
-     version: "0.5.2"
+diff --git a/lib/work_status/work_status_overlay.dart b/lib/work_status/work_status_overlay.dart
+index 8ad387142d..5fea532e06 100644
+--- a/lib/work_status/work_status_overlay.dart
++++ b/lib/work_status/work_status_overlay.dart
+@@ -1,5 +1,7 @@
+ import 'dart:math' as math;
+ 
++import 'package:otzaria/zz/idx_probe.dart';
++
+ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+ import 'package:otzaria/theme/app_tokens.dart';
+ import 'package:flutter/material.dart';
+@@ -189,7 +191,7 @@ class _PrimaryItemRow extends StatelessWidget {
+                     children: [
+                       SizedBox.expand(
+                         child: CircularProgressIndicator(
+-                          value: progress,
++                          value: progress ?? (idxNoAnim ? 0 : null),
+                           strokeWidth: 6,
+                           backgroundColor: colorScheme.surfaceContainerHighest,
+                         ),
+@@ -362,7 +364,7 @@ class _WorkItemRowState extends State<_WorkItemRow> {
+             if (isRunning) ...[
+               const SizedBox(height: 6),
+               LinearProgressIndicator(
+-                value: progress,
++                value: progress ?? (idxNoAnim ? 0 : null),
+                 backgroundColor: colorScheme.surfaceContainerHighest,
+                 borderRadius: AppTokens.borderRadiusAll,
+               ),
 diff --git a/lib/zz/idx_probe.dart b/lib/zz/idx_probe.dart
 new file mode 100644
-index 000000000..7153a849d
+index 0000000000..2f50cd7409
 --- /dev/null
 +++ b/lib/zz/idx_probe.dart
-@@ -0,0 +1,18 @@
+@@ -0,0 +1,26 @@
 +// LOCAL ONLY (idxapp0101 measurement), never committed to an app PR.
 +import 'dart:io';
 +
@@ -215,4 +231,12 @@ index 000000000..7153a849d
 +    mode: FileMode.append,
 +  );
 +  return true;
++}
++
++final idxNoAnim = Platform.environment['IDXNOANIM'] != null;
++
++void idxDumpOrder(List<int> order) {
++  final p = _path;
++  if (p == null) return;
++  File('$p.order').writeAsStringSync(order.join('\n'));
 +}

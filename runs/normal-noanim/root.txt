@@ -1,0 +1,14 @@
+total 48
+drwxr-xr-x 8 root root 4096 ינו  1 22:10 .
+drwxr-xr-x 8 root root 4096 ינו  1 22:10 ..
+-rw-r--r-- 1 root root 5237 ינו  1 22:10 app_preferences.hive
+-rw-r--r-- 1 root root   18 ינו  1 22:10 app_preferences.lock
+drwxr-xr-x 2 root root 4096 ינו  1 22:10 backups
+drwxr-xr-x 2 root root 4096 ינו  1 22:10 books
+drwxr-xr-x 2 root root 4096 ינו  1 22:10 databases
+drwxr-xr-x 2 root root 4096 ינו  1 22:10 external_activations
+drwxr-xr-x 4 root root 4096 ינו  1 22:10 index
+-rw-r--r-- 1 root root    0 ינו  1 22:10 library_loaded.marker
+drwxr-xr-x 3 root root 4096 ינו  1 22:21 logs
+-rw-r--r-- 1 root root  580 ינו  1 22:10 otzaria_capabilities.json
+1.8G	/work/h-normal-noanim/.local/share/otzaria/index

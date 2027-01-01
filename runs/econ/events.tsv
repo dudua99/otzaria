@@ -1,0 +1,183 @@
+1798840143032	8728	jobStart	build=true economy=true order=8270 first=[1, 2, 3, 4, 5]
+1798840143762	9458	jobCommit	books=0 work=0 rest=0 economy=true bg=false
+1798840143764	9460	booksWritten	
+1798840143846	9542	sync	update=false reload=3 info=6 needs=70 total=79 build: true, update: false, to write: 8270, stale: 0
+1798840143849	9545	readIndexed	ms=1 keys=0
+1798840154503	20199	jobCommit	books=192 work=5025 rest=5119 economy=true bg=true
+1798840154505	20201	booksWritten	
+1798840154529	20225	sync	update=false reload=2 info=5 needs=17 total=24 build: true, update: false, to write: 8078, stale: 0
+1798840154533	20229	readIndexed	ms=3 keys=192
+1798840170599	36295	jobCommit	books=356 work=13035 rest=13186 economy=true bg=true
+1798840170600	36296	booksWritten	
+1798840170618	36314	sync	update=false reload=3 info=4 needs=10 total=17 build: true, update: false, to write: 7914, stale: 0
+1798840170622	36318	readIndexed	ms=3 keys=356
+1798840185366	51062	jobBooks	books=500 work=20686 rest=20853 economy=true bg=true
+1798840186850	52546	jobCommit	books=516 work=21048 rest=21292 economy=true bg=true
+1798840186852	52548	booksWritten	
+1798840186872	52568	sync	update=false reload=3 info=5 needs=11 total=19 build: true, update: false, to write: 7754, stale: 0
+1798840186875	52571	readIndexed	ms=2 keys=516
+1798840200980	66676	jobCommit	books=720 work=27849 rest=28227 economy=true bg=true
+1798840200982	66678	booksWritten	
+1798840201001	66697	sync	update=false reload=3 info=5 needs=10 total=18 build: true, update: false, to write: 7550, stale: 0
+1798840201003	66699	readIndexed	ms=2 keys=720
+1798840215088	80784	jobCommit	books=833 work=34927 rest=35358 economy=true bg=true
+1798840215089	80785	booksWritten	
+1798840215110	80806	sync	update=false reload=3 info=6 needs=11 total=20 build: true, update: false, to write: 7437, stale: 0
+1798840215113	80809	readIndexed	ms=2 keys=833
+1798840221808	87504	jobBooks	books=1000 work=38716 rest=39231 economy=true bg=true
+1798840232776	98472	jobCommit	books=1303 work=42500 rest=43214 economy=true bg=true
+1798840232778	98474	booksWritten	
+1798840232798	98494	sync	update=false reload=3 info=6 needs=11 total=20 build: true, update: false, to write: 6967, stale: 0
+1798840232801	98497	readIndexed	ms=2 keys=1303
+1798840238198	103894	jobBooks	books=1500 work=46783 rest=47536 economy=true bg=true
+1798840253210	118906	jobCommit	books=1966 work=51716 rest=52652 economy=true bg=true
+1798840253211	118907	booksWritten	
+1798840253232	118928	sync	update=false reload=3 info=6 needs=11 total=20 build: true, update: false, to write: 6304, stale: 0
+1798840253236	118932	readIndexed	ms=3 keys=1966
+1798840260009	125705	jobBooks	books=2000 work=57602 rest=58507 economy=true bg=true
+1798840270965	136661	jobCommit	books=2120 work=62203 rest=63211 economy=true bg=true
+1798840270966	136662	booksWritten	
+1798840270991	136687	sync	update=false reload=3 info=7 needs=14 total=24 build: true, update: false, to write: 6150, stale: 0
+1798840270994	136690	readIndexed	ms=3 keys=2120
+1798840292580	158276	jobCommit	books=2440 work=71890 rest=73028 economy=true bg=true
+1798840292581	158277	booksWritten	
+1798840292603	158299	sync	update=false reload=4 info=6 needs=11 total=21 build: true, update: false, to write: 5830, stale: 0
+1798840292607	158303	readIndexed	ms=3 keys=2440
+1798840311641	177337	jobCommit	books=2453 work=82800 rest=83962 economy=true bg=true
+1798840311643	177339	booksWritten	
+1798840311665	177361	sync	update=false reload=4 info=6 needs=11 total=21 build: true, update: false, to write: 5817, stale: 0
+1798840311670	177366	readIndexed	ms=4 keys=2453
+1798840330231	195927	jobCommit	books=2492 work=92246 rest=93437 economy=true bg=true
+1798840330233	195929	booksWritten	
+1798840330257	195953	sync	update=false reload=3 info=7 needs=13 total=23 build: true, update: false, to write: 5778, stale: 0
+1798840330260	195956	readIndexed	ms=2 keys=2492
+1798840331248	196944	jobBooks	books=2500 work=93077 rest=94237 economy=true bg=true
+1798840353054	218750	jobCommit	books=2725 work=102238 rest=103498 economy=true bg=true
+1798840353055	218751	booksWritten	
+1798840353078	218774	sync	update=false reload=4 info=6 needs=12 total=22 build: true, update: false, to write: 5545, stale: 0
+1798840353081	218777	readIndexed	ms=2 keys=2725
+1798840369242	234938	jobBooks	books=3000 work=111963 rest=113321 economy=true bg=true
+1798840380358	246054	jobCommit	books=3165 work=114152 rest=115572 economy=true bg=true
+1798840380359	246055	booksWritten	
+1798840380384	246080	sync	update=false reload=4 info=7 needs=13 total=24 build: true, update: false, to write: 5105, stale: 0
+1798840380388	246084	readIndexed	ms=3 keys=3165
+1798840402030	267726	jobBooks	books=3500 work=128269 rest=129786 economy=true bg=true
+1798840414555	280251	jobCommit	books=3577 work=131202 rest=132755 economy=true bg=true
+1798840414557	280253	booksWritten	
+1798840414580	280276	sync	update=false reload=4 info=7 needs=11 total=22 build: true, update: false, to write: 4693, stale: 0
+1798840414583	280279	readIndexed	ms=3 keys=3577
+1798840436194	301890	jobCommit	books=3660 work=144412 rest=146012 economy=true bg=true
+1798840436196	301892	booksWritten	
+1798840436218	301914	sync	update=false reload=4 info=7 needs=11 total=22 build: true, update: false, to write: 4610, stale: 0
+1798840436221	301917	readIndexed	ms=3 keys=3660
+1798840451514	317210	jobCommit	books=3730 work=152117 rest=153731 economy=true bg=true
+1798840451516	317212	booksWritten	
+1798840451542	317238	sync	update=false reload=4 info=8 needs=14 total=26 build: true, update: false, to write: 4540, stale: 0
+1798840451546	317242	readIndexed	ms=3 keys=3730
+1798840466124	331820	jobCommit	books=3761 work=159697 rest=161346 economy=true bg=true
+1798840466125	331821	booksWritten	
+1798840466151	331847	sync	update=false reload=4 info=7 needs=14 total=25 build: true, update: false, to write: 4509, stale: 0
+1798840466154	331850	readIndexed	ms=3 keys=3761
+1798840480073	345769	jobCommit	books=3801 work=166566 rest=168233 economy=true bg=true
+1798840480075	345771	booksWritten	
+1798840480102	345798	sync	update=false reload=5 info=8 needs=13 total=26 build: true, update: false, to write: 4469, stale: 0
+1798840480106	345802	readIndexed	ms=3 keys=3801
+1798840500555	366251	jobBooks	books=4000 work=177407 rest=179143 economy=true bg=true
+1798840506587	372283	jobCommit	books=4026 work=177659 rest=179424 economy=true bg=true
+1798840506588	372284	booksWritten	
+1798840506614	372310	sync	update=false reload=5 info=8 needs=12 total=25 build: true, update: false, to write: 4244, stale: 0
+1798840506618	372314	readIndexed	ms=3 keys=4026
+1798840528074	393770	jobBooks	books=4500 work=190940 rest=193108 economy=true bg=true
+1798840543505	409201	jobCommit	books=4562 work=192042 rest=194281 economy=true bg=true
+1798840543507	409203	booksWritten	
+1798840543534	409230	sync	update=false reload=5 info=8 needs=14 total=27 build: true, update: false, to write: 3708, stale: 0
+1798840543538	409234	readIndexed	ms=3 keys=4562
+1798840591025	456721	jobBooks	books=5000 work=222205 rest=224741 economy=true bg=true
+1798840594398	460094	jobBooks	books=5500 work=223777 rest=226536 economy=true bg=true
+1798840623601	489297	jobCommit	books=5651 work=224722 rest=227566 economy=true bg=true
+1798840623603	489299	booksWritten	
+1798840623633	489329	sync	update=false reload=6 info=8 needs=15 total=29 build: true, update: false, to write: 2619, stale: 0
+1798840623636	489332	readIndexed	ms=3 keys=5651
+1798840658560	524256	jobBooks	books=6000 work=255651 rest=258811 economy=true bg=true
+1798840663990	529686	jobBooks	books=6500 work=258237 rest=261645 economy=true bg=true
+1798840696869	562565	jobCommit	books=6608 work=262355 rest=265891 economy=true bg=true
+1798840696870	562566	booksWritten	
+1798840696899	562595	sync	update=false reload=6 info=9 needs=13 total=28 build: true, update: false, to write: 1662, stale: 0
+1798840696903	562599	readIndexed	ms=4 keys=6608
+1798840745240	610936	jobCommit	books=6693 work=297393 rest=301014 economy=true bg=true
+1798840745242	610938	booksWritten	
+1798840745270	610966	sync	update=false reload=6 info=11 needs=11 total=28 build: true, update: false, to write: 1577, stale: 0
+1798840745274	610970	readIndexed	ms=3 keys=6693
+1798840766511	632207	jobCommit	books=6765 work=307554 rest=311197 economy=true bg=true
+1798840766512	632208	booksWritten	
+1798840766539	632235	sync	update=false reload=5 info=9 needs=12 total=26 build: true, update: false, to write: 1505, stale: 0
+1798840766543	632239	readIndexed	ms=3 keys=6765
+1798840785729	651425	jobCommit	books=6815 work=318021 rest=321682 economy=true bg=true
+1798840785731	651427	booksWritten	
+1798840785762	651458	sync	update=false reload=7 info=9 needs=14 total=30 build: true, update: false, to write: 1455, stale: 0
+1798840785766	651462	readIndexed	ms=3 keys=6815
+1798840815463	681159	jobCommit	books=6966 work=331325 rest=335066 economy=true bg=true
+1798840815465	681161	booksWritten	
+1798840815496	681192	sync	update=false reload=7 info=9 needs=15 total=31 build: true, update: false, to write: 1304, stale: 0
+1798840815500	681196	readIndexed	ms=3 keys=6966
+1798840828722	694418	jobCommit	books=6981 work=337449 rest=341203 economy=true bg=true
+1798840828724	694420	booksWritten	
+1798840828752	694448	sync	update=false reload=7 info=9 needs=12 total=28 build: true, update: false, to write: 1289, stale: 0
+1798840828756	694452	readIndexed	ms=3 keys=6981
+1798840846977	712673	jobCommit	books=6997 work=349057 rest=352836 economy=true bg=true
+1798840846979	712675	booksWritten	
+1798840847009	712705	sync	update=false reload=6 info=9 needs=14 total=29 build: true, update: false, to write: 1273, stale: 0
+1798840847013	712709	readIndexed	ms=3 keys=6997
+1798840848324	714020	jobBooks	books=7000 work=350342 rest=353832 economy=true bg=true
+1798840882569	748265	jobCommit	books=7180 work=364041 rest=367900 economy=true bg=true
+1798840882571	748267	booksWritten	
+1798840882605	748301	sync	update=false reload=6 info=13 needs=14 total=33 build: true, update: false, to write: 1090, stale: 0
+1798840882609	748305	readIndexed	ms=4 keys=7180
+1798840924621	790317	jobCommit	books=7338 work=385313 rest=389196 economy=true bg=true
+1798840924623	790319	booksWritten	
+1798840924661	790357	sync	update=false reload=7 info=11 needs=19 total=37 build: true, update: false, to write: 932, stale: 0
+1798840924665	790361	readIndexed	ms=4 keys=7338
+1798840962695	828391	jobCommit	books=7462 work=404861 rest=408809 economy=true bg=true
+1798840962696	828392	booksWritten	
+1798840962725	828421	sync	update=false reload=7 info=9 needs=12 total=28 build: true, update: false, to write: 808, stale: 0
+1798840962730	828426	readIndexed	ms=4 keys=7462
+1798840975312	841008	jobBooks	books=7500 work=413612 rest=417493 economy=true bg=true
+1798840997245	862941	jobCommit	books=7582 work=422136 rest=426116 economy=true bg=true
+1798840997247	862943	booksWritten	
+1798840997281	862977	sync	update=false reload=8 info=10 needs=15 total=33 build: true, update: false, to write: 688, stale: 0
+1798840997285	862981	readIndexed	ms=4 keys=7582
+1798841017937	883633	jobCommit	books=7633 work=433704 rest=437705 economy=true bg=true
+1798841017939	883635	booksWritten	
+1798841017968	883664	sync	update=false reload=7 info=9 needs=12 total=28 build: true, update: false, to write: 637, stale: 0
+1798841017972	883668	readIndexed	ms=3 keys=7633
+1798841042263	907959	jobCommit	books=7839 work=442685 rest=446788 economy=true bg=true
+1798841042264	907960	booksWritten	
+1798841042296	907992	sync	update=false reload=7 info=9 needs=15 total=31 build: true, update: false, to write: 431, stale: 0
+1798841042300	907996	readIndexed	ms=3 keys=7839
+1798841075413	941109	jobCommit	books=7974 work=460586 rest=464734 economy=true bg=true
+1798841075414	941110	booksWritten	
+1798841075448	941144	sync	update=false reload=7 info=9 needs=17 total=33 build: true, update: false, to write: 296, stale: 0
+1798841075453	941149	readIndexed	ms=3 keys=7974
+1798841085071	950767	jobBooks	books=8000 work=468323 rest=472511 economy=true bg=true
+1798841106953	972649	jobCommit	books=8087 work=476572 rest=480822 economy=true bg=true
+1798841106955	972651	booksWritten	
+1798841106985	972681	sync	update=false reload=8 info=9 needs=13 total=30 build: true, update: false, to write: 183, stale: 0
+1798841106989	972685	readIndexed	ms=3 keys=8087
+1798841131332	997028	jobCommit	books=8181 work=487265 rest=491585 economy=true bg=true
+1798841131333	997029	booksWritten	
+1798841131365	997061	sync	update=false reload=8 info=11 needs=12 total=31 build: true, update: false, to write: 89, stale: 0
+1798841131369	997065	readIndexed	ms=4 keys=8181
+1798841152790	1018486	jobCommit	books=8187 work=501658 rest=506007 economy=true bg=true
+1798841152792	1018488	booksWritten	
+1798841152822	1018518	sync	update=false reload=8 info=10 needs=12 total=30 build: true, update: false, to write: 83, stale: 0
+1798841152829	1018525	readIndexed	ms=6 keys=8187
+1798841164853	1030549	jobCommit	books=8270 work=506105 rest=510500 economy=true bg=true
+1798841164854	1030550	booksWritten	
+1798841164857	1030553	jobWritten	books=8270 work=510107 rest=510500 economy=true bg=true
+1798841164860	1030556	committed	
+1798841164939	1030635	sync	update=false reload=8 info=10 needs=66 total=84 build: false, update: false, to write: 0, stale: 0
+1798841164959	1030655	readIndexed	ms=19 keys=8270
+1798841165024	1030720	sync	update=true reload=15 info=19 needs=51 total=85 build: false, update: false, to write: 0, stale: 0
+1798841165027	1030723	readIndexed	ms=2 keys=8270
+1798841308612	1174308	jobMerged	
+1798841308618	1174314	jobDone	stopped=false changed=false
