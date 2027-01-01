@@ -193,6 +193,43 @@ Future<void> main() async {
   );
 
   group('issue #8327 — heading and sub-heading separated by a comma', () {
+    // לפני #8344 שאילתה עם פסיק מצאה כותרת אחת שכל מילותיה בה, גם בלי פסיק
+    // בכותרת וגם באמצע הקלדת המילה שאחרי הפסיק.
+    List<TocEntry> flat(String heading) {
+      final root = _entry(text: 'ספר', index: 0, level: 1);
+      root.children = [
+        _entry(text: 'הקדמה', index: 1, level: 2, parent: root),
+        _entry(text: heading, index: 2, level: 2, parent: root),
+      ];
+      return [root];
+    }
+
+    List<int> found(String heading, String query) => [
+      for (final entry in flattenToc(
+        filterTocEntriesForSearch(flat(heading), query),
+      ))
+        entry.index,
+    ];
+
+    test(
+      'a comma query still finds one heading that holds all its words',
+      () {
+        expect(found('סימן כא סעיף ב', 'סימן כא, סעיף ב'), [0, 2]);
+        expect(found('סימן כא סעיף ב', 'כא, סעיף ב'), [0, 2]);
+        expect(found('פרק א - משנה ב', 'פרק א, משנה ב'), [0, 2]);
+        expect(found('סימן קכא, סעיף ב', 'כא, ב'), isEmpty);
+      },
+      skip: engineReady ? false : searchEngineSkipReason,
+    );
+
+    test(
+      'typing the word after the comma keeps the heading',
+      () {
+        expect(found('סימן כא, סעיף ב', 'סימן כא, סעי'), [0, 2]);
+      },
+      skip: engineReady ? false : searchEngineSkipReason,
+    );
+
     test(
       'comma matching preserves a literal comma without substring matches',
       () {
