@@ -12,3 +12,4 @@ progress 2027-01-01T06:26:13Z: REPRODUCED in the real Linux app on dev 1c6c0fe91
 progress 2027-01-01T06:32:18Z: fix committed wip/fix-zoombar0101 (test + fix). Real app AFTER: no bar on 3 wheels + wheel up; Ctrl+wheel still shows it (6 emissions), hides after 2s. running: flutter test -j 3 test/pdf_book test/tabs branch then dev (/tmp/base).
 next: compare, analyze, format, ui_lint, merge-tree vs open PRs, prbody/zoombar0101-fix
 progress 2027-01-01T06:44:05Z: branch test/pdf_book+test/tabs +2367 all pass; dev run in progress. analyze whole project 0 (with the pairs->cover repair commit e8c415cf59), format, ui_lint clean, merge-tree 0 new conflicts, perf/pdf-0101 clean.
+done: 2027-01-01T06:51:25Z prbody/zoombar0101-fix 4102b6f (READY, branch fix/pdf-zoom-bar-first-scroll @ e8c415cf59)
