@@ -8,3 +8,4 @@ heartbeat: 2027-01-01T00:42:18Z wip: wip/fix-speed45 6e1d97c (scripts). Env read
 next: runs with current tab calendar/book/pdf, 10 min visible + 3 min hidden; static inventory of calendar timers (calendar_alerts_owner daily timer, calendar_cubit today refresh/plugin refresh).
 heartbeat: 2027-01-01T01:05:47Z (loop) idle runs in /root/res (measure/run_idle3.sh)
 heartbeat: 2027-01-01T01:20:49Z (loop) idle runs in /root/res (measure/run_idle3.sh)
+done: prbody/speed45-fix 4c16bb8c8 (DONE no change; wip/fix-speed45 @ 1c3193943) 2027-01-01T01:33:58Z
