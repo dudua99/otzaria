@@ -473,3 +473,6 @@ test/settings/library_settings_search_test.dart | kept | T3 01.01 diff (+2 table
 test/settings/panels/tools_management_panel_test.dart | skipped(open PR #3036 #8611) | T3 01.01
 test/design_system/side_pane_specs_test.dart | skipped(open PR #3036 #8623) | T3 01.01 (as T2)
 T3 01.01 17:05Z: NEW group test/audit-ta8g @ d12408f10 (1 commit), prbody/ta8g-g-fix READY bf134a4 — needs QA (not T3).
+
+## RUN T1 01.01 18:21Z (helping; T1 and T3 lists done, T2 on its own) — upstream/dev b4e720777 → 8bd2d6a12
+CLAIM T1 01.01 18:50Z (dev 8bd2d6a12): test/settings/engine/settings_state_pane_layout_test.dart (new), test/settings/settings_reset_test.dart (new), test/settings/tabs/settings_tabs_pane_layout_rebuild_test.dart (new) (skipped, open PRs: search_tools_responsive #8528, settings_plugins_responsive #8072 #8679, side_panel_host #8621, settings_variable_labels #8528 #8621, tools_management_panel #3036) — auditing now.
