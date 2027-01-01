@@ -3,3 +3,7 @@ instructions: WORKER.md + FIX.md + notes/jan01.md section fix7883 + prbody/plan7
 wip: wip/fix-fix7883 (not yet)
 done so far: -
 next: read plan, base = head of #8686 b62ba3cdda (fix/bulk-uninstall-approved-8157)
+heartbeat: 2027-01-01T14:07:11Z
+wip: wip/fix-fix7883 d07f5f03d (implementation on top of pr-8686 b62ba3cdd; not split into test/fix commits yet)
+done so far: events carry acceptedUnsaved; bloc checks registry.instancesOf before disable/uninstall/detach; RemoveTab(rememberClosed:false) for auto-close; newlyDisabledPluginIds + _loadedPlugins in main window listener; warning lib/plugins/view/plugin_tabs_close_warning.dart used by toggle, bulk disable, delete dialog, dev detach, duplicate dialog; safe mode: no warning, no close.
+next: tests per finding (test/plugins/view/plugin_tabs_close_7883_test.dart + bloc test), then reorder commits test-first, related suites branch vs base
