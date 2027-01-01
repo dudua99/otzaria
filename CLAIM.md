@@ -6,3 +6,4 @@ next: read FIX.md, setup flutter
 done so far: read issue (open, 0 comments, no PR); suspect hasUnindexedBooks returns true on needsLibraryBuild before any book check
 next: linux build env (setup from wip/fix-shots8590 w/setup.sh), reproduce on Xvfb with empty data dir, record message + call
 2027-01-01T11:10:29Z running: flutter build linux --debug (log /tmp/w/build.log, ~20-30 min); env = w/setup.sh + env.sh of wip/fix-shots8590, prepare_native_build_dependencies + CMAKE_INSTALL_PREFIX=bundle
+2027-01-01T11:15:25Z build OK (libavif15 from pool/universe). running: flutter test integration_test/repro_8711_test.dart -d linux (local-only, log /tmp/w/repro.log)
