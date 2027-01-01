@@ -8,3 +8,6 @@ next: find rebuild roots for each action (which builder rebuilds the toolbar on 
 done so far: fix 1 = top bar no longer listens to showLeftPane (only NavPanelToggleButton via ValueListenableBuilder): pane toggle 1167 -> 632 widgets; count test test/pdf_book/pdf_nav_pane_toggle_rebuild_test.dart (topBar 4 -> 0, 4 toggles 4593 -> 2453).
 findings: page change rebuilds are inside pdfrx (StreamBuilder<Matrix4>, InteractiveViewer x14/4 pages) = library, not ours. Zoom: animated zoom sends UpdateZoom every frame -> label 285->265->279->285 (flicker) - needs a new comparison, report only.
 next: reader main content (AdaptiveSidePane ~200 widgets) on pane toggle; related tests branch vs base; TABLE.tsv + prbody
+2027-01-01T22:32:12Z wip: wip/fix-speed92 4122e0def
+done so far: fix 2 = Ctrl+Shift+C open of the commentary pane: no setState (assignment only; the showRightPane BlocBuilder rebuilds the pane): screen 2->0, 2020->1397 widgets; test test/pdf_book/pdf_commentary_pane_shortcut_rebuild_test.dart (also checks the remembered tab).
+next: related tests test/pdf_book + test/tabs branch vs base 59cb228f4 (worktree /home/user/base92), analyze, ui_lint, merge-tree with open PRs, TABLE.tsv, prbody/speed92-fix
