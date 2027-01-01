@@ -22,3 +22,4 @@ heartbeat: 2027-01-01T21:01:53Z (loop)
 - v44 index built 1531s; snapshot /tmp/w/snap (cp -a back to /root/.local/share/otzaria to repeat)
 - running: run89.sh upd (output /tmp/w/out/p89-60s.json, p89-all.json, log-upd.txt)
 next: read counts, decide
+heartbeat: 2027-01-01T21:16:56Z (loop)
