@@ -7,3 +7,4 @@ done so far:
 - test commit 07e0f04a2 fails on dev (toc_filter_amud_word_test + page_map_builder_test)
 - fix 881e07780 in hebrewNumeralValue (one tens + one units letter, except טו/טז); tests pass
 next: related tests branch vs base, analyze, merge-tree, prbody
+done: prbody/tocamud6457-fix f8dc6d1c3 (branch fix/toc-amud-query-6457 @ 881e07780)
