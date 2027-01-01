@@ -437,3 +437,5 @@ test/helpers/inline_bookmark_removal.dart | helper | T2 01.01 new shared mixin (
 
 ## RUN T3 01.01 01:50Z (helping; ta11–ta14 done) — upstream/dev 23f98fdfd
 CLAIM T3 01.01 01:50Z: test/widgets/navigation/nav_toggle_button_semantics_test.dart — changed on dev after the last read (ca66bd5a2), no open PR head touches it; auditing now.
+test/widgets/navigation/nav_toggle_button_semantics_test.dart | kept | T3 01.01 full read on dev 23f98fdfd (new, #8597; 1 test × 4 rows isOpen×peek): isButton, accessible name (label or tooltip) exact, toolbar label does not contain it. Mutation MergeSemantics → KeyedSubtree (nav_side_panel.dart:387): only the row open=false peek=true fails among 49 tests of test/widgets/navigation + nav_panel_toggle_arrow_test + nav_side_panel_test. The 3 tooltip rows: siblings check only find.byTooltip (nav_panel_toggle_arrow_test:48/:53, nav_side_panel_test:143/:152) — isButton + not-merged-into-toolbar are unique; kept (table rows, no churn).
+T3 01.01: no commits (kept). test/navigation/custom_title_bar_test.dart (changed by #8597) NOT read: open PR #8621 touches it (+ listed in openprs).
