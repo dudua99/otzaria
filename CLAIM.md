@@ -6,3 +6,4 @@ done so far: diff reviewed (listEquals on Equatable PersonalNote with full props
 running: flutter test -j 1 test/pdf_book test/personal_notes on branch (/home/user/otzaria) and base (/tmp/w/base70), logs /tmp/w/suite_*.log
 next: compare counts, write prbody/speed70-qa
 heartbeat: 2027-01-01T11:38:18Z suites running
+heartbeat: 2027-01-01T11:47:27Z suites running (~900/2460)
