@@ -7,3 +7,5 @@ progress 2027-01-01T08:44:49Z: base = origin/refactor/func44 @ 9bd3c5dee + merge
 candidates: _extractAsset (raw_asset_extractor, 109), cleanRawText (raw_text_cleaner, 110), TabBackgroundPainter.paint (113), SearchResultsExportAction._open (123)
 wip: wip/fix-func45 (not yet pushed)
 next: one commit per method, then tests branch vs base, analyze, format, ui_lint, merge-tree, prbody
+progress 2027-01-01T08:48:48Z: 4 methods done + 1 format commit. Clean history (messages with exact analyzer counts) on wip/fix-func45-final @ 7b9492bf3b (same tree as wip/fix-func45).
+next: related tests branch vs base b8db7ec7a, flutter analyze, ui_lint, merge-tree vs open PRs, push refactor/func45, prbody/func45-fix
