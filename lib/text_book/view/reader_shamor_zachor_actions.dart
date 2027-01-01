@@ -109,21 +109,10 @@ mixin ReaderShamorZachorActions<T extends StatefulWidget> on State<T> {
           identical(dataProvider.getBookById(bookId!)?.$1, chapterDetails);
       if (!isCurrent()) return;
 
-      // טווחי BookSection הם שורות מקור; כותרות יכולות לחזור בין פרקים.
-      BookSection? findCurrentSection(List<BookSection> sections) {
-        for (final section in sections) {
-          if (currentIndex < section.startPage ||
-              currentIndex > section.endPage) {
-            continue;
-          }
-          if (section.isLeaf) return section;
-          final child = findCurrentSection(section.children);
-          if (child != null) return child;
-        }
-        return null;
-      }
-
-      final section = findCurrentSection(bookDetails.sections ?? const []);
+      final section = _sectionAt(
+        bookDetails.sections ?? const [],
+        currentIndex,
+      );
       final targetItem = section == null
           ? null
           : bookDetails.learnableItems.firstWhereOrNull(
@@ -145,8 +134,6 @@ mixin ReaderShamorZachorActions<T extends StatefulWidget> on State<T> {
         bookDetails: bookDetails,
       );
 
-      // מציאת העמודה הראשונה שלא מסומנת
-      String? columnToMark;
       final bookColumns = bookDetails.tracksMishnayot
           ? progressProvider.getColumnsForBook(bookId)
           : null;
@@ -154,13 +141,7 @@ mixin ReaderShamorZachorActions<T extends StatefulWidget> on State<T> {
           bookColumns?.map((column) => column.id) ??
           const ['learn', 'review1', 'review2', 'review3'];
 
-      for (final column in columns) {
-        if (!itemProgress.getProperty(column)) {
-          columnToMark = column;
-          break;
-        }
-      }
-
+      final columnToMark = _firstFreeColumn(columns, itemProgress.getProperty);
       if (columnToMark == null) {
         UiSnack.show(TextBookMessages.noFreeSlotInChapter(displayName));
         return;
@@ -199,6 +180,30 @@ mixin ReaderShamorZachorActions<T extends StatefulWidget> on State<T> {
       debugPrint('Error in markShamorZachorProgress: $e');
       UiSnack.showError(TextBookMessages.markingError(e));
     }
+  }
+
+  // טווחי BookSection הם שורות מקור; כותרות יכולות לחזור בין פרקים.
+  static BookSection? _sectionAt(List<BookSection> sections, int currentIndex) {
+    for (final section in sections) {
+      if (currentIndex < section.startPage || currentIndex > section.endPage) {
+        continue;
+      }
+      if (section.isLeaf) return section;
+      final child = _sectionAt(section.children, currentIndex);
+      if (child != null) return child;
+    }
+    return null;
+  }
+
+  /// העמודה הראשונה שלא מסומנת.
+  static String? _firstFreeColumn(
+    Iterable<String> columns,
+    bool Function(String column) isMarked,
+  ) {
+    for (final column in columns) {
+      if (!isMarked(column)) return column;
+    }
+    return null;
   }
 
   /// קבלת שם העמודה להצגה
