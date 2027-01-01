@@ -9,3 +9,4 @@ done so far:
 - 811d035ad count test (fails on dev: 5 rebuilds of PdfCommentaryPanel for 3 letters + search), 417d626ae fix context.watch->context.select in pdf_commentary_panel.dart _buildNotesView
 next: related tests test/pdf_book + test/personal_notes branch vs dev, analyze, TABLE.tsv, prbody/speed46-fix
 heartbeat: 2027-01-01T01:20:19Z
+done: prbody/speed46-fix 062f03b (branch perf/libfilter-0101 @ 417d626ae) 2027-01-01T01:45:07Z
