@@ -10,5 +10,9 @@ done so far:
 - run 53136446541 (plain template, fast frames): NO distortion in all 7 variants; child sizes on leave 1025x768 -> 1024x768 -> 1000x700 -> 984x691; runner GPU = Microsoft Hyper-V Video (no GPU)
 - matching upstream issue: flutter/flutter#194679 (open, stale resize target fulfilled by a late frame)
 - run 53137481320 on tmp/f7881-run3: frames wider than 1010 px made slow (HEAVY=600/3000), quick leave 100 ms; variants dev/pre10/noforce/ordernoforce
-next: read sizes.log + log.txt of each variant, decide where the fix belongs
-heartbeat: 2027-01-01T12:19:46Z
+- run 53137481320 (template, slow wide frames 600/3000 blurred circles, quick leave 100 ms): NO distortion in dev/pre10/noforce/ordernoforce
+- run 53138062486: renderer = ANGLE on WARP (d3d10warp.dll loaded; GPU Microsoft Hyper-V Video). template as a real app (release, debug, debug+heavy): NO distortion. template under `flutter test` (the rerepro0101 test as is): distortion 12 px per round, IDENTICAL numbers for dev, noforce and ordernoforce -> the rerepro0101 reproduction is an artefact of the flutter test binding, not of window_manager / engine surface
+- run 53138634518 on tmp/f7881-run5 (= upstream/dev b06af8482 + lib/main_probe.dart): the same probe with the Otzaria runner and plugins, release, plain and heavy
+next: read run5 results; verdict (likely NOT READY: not reproduced in a real app)
+old-next: read sizes.log + log.txt of each variant, decide where the fix belongs
+heartbeat: 2027-01-01T12:30:27Z
