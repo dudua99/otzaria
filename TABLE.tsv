@@ -1,0 +1,8 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/app_report/services/unclean_exit_detector.dart	817	604	lib/app_report/services/session_lock.dart	65	SessionLock: תוכן קובץ הנעילה session.lock (מזהה תהליך, גרסה, זמן התחלה, תחילת יציאה), כתיבה וקריאה שלו	b0018321b3
+lib/app_report/services/unclean_exit_detector.dart	817	604	lib/app_report/services/crash_candidate.dart	79	CrashIncidentKind ו-CrashCandidate: תיאור קריסה או תקיעה שמציעים לדווח עליה (הראיות, החתימה, ה-dump)	79e72fc113
+lib/app_report/services/unclean_exit_detector.dart	817	604	lib/app_report/services/auto_crash_report_throttle.dart	90	AutoCrashReportThrottle: המגבלה על דיווחי קריסה אוטומטיים (פעם אחת לחתימה בגרסה, עד 3 ביום)	d00cd9d26a
+lib/utils/file/legacy_word_properties.dart	836	680	lib/utils/file/legacy_word_property_models.dart	164	שלוש מחלקות הנתונים של מאפייני Word בינארי: מיקומי המבנים ב-FIB, מאפייני פסקה, מאפייני תווים (כולל המרה לתגיות)	094bca5aea
+lib/widgets/text/otzaria_search_field.dart	814	734	lib/widgets/text/otzaria_search_action.dart	85	OtzariaSearchAction (כפתורי הגדרות, אייקון וניקוי בתוך שדה חיפוש) ו-OtzariaSearchClearButton	f2f30c4893
+lib/settings/tabs/about_settings_tab.dart	876	876	-	-	לא פוצל: הווידג'טים העיקריים (AboutSettingsTab, _InfoChip, _InfoChipSection, _ClosingQuote, _MemorialCard) רשומים ב-baseline.json ונשארים. מה שנשאר להעביר הוא כ-130 שורות בשני בלוקים נפרדים של מסך אחד, ורק כ-part בלי נושא משלו	-
+lib/settings/panels/error_reports_panel.dart	812	812	-	-	לא פוצל: rep8645 (עריכת דיווח בתור) מחכה לתשובת מתחזק, והתיקון שלו ייגע בקוד העריכה שבקובץ הזה	-
