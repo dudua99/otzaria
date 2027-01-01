@@ -18,3 +18,4 @@ running: fork CI Flutter Tests 53108383528 (branch) / 53108385456 (base)
 next: full analyze, local related tests branch vs base, linux build + Xvfb start, merge-tree vs open PRs, TABLE.tsv, prbody/split41-fix; delete tmp/split41-base after CI
 heartbeat: 2027-01-01T07:54:32Z local related tests (96 files) branch done, base running; WPE SDK ready for linux build
 heartbeat: 2027-01-01T08:05:43Z local related tests equal (+1849 ~5 -8 both, same 8 root-permission failures); linux debug build ok, 80 s Xvfb run no FLUTTER ERROR; waiting for fork CI runs; TABLE.tsv drafted
+done: prbody/split41-fix cb0a3baa9 (branch refactor/split41 @ 01c44dd3c)
