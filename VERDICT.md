@@ -1,0 +1,10 @@
+READY
+android8234b: הנגיעות האמיתיות ב-Android עברו. זו הבדיקה האחרונה לפני PR חדש ל-#8234 במקום #8307.
+ענף האפליקציה: fix/pdf-back-touch-targets-8234b @ e4a520dba, על dev ‏b06af8482 (01.01). 12 קומיטים: 12 הקומיטים של fix/pdf-back-touch-targets-8234 @ d5fade15e1, ב-cherry-pick נקי, בלי 0865514317 (dev תוקן). הענף הישן לא שונה (אסור force push).
+כותרת PR: תיקון issue #8234 — רשימת מיקומים קודמים בכפתור החזרה של PDF. ‏Fixes #8234. ‏BODY.md מוכן, במקום #8307.
+Android (ריצה 53142475483, ‏Pixel 6, ‏API 34, ‏DPR 2.625): 8 מצבים (PDF/טקסט × רגילה/קומפקטית × RTL/LTR), ובכל מצב 16 נקודות בשולי ריבוע 48×48 של כל חלק. בענף: 128/128 נכונות, הכפתור 101×48. בקוד של #8307 כפי שנסגר: 0/128, הכפתור 67×40 / 61×36. ‏14 נגיעות לא עשו כלום, ו-2 הפעילו את החלק השני. כל 128 הנגיעות נחתו בשתי העבודות (כיול 0.1 פיקסל). הטבלה המלאה, נקודה אחרי נקודה, ב-TABLE.tsv.
+למה הריצות הקודמות לא נגעו: (1) ב-binding החי shouldPropagateDevicePointerEvents הוא false כברירת מחדל, ולכן כל נגיעה של המכשיר נזרקת. (2) המארח קרא קובץ דרך run-as ולא ראה שורות. עכשיו הבדיקה כותבת דרך Zone.root.print ישר ל-logcat, והמארח קורא את adb logcat בזמן אמת. הכלי: wip/fix-android8234b (integration_test/back_button_touch_8234_test.dart, ‏tool/android8234/run.sh, והקובץ .github/workflows/tmp_android8234b.yml).
+tmp/android8234b לא נמחק: הפרוקסי מחזיר 403 גם ב-git push --delete וגם ב-REST. ה-workflow רץ רק ב-push לענף הזה, ולכן לא יופעל שוב. צריך למחוק אותו ידנית. (tmp/android8234 הישן כבר לא קיים.)
+בדיקות: 31 קבצים קשורים, ‏-j 2: בענף 925 עוברות ו-0 נכשלות. ב-dev, על 29 קבצים: 898 עוברות ו-0 נכשלות. analyze ו-format על 18 קובצי Dart נקיים. ui_lint יצא עם 0, ‏baseline לא השתנה.
+התנגשויות: merge-tree מול dev נקי. 13 PR פתוחים נוגעים בקבצים. התנגשות חדשה אחת: #8589 שלנו (#8331). זה modify/delete על reader_back_button.dart, שהענף מעביר ל-ReaderBackButton.lines ב-reading_history_tooltip.dart. מי שימוזג שני מעביר את 4 השורות.
+להחלטת המתחזקים (ב-BODY): רוחב 101 במגע, והחלופה של לחיצה ארוכה. הצילומים של Linux עדיין תקפים, כי אין שינוי במראה מאז.
