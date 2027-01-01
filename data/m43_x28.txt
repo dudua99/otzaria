@@ -1,0 +1,45 @@
+[M43] books total=8372 picked=[אב בחכמה, אבן עזרא על חבקוק, אגרת רב שרירא גאון, אור השכל, אור שמח על משנה תורה, הלכות תשובה]
+[M43] workspaces=31 ids={M43-A: 1798764968951932-0, M43-B: 1798764975989231-1, M43-X0: 1798764978059403-2, M43-X1: 1798764978420130-3, M43-X2: 1798764978774492-4, M43-X3: 1798764979140911-5, M43-X4: 1798764979491119-6, M43-X5: 1798764979852744-7, M43-X6: 1798764980202638-8, M43-X7: 1798764980553149-9, M43-X8: 1798764980906046-10, M43-X9: 1798764981232062-11, M43-X10: 1798764981591997-12, M43-X11: 1798764981938655-13, M43-X12: 1798764982277530-14, M43-X13: 1798764982654827-15, M43-X14: 1798764982966392-16, M43-X15: 1798764983298038-17, M43-X16: 1798764983652753-18, M43-X17: 1798764983986703-19, M43-X18: 1798764984336481-20, M43-X19: 1798764984706510-21, M43-X20: 1798764985064060-22, M43-X21: 1798764985404023-23, M43-X22: 1798764985776065-24, M43-X23: 1798764986154509-25, M43-X24: 1798764986524124-26, M43-X25: 1798764986909199-27, M43-X26: 1798764987211895-28, M43-X27: 1798764987531131-29} active=1798763404084993-0
+M43T clone=685
+M43T mutated=49997
+M43T replaced=59819
+M43T emitted=60285
+M43T savedId=261022
+[M43] warmup switch->M43-A blocMs=381 tabs=20 built=1 builds=3535 frames=41 buildMs=480.4 top=[_FocusInheritedScope=198,Focus=189,RawGestureDetector=161,NotificationListener=107,ValueListenableBuilder=102,Expanded=100,GestureDetector=97,Actions=92,_ActionsScope=92,DefaultTextStyle=83,RawTooltip=82,OverlayPortal=82,Container=80,DefaultSelectionStyle=73,IconTheme=70,Builder=64,Text=50,AppContextMenuRegion=47,ContextMenuRegion=47,Material=43,AnimatedDefaultTextStyle=43,Tooltip=42,FocusableActionDetector=41,Icon=41,_DraggableTab=40]
+M43T clone=1099
+M43T mutated=65763
+M43T replaced=78505
+M43T emitted=78910
+M43T savedId=243130
+[M43] run0 switch->M43-B blocMs=266 tabs=20 built=1 builds=6205 frames=41 buildMs=545.5 top=[RawGestureDetector=277,NotificationListener=270,_FocusInheritedScope=264,Focus=253,SelectionRegistrarScope=193,Builder=166,GestureDetector=165,KeyedSubtree=160,DefaultSelectionStyle=124,IconTheme=121,KeepAlive=116,_SelectionKeepAlive=116,AutomaticKeepAlive=116,_ActionsScope=114,Actions=114,BlocListener=109,ListenableBuilder=102,Container=102,DefaultTextStyle=102,BlocBuilder=100,RawTooltip=97,OverlayPortal=97,ValueListenableBuilder=92,AppContextMenuRegion=89,ContextMenuRegion=89]
+M43T clone=661
+M43T mutated=60813
+M43T replaced=67420
+M43T emitted=67645
+M43T savedId=265606
+[M43] run0 switch->M43-A blocMs=343 tabs=20 built=1 builds=3727 frames=40 buildMs=507.6 top=[_FocusInheritedScope=237,Focus=227,RawGestureDetector=139,NotificationListener=123,DefaultSelectionStyle=94,Actions=92,_ActionsScope=92,GestureDetector=90,IconTheme=87,Builder=86,DefaultTextStyle=84,Container=79,Expanded=77,ValueListenableBuilder=76,RawTooltip=76,OverlayPortal=76,Material=57,AnimatedDefaultTextStyle=57,Icon=56,_ParentInkResponseProvider=51,_InkResponseStateWidget=51,InkWell=51,Tooltip=49,_ShapeBorderPaint=46,BlocListener=43]
+M43T clone=809
+M43T mutated=50889
+M43T replaced=73174
+M43T emitted=74384
+M43T savedId=242316
+[M43] run1 switch->M43-B blocMs=273 tabs=20 built=1 builds=2607 frames=40 buildMs=325.7 top=[_FocusInheritedScope=165,Focus=157,RawGestureDetector=117,NotificationListener=106,SelectionRegistrarScope=72,Expanded=66,GestureDetector=64,KeyedSubtree=63,ValueListenableBuilder=60,Builder=53,DefaultTextStyle=50,KeepAlive=47,AutomaticKeepAlive=47,_SelectionKeepAlive=47,Actions=46,_ActionsScope=46,OverlayPortal=45,RawTooltip=45,ContextMenuRegion=43,AppContextMenuRegion=43,Container=43,BlocListener=40,IconTheme=37,DefaultSelectionStyle=36,BlocBuilder=35]
+M43T clone=737
+M43T mutated=54751
+M43T replaced=60332
+M43T emitted=60668
+M43T savedId=67480
+[M43] run1 switch->M43-A blocMs=217 tabs=20 built=1 builds=2902 frames=39 buildMs=338.2 top=[_FocusInheritedScope=201,Focus=192,RawGestureDetector=110,NotificationListener=102,Expanded=72,ValueListenableBuilder=69,Actions=69,_ActionsScope=69,GestureDetector=68,DefaultTextStyle=66,DefaultSelectionStyle=64,Container=62,RawTooltip=61,OverlayPortal=61,IconTheme=60,Builder=60,Material=39,AnimatedDefaultTextStyle=39,Icon=38,KeyedSubtree=36,Text=36,Tooltip=34,InkWell=34,_InkResponseStateWidget=34,_ParentInkResponseProvider=34]
+M43T clone=713
+M43T mutated=64389
+M43T replaced=76241
+M43T emitted=76616
+M43T savedId=261718
+[M43] run2 switch->M43-B blocMs=311 tabs=20 built=1 builds=2607 frames=44 buildMs=326.5 top=[_FocusInheritedScope=165,Focus=157,RawGestureDetector=117,NotificationListener=106,SelectionRegistrarScope=72,Expanded=66,GestureDetector=64,KeyedSubtree=63,ValueListenableBuilder=60,Builder=53,DefaultTextStyle=50,KeepAlive=47,AutomaticKeepAlive=47,_SelectionKeepAlive=47,Actions=46,_ActionsScope=46,OverlayPortal=45,RawTooltip=45,ContextMenuRegion=43,AppContextMenuRegion=43,Container=43,BlocListener=40,IconTheme=37,DefaultSelectionStyle=36,BlocBuilder=35]
+M43T clone=570
+M43T mutated=28650
+M43T replaced=35415
+M43T emitted=35977
+M43T savedId=47327
+[M43] run2 switch->M43-A blocMs=197 tabs=20 built=1 builds=4311 frames=41 buildMs=394.9 top=[_FocusInheritedScope=265,Focus=254,RawGestureDetector=156,NotificationListener=151,DefaultSelectionStyle=112,Actions=109,_ActionsScope=109,GestureDetector=103,Builder=102,IconTheme=102,Container=95,DefaultTextStyle=94,RawTooltip=89,OverlayPortal=89,ValueListenableBuilder=85,Expanded=82,Icon=69,Material=67,AnimatedDefaultTextStyle=67,_ParentInkResponseProvider=62,_InkResponseStateWidget=62,InkWell=62,Tooltip=62,AnimatedContainer=57,KeyedSubtree=54]
+[M43] finished

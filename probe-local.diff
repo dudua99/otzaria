@@ -1,0 +1,152 @@
+diff --git a/lib/data/repository/user_state_list_repository.dart b/lib/data/repository/user_state_list_repository.dart
+index 51c1e54c0..b89d2662f 100644
+--- a/lib/data/repository/user_state_list_repository.dart
++++ b/lib/data/repository/user_state_list_repository.dart
+@@ -100,11 +100,16 @@ class UserStateListRepository<T> {
+   Future<List<T>> mutate(List<T> Function(List<T> current) apply) async {
+     late List<T> next;
+     await _store.mutate(boxName, key, origin: _origin, (raw) {
++      final m43 = Stopwatch()..start();
+       final decoded = _decode(raw);
++      final d = m43.elapsedMicroseconds;
+       next = apply(decoded.items);
++      final a = m43.elapsedMicroseconds;
+       // ⚠️ רשומות שלא נפענחו נשמרות. הן אינן מוצגות, אבל כתיבה שמשמיטה
+       // אותן מוחקת נתונים של המשתמש בגלל באג פענוח — וזה בדיוק מה שאסור.
+-      return [...next.map(toJson), ...decoded.undecodable];
++      final out = [...next.map(toJson), ...decoded.undecodable];
++      debugPrint('[M43S] $key n=${raw.length} decode=${d}us apply=${a - d}us encode=${m43.elapsedMicroseconds - a}us');
++      return out;
+     });
+     return next;
+   }
+diff --git a/lib/indexing/bloc/indexing_bloc.dart b/lib/indexing/bloc/indexing_bloc.dart
+index 0b57eec1b..c7b72a1f8 100644
+--- a/lib/indexing/bloc/indexing_bloc.dart
++++ b/lib/indexing/bloc/indexing_bloc.dart
+@@ -501,9 +501,11 @@ class IndexingBloc extends Bloc<IndexingEvent, IndexingState> {
+         !emit.isDone &&
+         generation == (_statusCheckId, _nextWorkId, _cancelCount);
+ 
++    final m43 = Stopwatch()..start();
+     final requiresReindex = await _repository.requiresManualReindex(
+       event.library,
+     );
++    debugPrint('[M43I] requiresManualReindex ${m43.elapsedMicroseconds}us state=${state.runtimeType}');
+     if (!isCurrent()) return;
+     if (requiresReindex) {
+       emit(IndexingInitial());
+@@ -513,9 +515,11 @@ class IndexingBloc extends Bloc<IndexingEvent, IndexingState> {
+     await _repository.awaitReady();
+     if (!isCurrent()) return;
+ 
++    debugPrint('[M43I] awaitReady ${m43.elapsedMicroseconds}us');
+     final hasUnindexedBooks = await _repository.hasUnindexedBooks(
+       event.library,
+     );
++    debugPrint('[M43I] hasUnindexedBooks=$hasUnindexedBooks ${m43.elapsedMicroseconds}us');
+     if (!isCurrent()) return;
+     emit(hasUnindexedBooks ? IndexingInitial() : const IndexingComplete());
+   }
+diff --git a/lib/main.dart b/lib/main.dart
+index 910cbe450..b0bc81499 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -1777,11 +1777,41 @@ void _maybeScheduleDebugSecondWindow() {
+   );
+   if (ms == null || ms <= 0) return;
+   Timer(Duration(milliseconds: ms), () async {
+-    final stopwatch = Stopwatch()..start();
+-    final opened = await WindowOpener.current.openWindow();
+-    debugPrint(
+-      '[debug] openWindow -> $opened, ${stopwatch.elapsedMilliseconds}ms',
+-    );
++    final n = int.tryParse(Platform.environment['M43_N'] ?? '') ?? 3;
++    for (var i = 0; i < n; i++) {
++      final builds = <String, int>{};
++      final perView = <String, int>{};
++      final old = <String, int>{};
++      final before = WidgetsBinding.instance.platformDispatcher.views.map((v) => v.viewId).toSet();
++      var total = 0;
++      debugOnRebuildDirtyWidget = (e, _) {
++        total++;
++        final k = e.widget.runtimeType.toString().split('<').first;
++        final v = View.maybeOf(e)?.viewId;
++        final vk = 'v$v';
++        perView[vk] = (perView[vk] ?? 0) + 1;
++        if (before.contains(v)) {
++          final ok = 'v$v:$k';
++          old[ok] = (old[ok] ?? 0) + 1;
++        }
++        builds[k] = (builds[k] ?? 0) + 1;
++      };
++      debugPrint('[M43W] start$i ${DateTime.now().toUtc().toIso8601String()}');
++      final stopwatch = Stopwatch()..start();
++      final opened = await WindowOpener.current.openWindow();
++      final openMs = stopwatch.elapsedMilliseconds;
++      await Future<void>.delayed(const Duration(seconds: 6));
++      debugOnRebuildDirtyWidget = null;
++      debugPrint('[M43W] end$i ${DateTime.now().toUtc().toIso8601String()}');
++      final top = (builds.entries.toList()..sort((a, b) => b.value - a.value))
++          .take(30).map((e) => '${e.key}=${e.value}').join(',');
++      debugPrint('[M43W] window$i opened=$opened openMs=$openMs builds=$total top=[$top]');
++      final oldTop = (old.entries.toList()..sort((a, b) => b.value - a.value))
++          .take(40).map((e) => '${e.key}=${e.value}').join(',');
++      debugPrint('[M43W]   perView=$perView before=$before oldViews=[$oldTop]');
++      await Future<void>.delayed(const Duration(seconds: 2));
++    }
++    debugPrint('[M43W] done');
+   });
+ }
+ 
+diff --git a/lib/workspaces/bloc/workspace_bloc.dart b/lib/workspaces/bloc/workspace_bloc.dart
+index 4743f9034..7cb07c7b7 100644
+--- a/lib/workspaces/bloc/workspace_bloc.dart
++++ b/lib/workspaces/bloc/workspace_bloc.dart
+@@ -4,6 +4,7 @@ import 'dart:developer' as developer;
+ import 'package:bloc_concurrency/bloc_concurrency.dart';
+ import 'package:collection/collection.dart';
+ import 'package:flutter_bloc/flutter_bloc.dart';
++import 'package:flutter/foundation.dart' show debugPrint;
+ import 'package:otzaria/core/messages/library_messages.dart';
+ import 'package:otzaria/core/messages/notes_messages.dart';
+ import 'package:otzaria/core/ui_snack.dart';
+@@ -319,10 +320,12 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
+     bool? hasTabs;
+     try {
+       if (event.sourceWorkspaceId != state.activeWorkspaceId) return;
++      final m43 = Stopwatch()..start();
+       emit(state.copyWith(clearError: true));
+       final currentId = event.sourceWorkspaceId;
+       final currentTabs = event.readCurrentTabs();
+       final snapshotTabs = _cloneTabs(currentTabs.tabs);
++      debugPrint('M43T clone=${m43.elapsedMicroseconds}');
+       sourceTabs = snapshotTabs;
+       List<Workspace> stash(List<Workspace> current) {
+         if (!current.any((w) => w.id == event.targetWorkspaceId)) {
+@@ -357,6 +360,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
+ 
+       // החלפת הכרטיסיות משחררת את הקודמות; כשל שמירה חייב להקדים אותה.
+       saved = await _repository.mutateWorkspaces(stash);
++      debugPrint('M43T mutated=${m43.elapsedMicroseconds}');
+       // 2. Get the target workspace, from the authoritative list.
+       //
+       // ⚠️ `firstWhereOrNull`: השולחן יכול להיעלם בין בניית התפריט
+@@ -393,6 +397,7 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
+         );
+       }
+ 
++      debugPrint('M43T replaced=${m43.elapsedMicroseconds}');
+       emit(
+         state.copyWith(
+           workspaces: saved,
+@@ -400,7 +405,9 @@ class WorkspaceBloc extends Bloc<WorkspaceEvent, WorkspaceState> {
+           clearError: true,
+         ),
+       );
++      debugPrint('M43T emitted=${m43.elapsedMicroseconds}');
+       await _repository.saveActiveWorkspaceId(event.targetWorkspaceId);
++      debugPrint('M43T savedId=${m43.elapsedMicroseconds}');
+       _warnIfOpenElsewhere(event.targetWorkspaceId);
+       hasTabs = targetWorkspace.tabs.isNotEmpty;
+     } catch (e) {

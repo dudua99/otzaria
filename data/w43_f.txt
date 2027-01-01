@@ -1,0 +1,28 @@
+[M43I] requiresManualReindex 4027us state=IndexingInitial
+[M43I] awaitReady 1676872us
+[M43I] hasUnindexedBooks=true 1678350us
+[M43I] requiresManualReindex 78us state=IndexingInitial
+[M43I] awaitReady 239us
+[M43I] hasUnindexedBooks=true 306us
+[M43W] start0 2027-01-01T00:53:24.609155Z
+[M43I] requiresManualReindex 63us state=IndexingInitial
+[M43I] awaitReady 57091us
+[M43I] hasUnindexedBooks=true 57323us
+[M43W] end0 2027-01-01T00:53:30.895418Z
+[M43W] window0 opened=true openMs=284 builds=4231 top=[_FocusInheritedScope=196,Focus=178,NotificationListener=152,IconTheme=144,DefaultSelectionStyle=141,RawGestureDetector=141,GestureDetector=117,DefaultTextStyle=109,Builder=107,AnimatedDefaultTextStyle=107,BlocListener=104,Actions=82,_ActionsScope=82,Material=79,_NestedHook=75,Theme=72,_InheritedTheme=72,CupertinoTheme=72,InheritedCupertinoTheme=72,AnimatedTheme=68,_ParentInkResponseProvider=67,_InkResponseStateWidget=67,Container=66,ScaleTransition=65,_MaterialInterior=62,_ShapeBorderPaint=62,Text=57,OverlayPortal=56,Icon=55,RawTooltip=54]
+[M43W]   perView={v0: 169, vnull: 4, v1: 4058} before={0} oldViews=[v0:_FocusInheritedScope=67,v0:Focus=61,v0:Container=10,v0:GestureDetector=8,v0:RawGestureDetector=8,v0:Expanded=4,v0:_FocusScopeWithExternalFocusNode=2,v0:FocusScope=2,v0:ListenableBuilder=1,v0:ViewAnchor=1,v0:_MultiChildComponentWidget=1,v0:_FocusWithExternalFocusNode=1,v0:VirtualWindowFrame=1,v0:DragToResizeArea=1,v0:Positioned=1]
+[M43W] start1 2027-01-01T00:53:32.899417Z
+[M43I] requiresManualReindex 59us state=IndexingInitial
+[M43I] awaitReady 51600us
+[M43I] hasUnindexedBooks=true 51845us
+[M43W] end1 2027-01-01T00:53:39.082283Z
+[M43W] window1 opened=true openMs=180 builds=5143 top=[NotificationListener=190,_FocusInheritedScope=182,IconTheme=174,DefaultTextStyle=170,DefaultSelectionStyle=170,AnimatedDefaultTextStyle=168,RawGestureDetector=165,Focus=161,GestureDetector=134,Builder=130,BlocListener=113,Actions=99,_ActionsScope=99,Material=99,_NestedHook=88,Text=87,Theme=87,_InheritedTheme=87,CupertinoTheme=87,InheritedCupertinoTheme=87,AnimatedTheme=82,_InkResponseStateWidget=81,ScaleTransition=81,_ParentInkResponseProvider=81,_MaterialInterior=81,_ShapeBorderPaint=81,Container=71,Icon=68,OverlayPortal=68,InkWell=68]
+[M43W]   perView={v0: 3, vnull: 6, v1: 130, v2: 5004} before={0, 1} oldViews=[v1:_FocusInheritedScope=28,v1:Focus=22,v1:_InheritedProviderScope=15,v1:_NestedHook=13,v1:BlocProvider=12,v1:InheritedProvider=12,v1:_FocusScopeWithExternalFocusNode=3,v1:FocusScope=2,v1:NotificationListener=2,v0:ListenableBuilder=1,v0:ViewAnchor=1,v0:_MultiChildComponentWidget=1,v1:_ViewScope=1,v1:_PipelineOwnerScope=1,v1:_MediaQueryFromView=1,v1:MediaQuery=1,v1:FocusTraversalGroup=1,v1:_FirstFrameReporter=1,v1:Builder=1,v1:ViewWindowScope=1,v1:AppWindowScope=1,v1:WindowScopeProviders=1,v1:MultiRepositoryProvider=1,v1:SingleChildBuilder=1,v1:MultiBlocProvider=1,v1:WindowFullscreenTopBarScope=1,v1:AppTopBarScope=1,v1:_AppTopBarScopeData=1,v1:InProcessTabDropReceiver=1,v1:ExternalTabDragScope=1,v1:_ViewWindowFullscreenSync=1,v1:_MaterialScrollbar=1,v1:RawGestureDetector=1]
+[M43W] start2 2027-01-01T00:53:41.084414Z
+[M43I] requiresManualReindex 55us state=IndexingInitial
+[M43I] awaitReady 94679us
+[M43I] hasUnindexedBooks=true 95045us
+[M43W] end2 2027-01-01T00:53:47.259411Z
+[M43W] window2 opened=true openMs=172 builds=4368 top=[_FocusInheritedScope=159,NotificationListener=154,IconTheme=144,DefaultTextStyle=143,AnimatedDefaultTextStyle=141,DefaultSelectionStyle=141,Focus=139,RawGestureDetector=134,Builder=109,GestureDetector=109,BlocListener=104,_NestedHook=101,_ActionsScope=82,Actions=82,Material=79,Theme=72,_InheritedTheme=72,CupertinoTheme=72,InheritedCupertinoTheme=72,Text=72,AnimatedTheme=68,_ParentInkResponseProvider=67,_InkResponseStateWidget=67,_ShapeBorderPaint=65,ScaleTransition=65,_MaterialInterior=65,Container=58,_InheritedProviderScope=58,OverlayPortal=56,Icon=56]
+[M43W]   perView={v0: 3, vnull: 8, v1: 75, v2: 130, v3: 4152} before={0, 1, 2} oldViews=[v2:_FocusInheritedScope=28,v2:Focus=22,v1:_InheritedProviderScope=15,v2:_InheritedProviderScope=15,v1:_NestedHook=13,v2:_NestedHook=13,v2:InheritedProvider=12,v1:BlocProvider=12,v1:InheritedProvider=12,v2:BlocProvider=12,v2:_FocusScopeWithExternalFocusNode=3,v1:_FocusInheritedScope=2,v2:FocusScope=2,v2:NotificationListener=2,v2:FocusTraversalGroup=1,v1:WindowScopeProviders=1,v1:MultiRepositoryProvider=1,v0:_MultiChildComponentWidget=1,v1:SingleChildBuilder=1,v1:_ViewScope=1,v0:ListenableBuilder=1,v1:_PipelineOwnerScope=1,v1:_MediaQueryFromView=1,v2:_ViewScope=1,v2:_PipelineOwnerScope=1,v2:_MediaQueryFromView=1,v2:MediaQuery=1,v1:Builder=1,v1:MediaQuery=1,v1:MultiBlocProvider=1,v1:FocusTraversalGroup=1,v2:_FirstFrameReporter=1,v2:Builder=1,v2:ViewWindowScope=1,v2:AppWindowScope=1,v2:WindowScopeProviders=1,v2:MultiRepositoryProvider=1,v1:Focus=1,v2:RawGestureDetector=1,v0:ViewAnchor=1]
+[M43W] done
