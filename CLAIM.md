@@ -333,3 +333,6 @@ test/core/windowing/windows_system_caret_test.dart | kept | T1 01.01 full read (
 test/core/windowing/mac_menu_bar_test.dart | skipped(open PR #8621 #8679) | T1 01.01 (changed on dev)
 T1 01.01: ta11 done for dev 8bd2d6a12; no commits. Green on dev with ta12/ta13/ta14 files: 152/0/0.
 test/core/windowing/mac_menu_bar_test.dart | skipped(open PR #8679) | T1 01.01 (changed on dev again by #8621, 0f5df3b1c)
+
+## RUN T1 01.01 21:21Z (helping) — upstream/dev 0f5df3b1c → d568bacbf
+CLAIM T1 01.01 21:26Z (dev d568bacbf): test/core/app_runtime_reset_test.dart, test/core/windowing/mac_menu_bar_test.dart (#8679) — auditing now.
