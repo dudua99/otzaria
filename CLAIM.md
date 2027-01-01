@@ -12,3 +12,4 @@ next: list open PRs, per PR: thread read, merge-tree vs dev, analyze on merge
 progress 2027-01-01T04:09:30Z: 30 open PRs (27 + new 8684-8686). threads read for 27 (w/threads.md), merge-tree vs dev 1c6c0fe91: only 8620 conflicts, but its base is reader-commentary-pane (#8606) and vs that base it is clean. no issue fixed in dev another way. 8493 closed (8590 is Refs). flags: 8322 Y-PLONI 'rename bugs not handled' unanswered; 8397 Nathaniel height point unanswered; 8440 question to Nathaniel open; 8144 Nathaniel opinion open; 8649 automerge removed by bot.
 running: /home/user/an.sh (flutter analyze of dev+PR merge, one by one), results /tmp/an.tsv
 next: collect analyze, run 8684-8686, write TABLE + BODY, push prbody/prcheck0101-qa
+heartbeat: 2027-01-01T04:20:29Z (loop, analyze on merges running)
