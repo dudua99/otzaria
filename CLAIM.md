@@ -9,3 +9,4 @@ done so far:
 - branch a55ccaeae merges clean with dev 8bd2d6a12; lock hosted-names check OK; pub get with Flutter 3.50.4 keeps pdfrx 3.9.1 (only the window_manager quoting rewrite that dev also gets locally).
 running: flutter test -j 1 on /tmp/qa_tests.txt (files importing pdfrx + test/pdf_book + test/printing) in /home/user/qamerge (branch merged with dev, local) and /home/user/base (dev). Re-run: same command on both.
 next: compare counts, review initial-page change (#935) vs pdf_book_screen onViewerReady/_initialPageNumber guard, write prbody/pdfrx390-qa.
+heartbeat: 2027-01-01T19:01:11Z (loop, tests running)
