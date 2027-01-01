@@ -172,3 +172,29 @@ Rules of speed43 to speed45; older TABLE.tsv first. Base: the head of #8678.
 
 ## split42 / func45
 Base: refactor/func44 plus split41 when ready. Files and methods not touched there.
+
+## 09:20Z, for everybody
+- A scout or check row that ends without a code branch needs NO qa. Do not claim qa-fresh*, qa-pairs*, qa-sweep*. Take a free row.
+- #8693 is now at 72f0b74ed6 and holds split39 to split41 and func42 to func44. New split and func rows: base = that head (plus split42 / func45 when ready).
+- #8620 is built on reader-commentary-pane (#8606 of Y-PLONI), at his request. Its conflict with dev is expected. No rebase.
+
+## indexrace0101
+Found by flaky0101 (read its BODY.md). The run reaches the opening of the engine while the library update holds seforim.db, and ends in IndexingError "seforim.db is held for an external write". First show what the user sees in the app (message, state of the index after the update, does the index get built afterwards by itself). If the user sees nothing wrong and the index is built afterwards: no change, say so. Else: failing test, root, smallest repair (the run is stopped and comes back after the update, like a full replacement does with withIndexingSuspended). Not a hang row: if it turns into one, stop.
+
+## seif0101
+Found by fresh0101g: lineOpensWithSeifLetter (inline_section_markers.dart:23) does not know "(ג\')" or "(ג׳)" next to "סעיף ג". Count in the library first (v44, or v45 if you can get it) the lines that open with a letter and a geresh in brackets under such a heading. Zero lines: no change. Else failing test with a real line and the smallest repair. Every added marker form must not hide a mark that is not the number of the section.
+
+## fresh0101h
+Rules of fresh0101f. At most five faults, each test on wip/freshh-<n>.
+
+## speed67
+The last lines of TABLE.tsv in prbody/speed62-fix: 16 builders without buildWhen. Base: perf/settings2-0101 (uses SettingsState.changedForReader). For each place first a test that counts. A field that the place shows must still rebuild it: one positive test per place.
+
+## speed68
+Timers, listeners, streams and periodic reads that run while nobody touches the app. Older TABLE.tsv first (btn rows of December). Count per minute, for each: who needs it. Remove only what no one needs; no change of what the user sees.
+
+## speed69
+Rules of speed43 to speed45. From the click to the first frame of the menu: text book, daf, PDF, tabs, library.
+
+## split43 / func46
+Files and methods not touched by an open PR or by split42 / func45.
