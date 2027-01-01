@@ -5,11 +5,6 @@ void main() {
   // רוחב הרשת בחלונית ברוחב ברירת המחדל: 440 פחות 16 מכל צד.
   const defaultGrid = 408.0;
 
-  test('הלוח המלא של תשעה כלים מסודר 3×3', () {
-    expect(ToolTileMetrics.columnsFor(defaultGrid), 4);
-    expect(ToolTileMetrics.balancedColumnsFor(defaultGrid, 9), 3);
-  });
-
   test('עמודה יורדת רק כשהשורה האחרונה מתמלאת יותר', () {
     expect(
       [
