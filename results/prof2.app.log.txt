@@ -1,0 +1,48 @@
+
+
+(org.otzaria.Otzaria:24309): Atk-CRITICAL **: 17:47:29.691: atk_socket_embed: assertion 'plug_id != NULL' failed
+[IMPORTANT:flutter/shell/platform/embedder/embedder_surface_gl_impeller.cc(127)] Using the Impeller rendering backend (OpenGLESSDF).
+The Dart VM service is listening on http://127.0.0.1:40845/7D45QZImREg=/
+Pdfrx cache directory set to: /tmp
+🔧 PdfBookTab created: book=test, pageNumber=1
+🔧 PdfBookTab created: book=test, pageNumber=1
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+📁 Looking for file: /root/runs/root.jSg3/home/.local/share/otzaria/per_book_settings/settings_6482151d4b7e87da4d6f679d9bb32f44fee8588e.json
+📁 File does not exist
+[Update] update check failed: Bad state: Latest release request failed (403)
+#0      fetchLatestAppRelease (package:otzaria/update/my_update_widget.dart:402)
+<asynchronous suspension>
+#1      _ManagedUpdateHostState._getLatestVersion (package:otzaria/update/my_update_widget.dart:1136)
+<asynchronous suspension>
+#2      _ManagedUpdateHostState._performUpdateCheck (package:otzaria/update/my_update_widget.dart:1030)
+<asynchronous suspension>
+#3      _ManagedUpdateHostState._checkForUpdate.<anonymous closure> (package:otzaria/update/my_update_widget.dart:998)
+<asynchronous suspension>
+#4      _ManagedUpdateHostState._runInitialCheckIfDue.resolve (package:otzaria/update/my_update_widget.dart:873)
+<asynchronous suspension>
+
+⏱️ Metadata + providers init: 23ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+[BooksCache] Seeded 8372 books from catalog
+⏱️ Transaction (books+categories): 370ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+⏱️ Category tree build: 75ms
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 535ms
+PluginRuntimeDispatcher: Dispatching reader.current_book_changed
+PluginRuntimeDispatcher: Dispatching workspace.changed
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+PluginRuntimeDispatcher: Dispatching reader.current_ref_changed
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+Library version from schema_meta: 44

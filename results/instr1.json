@@ -1,0 +1,206 @@
+[
+ {
+  "phase": "s0",
+  "seconds": 10.0,
+  "cpu_ms_total": 6130,
+  "cpu_pct_of_core": 61.29,
+  "cpu_ms_by_thread": {
+   "io.flutter.rast": 2740,
+   "DartWorker": 1810,
+   "otzaria": 1180,
+   "io.flutter.io": 360,
+   "otzaria:disk$0": 30,
+   "pool-org.otzari": 10
+  },
+  "wakeups_by_thread": {
+   "otzaria": 1986,
+   "DartWorker": 1367,
+   "dart:io EventHa": 141,
+   "otzaria:disk$0": 113,
+   "gdbus": 44,
+   "io.flutter.rast": 24,
+   "io.flutter.io": 13,
+   "dart:io Process": 13,
+   "sentry-http": 7,
+   "ebsiteDataStore": 5,
+   "pool-spawner": 4,
+   "gmain": 4,
+   "pool-org.otzari": 4,
+   "ReceiveQueue": 4,
+   "tantivy-warm-gc": 4
+  },
+  "io": {
+   "rchar": 261323626,
+   "syscr": 21731,
+   "read_bytes": 8192,
+   "wchar": 923943,
+   "syscw": 1752,
+   "write_bytes": 2760704
+  },
+  "rss_mb_end": 766
+ },
+ {
+  "phase": "s10",
+  "seconds": 10.0,
+  "cpu_ms_total": 0,
+  "cpu_pct_of_core": 0.0,
+  "cpu_ms_by_thread": {},
+  "wakeups_by_thread": {
+   "sentry-http": 10,
+   "tantivy-warm-gc": 10,
+   "dart:io EventHa": 8
+  },
+  "io": {
+   "rchar": 160,
+   "syscr": 12,
+   "read_bytes": 0,
+   "wchar": 128,
+   "syscw": 8,
+   "write_bytes": 0
+  },
+  "rss_mb_end": 766
+ },
+ {
+  "phase": "s20",
+  "seconds": 10.0,
+  "cpu_ms_total": 0,
+  "cpu_pct_of_core": 0.0,
+  "cpu_ms_by_thread": {},
+  "wakeups_by_thread": {
+   "otzaria": 14,
+   "dart:io EventHa": 10,
+   "sentry-http": 10,
+   "tantivy-warm-gc": 10
+  },
+  "io": {
+   "rchar": 216,
+   "syscr": 17,
+   "read_bytes": 0,
+   "wchar": 176,
+   "syscw": 12,
+   "write_bytes": 28672
+  },
+  "rss_mb_end": 766
+ },
+ {
+  "phase": "s30",
+  "seconds": 30.0,
+  "cpu_ms_total": 0,
+  "cpu_pct_of_core": 0.0,
+  "cpu_ms_by_thread": {},
+  "wakeups_by_thread": {
+   "sentry-http": 30,
+   "tantivy-warm-gc": 30,
+   "otzaria": 22,
+   "dart:io EventHa": 22
+  },
+  "io": {
+   "rchar": 440,
+   "syscr": 33,
+   "read_bytes": 0,
+   "wchar": 1670,
+   "syscw": 23,
+   "write_bytes": 20480
+  },
+  "rss_mb_end": 766
+ },
+ {
+  "phase": "s60",
+  "seconds": 30.0,
+  "cpu_ms_total": 20,
+  "cpu_pct_of_core": 0.067,
+  "cpu_ms_by_thread": {
+   "otzaria": 20
+  },
+  "wakeups_by_thread": {
+   "sentry-http": 30,
+   "tantivy-warm-gc": 30,
+   "otzaria": 22,
+   "dart:io EventHa": 22
+  },
+  "io": {
+   "rchar": 440,
+   "syscr": 33,
+   "read_bytes": 0,
+   "wchar": 1672,
+   "syscw": 23,
+   "write_bytes": 4096
+  },
+  "rss_mb_end": 767
+ },
+ {
+  "phase": "s90",
+  "seconds": 30.0,
+  "cpu_ms_total": 0,
+  "cpu_pct_of_core": 0.0,
+  "cpu_ms_by_thread": {},
+  "wakeups_by_thread": {
+   "sentry-http": 30,
+   "tantivy-warm-gc": 30,
+   "otzaria": 22,
+   "dart:io EventHa": 22
+  },
+  "io": {
+   "rchar": 440,
+   "syscr": 33,
+   "read_bytes": 0,
+   "wchar": 1672,
+   "syscw": 23,
+   "write_bytes": 8192
+  },
+  "rss_mb_end": 767
+ },
+ {
+  "phase": "s120",
+  "seconds": 60.0,
+  "cpu_ms_total": 410,
+  "cpu_pct_of_core": 0.683,
+  "cpu_ms_by_thread": {
+   "io.flutter.rast": 350,
+   "otzaria": 50,
+   "dart:io EventHa": 10
+  },
+  "wakeups_by_thread": {
+   "otzaria": 134,
+   "dart:io EventHa": 60,
+   "sentry-http": 60,
+   "tantivy-warm-gc": 60,
+   "io.flutter.rast": 4,
+   "DartWorker": 1
+  },
+  "io": {
+   "rchar": 17323,
+   "syscr": 151,
+   "read_bytes": 0,
+   "wchar": 10394,
+   "syscw": 144,
+   "write_bytes": 16384
+  },
+  "rss_mb_end": 769
+ },
+ {
+  "phase": "s180",
+  "seconds": 60.0,
+  "cpu_ms_total": 20,
+  "cpu_pct_of_core": 0.033,
+  "cpu_ms_by_thread": {
+   "otzaria": 10,
+   "tantivy-warm-gc": 10
+  },
+  "wakeups_by_thread": {
+   "sentry-http": 60,
+   "tantivy-warm-gc": 60,
+   "otzaria": 44,
+   "dart:io EventHa": 44
+  },
+  "io": {
+   "rchar": 880,
+   "syscr": 66,
+   "read_bytes": 0,
+   "wchar": 3474,
+   "syscw": 46,
+   "write_bytes": 16384
+  },
+  "rss_mb_end": 769
+ }
+]
