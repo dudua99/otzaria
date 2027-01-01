@@ -19,6 +19,8 @@ import 'package:otzaria/bookmarks/models/bookmark.dart';
 import 'package:otzaria/core/app_paths.dart';
 import 'package:otzaria/core/error_log_file.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/data/data_providers/tantivy_data_provider.dart';
+import 'package:otzaria/widgets/feedback/indexing_warning.dart';
 import 'package:otzaria/history/bloc/history_bloc.dart';
 import 'package:otzaria/history/bloc/history_event.dart';
 import 'package:otzaria/history/bloc/history_state.dart';
@@ -330,9 +332,25 @@ void main() {
           _note('SEARCH $label TEXT: $t');
         }
         _dumpOverlays('search $label');
+        final prov = TantivyDataProvider.instance;
+        _note('SEARCH $label widgets: IndexingWarning=${find.byType(IndexingWarning).evaluate().length} '
+            'container=${find.byType(IndexingWarningContainer).evaluate().length} '
+            'providerInit=${prov.isInitialized.value} indexedBooks=${prov.indexedFilePaths.length} '
+            'deferred=${prov.isIndexingDeferred.value} indexing=${ctx.read<IndexingBloc>().state.runtimeType}');
+        if (_mode == 'check3') {
+          for (final t in _screenTexts()) {
+            _note('SEARCH $label ALL: $t');
+          }
+        }
       } catch (e) {
         _note('SEARCH $label EXCEPTION $e');
       }
+    }
+
+    if (_mode == 'check3') {
+      await searchUi('during-index');
+      await _pumpFor(tester, const Duration(seconds: 20));
+      await searchUi('during-index-2');
     }
 
     if (_mode == 'check2') {
