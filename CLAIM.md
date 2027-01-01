@@ -10,3 +10,4 @@ done so far:
 - e23c9ebb4: one-line DafBookLayout.cover repair (dev still broken)
 next: related tests branch vs base, merge-tree vs open PRs, prbody
 heartbeat: 2027-01-01T05:31:42Z
+heartbeat: 2027-01-01T05:51:15Z branch tests +1360 -0; base running
