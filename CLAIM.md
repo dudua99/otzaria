@@ -5,3 +5,4 @@ instructions: notes/jan01.md smoke0101b + smoke0101 + notes/linuxshots/SHOTS.md
 2027-01-01T18:29:18Z progress: wip: wip/fix-smoke0101b ba92fdf30 (harness integration_test/smoke0101b_test.dart). running: source env; flutter test integration_test/smoke0101b_test.dart -d linux --dart-define=OUT=/tmp/smokeout in /tmp/smoke (first build). next: read RESULT lines, write TABLE/BODY/VERDICT
 2027-01-01T18:39:58Z heartbeat: run2 done (pdf note, tabs+font, pageShape PASS; errors.txt only env 403 of library update check). run3 with fixed probes
 2027-01-01T18:57:42Z heartbeat: run6 all PASS except #8606 below (harness cannot select a verse yet); run7
+done: prbody/smoke0101b-fix e74e3b2c2 (READY, no fault)
