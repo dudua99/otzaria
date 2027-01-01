@@ -10,3 +10,4 @@ done so far:
 running: flutter test -j 1 on /tmp/qa_tests.txt (files importing pdfrx + test/pdf_book + test/printing) in /home/user/qamerge (branch merged with dev, local) and /home/user/base (dev). Re-run: same command on both.
 next: compare counts, review initial-page change (#935) vs pdf_book_screen onViewerReady/_initialPageNumber guard, write prbody/pdfrx390-qa.
 heartbeat: 2027-01-01T19:01:11Z (loop, tests running)
+heartbeat: 2027-01-01T19:16:14Z (loop, tests running)
