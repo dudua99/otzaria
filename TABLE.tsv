@@ -1,0 +1,7 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/tools/tikkun_korim/export/tikkun_pdf_exporter.dart	806	510	lib/tools/tikkun_korim/export/tikkun_export_options.dart	107	אפשרויות הייצוא: מצב העימוד, הטורים, ההיקף, והמחלקה TikkunExportOptions	6fe832fd4e
+			lib/tools/tikkun_korim/export/tikkun_export_column_selection.dart	174	בחירת הטורים והשורות לייצוא: טור, טווח, פרשה, חומש, טווח פסוקים, ותחום בוררי הפסוקים	9b4ff67855
+			lib/tools/tikkun_korim/export/tikkun_export_pagination.dart	48	TikkunLineRange ו-paginateTikkunLines: חלוקת השורות לדפים במצב רצף	5b6dcc00d0
+lib/core/diagnostics/developer_diagnostics.dart	830	653	lib/core/diagnostics/diagnostics_launch_mode.dart	31	איך ביקשו את מצב המפתחים בהפעלה: הדגל, משתני הסביבה ו-parseDiagnosticsLaunchMode	90d526700b
+			lib/core/diagnostics/frame_stats.dart	173	סטטיסטיקת הפריימים: FrameSample, ‏EstimateRefreshWindow, ‏estimateRefreshDelta, ‏FrameStats, ‏computeFrameStats, והעיגול לעשירית (roundToTenth, לפני כן ‎_round1)	f05b51d9bf
+lib/app_report/services/app_report_service.dart	838	795	lib/app_report/services/app_report_delivery_result.dart	53	תוצאת המסירה של דיווח: AppReportDeliveryStatus, ‏AppReportFailureReason, ‏AppReportDeliveryResult	af454e4d26
