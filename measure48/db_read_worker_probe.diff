@@ -1,0 +1,19 @@
+diff --git a/lib/data/data_providers/db_read_worker.dart b/lib/data/data_providers/db_read_worker.dart
+index 70942a974..3fb437624 100644
+--- a/lib/data/data_providers/db_read_worker.dart
++++ b/lib/data/data_providers/db_read_worker.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/startup_probe.dart';
+ import 'dart:async';
+ import 'dart:collection';
+ import 'dart:isolate';
+@@ -552,7 +553,9 @@ class DbReadWorker {
+     final reservation = _ReadReservation(bytes);
+     slot.reads.add(reservation);
+     slot.pendingBytes += bytes;
++    final __t0 = DateTime.now().millisecondsSinceEpoch; final __c = probeCaller();
+     final run = _requestOnSlot(slot, method, args, generation).whenComplete(() {
++      probeEvent(method + probeDescribe(method, args), __t0, __c);
+       slot.reads.remove(reservation);
+       slot.pendingBytes -= bytes;
+       if (slot.reads.isEmpty && slot.instance == null) slot.stalled = false;
