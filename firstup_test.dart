@@ -15,6 +15,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 import 'package:otzaria/app.dart';
 import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
+import 'package:otzaria/bookmarks/models/bookmark.dart';
 import 'package:otzaria/core/app_paths.dart';
 import 'package:otzaria/core/error_log_file.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
@@ -141,6 +142,11 @@ void main() {
     final libPath = await AppPaths.getLibraryPath();
     _note('mode=$_mode lib=$libPath index=${await AppPaths.getIndexPath()} errors=${errFile.path} size0=$errStart');
     final ctx = tester.element(find.byType(App));
+    // blocs may be created lazily: create them now so they load from disk
+    ctx.read<BookmarkBloc>();
+    ctx.read<HistoryBloc>();
+    ctx.read<WorkspaceBloc>();
+    ctx.read<PluginSystemBloc>();
 
     // Everything visible during the first 20 s after start (messages).
     final seen = <String>{};
@@ -162,6 +168,21 @@ void main() {
     }
 
     final notesRepo = PersonalNotesRepository();
+
+    if (_mode == 'hist') {
+      // second start of the old version: history entries, as closing books makes them
+      final books = [for (final t in _books) bookByTitle(t)].whereType<TextBook>().toList();
+      final hist = ctx.read<HistoryBloc>();
+      hist.add(
+        BulkAddHistory([
+          for (var i = 0; i < books.length; i++)
+            Bookmark(ref: '${books[i].title} היסטוריה ${i + 1}', book: books[i], index: 20 + i),
+        ]),
+      );
+      await _pumpFor(tester, const Duration(seconds: 3));
+      hist.add(FlushHistory());
+      await _pumpFor(tester, const Duration(seconds: 3));
+    }
 
     if (_mode == 'create') {
       await Settings.setValue<String>(TourSteps.statusKey, TourSteps.skipped);

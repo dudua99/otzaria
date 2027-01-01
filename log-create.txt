@@ -1,0 +1,127 @@
+mode=create lib=/work/home/.local/share/otzaria/books index=/work/home/.local/share/otzaria/index errors=/work/home/.local/share/otzaria/logs/errors.txt size0=0
+TEXT t=1s: ספרייה
+TEXT t=1s: איתור
+TEXT t=1s: עיון
+TEXT t=1s: חיפוש
+TEXT t=1s: כלים
+TEXT t=1s: הגדרות
+TEXT t=1s: תנ״ך
+TEXT t=1s: מדרש
+TEXT t=1s: משנה
+TEXT t=1s: תלמוד בבלי
+TEXT t=1s: תלמוד ירושלמי
+TEXT t=1s: תוספתא
+TEXT t=1s: הלכה
+TEXT t=1s: שו״ת
+TEXT t=1s: קבלה
+TEXT t=1s: סדר התפילה
+TEXT t=1s: מחשבת ישראל
+TEXT t=1s: חסידות
+TEXT t=1s: ספרי מוסר
+TEXT t=1s: לימוד יומי
+TEXT t=1s: ספרות עזר
+TEXT t=1s: ספריית אוצריא
+TEXT t=1s: 16 תיקיות
+TEXT t=1s: איתור ספר או מחבר בספריית אוצריא
+TEXT t=1s: כ״ב טבת תשפ״ז
+TEXT t=1s: תמורה יב
+TEXT t=1s: ברוכים הבאים לאוצריא
+TEXT t=1s: ספרייה תורנית דיגיטלית חינמית ופתוחה. האם תרצה סיור קצר שיכיר לך את הפיצ׳רים המרכזיים? (כ-2 דקות)
+TEXT t=1s: דלג — אגלה לבד
+TEXT t=1s: בוא נתחיל
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=1s: 
+TEXT t=4s: כ״ג טבת תשפ״ז
+TEXT t=4s: תמורה יג
+TEXT t=4s: 0%
+TEXT t=4s: אינדוקס ספרים
+TEXT t=4s: התוכנה בתהליך אינדוקס
+TEXT t=4s: התקדמות: 13/8270
+TEXT t=4s: השהה
+TEXT t=4s: מצב חסכוני
+TEXT t=4s: 
+TEXT t=4s: 
+TEXT t=5s: התקדמות: 17/8270
+TEXT t=6s: התקדמות: 57/8270
+TEXT t=8s: 1%
+TEXT t=8s: התקדמות: 142/8270
+TEXT t=9s: 2%
+TEXT t=9s: התקדמות: 200/8270
+TEXT t=10s: התקדמות: 236/8270
+TEXT t=12s: 3%
+TEXT t=12s: התקדמות: 313/8270
+TEXT t=13s: 5%
+TEXT t=13s: התקדמות: 430/8270
+TEXT t=14s: התקדמות: 492/8270
+indexing=IndexingInProgress
+books found: [בראשית, ברכות, משנה ברכות, רש"י על בראשית]
+bookmark בראשית saved=true
+bookmark ברכות saved=true
+bookmark משנה ברכות saved=true
+note on בראשית -> 1 notes
+note on ברכות -> 1 notes
+plugin state after install request: PluginSystemInstallRequiresPermissions
+plugin state final: PluginSystemLoaded
+indexing after wait 241s: IndexingComplete
+SETTING key-dark-mode = true
+SETTING key-font-size = 31.0
+SETTING key-show-teamim = false
+SETTING key-default-nikud = false
+SETTING key-copy-with-headers = none
+SETTING key-pin-sidebar = true
+SETTING key-library-view-mode = grid
+SETTING key-library-show-preview = false
+SETTING key-restore-all-windows = false
+SETTING key-talmud-bavli-open-format = pdf
+SETTING tour_status = skipped
+TABS n=3 current=2
+TAB TextBookTab "בראשית" index=5
+TAB TextBookTab "ברכות" index=8
+TAB TextBookTab "משנה ברכות" index=11
+WORKSPACE "שולחן עבודה 1" tabs=[] active=0
+WORKSPACE "שולחן בדיקה" tabs=[בראשית, ברכות] active=1
+BOOKMARKS n=3 groups=0
+BOOKMARK "בראשית סימנייה 1" book="בראשית" index=7 label=תווית שלי
+BOOKMARK "ברכות סימנייה 2" book="ברכות" index=8 label=null
+BOOKMARK "משנה ברכות סימנייה 3" book="משנה ברכות" index=9 label=null
+HISTORY state=HistoryLoaded n=0
+NOTES books=2
+NOTE בראשית line=3 "הערה 1 מגרסה ישנה"
+NOTE ברכות line=4 "הערה 2 מגרסה ישנה"
+PLUGIN test.firstup v=1.0.0 enabled=true rail=true
+TEXT end: תוסף בדיקה
+TEXT end: 
+ERRORS-ADDED 260 bytes:
+=== Indexing run 2027-01-01T17:34:56.327954 ===
+Version: 0.9.98+99803
+Duration: 299s
+Completed: true
+Processed: 8270/8270
+Indexed: 8270
+Failures: 0
+Retryable: 0
+Warnings: 0
+Memory: processRssMb=3039 processPeakRssMb=3661 totalRamMb=16087 availableRamMb=12236
+
+
+DONE
