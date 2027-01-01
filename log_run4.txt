@@ -1,0 +1,30 @@
+== run4: ce32edec4 (before the merges), ONLY=pdftime, comparison for the double PDF load
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=4374 only="pdftime"
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+books=8359 pdf=38
+pdftime no interaction, 30s: [5199ms documentRef=793716711, 5216ms ready, 6111ms outline=48792291, 19868ms outline=280746126]
+pdftime leaves: [דף ב.@1, דף ב:@2, דף ג.@3, דף ג:@4, דף ד.@5, דף ד:@6, דף ה.@7, דף ה:@8, דף ו.@9, דף ו:@10, דף ז.@11, דף ז:@12]
+pdftime paging after collapse: [collapsed page=5 rows=2, page=6 rows=2, page=7 rows=18, page=8 rows=19, page=9 rows=19, page=10 rows=19]; timeline now: [5199ms documentRef=793716711, 5216ms ready, 6111ms outline=48792291, 19868ms outline=280746126]
+indexing states: [18:12:12 IndexingComplete null/null]
+errors.txt size 4374 -> 5674
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T18:12:14.435926Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+RESULT	errors.txt	FAIL	no new line in errors.txt during the session

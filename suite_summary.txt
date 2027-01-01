@@ -1,0 +1,2 @@
+{'pass': 42781, 'skip': 308}
+files run: 3138 of 3140 (not run: test/core/windowing/multiview/gtk_view_window_native_test.dart, view_window_native_test.dart: @TestOn('mac-os')); runner line: 135:02 +42781 ~308: All tests passed!

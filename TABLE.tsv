@@ -1,0 +1,17 @@
+pr	area	result	action in the real app (dev b4e7207779, Linux Xvfb, library v45, Talmud PDFs)	run
+#8675	find	PASS	"טור יוד" and "טור יו"ד" -> first row טור יורה דעה (segment 1441); "הטור" brings the book; "טור יוד סימן א" -> טור יורה דעה סימן א	run1
+#8685	find	PASS	"פרשת תשא" -> שמות כי תשא first; joined parashot "פרשת וילך" / "פרשת פקודי" found; "פרשת לך" -> לך לך	run1
+#8675+#8685	find together	PASS	"רש"י פרשת תשא" -> רש"י על שמות כי תשא; "טור אוח" -> טור אורח חיים; "שולחן ערוך יוד" -> יורה דעה books	run1
+#8698	note anchors	PASS	real line of כף החיים ("(<b>א"ש"): locateAnchor keeps "("; a note created there stores anchor "(אש"	run1
+#8692	note anchors	PASS	בראשית line 5, "אור" twice in the line and again in line 6: third occurrence with requireWordAnchor -> NoteWordsNotFoundError (5, null); without it the note stays on line 5, no end line	run1
+#8699	note anchors	PASS	move of a note inside בראשית 5 -> 7 works; move of a note whose book is not in the library is refused with the message without "Bad state", stored note unchanged	run1
+#8692+#8698+#8699	note anchors together	PASS	the three above ran on the same notes database one after the other; no error line	run1
+#8676	PDF navigation	PASS	ברכות PDF, trackpad pan-zoom events: short 30px gesture settles at 60px (test bound 29..61), slow 180px drag follows the fingers step by step (6,12,...,180) and settles at 180px	run1, run2
+#8696	PDF navigation	PASS (with a pre-existing limit)	ברכות PDF, nav pane: "כווץ הכל" shows, collapses to 2 rows, kept on the next page; every amud is its own entry, so the chain opens again on the page after (by design: entry changed). Pre-existing, also on ce32edec4 before the merges: the PDF is loaded twice on open, onViewerReady fires again ~13-16s later and replaces tab.outline, which drops a collapse done before that	run2, run3, run4
+#8676+#8696	PDF navigation together	PASS	both ran on the same open ברכות PDF sessions; no FLUTTER ERROR	run2
+#8686	plugins	PASS	two real packaged plugins installed (InstallPluginRequested + ConfirmPluginInstall), 40 idle days each; bulk uninstall selection: a ticked again while in use -> removed; b ticked as unused, used afterwards -> kept	run3
+#8710	library update with the index	PASS	full-library index run at 29 books, closeForExternalWrite (what a library update does): state IndexingInitial, no IndexingError, no failed "Indexing run" record; after reopenAfterExternalWrite + StartIndexing (what the update flow sends) the full index was built: 8321 books, 2657s, Completed true, Failures 0	run1
+#8684	search (index)	PASS	"אמר רבי" search, click on the category /תלמוד בבלי/ראשונים/רא״ש/מפרשים while isLoading=true: the jump is kept and done at the end (row 38028, hit דברי חמודות על מנחות)	run1
+#8700	library update with the index	NOT CHECKED	keyed prepared semantic data in offline mode: no semantic model and no prepared vectors in this environment (api.github.com 403)	-
+#8649	daf	NOT CHECKED	report from a Talmud daf with an off-tree commentary: library v45 has fixed pages only for the Torah, no Talmud daf	-
+#8691	tests	SUITE	tests only; its files are in the full suite below	-
