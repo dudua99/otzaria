@@ -341,6 +341,21 @@ index 165828809..3f337aecd 100644
      if (!identical(open, _ready)) return;
      await open.lib.reload();
      _generation++;
+diff --git a/lib/search/view/tantivy_search_results.dart b/lib/search/view/tantivy_search_results.dart
+index 1d2dfd18a..bed7847f6 100644
+--- a/lib/search/view/tantivy_search_results.dart
++++ b/lib/search/view/tantivy_search_results.dart
+@@ -1257,7 +1257,9 @@ class TantivySearchResultsState extends State<TantivySearchResults> {
+   Widget _buildResultsContent(SearchState state) {
+     if (!_parashaResolver.isCatalogCurrent) {
+       WidgetsBinding.instance.addPostFrameCallback((_) {
+-        if (mounted && !_parashaResolver.isCatalogCurrent) {
++        if (mounted &&
++            !_parashaResolver.isCatalogCurrent &&
++            context.read<LibraryBloc?>()?.state.isLoading != true) {
+           _queueParashaLabels(context.read<SearchBloc>().state.results);
+         }
+       });
 diff --git a/lib/tabs/bloc/tabs_bloc.dart b/lib/tabs/bloc/tabs_bloc.dart
 index 82fe3e8e7..d1ed10f2a 100644
 --- a/lib/tabs/bloc/tabs_bloc.dart
