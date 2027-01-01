@@ -1,0 +1,11 @@
+action	source	count_before(1000)	ui_gap_before_med_ms	ui_gap_after_med_ms	decision	why
+add bookmark	bookmark_bloc.dart _addBookmark -> mutate	1000 decoded+encoded on UI	41	6	DONE	perf/lists-0101 3c71c8997
+remove history entry	history_bloc.dart _onRemoveHistory -> mutateHistory	1000 decoded+encoded on UI	27	6	DONE	perf/lists-0101 c42ed7603
+save history	history_bloc.dart _updateAndSaveHistory	0	-	-	already in dev	271ecac88 (speed32b)
+remove bookmark	bookmark_repository.removeBookmarkByIdentity	0	-	-	already in dev	c9545be30 (speed33)
+notes add/delete re-read	personal_notes	-	-	-	separate branch	perf/notes-3112 (speed39), not in dev yet
+bookmark relabel / scoped clear / assign shared / remove book bookmarks	bookmark_bloc.dart _applyBookmarks	same as add	not measured	-	left	rare actions; same pattern can follow if wanted
+history scoped clear	history_bloc.dart _onClearHistory	same	not measured	-	left	rare action
+bookmark groups	bookmark_bloc.dart _applyGroups	small lists	-	-	left	groups are few
+bookmark panel sort per build	bookmark_screen	-	7-11 ms at 2000	-	rejected earlier	speed33 TABLE: under 20%
+history panel rendering with full history	history_screen.dart	-	not measured	-	not done	history capped at 200 per workspace
