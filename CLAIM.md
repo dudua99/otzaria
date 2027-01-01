@@ -18,3 +18,4 @@ heartbeat: 2027-01-01T12:50:53Z (loop) running related tests /tmp/runrel.sh (488
 - wip/fix-nolib0101 4e0bf6fef = same tree as v2
 next: related tests (/tmp/rel.txt = grep of tests importing touched files, 488 files) on branch v2; base run in progress; then prbody
 heartbeat: 2027-01-01T13:05:56Z (loop) running related tests /tmp/runrel.sh (488 files branch then base)
+done: prbody/nolib0101-fix 249960d (branch fix/no-library-state-0101b @ cb050f12a) 2027-01-01T13:15:35Z
