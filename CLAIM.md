@@ -11,3 +11,4 @@ done so far:
 - harness integration_test/firstup_test.dart (MODE=create on 0.9.98.3, MODE=check on dev), will be pushed to wip/fix-firstup0101
 - finding: dev removed setting keys key-library-view-mode, key-library-show-preview (5acf9a271), key-restore-all-windows (98b43d0f7), key-talmud-bavli-open-format (d249af7b9), key-enable-html-links (46ad8e537) - deliberate
 next: build 0.9.98.3 linux debug (running), run MODE=create, snapshot data, build dev, run MODE=check
+2027-01-01T17:32:54Z heartbeat: MODE=create run on 0.9.98.3 (bash /work/run.sh old create), waiting for its own index run to finish; wip/fix-firstup0101 @ edfe4ce has the harness
