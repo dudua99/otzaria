@@ -895,6 +895,7 @@ class _CommentatorsTabScreenState extends State<CommentatorsTabScreen>
     Widget listContentWithWidth(
       double? contentMaxWidth,
     ) => BlocBuilder<SettingsBloc, SettingsState>(
+      buildWhen: SettingsState.changedForReader,
       builder: (context, settingsState) => CommentaryListBase(
         key: _commentaryKey,
         openBookCallback: widget.openBookCallback,
@@ -926,6 +927,7 @@ class _CommentatorsTabScreenState extends State<CommentatorsTabScreen>
     return LayoutBuilder(
       builder: (context, constraints) {
         return BlocBuilder<SettingsBloc, SettingsState>(
+          buildWhen: SettingsState.changedForReader,
           builder: (context, settingsState) {
             final textMaxWidth = resolveTextColumnMaxWidth(
               setting: settingsState.textMaxWidth,
