@@ -11,3 +11,4 @@ done so far:
 - rerepro0101 finding: personal PDF bookmark "סי' שא" not found by "סימן שא"; reversed visual order not found (p8237_test.dart)
 - real PDFs of the library = talmud_bavli_latest.tar.zst (Otzaria/otzaria-library releases/latest, 470MB); HB catalog = Otzaria/otzar-HB_catalog
 next: download, count outline titles with abbreviations (סי', ס', סעי') and reversed visual order (pdfium via python)
+done: prbody/bm8237-fix 661ff6cea (READY check, no code: 0/5430 abbreviated or reversed bookmarks in the 38 library PDFs) 2027-01-01T12:19:06Z
