@@ -16,3 +16,4 @@ heartbeat: 2027-01-01T01:43:01Z
 - fork CI: branch run 53070289170 (refactor/split38 be0b4ff47), dev run 53070291365 (tmp/split36-dev ff to 23f98fdfd)
 - local: 26 related test files running (bash /tmp/cw/lx/tests.sh: branch then ../base); Linux build env set (setup.sh as in SHOTS.md)
 next: collect counts, flutter build linux --debug + Xvfb 70s start, BODY/VERDICT/TABLE -> prbody/split38-fix
+done: prbody/split38-fix d1f2483484 (branch refactor/split38 @ be0b4ff47a) 2027-01-01T02:06:44Z
