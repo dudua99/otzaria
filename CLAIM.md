@@ -8,3 +8,8 @@ next: read prbody/firstup0101-fix + wip/firstup-*
 - worktrees /work/old (0.9.98.3+809), /work/new (dev 0f5df3b1c)
 - plan HOME=/work/בית (Hebrew data root), personal folder with Hebrew path (txt + pdf), attached fixture db, notes on pdf, semantic staged import, second window
 next: build old linux debug (running), write harness integration_test/fu2_test.dart
+2027-01-01T20:17:42Z progress:
+- wip: wip/fix-firstup0101b 0cac362
+- create on 0.9.98.3 done (log-create.txt): personal folder Hebrew path (2 txt + pdf), attached db, 4 notes incl PDF, 2 bookmarks, 4 tabs, qa491 vectors ready (hybrid search 131), errors.txt empty during run
+- real app bundles in /work/app-old, /work/app-new (flutter test overwrites build bundle)
+next: win.sh old open (2nd window via ctrl+alt+n + deep links), snapshot, dev report run + dev real app windows
