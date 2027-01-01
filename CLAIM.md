@@ -25,3 +25,4 @@ wip: wip/fix-android8234 d1156e1 (NOTES.md + BODY.draft.md)
 running: run 3 53120204187 on tmp/android8234 @ 78df83b82 (host reads the app file via run-as)
 next: when run 3 ends: gh api repos/dudua99/otzaria/actions/jobs/<id>/logs, grep [CFG]/[CAL]/[HIT]/[RESULT]; closed-8307 must fail, branch must pass; put the result in BODY.draft.md (@@ANDROID@@) -> prbody/android8234-fix (BODY.md + VERDICT.md, Fixes #8234); delete tmp/android8234 (git push origin :tmp/android8234; if refused say so)
 heartbeat: 2027-01-01T09:51:27Z waiting for run 3 53120204187
+done: prbody/android8234-fix 91c56c7 (NOT READY: app branch fix/pdf-back-touch-targets-8234 @ d5fade15e1 incl. PageDown fix; Android sizes measured, real taps not delivered; tmp/android8234 delete refused) 2027-01-01T10:02:25Z
