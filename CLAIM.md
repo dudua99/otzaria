@@ -11,3 +11,4 @@ done so far:
 - fix f58cc79b5: listener, setState only when a frozen tab enters view. per swipe frame base 35.75/112.75/442.75 (3/10/40 tabs) -> 3.3; 1000 frames 40 tabs 7.02s -> 5.85s (debug widget test)
 running: test/tabs + importers branch vs base (/home/user/base @ 35ffe1b87)
 next: analyze, ui_lint, merge-tree vs open PRs, TABLE.tsv, branch perf/swipe-0101, prbody/speed64-fix
+done: prbody/speed64-fix 8fa3de5 (READY, perf/swipe-0101 @ f58cc79b5) 2027-01-01T08:47:52Z
