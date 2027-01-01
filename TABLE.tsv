@@ -1,0 +1,8 @@
+איפה	מה המשתמש עושה	לפני	אחרי	מה השתנה	commit
+lib/tabs/bloc/tabs_bloc.dart (_resolveTextTabLocationTitle)	פותח מתוצאת איתור מקורות ספר שכבר פתוח בטאב אחר, במקום אחר	2 קריאות של כותרת השורה מה-DB: אחת ב-TabsBloc להשוואת המיקום (נזרקת), ואחת כשפס הכרטיסיות ממלא את כותרת הטאב החדש (TextBookTab.ensureLocationTitle). לפי speed35 קריאה כזו מעכבת את קריאת הטקסט הראשונה ב-29-36 ms בפתיחה ראשונה (אותו worker)	קריאה אחת: ההשוואה עוברת דרך ensureLocationTitle של הטאב, והכותרת נשמרת בו	5 שורות הוסרו, 4 נוספו. הכותרת שמוצגת זהה (אותה שאילתה, אותו טאב)	8aea4abe8 (בדיקה), 7d5c0d53a (שינוי)
+lib/tabs/bloc/tabs_bloc.dart (_singleTabMatches)	אותה פעולה כשהספר פתוח בטאב שעוד לא נטען ואין לו כותרת (שוחזר ברקע)	TabsBloc קרא את כותרת הטאב הפתוח מה-DB, ופס הכרטיסיות קרא אותה שוב	קריאה משותפת אחת לכל טאב (אותו memo של ensureLocationTitle)	חלק מאותו שינוי	7d5c0d53a
+lib/library/view/library_panel.dart → BookOpenCoordinator.openBook	פותח ספר מהספרייה	matchBookOnly: אין קריאת כותרת בכלל	—	אין שינוי; זמני הפתיחה נמדדו ב-speed35 ו-perf30-first2	—
+lib/bookmarks/view/bookmark_screen.dart (_openBook)	פותח סימניה	targetTitle = bookmark.ref: לפי הקוד: אין קריאת כותרת ליעד; OpenOrFocusTab אחד, NavigateToScreen אחד, שמירת טאבים אחת	—	אין עבודה כפולה	—
+lib/history/view/history_screen.dart (_open)	פותח רשומת היסטוריה	matchHistorySlot עם historySlot: ההתאמה לפי המשבצת, בלי קריאת כותרת; OpenOrFocusTab אחד	—	אין עבודה כפולה	—
+lib/tabs/reading_screen.dart (openBookCallback)	לוחץ על קישור בספר או במפרש	navigateToPositionIfReused בלי reuseOnlyAtSameLocation: זהות הספר מספיקה, אין קריאת כותרת	—	אין עבודה כפולה	—
+lib/search/utils/search_result_opener.dart	פותח תוצאת חיפוש	targetTitle = reference: אין קריאת כותרת ליעד	—	אין שינוי (נמדד ב-speed35)	—
