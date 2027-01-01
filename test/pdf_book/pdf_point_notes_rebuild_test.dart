@@ -220,4 +220,36 @@ void main() {
     expect(builds, greaterThan(0));
     expect(find.byKey(const ValueKey('pdf-note-point')), findsOneWidget);
   });
+
+  testWidgets('הזזה ומחיקה של הערה עם נקודה מעדכנות את הסמן', (
+    tester,
+  ) async {
+    final book = await openBook(tester);
+    final key = personalNotesBookKey(book);
+    PdfNoteAnchor at(double x) => PdfNoteAnchor(
+      pageNumber: 1,
+      x: x,
+      y: .4,
+      documentId: pdfPersonalNoteDocumentId(book),
+    );
+    await tester.runAsync(
+      () => database.insertNote(note('p', key, anchor: at(.2))),
+    );
+    PersonalNotesChanges.notify(key);
+    await settle(tester, 20);
+    final finder = find.byKey(const ValueKey('pdf-note-p'));
+    expect(finder, findsOneWidget);
+    final before = tester.getTopLeft(finder);
+    await tester.runAsync(
+      () => database.updateNote(note('p', key, anchor: at(.7))),
+    );
+    PersonalNotesChanges.notify(key);
+    await settle(tester, 20);
+    expect(finder, findsOneWidget);
+    expect(tester.getTopLeft(finder), isNot(before));
+    await tester.runAsync(() => database.deleteNote('p'));
+    PersonalNotesChanges.notify(key);
+    await settle(tester, 20);
+    expect(finder, findsNothing);
+  });
 }
