@@ -15,3 +15,4 @@ next: related tests (test/tabs test/history test/navigation test/bookmarks test/
 final branch: perf/openbook-0101 @ 7d5c0d53a (test moved to NEW file test/tabs/bloc/tabs_bloc_location_title_reads_test.dart, because open PR #8342 splits tabs_bloc_test.dart and conflicted); merge-tree vs 65 open PRs: no new conflict
 running: related tests -j 1 (test/tabs history navigation bookmarks find_ref text_book + 23 files that use OpenOrFocusTab/ensureLocationTitle) branch=/home/user/otzaria (same lib) log /tmp/w/branch.log, base=/home/user/base log /tmp/w/base.log; script /tmp/w/run.sh <dir> <log>
 next: compare counts, prbody/speed52-fix with TABLE.tsv
+2027-01-01T04:03:38Z heartbeat: related tests still running (branch +4951 ~7 -1, base +4594 ~7 -2 so far; only failure = root-only navigation_repository_test on both + the new test on base); TABLE.tsv drafted
