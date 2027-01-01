@@ -13,6 +13,7 @@ done so far:
 - run 53137481320 (template, slow wide frames 600/3000 blurred circles, quick leave 100 ms): NO distortion in dev/pre10/noforce/ordernoforce
 - run 53138062486: renderer = ANGLE on WARP (d3d10warp.dll loaded; GPU Microsoft Hyper-V Video). template as a real app (release, debug, debug+heavy): NO distortion. template under `flutter test` (the rerepro0101 test as is): distortion 12 px per round, IDENTICAL numbers for dev, noforce and ordernoforce -> the rerepro0101 reproduction is an artefact of the flutter test binding, not of window_manager / engine surface
 - run 53138634518 on tmp/f7881-run5 (= upstream/dev b06af8482 + lib/main_probe.dart): the same probe with the Otzaria runner and plugins, release, plain and heavy
-next: read run5 results; verdict (likely NOT READY: not reproduced in a real app)
+next: none (done)
 old-next: read sizes.log + log.txt of each variant, decide where the fix belongs
 heartbeat: 2027-01-01T12:30:27Z
+done: prbody/full7881-fix fb9636c (NOT READY: not reproduced in a real app; rerepro0101 distortion comes from flutter test)
