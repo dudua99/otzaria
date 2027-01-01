@@ -6,3 +6,6 @@ next: setup, read fix/plan bodies and the branch diff
 progress 2027-01-01T15:06:03Z: Flutter 3.50.1 + libgtk-3-dev ready; branch head ac4578ae8 read.
 finding 1 (code read): backup restore writes plugins back with enabled=0 and a new updated_at (backup_service.dart _restorePlugins), notifyInventoryChanged -> live window reload Loaded->Loaded -> newlyDisabledPluginIds sees true->false -> live plugin tabs close WITHOUT warning (finding 9 again; test '#6 #9' only checks null/Initial/Loading as previous). Fix idea: require previous.isSameInstallation(current) in newlyDisabledPluginIds.
 next: test that fails, fix on fix/disabled-plugin-tabs-7883-v6, then base failure proof, related suites, analyze/format, merge-tree.
+progress 2027-01-01T15:11:51Z: pushed ca8f33dbc (tests #9 restore) + 5bb1c2004 (fix: newlyDisabledPluginIds requires isSameInstallation) to fix/disabled-plugin-tabs-7883-v6 and wip/qa-fix7883. 23/23 new tests pass; without the fix the 2 restore tests fail.
+running: related suites branch vs base (b62ba3cdd) in /home/user/otzaria and /home/user/base: flutter test -j 1 test/plugins test/tabs test/tools test/settings/panels test/navigation
+next: compare counts, analyze/format/ui_lint, merge-tree with open PRs, write prbody/fix7883-qa
