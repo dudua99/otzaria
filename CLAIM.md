@@ -9,3 +9,6 @@ next: test that fails, fix on fix/disabled-plugin-tabs-7883-v6, then base failur
 progress 2027-01-01T15:11:51Z: pushed ca8f33dbc (tests #9 restore) + 5bb1c2004 (fix: newlyDisabledPluginIds requires isSameInstallation) to fix/disabled-plugin-tabs-7883-v6 and wip/qa-fix7883. 23/23 new tests pass; without the fix the 2 restore tests fail.
 running: related suites branch vs base (b62ba3cdd) in /home/user/otzaria and /home/user/base: flutter test -j 1 test/plugins test/tabs test/tools test/settings/panels test/navigation
 next: compare counts, analyze/format/ui_lint, merge-tree with open PRs, write prbody/fix7883-qa
+progress 2027-01-01T15:20:33Z: analyze (14 files) clean, dart format clean, ui_lint --check ok; merge-tree: dev clean, no new conflict with the 83 PRs that have refs/pull/N/merge. Second window with real DB (two blocs): B marks the disable, quick enable afterwards marks nothing. Draft body in progress.
+still running: suites (logs /tmp/w/suite_*.log in this container only; rerun: flutter test -j 1 test/plugins test/tabs test/tools test/settings/panels test/navigation on branch 5bb1c2004 and base b62ba3cdd)
+next: counts -> prbody/fix7883-qa (VERDICT READY if suites equal)
