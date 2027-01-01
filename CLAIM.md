@@ -3,3 +3,10 @@ item: android8234 check — Android touch check of fix/pdf-back-touch-targets-re
 instructions: notes/jan01.md section android8234 + prbody/re8307s-fix VERDICT + prbody/re8307-qa + FIX.md
 wip: wip/fix-android8234 (none yet)
 next: read re8307s/re8307-qa, new branch fix/pdf-back-touch-targets-8234 on dev (cherry-pick), workflow on tmp/android8234 (API 34 emulator)
+heartbeat: 2027-01-01T08:09:05Z
+done so far:
+- fix/pdf-back-touch-targets-8234 @ 0865514317 = 10 commits of fix/pdf-back-touch-targets-re8307 cherry-picked clean on dev 1eb40eb62 + the one-line dev test repair (DafBookLayout.pairs -> cover)
+- tmp/android8234 = that + workflow .github/workflows/tmp_android8234.yml + integration_test/back_button_touch_8234_test.dart + tool/android8234/run.sh (host performs every "[TAP] n x y" with adb input tap; calibration tap first)
+  matrix: closed-8307 (git show 1fc83f6cff -- lib | git apply -R) and branch
+running: fork Actions run on tmp/android8234
+next: read the artifacts (summary.txt), related tests branch vs dev, BODY/VERDICT, delete tmp/android8234
