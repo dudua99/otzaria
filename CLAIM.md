@@ -25,3 +25,4 @@ heartbeat: 2027-01-01T09:45:43Z
 running: related suites (117 files) branch then base: /work/run_rel.sh <dir> <log> (logs /work/rel-branch.log /work/rel-base.log); heartbeat loop on
 next: merge-tree vs open PRs, TABLE.tsv/BODY/VERDICT -> prbody/speed69-fix
 heartbeat: 2027-01-01T09:49:02Z
+heartbeat: 2027-01-01T10:03:55Z (loop)
