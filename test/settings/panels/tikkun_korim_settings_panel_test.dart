@@ -3,6 +3,7 @@ import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/settings/panels/tikkun_korim_settings_panel.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
+import 'package:otzaria/settings/widgets/settings_card.dart';
 import 'package:otzaria/tools/tikkun_korim/settings/tikkun_settings.dart';
 import 'package:otzaria/tools/tikkun_korim/models/tikkun_vav_ketia.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
@@ -70,10 +71,14 @@ void main() {
   testWidgets('שינוי בתוך הכלי מופיע במסך ההגדרות שנשאר פתוח', (tester) async {
     await Settings.init(cacheProvider: NotifyingCacheProvider());
     await _pump(tester);
+    final tile = find.widgetWithText(SettingsSwitchTile, 'הסתרת שם השם');
+    expect(tester.widget<SettingsSwitchTile>(tile).value, isFalse);
     expect(find.text('שם השם יוצג ככתבו'), findsOneWidget);
 
     await Settings.setValue<bool>(TikkunSettingsKeys.hideDivineName, true);
     await tester.pumpAndSettle();
+    expect(tester.widget<SettingsSwitchTile>(tile).value, isTrue);
+    expect(find.text('י-ה-ו-ה יוצג כ-י-ק-ו-ק'), findsOneWidget);
     expect(find.text('שם השם יוצג ככתבו'), findsNothing);
   });
 
