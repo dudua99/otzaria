@@ -108,6 +108,9 @@ class PersonalNotesSidebarState extends State<PersonalNotesSidebar>
   late final PersonalNotesRepository _notesRepository =
       widget.repository ?? PersonalNotesRepository();
   final ValueNotifier<List<int>> _visibleLineIndices = ValueNotifier(const []);
+  static final ValueListenable<List<int>> _noVisibleLines = ValueNotifier(
+    const [],
+  );
   final ValueNotifier<int> _newNoteCancelRequest = ValueNotifier<int>(0);
   final ItemScrollController _itemScrollController = ItemScrollController();
   (String, int?, int)? _revealedExpansion;
@@ -346,8 +349,12 @@ class PersonalNotesSidebarState extends State<PersonalNotesSidebar>
           return const LoadingIndicator();
         }
 
+        // השורות הגלויות משנות משהו רק כשמסננים לפיהן; בלי הסינון גלילה
+        // בקורא אינה צריכה לבנות מחדש את הכותרת ואת כל כרטיסי ההערות.
         return ValueListenableBuilder<List<int>>(
-          valueListenable: _visibleLineIndices,
+          valueListenable: state.showOnlyVisible
+              ? _visibleLineIndices
+              : _noVisibleLines,
           builder: (context, visibleLineIndices, _) => Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [

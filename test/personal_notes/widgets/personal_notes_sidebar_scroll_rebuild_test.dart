@@ -84,6 +84,7 @@ void main() {
     for (var first = 3; first < 30; first += 3) {
       textBookBloc.emitState(_loaded([first, first + 1, first + 2]));
       await tester.pump();
+      await tester.pump();
     }
     widgets.debugOnRebuildDirtyWidget = null;
     return counts;
