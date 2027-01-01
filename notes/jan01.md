@@ -117,3 +117,21 @@ Rules of fresh0101c, its BODY.md lists what was read. At most five faults, each 
 
 ## split39 / func42
 Base: refactor/round-0101 (not dev), because twelve branches are waiting there. Files and methods not touched there or by func41. Rules of split33 and func32.
+
+## keyed8239
+Proof wip/freshd-1; mechanism and a tried repair in VERDICT.md of prbody/fresh0101d-qa: the condition on the library version is needed, a set of the installed version must not offer a button that does nothing. Our open #8510 moves semantic_search_repository.dart in parts: merge-tree against it, smallest diff.
+
+## zoombar0101
+Found by speed56 (its VERDICT.md, last finding). First prove it in the real app on Linux (openbox, window manager, a book that opens fitted to the width). Not reproducible: say so, no code. Read the history of UpdateZoom and SetShowZoomBar. Base: perf/pdf-0101 only if the repair touches the same lines, else dev.
+
+## uploads0101
+Found by tests0101: PluginFileServer writes to systemTemp/otzaria_plugin_uploads, one fixed name for every user. Reproduce with two ordinary users. Who reads this path (plugins, clean up at start, second window)? Keep what they rely on. The queue is for a fault: if a second user on one machine is the only case, still a small repair, no new setting.
+
+## fresh0101e
+Rules of fresh0101c. Merges into dev from 30.12 00:00Z on. Leave out: crash and hang work, accessibility, the linker. Look at the open PRs first (#8584, #8682, #8690). Each test on wip/freshe-<n>.
+
+## speed58 / speed59 / speed60
+Rules of speed43 to speed45; older TABLE.tsv first (speed52, speed53, perf29, perf30). Leave alone what 8678 and the READY-WAITS speed rows change.
+
+## split40 / func43
+Base: refactor/split-round-0101 (the open PR) plus split39 and func42 if they are ready. Files and methods not touched there.
