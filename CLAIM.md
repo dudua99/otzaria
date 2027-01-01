@@ -15,3 +15,8 @@ done so far:
 next: split_check, reference counts, flutter analyze, related tests branch vs base, CI full suite on fork, Xvfb start, merge-tree, TABLE/BODY/VERDICT
 heartbeat: 2027-01-01T10:02:26Z (loop)
 heartbeat: 2027-01-01T10:17:28Z (loop)
+heartbeat: 2027-01-01T10:19:01Z
+- proofs: split_check only 4 rename lines; refs equal; flutter analyze clean; ui_lint 0 new; related 207 files branch=base +5297 ~13 -7 (same 7 root-permission fails); app start CI run 53122572812 ok (80 s, 0 FLUTTER ERROR); merge-tree 83 PRs: 0 new; dev clean
+- fork CI full: branch 53121304948 (running), base 53121307104 success
+- tmp/split43-run and tmp/split43-base could not be deleted (push delete hangs up) -> coordinator
+next: wait branch CI, shard counts, TABLE/BODY/VERDICT -> prbody/split43-fix
