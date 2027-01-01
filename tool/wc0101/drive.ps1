@@ -148,7 +148,8 @@ Start-Sleep 2
 $tid = [U]::Tid($h)
 $th = [U]::OpenThread(0x0002, $false, $tid)
 W "suspend UI thread $tid inside the system menu for 16s: prev=$([U]::SuspendThread($th))"
-Start-Sleep 16
+# חלון "תקוע" בעיני Windows רק כשיש קלט שממתין: שולחים תנועת עכבר וחץ בכל שנייה.
+for ($k = 0; $k -lt 16; $k++) { [U]::PostMessage($h, 0x200, [IntPtr]::Zero, [IntPtr](100 + $k)) | Out-Null; [U]::keybd_event(0x28, 0, 0, [UIntPtr]::Zero); [U]::keybd_event(0x28, 0, 2, [UIntPtr]::Zero); Start-Sleep 1; if ($k -eq 8) { W "hung after 9s (IsHungAppWindow via SendMessageTimeout 500ms responds=$([U]::Responds($h, 500)))" } }
 W "resume: prev=$([U]::ResumeThread($th))"; [U]::CloseHandle($th) | Out-Null
 Start-Sleep 6
 [U]::keybd_event(0x1B, 0, 0, [UIntPtr]::Zero); [U]::keybd_event(0x1B, 0, 2, [UIntPtr]::Zero); Start-Sleep -Milliseconds 300
@@ -157,36 +158,8 @@ W ("after the hang: responds=" + [U]::Responds($h, 3000))
 $new = ErrSince $e2; $new | Set-Content -LiteralPath (Join-Path $out 'hang-record.txt') -Encoding UTF8
 W ("hang record lines: " + (($new -split "`n") | Where-Object { $_ -match 'Message:|Last system command|UI wait chain|recovered|Recovered|Sample|Detected' } | ForEach-Object { $_.Trim() }) -join ' | ')
 
-# ---------- #8516: מקלדת מגע ----------
-W '=== #8516 touch keyboard'
-Front $h
-$root = [System.Windows.Automation.AutomationElement]::FromHandle($h)
-$edits = $null
-for ($i = 0; $i -lt 4 -and -not $edits; $i++) {
-  Start-Sleep 3
-  $edits = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, (New-Object System.Windows.Automation.PropertyCondition([System.Windows.Automation.AutomationElement]::ControlTypeProperty, [System.Windows.Automation.ControlType]::Edit)))
-  if ($edits.Count -eq 0) { $edits = $null }
-}
-$all = $root.FindAll([System.Windows.Automation.TreeScope]::Descendants, [System.Windows.Automation.Condition]::TrueCondition)
-W "uia elements=$($all.Count) edits=$(if ($edits) { $edits.Count } else { 0 })"
-$all | Select-Object -First 150 | ForEach-Object { $_.Current.ControlType.ProgrammaticName + " '" + $_.Current.Name + "' " + $_.Current.BoundingRectangle } | Set-Content -LiteralPath (Join-Path $out 'uia.txt') -Encoding UTF8
-W "touch injection init: $([U]::InitializeTouchInjection(1, 3))"
-W "keyboards before: $((Keyboards) -join ' ; ')"
-if ($edits) {
-  $r = $edits[0].Current.BoundingRectangle; $cx = [int]($r.X + $r.Width / 2); $cy = [int]($r.Y + $r.Height / 2)
-  W "edit '$($edits[0].Current.Name)' at $cx,$cy"
-  [U]::SetCursorPos($cx, $cy) | Out-Null; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 3
-  W "after MOUSE click: focused=$($edits[0].Current.HasKeyboardFocus) keyboards: $((Keyboards) -join ' ; ')"
-  $s = Shot($h); $s.Save((Join-Path $out 's2-mouse.png'))
-  [U]::SetCursorPos($cx, $cy + 200) | Out-Null; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 2
-  W "TOUCH tap: $([U]::Tap($cx, $cy))"; Start-Sleep 4
-  W "after TOUCH tap: focused=$($edits[0].Current.HasKeyboardFocus) keyboards: $((Keyboards) -join ' ; ')"
-  [System.Windows.Forms.Screen]::PrimaryScreen.Bounds | ForEach-Object { $b = New-Object System.Drawing.Bitmap $_.Width, $_.Height; $g = [System.Drawing.Graphics]::FromImage($b); $g.CopyFromScreen($_.Location, [System.Drawing.Point]::Empty, $_.Size); $b.Save((Join-Path $out 's3-touch-screen.png')) }
-  [U]::SetCursorPos($cx, $cy + 200) | Out-Null; [U]::mouse_event(2, 0, 0, 0, [UIntPtr]::Zero); [U]::mouse_event(4, 0, 0, 0, [UIntPtr]::Zero); Start-Sleep 3
-  W "after mouse click outside: keyboards: $((Keyboards) -join ' ; ')"
-  W "responds=$([U]::Responds($h, 3000))"
-}
-
+# #8516: בלי UIA (UIA פעיל משאיר SemanticsHandle ומכשיל את בדיקת #8536 אחריו).
+W "=== #8516 touch keyboard: keyboards now: $((Keyboards) -join ' ; ')"
 # ---------- סגירה ----------
 W '=== close'
 [U]::PostMessage($h, 0x10, [IntPtr]::Zero, [IntPtr]::Zero) | Out-Null

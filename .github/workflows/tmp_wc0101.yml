@@ -35,9 +35,6 @@ jobs:
           & $env:ISCC tool\wc0101\probe8485.iss 2>&1 | Tee-Object -FilePath C:\wc\probe8485-compile.log | Select-Object -Last 15
           & $env:ISCC tool\wc0101\diag8485.iss 2>&1 | Tee-Object -FilePath C:\wc\diag8485-compile.log | Select-Object -Last 5
           .\tool\wc0101\run8485.ps1 -probe (Resolve-Path tool\wc0101\probe8485.exe) -out C:\wc\p8485
-          # מועמד לתיקון B: השם נבדק גם כמו שהוא (tool/wc0101/fixB_cleanup.iss)
-          & $env:ISCC /DCleanupInc=fixB_cleanup.iss /DOutName=probeB tool\wc0101\probe8485.iss 2>&1 | Tee-Object -FilePath C:\wc\probeB-compile.log | Select-Object -Last 5
-          .\tool\wc0101\run8485.ps1 -probe (Resolve-Path tool\wc0101\probeB.exe) -out C:\wc\p8485 -tag B
       - name: Push Inno results early
         if: always()
         shell: bash
