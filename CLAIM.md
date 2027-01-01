@@ -481,3 +481,5 @@ test/semantic_search/semantic_keyed_update_test.dart | kept | T3 01.01 diff = 5 
 
 ## RUN T1 01.01 18:21Z (helping; ta1/ta2/ta4/ta5 done) — upstream/dev b4e720777 → 8bd2d6a12
 CLAIM T1 01.01 18:48Z (dev 8bd2d6a12): test/find_ref/find_ref_panel_view_test.dart — auditing now.
+test/find_ref/find_ref_panel_view_test.dart | kept | T1 01.01 diff read (+2, #8678): stale rows built once then 0 (tap disabled), back to the results' query rebuilds and re-enables tap. Distinct paths.
+T1 01.01: ta13 done for dev 8bd2d6a12; no commits.
