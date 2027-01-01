@@ -30,3 +30,4 @@ heartbeat: 2027-01-01T13:25:53Z
 - load run on tmp/flake0101-ld1 @ c213f6380: 8 busy loops during the CI set, before/after x10 -> tmp/flake0101-lout-<run>-*
 next: read after + load results; if the stall is not shown, VERDICT says what is proven and what is not
 heartbeat: 2027-01-01T13:36:49Z
+heartbeat: 2027-01-01T13:54:08Z after x20 (no load) 20/20 PASS, pipeline <=1 s; waiting on load runs 53145* (tmp/flake0101-ld1 after) and 53146843459 (ld2 before)
