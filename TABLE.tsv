@@ -1,0 +1,31 @@
+PR	head	state/labels	merge-tree vs dev 1c6c0fe91	analyze (dev+PR)	last maintainer word	answered/done?	what is missing	who acts
+7417	71bf16eb2	open, run-ci ספק	clean (135 behind)	only dev error	Y-PLONI 16.12: split, wait for a decision (peek = Nathaniel's idea, Y-PLONI against)	yes: split done, #7578 merged	a decision on the peek	maintainers (Y-PLONI/Nathaniel)
+7939	9ac844d4a	open, ספק ממתין	clean (175 behind)	only dev error	Y-PLONI 22.12: position tests with #8031 anchoring	yes 23.12 (22 tests); bot draft 31.12 fixed, ready again	review	maintainers
+8144	3f217aee9	open, run-ci ספק	clean (175 behind)	only dev error	Y-PLONI 23.12: "a button ... Nathaniel, your opinion?"	no answer from Nathaniel; we pushed 7 commits 31.12	design decision	Nathaniel-260
+8322	b73449c5f	open, run-ci ספק	clean (696 behind)	only dev error	Y-PLONI 27.12 (to palmoni5): "it was decided we do not handle bugs caused by book renames"	NOT answered in the thread	owner answer: keep (why) or close	owner / palmoni5
+8397	2438a0820	open, run-ci ספק	clean (673 behind)	only dev error	Nathaniel 29.12: "looks fine, but the height is not uniform, I will check"	no answer from us on the height	answer on the height point (measure the bar heights) or wait for Nathaniel	Nathaniel-260 (we may answer)
+8428	49442182d	open	clean (71 behind)	only dev error	none	-	review	maintainers
+8440	6415911fa	open, run-ci ממתין	clean (549 behind)	only dev error	Y-PLONI 30.12 to Nathaniel: how to tell users they see only part of the results	our proposal (10k/5k) waits; Nathaniel did not answer	decision: cap + notice	Nathaniel-260 / Y-PLONI
+8482	626bb6fd1	open, run-ci	clean (496 behind)	only dev error	none	-	review	maintainers
+8510	404db347b	open, run-ci	clean (34 behind)	0 (fixes the dev error)	review requested 30.12	-	review	Y-PLONI
+8588	727226e8c	open, run-ci ממתין	clean (204 behind)	only dev error	Y-PLONI: tell me when the #8507 change is done	yes (Website#439 merged 31.12, #8570 merged 01.01)	review	Y-PLONI
+8589	784899f1b	open, run-ci	clean (696 behind)	only dev error	none	-	review	maintainers
+8590	e25f43b7c	open, run-ci	clean (180 behind)	only dev error	none	-	review; issue #8493 is already closed (completed), PR says Refs	maintainers
+8593	db707b445	open, run-ci ספק ממתין	clean (180 behind)	only dev error	Nathaniel: show mixed tabs	yes 31.12 (shots + fix); Nathaniel then "I don't know"	decision	maintainers
+8594	559e15213	open, run-ci אושר לבדיקה	clean (180 behind)	only dev error	Nathaniel: why not fix the two limitations	yes 01.01 (auto-scroll + marker line), body updated	review of the last round	Nathaniel-260 / Y-PLONI
+8598	494e4475f	open, run-ci אושר לבדיקה (a11y: read only)	clean (221 behind)	only dev error	none in words; Y-PLONI pushed 494e447 himself	-	nothing from us (31.12 stop on accessibility)	Y-PLONI
+8600	fe4b7b46b	open, run-ci	clean (180 behind)	only dev error	none	-	review (Refs: highlight in the book needs the engine)	maintainers
+8613	5f1f4d37f	open, run-ci	clean (180 behind)	only dev error	none	-	review + 2 open questions in the body	maintainers
+8620	43514c652	open, ממתין, base reader-commentary-pane (#8606)	conflicts with dev (expected: stacked); clean vs its base 47b551516	0 on its base	Y-PLONI: build it on #8606	yes 31.12	waits for #8606	Y-PLONI
+8627	68f6c6009	open, run-ci	clean (180 behind)	only dev error	none	-	review	maintainers
+8641	c90f96000	open, run-ci ממתין	clean (175 behind)	only dev error	review requested 31.12; label ממתין, no words	-	review	Y-PLONI
+8649	85d56b795	open, run-ci אושר לבדיקה	clean (175 behind)	only dev error	Y-PLONI pushed 85d56b7 and added automerge; the bot removed automerge	-	why the bot removed automerge (CI state not readable from here)	coordinator: look at CI of 85d56b795
+8660	5a59050bf	open, run-ci ספק	clean (175 behind)	only dev error	label ספק, no words; linked from #8606	-	decision	maintainers
+8661	52d1e40f0	open, run-ci אושר לבדיקה	clean (175 behind)	only dev error	Y-PLONI: see #8632, tell me when done	yes 31.12; Y-PLONI -> אושר לבדיקה	review; Y-PLONI linked it from #8606 (daf refactor) -> check overlap when #8606 lands	maintainers
+8675	8a8e1c18d	open, run-ci	clean (132 behind)	only dev error	none	-	review	maintainers
+8676	b16a9d044	open, run-ci	clean (132 behind)	only dev error	none	-	review	maintainers
+8677	b895a09b1	open, run-ci	clean (132 behind)	only dev error	none	-	review	maintainers
+8678	dc82e4774	open	clean (34 behind)	0 (fixes the dev error)	none	-	review	maintainers
+8684	92ea06a80	open, run-ci (new 01.01)	clean (0 behind)	only dev error	none	-	review	maintainers
+8685	189c57ae5	open, run-ci (new 01.01)	clean (34 behind)	only dev error	none	-	review	maintainers
+8686	328a7a41e	open, run-ci (new 01.01)	clean (0 behind)	only dev error	none	-	review	maintainers
