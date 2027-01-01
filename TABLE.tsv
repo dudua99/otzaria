@@ -1,0 +1,69 @@
+area	kind	old behavior	old location (5acf9a271a^)	on dev 672cd162e	dev location / replacement	decided	note
+library	key	Ctrl+L opens and focuses the search field; library-home shortcut; F5 reload	keyboard_shortcuts.dart:475-491; library_browser.dart:1831-1842	yes	keyboard_shortcuts.dart:477-492; library_panel.dart:343,622-629	-	panel instead of screen
+library	key	Backspace goes up a folder (empty field or focus on an item)	library_browser.dart:1868-1890	missing	-	issue #8708 (row libback8708)	PR table lists it, #8708 asks it back
+library	key	Esc in the field: leave the field, keep browsing with the keys	library_browser.dart:1096-1101	changed	library_panel.dart:620; side_panel_host.dart:103	no	Esc now closes the whole panel (after the settings sheet)
+library	key	Tab / Down / Left / Right from the field into the items	library_browser.dart:1103-1120	changed	library_panel.dart:603-614	no	Up/Down/PageUp/PageDown move a mark while focus stays in the field; Left/Right stay caret keys
+library	key	keyboard way to collapse the last opened folder (up button / Backspace in list view)	library_browser.dart:1781-1800	missing	only mark the folder and Enter	issue #8708	
+library	key	grid arrows, F2 links in a card	grid_items.dart:1272-1287	missing	-	PR #8306 table (grid)	
+library	key	Enter in field opens a deep link; Enter opens the marked row	library_browser.dart:1166-1185	changed	library_panel.dart:289-325,546-584	no	Enter always opens the marked row (first result by default)
+library	key	multi-selection: Ctrl+click, Shift+click, Shift+Enter, Ctrl+Enter/Space, Esc clears, Enter opens selected	library_browser.dart:2309-2372,3316-3326	missing	Ctrl+click / Ctrl+Enter / middle click = open in background	PR #8306 table (multi-select)	
+library	key	mouse side buttons, swipe = folder history	library_history_navigation.dart:112-166	missing	-	PR #8306 table	
+library	key	click opens / previews; double click; long press menu; folder header expands	library_browser.dart:2206-2230,2770-2781,3210-3389	yes/changed	library_panel.dart:1201,1397-1416	PR #8306 table (preview)	single click opens
+library	menu	book right click: narrow by author / category, open as text / PDF, plugin items	library_browser.dart:3363-3428	yes	library_panel.dart:781-887	-	dev adds "פתיחה ברקע" and "אודות הספר"
+library	menu	book right click: add to / remove from selection	library_browser.dart:3393-3402	missing	-	PR #8306 table (multi-select)	
+library	menu	three dots: versions, delete from library (book and personal folder)	grid_items.dart:952-1048	yes	library_items.dart:245-342	-	dev adds "אודות הקטגוריה"
+library	button	top bar back / forward / up / home, breadcrumb	library_history_navigation.dart; library_breadcrumb_bar.dart; library_browser.dart:1686-1713	missing	-	PR #8306 table	
+library	button	top bar update/sync, reload, preview toggle, Hebrew date, daf yomi	library_browser.dart:877-906,1614-1724	missing/changed	settings sheet (reload), calendar in tools, hover preview	PR #8306 table	
+library	button	library settings button and overlay	library_browser.dart:911-923	yes	library_panel.dart:965,1490-1502	-	
+library	button	search field clear X, plugin actions, layout fix hint, load error retry, open link	library_browser.dart:372,1147-1494	yes	library_panel.dart:1028-1099,1287	-	
+library	button	author link + chip; scope chips author/category	library_browser.dart:1212-1346,2964	yes	library_rows.dart:458-469; library_result_filters.dart:207-230	-	
+library	button	path link / folder result: enter the folder	library_browser.dart:2425-2465,2977-2988	changed	library_rows.dart:476-488 "הצג את התיקייה בעץ"	PR #8306 table (folder navigation)	
+library	button	topic chips and match-kind chips above results	library_browser.dart:1237-1443	changed	library_result_filters.dart:194-345	no	behind "סינון תוצאות" with a count badge
+library	button	"הצג עוד N" opens "כל הספרים" dialog	library_browser.dart:2723-2744	changed	library_rows.dart:511-540	PR #8306 table	
+library	button	card info button	grid_items.dart:862-873	changed	library_rows.dart:389-506 (b0845628c, 8657e6b5b)	PR #8306 table	
+library	button	grid/list toggle, preview pane buttons, folder preview, selection bar, empty state back/home/search in root	grid_items.dart; book_preview_panel.dart; category_preview_panel.dart; library_selection_bar.dart; library_empty_state_widget.dart	missing	rows, hover preview, whole-library search	PR #8306 table; #8492 closed not planned	
+library	button	empty state "פתח חיפוש טקסט"	library_empty_state_widget.dart:102-106	changed	library_panel.dart:1300-1304 "איתור מקור"	PR #8306 table	
+library	menu	arrow on a toolbar button sends focus back to items	library_browser.dart:1852-1866	missing	no toolbar	no	no value in a panel
+find_ref	key	Enter opens highlighted result	find_ref_dialog.dart:1439-1478	yes	find_ref_panel.dart:1406-1445	-	same _onSubmitted
+find_ref	key	Enter before results arrive opens first result when they come	find_ref_dialog.dart:1449-1472	yes	find_ref_panel.dart:1416-1439	-	
+find_ref	key	Enter on a pasted otzaria:// link opens it	find_ref_dialog.dart:1442-1445	yes	find_ref_panel.dart:1409-1412	-	
+find_ref	key	Enter with marked results opens all marked	find_ref_dialog.dart:1448-1451	yes	find_ref_panel.dart:1415-1418	-	
+find_ref	key	Ctrl/Shift/Cmd+Enter marks the highlighted result	find_ref_dialog.dart:1390-1403	yes	find_ref_panel.dart:1347-1360	-	
+find_ref	key	Up/Down, PageUp/PageDown, Ctrl+Home/End in results	find_ref_dialog.dart:1406-1412	yes	find_ref_panel.dart:1363-1369	-	
+find_ref	key	Esc with marks clears marks, else closes	find_ref_dialog.dart:2228-2244	yes	find_ref_panel.dart:2165-2181; context_overlay_panel.dart:220-241	-	Esc now closes also when focus is in the book
+find_ref	key	global shortcut opens; again closes	keyboard_shortcuts.dart:502	yes	keyboard_shortcuts.dart:498	-	
+find_ref	key	Ctrl/Shift+click marks (range with Shift)	find_ref_dialog.dart:1887-1888	yes	find_ref_panel.dart:1836-1837	-	
+find_ref	button	result: open, go to open tab, commentators menu (+open commentators tab #7060), other edition PDF/text, plugin rows	find_ref_dialog.dart:1822-1948	yes	find_ref_panel.dart:1771-1897	-	
+find_ref	button	marked bar: count, cancel (Esc), open selected	find_ref_dialog.dart:734-792	yes	find_ref_panel.dart:722-780	-	
+find_ref	button	clear X in field	find_ref_dialog.dart:1488-1499	yes	otzaria_search_field.dart:104-106	PR #8306 (shared field)	
+find_ref	button	"include personal books" pill with label and state tooltip	find_ref_dialog.dart:1517-1538	changed	find_ref_panel.dart:1459-1484	PR #8306	icon at the left end of the field; tooltip no longer says the state
+find_ref	behavior	field label "מקור" and section label	find_ref_dialog.dart:1321,1427	changed	find_ref_panel.dart:1382 (hint only)	PR #8306 (shared field)	
+find_ref	button	"scroll to end" arrow in the footer	find_ref_dialog.dart:2217	changed	find_ref_panel.dart:2229-2234	no	floating over the results
+find_ref	behavior	footer keyboard hint (hidden when width<560 or short)	find_ref_dialog.dart:2195-2214	changed	find_ref_panel.dart:2201	no	now hidden on every mobile device
+find_ref	button	footer "סגור" button	find_ref_dialog.dart:2219-2222	changed	side_panel_frame.dart:54 (header X), scrim, Esc	no	no text button any more
+find_ref	behavior	idle text, recent chips (remove one, clear all #1288), example chips	find_ref_dialog.dart:1986-2081	yes	find_ref_panel.dart:1937-2039	-	
+find_ref	button	empty state: open text search / open link; loading/missing/error + retry	find_ref_dialog.dart:2094-2172	yes	find_ref_panel.dart:2067-2131	-	text search opens the search panel
+find_ref	behavior	reopen keeps query and results (#8038); reader selection kept (#6946); focus back to the book; deep link otzaria://open/detection	find_ref_dialog.dart:259-290; main_window_screen.dart:4517-4541,1904	yes	find_ref_panel.dart:253-283; main_window_screen.dart:2250-2281,1852	-	
+search	key	shortcut / nav button opens, again closes	keyboard_shortcuts.dart:578-590	yes	keyboard_shortcuts.dart:575-584	PR #8306 (panel)	
+search	key	advanced-search shortcut opens in advanced mode	keyboard_shortcuts.dart:591-601	yes	keyboard_shortcuts.dart:586-591	-	
+search	key	Enter submits (unless a chip/inner field owns it)	search_dialog.dart:2498-2516	yes	search_dialog.dart:3026-3043	-	
+search	key	Esc closes a menu first, then the dialog	search_dialog.dart:2517-2528	yes	search_dialog.dart:419-423,3046-3052; side_panel_host.dart:103	PR #8306	also closes when focus is in the book
+search	key	scope menu: Up/Down, Enter, Space, Esc, Backspace on empty query goes up	search_scope_menu.dart:344-377	yes	search_scope_menu.dart:614-643	-	
+search	behavior	reopen restores query, scope, mode/options/distance; focus to field; focus back after close	search_dialog.dart:402-520,1209-1230	yes	search_dialog.dart:438-560,1286-1310	-	
+search	behavior	search in this book (in-book dialog), edit a results tab, find_ref "search the text"	search_dialog.dart; tantivy_full_text_search.dart:139	yes	search_dialog.dart:3068-3140; tantivy_full_text_search.dart:138	-	in-book stays a dialog; edit mode gained "חיפוש חדש"
+search	behavior	library "פתח חיפוש טקסט" on no results	library_browser.dart:1918-1976	missing	find_ref button instead	PR #8306 table	
+search	button	mode selector, recent searches menu, clear X, layout fix hint, plugin field actions	search_dialog.dart:1934-2057; enhanced_search_field.dart	yes	search_dialog.dart:2030-2152; enhanced_search_field.dart	-	
+search	button	"איפוס חיפוש" icon inside the field	search_dialog.dart:867-885	changed	search_dialog.dart:2680-2695	no	footer button "איפוס"
+search	menu	defaults "..." menu (default mode, word options, distance, order, proximity, back to defaults)	search_dialog.dart:889-1057	yes	search_dialog.dart:962-1126	-	
+search	menu	scope field: type to filter without opening	search_scope_menu.dart:419-474	changed	search_dialog.dart:2421-2446 + dropdown search field	PR #8306 (dropdown under the row)	
+search	button	active filter chips under the scope field, each removable alone	search_scope_menu.dart:476-566	missing	summary text; checkboxes in the dropdown; "ניקוי" resets all	no	one filter now removed only inside the dropdown
+search	menu	root "נקה הכל" always shown	search_scope_menu.dart:1232-1237	changed	search_scope_menu.dart:1334-1339	no	footer "ניקוי" only when narrowed
+search	menu	"כל הספרים" unchecking lets you pick folders	search_scope_menu.dart:1238-1244	changed	search_scope_menu.dart:701-707,797-812	issue #8706 (row scope8706)	
+search	menu	base books, eras, search results with select all/clear, "רק", breadcrumb + back, saved scopes (pick/update/delete+undo)	search_scope_menu.dart:1200-1700	yes	search_scope_menu.dart:700-1262	-	no rename before or now
+search	menu	"שמור את הבחירה הנוכחית" always in the footer	search_scope_menu.dart:1110-1120	changed	search_scope_menu.dart:738-747,1326-1333	issue #8705 (row scope8706)	
+search	button	exact mode: 3 chips + "more options" collapse	search_dialog.dart:2197-2300	changed	search_dialog.dart:2363-2406	no	all chips shown, nothing lost
+search	button	distance SpinBox, proximity scope, match mode	full_text_settings_widgets.dart:80-400	changed	search_dialog.dart:2482-2607	no	steppers and choice rows
+search	button	advanced: per-word editor follows the cursor; select several words and set options for that range ("N מילים נבחרו")	advanced_search_controls.dart:176-245,413-458	missing	search_word_options.dart:220-265 (chips: all words or one word)	no	still in the in-book dialog only (search_dialog.dart:2230)
+search	button	advanced: word spacing, alternatives, saved alternatives, option chips, exclusion words, plugin items	advanced_search_controls.dart:379-725; search_dialog.dart:2119-2400	yes	search_word_options.dart; search_dialog.dart:2386-2667	-	
+search	button	smart search controls; index missing/progress states; submit button	semantic_mode_panel.dart; search_dialog.dart:526-630,2446	yes	semantic_mode_panel.dart; search_dialog.dart:578-680,2979	-	
+search	behavior	reader shortcuts while search is open	modal dialog	changed	keyboard_shortcuts.dart:239-240	PR #8306 (panel covers reader)	book visible but its shortcuts are off while any panel is open
