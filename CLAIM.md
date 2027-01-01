@@ -6,3 +6,4 @@ done so far:
 running: flutter test -j 2 on 14 related test files, branch and base (dev+test), logs /tmp/tb.log /tmp/tbase.log
 next: compare counts, two-user real repro (useradd alice/bob), merge-tree, prbody
 heartbeat: 2027-01-01T06:21:28Z
+done: prbody/uploads0101-fix ffdbeb9e3 (branch fix/plugin-uploads-private-temp @ 51c554699) 2027-01-01T06:27:07Z
