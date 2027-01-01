@@ -9,3 +9,7 @@ next: read text_correction_editor, extract pure functions / diff / widgets
 2027-01-01T08:43:48Z heartbeat. wip: wip/fix-split42 e594f3858
 done so far: text_correction_editor.dart 973->367 (correction_text_diff 112, correction_source_mapping 204, correction_diff_view 315), 3 commits, analyze clean. rename _isPlainTextRange->isPlainSourceRange
 next: calendar_settings_panel.dart (baseline entry _CalendarSettingsTabState.build stays), then proofs (split_check, refs, full suite vs base)
+2027-01-01T08:48:16Z heartbeat. branch refactor/split42 @ c7d073dfd (also wip/fix-split42). 5 commits done, both files split.
+proofs done: split_check (only 3 renames + export lines), refs equal (+1 = export show), flutter analyze clean, format clean, ui_lint 0 new
+running: fork CI Flutter Tests 53115156746 (branch) and 53115158919 (base = tmp/split42-base @ 67d89cdf4, delete after)
+next: local related tests branch vs base as user tester; app start under Xvfb; merge-tree with open PRs; TABLE.tsv, BODY/VERDICT
