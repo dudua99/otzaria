@@ -5,3 +5,6 @@ instructions: FIX.md + notes/round29.md perf29 rules + notes/jan01.md section sp
 wip: wip/fix-speed96 (after first commit)
 done so far: -
 next: read ReadingScreen inactive save path (fd9b73c3b), find what is written when nothing changed
+heartbeat: 2027-01-01T23:33:57Z
+done so far: code read: ReadingScreen.didChangeAppLifecycleState saves history (FlushHistory -> worker mutate) + SaveTabs (jsonEncode all tabs + sqlite upsert) on inactive/hidden/paused, no "unchanged" mark anywhere; minimize+restore = 5 saves (3 down + hidden,inactive up). Candidate: AppLifecycleListener onInactive/onHide/onPause only (as speed91). Test test/tabs/reading_screen_lifecycle_save_test.dart written. env: flutter 3.50.4, libgtk-3-dev.
+next: run test dev vs branch, push wip, measure time of one save, related suites
