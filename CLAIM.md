@@ -10,3 +10,4 @@ next: linux build env (setup from wip/fix-shots8590 w/setup.sh), reproduce on Xv
 2027-01-01T11:18:41Z REPRODUCED on real app (Xvfb, empty ~/.local/share/otzaria): +2.8s snack LibraryMessages.searchIndexOpenFailed; debugPrint '⚠️ האינדקס אינו נפתח — האינדוקס מושהה: Bad state: seforim.db not found'. next: find caller chain, unit test, fix
 heartbeat: 2027-01-01T11:22:29Z (loop)
 2027-01-01T11:24:12Z wip/fix-noidx8711 739e486276: test b9d3f37d7 (fails on dev) + fix (hasUnindexedBooks: no indexable books -> false before opening the engine). next: real app after fix, related tests branch vs base
+2027-01-01T11:28:16Z wip/fix-noidx8711 efce97b47: 4 commits (test, fix hasUnindexedBooks, test, fix CheckIndexStatus: removed awaitReady which threw 'seforim.db not found' from the BLoC). next: real app run 3, related tests branch vs base (/tmp/w/now)
