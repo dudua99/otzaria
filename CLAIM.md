@@ -929,3 +929,4 @@ T3 31.12: the "batch ta1-?" line above is batch ta1-21. NEW group test/audit-ta1
 
 ## RUN T1 01.01 00:21Z — upstream/dev b4d907044 → 6bc207ac2 (#8640 #8648 #8603 #8630 #8655)
 CLAIM T1 01.01 00:30Z (dev 6bc207ac2, #8630 shared test helpers): the 30 test/text_book files whose local fakes were replaced by test/test_helpers/{no_links_text_book_repository,fake_titles_library_provider}.dart / StubTextBookBloc — auditing now. Any change → NEW group test/audit-ta1g.
+T1 01.01 note (not an audit): 27 test/text_book files changed on b4d907044..6bc207ac2 only by #8630 (local fakes → shared NoLinksTextBookRepository / StubTextBookBloc / FakeTitlesLibraryProvider; diff checked, removed copies match the shared classes). Test bodies unchanged, so no re-audit; green on 6bc207ac2. No commits; no group ta1g.
