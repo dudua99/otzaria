@@ -9,3 +9,4 @@ done so far:
 next: full suite running since 01:51Z (logs /home/user/logs/{branch,base}.log, run.sh <dir> <log>); needs libgtk-3-dev + rust 1.99 (install once, not in parallel) + dart run tool/generate_search_index.dart + generate_settings_l10n.dart in both trees. at 18 min: same 9 failures both (root perms). proof 2 ref counts equal, raw_menu_rule ok.
 heartbeat: 2027-01-01T01:43:59Z
 heartbeat: 2027-01-01T01:59:02Z (loop)
+heartbeat: 2027-01-01T02:14:04Z (loop)
