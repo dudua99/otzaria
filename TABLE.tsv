@@ -1,0 +1,60 @@
+phase	check	result	detail
+A	A seed	PASS	old storage written, new key absent
+A	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+B	B legacy values read	PASS	history=ctrl+alt+y bookmarks="" library=ctrl+alt+u curSearch=ctrl+alt+s
+B	B legacy history	PASS	ctrl+alt+y from reading -> flyout:history (want flyout:history)
+B	B legacy history old default	PASS	ctrl+h from reading -> nothing (want nothing)
+B	B legacy library (central map only)	PASS	ctrl+alt+u from reading -> panel:library (want panel:library)
+B	B legacy library old default	PASS	ctrl+l from reading -> nothing (want nothing)
+B	B legacy cleared bookmarks	PASS	ctrl+shift+b from reading -> nothing (want nothing)
+B	B tab shows legacy	PASS	{key-shortcut-open-history: ctrl+alt+y, key-shortcut-open-library-browser: ctrl+alt+u, key-shortcut-open-bookmarks: , key-shortcut-search-current-window: ctrl+alt+s}
+B	B record	HARNESS	the recording itself passed (recorder closed, row and state ctrl+alt+j, works in "B rec reading"); the probe looked for a SnackBar, but UiSnack is an overlay toast. The Hebrew toast "נשמר: ..." was checked in D (D Hebrew record toast)
+B	B record keeps legacy	PASS	first save after the upgrade keeps the old ones: history=ctrl+alt+y bookmarks="" library=ctrl+alt+u curSearch=ctrl+alt+s
+B	B taken: asks	PASS	ctrl+k on "open settings" says it already runs switch-workspace and offers "העבר לכאן"
+B	B taken: Esc keeps both	PASS	settings=ctrl+comma workspace=ctrl+k recorder=0
+B	B taken: move here	PASS	settings=ctrl+k workspace="" workspaceRow=
+B	B clear	PASS	find-ref="" row=""
+B	B rec reading	PASS	ctrl+alt+j from search -> screen:reading (want screen:reading)
+B	B rec reading old	PASS	ctrl+r from search -> nothing (want nothing)
+B	B moved settings	PASS	ctrl+k from reading -> screen:settings (want screen:settings)
+B	B moved settings old	PASS	ctrl+comma from reading -> nothing (want nothing)
+B	B cleared find-ref	PASS	ctrl+o from reading -> nothing (want nothing)
+B	B legacy history still	PASS	ctrl+alt+y from reading -> flyout:history (want flyout:history)
+B	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+C	C kept after restart	PASS	all 8 values as set in A/B
+C	C history	PASS	ctrl+alt+y from reading -> flyout:history (want flyout:history)
+C	C library	PASS	ctrl+alt+u from reading -> panel:library (want panel:library)
+C	C reading	PASS	ctrl+alt+j from search -> screen:reading (want screen:reading)
+C	C settings	PASS	ctrl+k from reading -> screen:settings (want screen:settings)
+C	C find-ref cleared	PASS	ctrl+o from reading -> nothing (want nothing)
+C	C bookmarks cleared	PASS	ctrl+shift+b from reading -> nothing (want nothing)
+C	C reset all	PASS	all 8 back to default
+C	C d history	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+C	C d bookmarks	PASS	ctrl+shift+b from reading -> flyout:bookmarks (want flyout:bookmarks)
+C	C d workspace	PASS	ctrl+k from reading -> flyout:workspaces (want flyout:workspaces)
+C	C d library	PASS	ctrl+l from reading -> panel:library (want panel:library)
+C	C d find-ref	PASS	ctrl+o from reading -> panel:findRef (want panel:findRef)
+C	C d reading	PASS	ctrl+r from search -> screen:reading (want screen:reading)
+C	C d settings	PASS	ctrl+comma from reading -> screen:settings (want screen:settings)
+C	C d old history	PASS	ctrl+alt+y from reading -> nothing (want nothing)
+C	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+D	D defaults kept after restart	PASS	reset survives a restart, old values did not come back
+D	D history	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+D	D library	PASS	ctrl+l from reading -> panel:library (want panel:library)
+D	D Hebrew record toast	PASS	history=ctrl+alt+w, toast [מעבר לדף, לפרק או לקטע הבא והקודם, נשמר: ⁦CTRL + ALT + W⁩ ל"היסטוריה"]
+D	D Hebrew undo	PASS	history=ctrl+h toast=[מעבר לדף, לפרק או לקטע הבא והקודם, כל הקיצורים כמו בברירת המחדל, השינוי בוטל: "היסטוריה"] storedHistory=null
+D	D after undo history	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+D	D after undo ctrl+alt+w	PASS	ctrl+alt+w from reading -> nothing (want nothing)
+D	D English tab	PASS	no Hebrew text in the open shortcuts tab (topic of history open)
+D	D English taken	PASS	ctrl+k: [⁦CTRL + K⁩ already runs "Switch Workspace". If you move it here, no shortcut will be left there. You can also press other keys.]
+D	D English Esc	PASS	history=ctrl+h workspace=ctrl+k
+D	D English record	PASS	history=ctrl+alt+q snack=[Saved: ⁦CTRL + ALT + Q⁩ for "History"]
+D	D en history works	PASS	ctrl+alt+q from reading -> flyout:history (want flyout:history)
+D	D English record	HARNESS	cast error in the harness (RawTooltip) in the "reset one" step after the English record had passed; the step ran again as phase E (E English reset one)
+D	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+E	E English record kept	PASS	history=ctrl+alt+q after restart
+E	E history ctrl+alt+q	PASS	ctrl+alt+q from reading -> flyout:history (want flyout:history)
+E	E English reset one	PASS	history=ctrl+h tooltip=[Restore the default (⁦CTRL + H⁩)]
+E	E en history default works	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+E	E en old ctrl+alt+q	PASS	ctrl+alt+q from reading -> nothing (want nothing)
+E	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0

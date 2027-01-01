@@ -1,0 +1,204 @@
+### phase A lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=0
+  storage key keyboard-shortcut-preferences-v1 at start: <absent>
+  language=system rail [ספרייה=1, איתור=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+  seeded: key-shortcut-open-history=ctrl+alt+y key-shortcut-open-bookmarks="" key-shortcut-search-in-book=ctrl+alt+s shortcuts={key-shortcut-open-history: ctrl+alt+y, key-shortcut-open-bookmarks: , key-shortcut-open-library-browser: ctrl+alt+u} v1=<absent>
+RESULT	A	A seed	PASS	old storage written, new key absent
+errors.txt size 0 -> 0 flutterErrors=0
+errors.txt entries=0 otherThanProxy403=0
+RESULT	A	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+### phase B lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=0
+  storage key keyboard-shortcut-preferences-v1 at start: <absent>
+  language=system rail [ספרייה=1, איתור=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+RESULT	B	B legacy values read	PASS	history=ctrl+alt+y bookmarks="" library=ctrl+alt+u curSearch=ctrl+alt+s
+RESULT	B	B legacy history	PASS	ctrl+alt+y from reading -> flyout:history (want flyout:history)
+RESULT	B	B legacy history old default	PASS	ctrl+h from reading -> nothing (want nothing)
+RESULT	B	B legacy library (central map only)	PASS	ctrl+alt+u from reading -> panel:library (want panel:library)
+RESULT	B	B legacy library old default	PASS	ctrl+l from reading -> nothing (want nothing)
+RESULT	B	B legacy cleared bookmarks	PASS	ctrl+shift+b from reading -> nothing (want nothing)
+  settings: tab texts=1
+  settings: ShortcutsSettingsTab=1
+RESULT	B	B tab shows legacy	PASS	{key-shortcut-open-history: ctrl+alt+y, key-shortcut-open-library-browser: ctrl+alt+u, key-shortcut-open-bookmarks: , key-shortcut-search-current-window: ctrl+alt+s}
+  recorder open for key-shortcut-open-reading-screen: 1
+  after record: recorder=0 shown=ctrl+alt+j snack=[]
+RESULT	B	B record	FAIL	ctrl+alt+j recorded for reading screen
+RESULT	B	B record keeps legacy	PASS	first save after the upgrade keeps the old ones: history=ctrl+alt+y bookmarks="" library=ctrl+alt+u curSearch=ctrl+alt+s
+  v1 after first save: {"shortcuts":{"key-shortcut-open-history":"ctrl+alt+y","key-shortcut-open-bookmarks":"","key-shortcut-open-library-browser":"ctrl+alt+u","key-shortcut-open-reading-screen":"ctrl+alt+j"},"key-shortcut-open-bookmarks":"","key-shortcut-open-history":"ctrl+alt+y","key-shortcut-search-in-book":"ctrl+alt+s","key-shortcut-open-reading-screen":"ctrl+alt+j"}
+  recorder open for key-shortcut-open-settings: 1
+  taken ctrl+k: recorder texts=[הגדרות, CTRL + K, ⁦CTRL + K⁩ כבר מפעיל את "החלף שולחן עבודה". אם תעביר אותו לכאן, שם לא יישאר קיצור. אפשר גם להקיש צירוף אחר., פנוי וקרוב:, ⁦CTRL + SHIFT + K⁩, ⁦ALT + K⁩, העבר לכאן, ביטול, , ]
+RESULT	B	B taken: asks	PASS	ctrl+k on "open settings" says it already runs switch-workspace and offers "העבר לכאן"
+RESULT	B	B taken: Esc keeps both	PASS	settings=ctrl+comma workspace=ctrl+k recorder=0
+  recorder open for key-shortcut-open-settings: 1
+  move here: snack=[]
+RESULT	B	B taken: move here	PASS	settings=ctrl+k workspace="" workspaceRow=
+  recorder open for key-shortcut-open-find-ref: 1
+  clear: "ללא קיצור" buttons=1
+RESULT	B	B clear	PASS	find-ref="" row=""
+RESULT	B	B rec reading	PASS	ctrl+alt+j from search -> screen:reading (want screen:reading)
+RESULT	B	B rec reading old	PASS	ctrl+r from search -> nothing (want nothing)
+RESULT	B	B moved settings	PASS	ctrl+k from reading -> screen:settings (want screen:settings)
+RESULT	B	B moved settings old	PASS	ctrl+comma from reading -> nothing (want nothing)
+RESULT	B	B cleared find-ref	PASS	ctrl+o from reading -> nothing (want nothing)
+RESULT	B	B legacy history still	PASS	ctrl+alt+y from reading -> flyout:history (want flyout:history)
+errors.txt size 0 -> 1300 flutterErrors=0
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T21:59:18.802136Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+errors.txt entries=1 otherThanProxy403=0
+RESULT	B	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+### phase C lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=1300
+  storage key keyboard-shortcut-preferences-v1 at start: {"shortcuts":{"key-shortcut-open-history":"ctrl+alt+y","key-shortcut-open-bookmarks":"","key-shortcut-open-library-browser":"ctrl+alt+u","key-shortcut-open-reading-screen":"ctrl+alt+j","key-shortcut-open-settings":"ctrl+k","key-shortcut-switch-workspace":"","key-shortcut-open-find-ref":""},"key-shortcut-open-bookmarks":"","key-shortcut-open-history":"ctrl+alt+y","key-shortcut-search-in-book":"ctrl+alt+s","key-shortcut-open-reading-screen":"ctrl+alt+j","key-shortcut-open-settings":"ctrl+k","key-shortcut-switch-workspace":"","key-shortcut-open-find-ref":""}
+  language=system rail [ספרייה=1, איתור=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+RESULT	C	C kept after restart	PASS	all 8 values as set in A/B
+RESULT	C	C history	PASS	ctrl+alt+y from reading -> flyout:history (want flyout:history)
+RESULT	C	C library	PASS	ctrl+alt+u from reading -> panel:library (want panel:library)
+RESULT	C	C reading	PASS	ctrl+alt+j from search -> screen:reading (want screen:reading)
+RESULT	C	C settings	PASS	ctrl+k from reading -> screen:settings (want screen:settings)
+RESULT	C	C find-ref cleared	PASS	ctrl+o from reading -> nothing (want nothing)
+RESULT	C	C bookmarks cleared	PASS	ctrl+shift+b from reading -> nothing (want nothing)
+  settings: tab texts=1
+  settings: ShortcutsSettingsTab=1
+  reset dialog: [איפוס קיצורי מקשים?, כל הקיצורים ששינית (8) יחזרו לברירת המחדל, גם אלה של תוספים. הקיצורים הדינמיים לא ישתנו., ביטול, איפוס]
+  after reset: snack=[מעבר לדף, לפרק או לקטע הבא והקודם, כל הקיצורים כמו בברירת המחדל, קיצורי המקשים אופסו בהצלחה] v1={}
+RESULT	C	C reset all	PASS	all 8 back to default
+  legacy keys after reset: key-shortcut-open-history=ctrl+alt+y key-shortcut-search-in-book=ctrl+alt+s shortcuts={key-shortcut-open-history: ctrl+alt+y, key-shortcut-open-bookmarks: , key-shortcut-open-library-browser: ctrl+alt+u}
+RESULT	C	C d history	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+RESULT	C	C d bookmarks	PASS	ctrl+shift+b from reading -> flyout:bookmarks (want flyout:bookmarks)
+RESULT	C	C d workspace	PASS	ctrl+k from reading -> flyout:workspaces (want flyout:workspaces)
+RESULT	C	C d library	PASS	ctrl+l from reading -> panel:library (want panel:library)
+RESULT	C	C d find-ref	PASS	ctrl+o from reading -> panel:findRef (want panel:findRef)
+RESULT	C	C d reading	PASS	ctrl+r from search -> screen:reading (want screen:reading)
+RESULT	C	C d settings	PASS	ctrl+comma from reading -> screen:settings (want screen:settings)
+RESULT	C	C d old history	PASS	ctrl+alt+y from reading -> nothing (want nothing)
+errors.txt size 1300 -> 2600 flutterErrors=0
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T22:02:51.416815Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+errors.txt entries=1 otherThanProxy403=0
+RESULT	C	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+### phase D lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=2600
+  storage key keyboard-shortcut-preferences-v1 at start: {}
+  language=system rail [ספרייה=1, איתור=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+RESULT	D	D defaults kept after restart	PASS	reset survives a restart, old values did not come back
+RESULT	D	D history	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+RESULT	D	D library	PASS	ctrl+l from reading -> panel:library (want panel:library)
+  settings: tab texts=1
+  settings: ShortcutsSettingsTab=1
+  recorder open for key-shortcut-open-history: 1
+  he saved toast=[מעבר לדף, לפרק או לקטע הבא והקודם, נשמר: ⁦CTRL + ALT + W⁩ ל"היסטוריה"]
+  undo buttons=1
+  he undo toast=[מעבר לדף, לפרק או לקטע הבא והקודם, כל הקיצורים כמו בברירת המחדל, השינוי בוטל: "היסטוריה"]
+RESULT	D	D Hebrew record toast	PASS	history=ctrl+alt+w, toast [מעבר לדף, לפרק או לקטע הבא והקודם, נשמר: ⁦CTRL + ALT + W⁩ ל"היסטוריה"]
+RESULT	D	D Hebrew undo	PASS	history=ctrl+h toast=[מעבר לדף, לפרק או לקטע הבא והקודם, כל הקיצורים כמו בברירת המחדל, השינוי בוטל: "היסטוריה"] storedHistory=null
+RESULT	D	D after undo history	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+RESULT	D	D after undo ctrl+alt+w	PASS	ctrl+alt+w from reading -> nothing (want nothing)
+  language now en
+  settings: tab texts=2
+  settings: ShortcutsSettingsTab=1
+RESULT	D	D English tab	PASS	no Hebrew text in the open shortcuts tab (topic of history open)
+  recorder open for key-shortcut-open-history: 1
+  en recorder idle texts=[History, Press keys, Hold Ctrl, and while holding it press a letter, No Shortcut, Cancel, ]
+  en taken texts=[History, CTRL + K, ⁦CTRL + K⁩ already runs "Switch Workspace". If you move it here, no shortcut will be left there. You can also press other keys., Free and similar:, ⁦CTRL + SHIFT + K⁩, ⁦ALT + K⁩, Move Here, Cancel, , ]
+RESULT	D	D English taken	PASS	ctrl+k: [⁦CTRL + K⁩ already runs "Switch Workspace". If you move it here, no shortcut will be left there. You can also press other keys.]
+RESULT	D	D English Esc	PASS	history=ctrl+h workspace=ctrl+k
+  recorder open for key-shortcut-open-history: 1
+  en saved snack=[Saved: ⁦CTRL + ALT + Q⁩ for "History"]
+RESULT	D	D English record	PASS	history=ctrl+alt+q snack=[Saved: ⁦CTRL + ALT + Q⁩ for "History"]
+RESULT	D	D en history works	PASS	ctrl+alt+q from reading -> flyout:history (want flyout:history)
+  settings: tab texts=2
+  settings: ShortcutsSettingsTab=1
+RESULT	D	D English record	FAIL	EXCEPTION type 'RawTooltip' is not a subtype of type 'Tooltip' in type cast #0      main.<anonymous closure>.<anonymous closure> (file:///tmp/w/app/integration_test/smoke0101d_test.dart:486:67) | <asynchronous suspension> | #1      main.<anonymous closure>.guard (file:///tmp/w/app/integration_test/smoke0101d_test.dart:147:9)
+  language back to he
+errors.txt size 2600 -> 3900 flutterErrors=0
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T22:05:32.889387Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+errors.txt entries=1 otherThanProxy403=0
+RESULT	D	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
+### phase E lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=3900
+  storage key keyboard-shortcut-preferences-v1 at start: {"key-shortcut-open-history":"ctrl+alt+q","shortcuts":{"key-shortcut-open-history":"ctrl+alt+q"}}
+  language=he rail [ספרייה=1, איתור=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+RESULT	E	E English record kept	PASS	history=ctrl+alt+q after restart
+RESULT	E	E history ctrl+alt+q	PASS	ctrl+alt+q from reading -> flyout:history (want flyout:history)
+  settings: tab texts=1
+  settings: ShortcutsSettingsTab=1
+  row tooltips=[Restore the default (⁦CTRL + H⁩)]
+  reset one toast=[All shortcuts are at their defaults]
+RESULT	E	E English reset one	PASS	history=ctrl+h tooltip=[Restore the default (⁦CTRL + H⁩)]
+RESULT	E	E en history default works	PASS	ctrl+h from reading -> flyout:history (want flyout:history)
+RESULT	E	E en old ctrl+alt+q	PASS	ctrl+alt+q from reading -> nothing (want nothing)
+  v1={}
+  language back to he
+errors.txt size 3900 -> 5200 flutterErrors=0
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T22:08:31.025212Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+errors.txt entries=1 otherThanProxy403=0
+RESULT	E	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403); flutterErrors=0
