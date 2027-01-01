@@ -1,0 +1,20 @@
+phase=after lib=/root/.local/share/otzaria/books
+autoIndex stored=false
+after cancel: indexing texts=0
+dpr=1.0 textScale=1.0
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+create buttons=0
+events button=1
+create buttons after events panel=1
+dialog title=1
+after dialog notif tiles=1
+  after dialog value=60 subtitle="ההתראה תופיע שעה לפני מועד האירוע" entries=[-2:ללא התראה, 0:בזמן האירוע, 60:שעה לפני, 120:שעתיים לפני, -1:התאמה אישית...]
+ready dialog window=1280x800 indexing=0 progress=0 snackbars=0
+dropdown fields=1
+after menu open: "ללא התראה"=1 texts=[מועד ההתראה, מועד ההתראה, ההתראה תופיע שעה לפני מועד האירוע, שעה לפני, ללא התראה, בזמן האירוע, שעה לפני, שעתיים לפני, התאמה אישית...]
+ready menu window=1280x800 indexing=0 progress=0 snackbars=0
+after after choosing notif tiles=1
+  after after choosing value=-2 subtitle="לא תופיע התראה לאירוע הזה" entries=[-2:ללא התראה, 0:בזמן האירוע, 60:שעה לפני, 120:שעתיים לפני, -1:התאמה אישית...]
+subtitle shown=1
+ready off window=1280x800 indexing=0 progress=0 snackbars=0
+finished
