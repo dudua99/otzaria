@@ -445,3 +445,6 @@ CLAIM T1 01.01 03:55Z: test/widgets/misc/context_menu_semantics_action_test.dart
 test/widgets/misc/context_menu_semantics_action_test.dart | kept | T1 01.01 NEW file full read (4 cases, a11y31 #8601): custom action present and opens the menu (built == 1, entry shown); action prepares the same position as onSecondaryTapDown (non-null + equal); single semantics node with the line label; nested regions open the inner menu (opened.last per line).
 T1 01.01: ta3 done for dev 1c6c0fe91; no commits; green.
 test/widgets/lists/items_list_view_test.dart | skipped(open PR #8407) | T3 01.01 (changed on dev by #8594, +595)
+
+## RUN T1 01.01 18:21Z (helping; T1 and T3 lists done, T2 on its own) — upstream/dev b4e720777 → 8bd2d6a12
+CLAIM T1 01.01 18:50Z (dev 8bd2d6a12): test/widgets/adaptive_side_pane_handle_rebuild_test.dart (new), test/widgets/context_overlay_panel_fit_height_test.dart (new); helper test/helpers/inline_bookmark_writes.dart (renamed from inline_bookmark_removal, not a test) — auditing now.
