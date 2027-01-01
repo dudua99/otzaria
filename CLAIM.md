@@ -4,3 +4,4 @@ instructions: WORKER.md + QA.md + notes/jan01.md union0101s + notes/dec31.md spl
 progress 2027-01-01T03:17:03Z: branch d0074bfd3 on dev 1c6c0fe91 (current)
 running: full suite flutter test -j 2 on /home/user/otzaria (branch) and /home/user/base (dev 1c6c0fe91), script: cd <dir> && flutter test -j 2 -r expanded
 next: flutter analyze, format, ui_lint, scripts/split_check.py per split, merge-tree vs open PRs, BODY tables
+heartbeat: 2027-01-01T03:32:05Z (loop, full suites running)
