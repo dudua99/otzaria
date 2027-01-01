@@ -260,3 +260,5 @@ T1 01.01: ta12 done for dev 1c6c0fe91; no commits; green (34/1 skip with ta3/ta1
 
 ## RUN T1 01.01 18:21Z (helping; ta1/ta2/ta4/ta5 done) — upstream/dev b4e720777 → 8bd2d6a12
 CLAIM T1 01.01 18:48Z (dev 8bd2d6a12): test/plugins/services/unused_plugins_notifier_test.dart — auditing now.
+test/plugins/services/unused_plugins_notifier_test.dart | kept | T1 01.01 diff read (#8611): test name follows the new button text only.
+T1 01.01: ta12 done for dev 8bd2d6a12; no commits.
