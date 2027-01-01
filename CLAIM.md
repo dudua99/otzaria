@@ -942,3 +942,6 @@ T1 01.01 04:07Z run summary: upstream/dev 6bc207ac2 → 1c6c0fe91 (unchanged at 
 
 ## RUN T1 01.01 06:21Z — upstream/dev 1c6c0fe91 (unchanged since the 03:21Z run)
 T1 01.01 06:40Z: nothing new. Port: none (3a done). QA: every READY -g-fix has a -g-qa (ta8f-g-qa by T3 04:37Z); ta4e still NOT READY (#6319 open); ta3e empty (not for the PR); ta7 IN PROGRESS (T2). Ledger check on dev 1c6c0fe91: all 3133 test files of test/ appear in some claim/ta* ledger (ta1 357, ta2 203, ta4 279, ta5 153 — 0 missing). No commits.
+
+## RUN T1 01.01 09:21Z — upstream/dev 1c6c0fe91 → 32216a1b2 (#8638 WPE SDK, 32216a1b2)
+T1 01.01 09:40Z: the only test file changed in this range is test/tzurat_hadaf/daf_selection_actions_test.dart (ta7, pairs → cover) — kept, recorded in claim/ta7. ta1/ta2/ta4/ta5: no test file changed or new. Port: none. QA: every READY -g-fix has a -g-qa; ta4e NOT READY (#6319 open), ta3e NOT READY (empty), ta7 IN PROGRESS (T2). No commits.
