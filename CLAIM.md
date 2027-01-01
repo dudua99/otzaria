@@ -5,3 +5,4 @@ next: read FIX.md, setup flutter
 2027-01-01T11:07:26Z branch fix/no-index-without-library-8711 on upstream/dev 2bb43aed6
 done so far: read issue (open, 0 comments, no PR); suspect hasUnindexedBooks returns true on needsLibraryBuild before any book check
 next: linux build env (setup from wip/fix-shots8590 w/setup.sh), reproduce on Xvfb with empty data dir, record message + call
+2027-01-01T11:10:29Z running: flutter build linux --debug (log /tmp/w/build.log, ~20-30 min); env = w/setup.sh + env.sh of wip/fix-shots8590, prepare_native_build_dependencies + CMAKE_INSTALL_PREFIX=bundle
