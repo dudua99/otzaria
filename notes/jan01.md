@@ -75,3 +75,21 @@ For each: read code and tests in dev, SOLVED with commit and a test that fails w
 
 ## speed52 / speed53 / speed54
 Rules of speed43 to speed45, older TABLE.tsv first.
+
+## bug8683
+Report 0.9.99, library 45, Windows: when the Name is shown in another form, the cantillation marks of the Tanach disappear; with the other names (the setting for names that are not erased) they stay. The reporter did not say which form. Place: lib/utils/text/text_manipulation.dart, _holyNameReplacement. Reproduce every form on real verses of the library text (all marks, also meteg, sof pasuk, maqaf) as a table: form, marks before, marks after. Read the history: is the loss in a form a decision (the comment there says so for one form)? A form that has letters to carry the marks must keep them: that is a repair, tests first. A form that drops them by a written decision: no change, two options for the maintainers in the result. Also copy, print, export, search highlight and the note anchors: positions must not move. Write the Name only as the code does, never in the title or the texts of the PR.
+
+## limud7929
+lib/library/bloc/library_state.dart:257 (placeholder) and lib/search/utils/search_catalogue_order_helper.dart:24. Users with library v45 and older still HAVE the shelf: what do they see after the change? Only if nothing gets worse for them. Otherwise write when it can be done.
+
+## fresh0101b / fresh0101c
+Rules of fresh0101: only what a failing test proves, at most five, each test on wip/freshb-<n> or wip/freshc-<n>.
+
+## speed55 / speed56 / speed57
+Rules of speed43 to speed45, older TABLE.tsv first. speed55: look at the open PRs #8584 and #8682 first, do not touch what they change. speed56: #8676 is open, do not touch the touchpad.
+
+## func41
+As func40; the candidates are in its TABLE.tsv.
+
+## tests0101 and QA on root
+RECIPE.md of prbody/tests0101-fix: ordinary user, zstd, pwsh, clean PATH. Use it from now on for full suites.
