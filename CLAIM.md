@@ -5,3 +5,4 @@ wip: wip/fix-lindestroy2 716e0821d (wip/fix-lindestroy rebased clean on upstream
 done so far:
 - Flutter 3.50.4 installed, rebase clean
 next: flutter build linux --profile -t test_driver/lindestroy_probe.dart; run_probe.sh <tree> <log> 0 50 (PDF only)
+running: flutter build linux --profile -t test_driver/lindestroy_probe.dart (2027-01-01T18:41:00Z)
