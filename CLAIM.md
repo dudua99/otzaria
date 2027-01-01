@@ -14,3 +14,4 @@ wip: wip/fix-histws0101 d1aca527b (test e5de1b269 fails on dev, passes with fix)
 done so far: test + fix committed and pushed. 
 running now: related tests (145 files from grep ReadingScreen|WorkspaceBloc|HistoryBloc in test/) on branch and on base worktree ../base (upstream/dev b06af8482). Re-run: flutter test -j 1 $(cat related list)
 next: compare counts, analyze, ui_lint, merge-tree vs open PRs, prbody/histws0101-fix.
+heartbeat: 2027-01-01T13:28:24Z (loop)
