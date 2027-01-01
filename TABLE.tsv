@@ -1,0 +1,38 @@
+pr	head	behind_dev	merge_on_stack	last_commit
+8726	4a9176dafd	95	clean	מיזוג dev: סינון מקום שחוזר (#8331) עבר לרשימת המ�
+8729	70b19b9bea	217	clean	תיקון: מילה שהוקלדה בתאריך העברי בלוח השנה נ
+8730	ed751a2604	218	clean	קיצור ההערה על מעבר שולחן
+8731	b1209fad8d	218	clean	בדיקה: גלילת כרטיס מפרש בסוף החלק אינה מסתיר
+8732	953e5e8775	95	clean	בדיקות עדכון: גם ההמתנה לתחילת ההורדה ב-update_c
+8733	fe0a44dc3b	95	clean	Merge remote-tracking branch 'refs/remotes/tmp/dev' into HEAD
+8734	89679c9b78	6	clean	Merge remote-tracking branch 'refs/remotes/tmp/dev' into HEAD
+8735	c2e6bce0fd	218	clean	תיקון nolib0101 — "לא נמצאה ספרייה" מוצג כמו באית
+8736	b69550a3af	95	clean	מתקין: קיצור ההערה על שפת השדרוג
+8737	05983eefea	6	clean	בדיקות: תיאור נכון של מה שהתיקון חוסך במסך ה-
+8738	c7917c2c2a	95	clean	תיקון: המתקין מוחק את הספרייה שהוחלפה גם כשי
+8739	8338cf2b5d	6	clean	קישור חסר בלי יעד: הסוג נכתב פעם אחת בשורת הס
+8740	ad192263e4	6	clean	תיקון en0101b — טקסטים של PRs שלנו עוברים דרך settin
+8741	a55ccaeae8	95	clean	בדיקות PDF: התאמה ל-pdfrx 3.9
+8742	8dd0216e81	0	clean	בדיקות: ספרים שהמנוע בונה נספרים עכשיו ב-indexe
+8743	933bc518a2	6	clean	תיקון toursel0101 — הסיור סופר בחירת טקסט פעם אחת
+8144	6c5b52e05b	95	clean	בדיקה #8126: "עבור למפרש" במסך הספר עובר דרך החל
+8397	15acaf7709	0	clean	מיזוג dev: בדיקות הסרגל התחתון של #8387 ושל #8621 י�
+8428	1795240691	0	clean	מסמך האכיפה: סך ה-baseline אחרי המיזוג (483)
+
+failing_file	fails_on_stack	fails_on_dev_0f5df3b1c	cause
+test/core/app_paths_test.dart	2	2	permissions/locks do not apply to root (same on dev)
+test/empty_library/library_package_import_bloc_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/installer/release_packaging_test.dart	3	3	release tools missing here (same on dev)
+test/library_update/library_update_repository_test.dart	4	4	permissions/locks do not apply to root (same on dev)
+test/migration/database/wal_fallback_connection_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/migration/sync/file_sync_document_formats_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/migration/sync/file_sync_scan_failures_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/navigation/navigation_repository_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/plugins/bridge/plugin_bridge_adapter_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/release/linux_split_update_packages_test.dart	5	5	release tools missing here (same on dev)
+test/release/release_draft_upload_test.dart	1	1	release tools missing here (same on dev)
+test/search/seforim/library_index_life_test.dart	2	2	permissions/locks do not apply to root (same on dev)
+test/semantic_search/semantic_models_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/settings/services/custom_folders/personal_books_import_service_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/settings/services/orphan_library_service_test.dart	1	1	permissions/locks do not apply to root (same on dev)
+test/update/verified_artifact_test.dart	1	1	permissions/locks do not apply to root (same on dev)
