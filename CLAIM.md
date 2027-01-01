@@ -11,3 +11,4 @@ done so far:
 - fail-on-dev: new test fails on dev (Expected true Actual false), passes on branch.
 - pushed QA tests d7a76c240 on fix/semantic-offline-prepared-keyed (4 tests: same version -> false, library not installed yet -> false, no prepared -> false, raw release files -> true + installs fromDrive). keyed_update_test: branch +30, dev +28 -2 (the two positive ones).
 next: semantic + settings panel tests branch vs dev as user tester (/tmp/runt.sh), analyze/format/ui_lint, merge-tree vs #8510 and open PRs, write prbody/keyed8239-qa.
+done: prbody/keyed8239-qa a45f565 (2027-01-01T07:18:11Z) READY, branch head d7a76c240
