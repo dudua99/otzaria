@@ -343,3 +343,36 @@ git grep for TODO, flutter#, flutter/flutter, "להסיר כש", dependency_over
 
 ## speed79 / speed80
 Rules of speed43 to speed45; older TABLE.tsv first; 11:10Z above.
+
+## 16:30Z
+dev is b4e7207779: #8649 #8675 #8676 #8684 #8685 #8686 #8691 #8692 #8696 #8698 #8699 #8700 #8710 are merged. #8678 is still open, nobody pushes there. Speed rows go on top of its head and wait.
+
+## shots7883
+The code is ready and QA passed. Real app (Linux, Xvfb), a plugin that is enabled, a tab of it in the main window and one in a second window. Shots: (1) the switch "disable": the warning with both tabs; (2) the same when the plugin reported edits that are not saved (ui.setUnsavedChanges with a message); (3) the delete dialog with the lines of the tabs; (4) after "המשך": closed in both windows, and only after the write. And by hand: cancel changes nothing; an edit that is made while the warning is open stops the action with the message; Ctrl+Shift+T does not bring the tab back; enable again works. Any fault = NOT READY with the steps. Shots to qa-shots/real7883, links by full commit hash in prbody/shots7883-fix:BODY.md.
+
+## shotsnolib
+The four states of the comment "REAL SHOTS NEEDED" in prbody/nolib0101-qa:BODY.md, dev and branch, same size. Then install a library in the same run: the message must go away without a restart. Shots to qa-shots/realnolib.
+
+## lang8725
+installer/otzaria.iss:149 and otzaria_full.iss:116: in an upgrade Inno keeps the language of the earlier install (UsePreviousLanguage), a decision of 354bb58e84. Somebody who installed before there was English has "Hebrew" stored without having chosen it. Find out: what exactly is stored, since which version, and what the download assistant and the silent update of the app pass (/LANG?). Which smallest change gives English on an English Windows and does not change the language of somebody with a Hebrew Windows? Do not lose a choice that the user made. If there is no safe rule: say so and write the question for the maintainers in Hebrew, without code. Test like the existing installer tests.
+
+## merge0101
+Full flutter test -j 2 on dev b4e7207779, every failure compared with the known list (root, files without main). Then the real app: one check for every merged PR, and the places where two of them touch: note anchors (#8692 #8698 #8699), plugins (#8686), library update with the index (#8700 #8710), find (#8675 #8685), PDF navigation (#8676 #8696).
+
+## pdfrx390
+TABLE.tsv of prbody/todo0101-fix. pubspec.yaml 229-235 pins Otzaria/pdfrx b6f5330 until espresso3389/pdfrx#939 is released; it says 3.9.0 has it. First compare the pin with 3.9.0: every commit of the pin must be in it, also the ones that are not #939. One missing = stop, NOT READY. Look at the open PR Otzaria/pdfrx#26 too (for #8332): it goes on the fork and may be the reason to stay. Then pubspec and only the needed lines in pubspec.lock, tests of pdf_book and printing.
+
+## lindestroy
+TABLE.tsv of prbody/todo0101-fix, flutter#192873, lib/core/windowing/multiview/multiview_flag.dart. #8578 (Flutter 3.50.4) is open: does it touch the file? Remove only after 50 times open and close of extra windows, with a PDF and with a plugin in them, on a profile build without a crash. Code that goes away is the whole gain.
+
+## wincheck0101
+TABLE.tsv of prbody/smoke0101-fix, rows "only Windows". windows-latest in the fork, a time limit for the job, real actions like in win7881. Workflow file only on a tmp/ branch, delete it at the end or say that it must be deleted.
+
+## firstup0101
+Data folder made by 0.9.98.3 (settings, tabs, workspaces, notes, bookmarks, history, plugins), then dev on it: nothing lost, no message that is not true, errors.txt empty. Also a library folder with an old index. Every fault: steps, commit, wip/firstup-<n>.
+
+## sweep0101d
+Every open issue with the milestone 0.9.99: who does it wait for, is there an open PR, does it still happen on dev. Not crash, hang, accessibility, file splitting; not the ones assigned to others. First a list of those that can be solved now.
+
+## speed81 / speed82
+Rules of speed43 to speed45 and 11:10Z: only work that goes away, no new state. Older TABLE.tsv first.
