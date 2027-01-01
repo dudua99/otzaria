@@ -1,0 +1,32 @@
+union {'success': 42316, 'skip': 452, 'fail': 27}
+dev {'success': 42291, 'skip': 452, 'fail': 27}
+fail only on union:
+fail only on dev:
+fail on both: 27
+  ('test/core/app_paths_test.dart', 'תיקיית מסדים מוגנת מכתיבה כל המסדים נופלים יחד לאותה תיקייה')
+  ('test/core/app_paths_test.dart', 'תיקיית מסדים מוגנת מכתיבה תיקייה מוגנת — המסדים נופלים לאחסון הפנימי עם הנתונים')
+  ('test/empty_library/library_package_import_bloc_test.dart', 'ספרייה קיימת כשל ניקוי גיבוי לאחר commit אינו משחזר DB שכבר אינו תואם לאינדקס')
+  ('test/installer/release_packaging_test.dart', 'אינדקס מאוחסן מותקן רק כשה-DB וסכמת המנוע של הבנייה תואמים')
+  ('test/installer/release_packaging_test.dart', 'ארכיון מפוצל נבנה מחדש ומאומת לפי ה-manifest')
+  ('test/installer/release_packaging_test.dart', 'משבצת ה-candidate של סכמת המנוע (-s<schema>) קודמת למשבצת ה-released')
+  ('test/library_update/library_update_repository_test.dart', 'SQLITE_READONLY אחרי ההורדה ממופה עם הנתיב (issue #2346)')
+  ('test/library_update/library_update_repository_test.dart', 'SQLITE_READONLY לפני ההורדה ממופה עם הנתיב (issue #2346)')
+  ('test/library_update/library_update_repository_test.dart', 'תיקייה חסומה עוצרת דלתא לפני הורדה')
+  ('test/library_update/library_update_repository_test.dart', 'תיקייה חסומה עוצרת מלאה לפני הורדה')
+  ('test/migration/database/wal_fallback_connection_test.dart', 'מסד מצב משתמש קיים ומוגן כתיבה עדיין נקרא')
+  ('test/migration/sync/file_sync_document_formats_test.dart', 'כשל קריאה זמני מדווח ומשמר ספר חיצוני ותוכן עניינים לניסיון חוזר')
+  ('test/migration/sync/file_sync_scan_failures_test.dart', 'כשל קריאה (הרשאות) לא נזכר: הקובץ נסרק שוב גם בלי שהשתנה')
+  ('test/navigation/navigation_repository_test.dart', 'checkLibraryIsEmpty באנדרואיד (#1483) מסד שאינו קריא נחשב ספרייה ריקה')
+  ('test/plugins/bridge/plugin_bridge_adapter_test.dart', 'PluginBridgeAdapter fs user files (pick/resolve/read/revoke) כשל באמצע הכתיבה אינו פוגע בקובץ הקיים')
+  ('test/release/linux_split_update_packages_test.dart', 'בסיס קודם יחיד עדיין מפיק חבילות מאומתות')
+  ('test/release/linux_split_update_packages_test.dart', 'בסיס קודם מפוצל מוזרם לפי המניפסט ומפיק חבילות מאומתות')
+  ('test/release/linux_split_update_packages_test.dart', 'חלק חסר אינו מפיק חבילת עדכון')
+  ('test/release/linux_split_update_packages_test.dart', 'חלק פגום אינו מפיק חבילת עדכון')
+  ('test/release/linux_split_update_packages_test.dart', 'מקור Linux נשמר ב-artifacts גם אחרי פיצול נכסי ההעלאה')
+  ('test/release/release_draft_upload_test.dart', 'upload_release_assets.sh macOS hashes and uploads without GNU timeout')
+  ('test/search/seforim/library_index_life_test.dart', 'an index that could not be removed has to be reset again')
+  ('test/search/seforim/library_index_life_test.dart', 'an update that failed is reported, and offered again')
+  ('test/semantic_search/semantic_models_test.dart', 'סבב תיקונים: מודלים מחיקה שנכשלה באמצע משאירה את סימן הבעלות')
+  ('test/settings/services/custom_folders/personal_books_import_service_test.dart', 'copyFiles תיקיית יעד ללא הרשאת כתיבה מדווחת כל קובץ ושומרת part קודם')
+  ('test/settings/services/orphan_library_service_test.dart', 'delete כשל בסריקת ענף מונע התחלה של מחיקה')
+  ('test/update/verified_artifact_test.dart', 'a 0700 directory that cannot be written is not private (foreign owner)')
