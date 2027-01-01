@@ -17,3 +17,4 @@ running: related tests -j 1 (test/tabs history navigation bookmarks find_ref tex
 next: compare counts, prbody/speed52-fix with TABLE.tsv
 2027-01-01T04:03:38Z heartbeat: related tests still running (branch +4951 ~7 -1, base +4594 ~7 -2 so far; only failure = root-only navigation_repository_test on both + the new test on base); TABLE.tsv drafted
 2027-01-01T04:29:57Z heartbeat: related tests still running (branch +8271 ~8 -1, base +8250 ~8 -2)
+2027-01-01T04:39:03Z done: prbody/speed52-fix 399fcddc6 (READY, branch perf/openbook-0101 @ 7d5c0d53a)
