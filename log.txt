@@ -1,0 +1,101 @@
+== run1 (ONLY=daf,pdf)
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=0 only="daf,pdf"
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+books=8359 pdf=38
+daf: book=בראשית supports=true
+daf: start layout=DafBookLayout.single hasDafPages=false shown=[בראשית, פרק א · יז] title="בראשית, א, א"
+daf #8651 pages=[בראשית, פרק א · יז, בראשית יח, בראשית יט, בראשית, פרק א · כ, בראשית כא, בראשית כב, בראשית כג] titles=[בראשית, א, א, בראשית, א, א, בראשית, א, א, בראשית, א, א–ב, בראשית, א, ב, בראשית, א, ב, בראשית, א, ב]
+RESULT	#8651	PASS	fixed page Genesis: 7 pages one by one, title never empty, 3 titles for 7 pages
+daf #8640 layout=DafBookLayout.cover first=[בראשית א] during=[בראשית א] after=[בראשית ב, בראשית ג]
+RESULT	#8640	PASS	book view: turning from the first page shows the next spread
+daf #8661 hasDafPages=false before=[בראשית ב, בראשית ג] nextDaf=[בראשית ד, בראשית ה] previousDaf=[בראשית ב, בראשית ג]
+RESULT	#8661	PASS	chumash book view: next daf turns the spread, previous daf returns
+word #8648 files=[[Content_Types].xml, _rels/.rels, docProps/app.xml, docProps/core.xml, word/document.xml, word/styles.xml, word/numbering.xml, word/footnotes.xml, word/header1.xml, word/footer1.xml, word/_rels/document.xml.rels] footerRuns=13 rtl=13 bidi=true fields=[PAGE, NUMPAGES]
+RESULT	#8648	PASS	Word export of Genesis: every footer run rtl, paragraph bidi, PAGE before NUMPAGES
+pdf: ברכות=/root/.local/share/otzaria/books/תלמוד בבלי/ברכות.pdf
+pdf #8457 ready pages=125 page=5 zoom=2.302191071054598 zoomBars=0
+RESULT	#8457	PASS	ברכות PDF opens at page 5 (125 pages), first page shown, no error
+pdf #8701 zoom 2.302191071054598 -> 3.453286606581897 zoomBars=1
+RESULT	#8701	PASS	first zoom right after opening (no scroll before) shows the zoom bar
+pdf #8701b wheel: zoom 2.302191071054598 -> 2.302191071054598 page=5 zoomBars=0
+RESULT	#8701	PASS	a plain wheel scroll right after opening shows no zoom bar
+pdf #8439 tab="מפרשים | ברכות" rashiTexts 0->2 richTexts=57 long=[שליא — וישטידור"א לבוש, ובהשאלה – [veste, ספרייה תורנית דיגיטלית חינמית ופתוחה. הא]
+RESULT	#8439	PASS	PDF commentators tab of ברכות opens with רש"י / תוספות (smoke)
+errors.txt size 0 -> 0
+RESULT	errors.txt	PASS	no new line in errors.txt during the session
+== run6 (ONLY=search, full index built in the app)
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=5952 only="search"
+tour skip buttons: 0
+rail [ספרייה=1, חיפוש=2, הגדרות=1, Library=0, Settings=0]
+books=8359 pdf=38
+search: cats torah=5 moed=23
+search: indexing at start IndexingInitial null/null
+search: startup run IndexingInitial null/null
+search: after cancel IndexingStopped
+  indexing IndexingInProgress 291/8321
+  indexing IndexingInProgress 415/8321
+  indexing IndexingInProgress 669/8321
+  indexing IndexingInProgress 812/8321
+  indexing IndexingInProgress 1258/8321
+  indexing IndexingInProgress 1960/8321
+  indexing IndexingInProgress 2330/8321
+  indexing IndexingInProgress 2459/8321
+  indexing IndexingInProgress 2476/8321
+  indexing IndexingInProgress 2510/8321
+  indexing IndexingInProgress 2708/8321
+  indexing IndexingInProgress 2969/8321
+  indexing IndexingInProgress 3313/8321
+  indexing IndexingInProgress 3529/8321
+  indexing IndexingInProgress 3688/8321
+  indexing IndexingInProgress 3763/8321
+  indexing IndexingInProgress 3809/8321
+  indexing IndexingInProgress 3867/8321
+  indexing IndexingInProgress 4291/8321
+  indexing IndexingInProgress 4437/8321
+  indexing IndexingInProgress 4775/8321
+  indexing IndexingInProgress 4779/8321
+  indexing IndexingInProgress 6022/8321
+  indexing IndexingInProgress 6480/8321
+  indexing IndexingInProgress 6480/8321
+  indexing IndexingInProgress 6480/8321
+  indexing IndexingInProgress 6649/8321
+  indexing IndexingInProgress 6684/8321
+  indexing IndexingInProgress 6756/8321
+  indexing IndexingInProgress 6825/8321
+  indexing IndexingInProgress 6887/8321
+  indexing IndexingInProgress 7001/8321
+  indexing IndexingInProgress 7071/8321
+  indexing IndexingInProgress 7083/8321
+  indexing IndexingInProgress 7210/8321
+  indexing IndexingInProgress 7271/8321
+  indexing IndexingInProgress 7362/8321
+  indexing IndexingInProgress 7419/8321
+  indexing IndexingInProgress 7516/8321
+  indexing IndexingInProgress 7573/8321
+  indexing IndexingInProgress 7663/8321
+  indexing IndexingInProgress 7710/8321
+  indexing IndexingInProgress 7951/8321
+  indexing IndexingInProgress 7993/8321
+  indexing IndexingInProgress 8077/8321
+  indexing IndexingInProgress 8165/8321
+  indexing IndexingInProgress 8243/8321
+  indexing IndexingInProgress 8273/8321
+search: indexing IndexingComplete after 1521s
+search #8481 total=3563 shown=100 withTaamim=26 first=[בראשית: בראשית, פרק א, בראשית: בראשית, פרק א, בראשית: בראשית, פרק א]
+RESULT	#8481	PASS	index search in Torah returns snippets with taamim, shown without error (font: look only)
+search #8445 total=98407 window=100 facets=[/תלמוד בבלי/סדר זרעים/id:103=330, /תלמוד בבלי/סדר מועד/id:104=620, /תלמוד בבלי/סדר מועד/id:105=408, /תלמוד בבלי/סדר מועד/id:106=302, /תלמוד בבלי/סדר מועד/id:107=173, /תלמוד בבלי/סדר מועד/id:108=135, /תלמוד בבלי/סדר מועד/id:109=128, /תלמוד בבלי/סדר מועד/id:110=77, /תלמוד בבלי/סדר מועד/id:111=108, /תלמוד בבלי/סדר מועד/id:112=88, /תלמוד בבלי/סדר מועד/id:113=121, /תלמוד בבלי/סדר מועד/id:114=54, /תלמוד בבלי/סדר נשים/id:115=316, /תלמוד בבלי/סדר נשים/id:116=334, /תלמוד בבלי/סדר נשים/id:117=100, /תלמוד בבלי/סדר נשים/id:118=69, /תלמוד בבלי/סדר נשים/id:119=121, /תלמוד בבלי/סדר נשים/id:120=276, /תלמוד בבלי/סדר נשים/id:121=217, /תלמוד בבלי/סדר נזיקין/id:122=281, /תלמוד בבלי/סדר נזיקין/id:123=341, /תלמוד בבלי/סדר נזיקין/id:124=448, /תלמוד בבלי/סדר נזיקין/id:125=376, /תלמוד בבלי/סדר נזיקין/id:126=71, /תלמוד בבלי/סדר נזיקין/id:127=101, /תלמוד בבלי/סדר נזיקין/id:128=242, /תלמוד בבלי/סדר נזיקין/id:129=39, /תלמוד בבלי/סדר קדשים/id:130=191, /תלמוד בבלי/סדר קדשים/id:131=234, /תלמוד בבלי/סדר קדשים/id:132=444]
+search #8445 jump /תלמוד בבלי/ראשונים/רא״ש/מפרשים -> row=50062 start=50062 window=100 hit=דברי חמודות על ברכות:דברי חמודות על ברכות filePath=id:2002
+RESULT	#8445	PASS	jump to the last category "/תלמוד בבלי/ראשונים/רא״ש/מפרשים" lands on its first result, no filter set
+errors.txt size 5952 -> 7726
+RESULT	errors.txt	FAIL	no new line in errors.txt during the session
+== run10 (ONLY=insearch)
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=11626 only="insearch"
+tour skip buttons: 0
+rail [ספרייה=1, חיפוש=2, הגדרות=1, Library=0, Settings=0]
+books=8359 pdf=38
+insearch: אסתר line=68 "(ד) (ותבואינה) [ותבואנה] נערות אסתר וסריסיה ויגידו לה ותתחלח"
+insearch diag rich=62 spans=126 bg=0 state.searchText="מלך" lineSpans=[3:null:null, 1:null:null, 10:null:null, 1:null:null, 16:null:null, 74:null:null, 9:null:null, 110:null:null]
+insearch #8591 highlighted spans=0 []
+RESULT	#8591	FAIL	in-book search "מלך" in אסתר highlights "המלכה" in the book (line 68: (ד) (ותבואינה) [ותבואנה] נערות)
+errors.txt size 11626 -> 12926
+RESULT	errors.txt	FAIL	no new line in errors.txt during the session

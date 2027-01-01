@@ -47,6 +47,7 @@ import 'package:otzaria/tzurat_hadaf/models/daf_reader_actions.dart';
 import 'package:otzaria/tzurat_hadaf/models/daf_reader_geometry.dart';
 import 'package:otzaria/tzurat_hadaf/repository/fixed_page_preferences.dart';
 import 'package:otzaria/tzurat_hadaf/repository/talmud_daf_availability.dart';
+import 'package:otzaria/utils/text/text_manipulation.dart';
 import 'package:pdf/pdf.dart';
 import 'package:tzurat_hadaf/tzurat_hadaf.dart';
 import 'package:window_manager/window_manager.dart';
@@ -347,6 +348,59 @@ void main() {
         _note('pdf #8439 tab="${ctab.title}" rashiTexts $texts0->$rashi richTexts=$rich long=${longTexts.take(6).toList()}');
         _res('#8439', rashi > texts0, 'PDF commentators tab of ברכות opens with רש"י / תוספות (smoke)');
         tabs.add(RemoveTab(ctab));
+        await _pumpFor(tester, const Duration(seconds: 2));
+      });
+    }
+
+    // ---------------- in-book search, final letter (#8591) ----------------
+    if (_want('insearch')) {
+      await guard('#8591', () async {
+        final book = bookWhere<TextBook>((b) => b.title == 'אסתר')!;
+        final probe = TextBookTab(book: book, index: 0, commentators: const []);
+        tabs.add(AddTab(probe));
+        await _waitUntil(tester, () => probe.bloc.state is TextBookLoaded);
+        final content = (probe.bloc.state as TextBookLoaded).content;
+        String plain(String h) => removeVolwels(h.replaceAll(RegExp(r'<[^>]*>'), ''));
+        final line = content.indexWhere((l) => plain(l).contains('מלכה') && !plain(l).contains('מלך'));
+        tabs.add(RemoveTab(probe));
+        await _pumpFor(tester, const Duration(seconds: 2));
+        _note('insearch: אסתר line=$line "${line < 0 ? '' : plain(content[line]).substring(0, 60)}"');
+        final tab = TextBookTab(book: book, index: line, commentators: const [], searchText: 'מלך');
+        tabs.add(AddTab(tab));
+        await _waitUntil(tester, () => tab.bloc.state is TextBookLoaded);
+        await _pumpFor(tester, const Duration(seconds: 5));
+        final lit = <String>[];
+        for (final e in find.byWidgetPredicate((w) => w is RichText).evaluate()) {
+          (e.widget as RichText).text.visitChildren((span) {
+            if (span is TextSpan && span.text != null && (span.style?.backgroundColor != null || (span.style?.background?.color.a ?? 0) > 0)) {
+              lit.add(removeVolwels(span.text!));
+            }
+            return true;
+          });
+        }
+        final target = plain(content[line]);
+        var rich = 0, spans = 0, bg = 0;
+        final lineSpans = <String>[];
+        for (final e in find.byWidgetPredicate((w) => w is RichText).evaluate()) {
+          rich++;
+          final t = (e.widget as RichText).text;
+          final pt = removeVolwels(t.toPlainText());
+          t.visitChildren((span) {
+            spans++;
+            final st = span.style;
+            if (st?.background != null || st?.backgroundColor != null) bg++;
+            if (pt.contains('ותבוא') && span is TextSpan && span.text != null) {
+              lineSpans.add('${span.text!.length}:${st?.background?.color ?? st?.backgroundColor}:${st?.decoration}');
+            }
+            return true;
+          });
+        }
+        final stt = tab.bloc.state as TextBookLoaded;
+        _note('insearch diag rich=$rich spans=$spans bg=$bg state.searchText="${stt.searchText}" lineSpans=${lineSpans.take(20).toList()}');
+        _note('insearch #8591 highlighted spans=${lit.length} ${lit.take(12).toList()}');
+        _res('#8591', lit.any((t) => t.contains('מלכ') && !t.contains('מלך')),
+            'in-book search "מלך" in אסתר highlights "המלכה" in the book (line $line: ${target.substring(0, 30)})');
+        tabs.add(RemoveTab(tab));
         await _pumpFor(tester, const Duration(seconds: 2));
       });
     }
