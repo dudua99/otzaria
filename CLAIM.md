@@ -452,3 +452,6 @@ test/widgets/adaptive_side_pane_handle_rebuild_test.dart | kept | T1 01.01 full 
 test/widgets/context_overlay_panel_fit_height_test.dart | kept | T1 01.01 full read (7, new): default full height, resize follow, fit to content + cap, tap below closes, instant right height on open (defer both), animated both ways, reduced motion instant — exact rects; context_overlay_panel_test/_narrow_window test width/scroll/ESC, not height.
 test/helpers/inline_bookmark_writes.dart | kept | T1 01.01 helper (renamed from inline_bookmark_removal), used by bookmark tests — not a test.
 T1 01.01: ta3 done for dev 8bd2d6a12; no commits. Green on dev with ta8/ta9 files: 49/0/0.
+
+## RUN T1 01.01 21:21Z (helping) — upstream/dev 0f5df3b1c → d568bacbf
+CLAIM T1 01.01 21:26Z (dev d568bacbf): test/helpers/legacy_shortcut_search_entries.dart, real_settings_stores.dart, shortcuts_tab_harness.dart, stored_shortcuts.dart (new helpers, #8679) — auditing now.
