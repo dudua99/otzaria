@@ -10,3 +10,4 @@ done so far:
 - running: related tests branch vs base (list /tmp/w/rel2.txt: test/personal_notes, book_common/text_anchor, plugins/bridge, tzurat_hadaf, text_book/utils, pdf_personal_note_viewer ...)
 next: counts, merge-tree vs open PRs (#3036 #8337), prbody/notemove0101-qa
 heartbeat: 2027-01-01T05:54:56Z
+done: prbody/notemove0101-qa eb4ad388a; branch fix/note-move-missing-book @ 8c438b0b1 (2027-01-01T06:14:26Z)
