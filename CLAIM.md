@@ -476,3 +476,12 @@ T3 01.01 17:05Z: NEW group test/audit-ta8g @ d12408f10 (1 commit), prbody/ta8g-g
 
 ## RUN T1 01.01 18:21Z (helping; T1 and T3 lists done, T2 on its own) — upstream/dev b4e720777 → 8bd2d6a12
 CLAIM T1 01.01 18:50Z (dev 8bd2d6a12): test/settings/engine/settings_state_pane_layout_test.dart (new), test/settings/settings_reset_test.dart (new), test/settings/tabs/settings_tabs_pane_layout_rebuild_test.dart (new) (skipped, open PRs: search_tools_responsive #8528, settings_plugins_responsive #8072 #8679, side_panel_host #8621, settings_variable_labels #8528 #8621, tools_management_panel #3036) — auditing now.
+test/settings/engine/settings_state_pane_layout_test.dart | kept | T1 01.01 full read (20, new #8678): table of the 5 pane-layout fields (false) and 13 visible changes (true, also with a width change and reversed) + identity. Exact predicate.
+test/settings/tabs/settings_tabs_pane_layout_rebuild_test.dart | kept | T1 01.01 full read (2, new): the two tabs rebuild 0 for each pane event, > 0 for dark mode — wiring of the predicate, not a dup of the unit table.
+test/settings/settings_reset_test.dart | kept | T1 01.01 full read (16, new #8673): keep/clear by key with reload, cancel, backup restores, failed/partial backup, progress + second reset blocked, restore skips reset backup, runtime prep failure, failed delete, safer password, interrupted delete, live bloc, in-memory dynamic shortcuts, migration-log key (not in the seeded data) — distinct paths, exact values.
+test/design_system/responsive/search_tools_responsive_test.dart | skipped(open PR #8528) | T1 01.01
+test/design_system/responsive/settings_plugins_responsive_test.dart | skipped(open PR #8072 #8679) | T1 01.01
+test/navigation/side_panels/side_panel_host_test.dart | skipped(open PR #8621) | T1 01.01
+test/settings/l10n/settings_variable_labels_test.dart | skipped(open PR #8528 #8621) | T1 01.01
+test/settings/panels/tools_management_panel_test.dart | skipped(open PR #3036) | T1 01.01
+T1 01.01: ta8 done for dev 8bd2d6a12; no commits.
