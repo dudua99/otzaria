@@ -1,0 +1,1242 @@
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+  _fe_analyzer_shared 111.0.0 (112.0.0 available)
+  build_runner 2.17.1 (2.17.2 available)
+  built_collection 5.1.2 (6.0.0 available)
+  cross_file 0.3.5+5 (0.4.1 available)
+  cupertino_icons 1.0.9 (2.0.0 available)
+  dart_pre_commit 6.1.5 (discontinued replaced by dart_test_tools)
+  flutter_keyboard_visibility_linux 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_macos 1.0.0 (2.0.0 available)
+  flutter_keyboard_visibility_platform_interface 2.0.0 (3.0.0 available)
+  flutter_keyboard_visibility_windows 1.0.0 (2.0.0 available)
+  hive_ce 2.25.0 (2.28.2 available)
+  http_parser 4.1.2 (4.1.3 available)
+  injector 3.0.0 (4.0.0 available)
+  isolate_channel 0.6.3 (0.6.5 available)
+  jni 1.2.1 (1.3.0 available)
+  jni_flutter 1.1.0 (1.1.1 available)
+  jni_util 1.0.0 (1.0.1 available)
+  material_color_utilities 0.13.0 (0.13.1 available)
+  mockito 5.9.0 (5.9.1 available)
+  native_toolchain_c 0.19.6 (0.19.7 available)
+  native_toolchain_rust 1.1.1 (1.2.0 available)
+  path_provider_android 2.3.1 (2.3.2 available)
+  path_provider_foundation 2.6.0 (2.6.1 available)
+  path_provider_linux 2.2.2 (2.2.3 available)
+  path_provider_windows 2.3.0 (2.3.1 available)
+  pdf_widget_wrapper 1.0.4 (1.0.5 available)
+  pdfium_dart 0.4.5 (0.4.6 available)
+  pdfium_flutter 0.4.4 (0.4.5 available)
+  pdfrx_engine 0.10.9 (0.11.2 available)
+  qr 3.0.3 (4.0.1 available)
+  screen_retriever 0.2.2 (0.4.2 available)
+  sentry 10.8.0 (10.10.0 available)
+  sentry_dart_plugin 3.7.0 (3.9.0 available)
+  sentry_flutter 10.8.0 (10.10.0 available)
+  shelf_packages_handler 3.0.2 (3.0.3 available)
+  shelf_static 1.2.0 (1.2.1 available)
+  sqlite3 3.9.4 (3.9.5 available)
+  sync_http 0.3.1 (0.3.2 available)
+  synchronized 3.6.1+1 (3.6.1+3 available)
+  system_info2 4.2.0 (4.2.2 available)
+  test 1.32.0 (1.34.0 available)
+  test_api 0.7.14 (0.7.16 available)
+  test_core 0.6.20 (0.6.22 available)
+  tzurat_hadaf 0.13.0 (0.13.1 available)
+  url_launcher_android 6.3.35 (6.3.36 available)
+  url_launcher_windows 3.1.6 (3.1.7 available)
+  uuid 4.6.0 (4.7.0 available)
+  vector_graphics_compiler 1.3.8 (1.3.10 available)
+  zstandard 1.5.0 (1.6.0 available)
+  zstandard_android 1.5.0 (1.6.0 available)
+  zstandard_ios 1.5.0 (1.6.0 available)
+  zstandard_linux 1.5.0 (1.6.0 available)
+  zstandard_macos 1.5.0 (1.6.0 available)
+  zstandard_native 1.5.0 (1.6.0 available)
+  zstandard_platform_interface 1.5.6 (1.6.0 available)
+  zstandard_web 1.5.6 (1.6.0 available)
+  zstandard_windows 1.5.0 (1.6.0 available)
+CHAIN PluginCorrectionParagraph[R]
+  ReaderLineBlock
+  Padding
+  CustomPaint
+  LayoutBuilder
+  BlocListener<SettingsBloc, SettingsState>[R]
+  BlocBuilder<SettingsBloc, SettingsState>[R]
+  Semantics
+  Listener
+  Listener
+  _GestureSemantics
+  RawGestureDetector[R]
+  Listener
+  _GestureSemantics
+  RawGestureDetector[R]
+  GestureDetector[R]
+  ContextMenuRegion[R]
+  AppContextMenuRegion[R]
+  _ChildBuilder[R]
+  Listener
+  EnhancedGestureDetector[R]
+  Listener
+  DecoratedBox
+  Builder[R]
+  Column
+  RepaintBoundary
+  SelectionRegistrarScope[R]
+  SelectionContainer[R]
+  ItemSelectionContainer[R]
+  ReaderItemBox
+  RepaintBoundary
+  IndexedSemantics
+  SelectionRegistrarScope[R]
+  _SelectionKeepAlive[R]
+  NotificationListener<KeepAliveNotification>[R]
+  KeepAlive[R]
+  AutomaticKeepAlive[R]
+  KeyedSubtree[R]
+  SuperSliverList
+  SliverPadding
+  Viewport
+  IgnorePointer
+  Semantics
+  Listener
+  _GestureSemantics
+  RawGestureDetector[R]
+  Listener
+  _ScrollableScope[R]
+  _ScrollSemantics
+  NotificationListener<ScrollMetricsNotification>[R]
+  Transform
+  StretchEffect[R]
+  ClipRect
+  AnimatedBuilder[R]
+  NotificationListener<ScrollNotification>[R]
+  StretchingOverscrollIndicator[R]
+  SelectionRegistrarScope[R]
+  SelectionContainer[R]
+  _ScrollableSelectionHandler[R]
+  Scrollable[R]
+  CustomScrollView[R]
+  NotificationListener<ScrollUpdateNotification>[R]
+  Listener
+  ScrollablePositionedList[R]
+  LayoutBuilder
+  ReadingExtentEstimation[R]
+  Builder[R]
+  NotificationListener<ScrollNotification>[R]
+  Listener
+  NotificationListener<ScrollNotification>[R]
+  NotificationListener<ScrollMetricsNotification>[R]
+  Expanded[R]
+  Column
+  ValueListenableBuilder<bool>[R]
+  ValueListenableBuilder<bool>[R]
+  SplitBookNextPartButton[R]
+  NotificationListener<ScrollStartNotification>[R]
+  Listener
+  PageStorage[R]
+  NotificationListener<ScrollNotification>[R]
+  LayoutBuilder
+  ScrollPositionReanchor[R]
+  _WheelSignalInterceptor
+  NotificationListener<ScrollNotification>[R]
+  NotificationListener<ScrollMetricsNotification>[R]
+  SmoothWheelScroll[R]
+  BlocListener<PersonalNotesBloc, PersonalNotesState>[R]
+  BlocBuilder<PersonalNotesBloc, PersonalNotesState>[R]
+  Semantics
+  _FocusInheritedScope[R]
+  Focus[R]
+  ProgressiveScroll[D][R]
+  ScrollConfiguration[R]
+  NotificationListener<ScrollNotification>[R]
+  NotificationListener<ScrollMetricsNotification>[R]
+  Expanded[R]
+  Row
+  ScrollablePositionedListScrollbar[R]
+  _ActionsScope[R]
+  Actions[R]
+  Semantics
+  _FocusInheritedScope[R]
+  Focus[R]
+  Shortcuts[R]
+  Listener
+  _GestureSemantics
+  RawGestureDetector[R]
+  PenSelectionGestures[R]
+  SelectionRegistrarScope[R]
+  SelectionContainer[R]
+  SelectableRegionSelectionStatusScope[R]
+  _FocusInheritedScope[R]
+  _FocusWithExternalFocusNode[R]
+  _ActionsScope[R]
+  Actions[R]
+  Listener
+  RawGestureDetector[R]
+  CompositedTransformTarget
+  TapRegion
+  DragPreservingSelectableRegion[R]
+  DragPreservingSelectionArea[R]
+  SelectedTextDragRegion[R]
+  Listener
+  _ActionsScope[R]
+  Actions[R]
+  Semantics
+  _FocusInheritedScope[R]
+  Focus[R]
+  Shortcuts[R]
+  RtlSelectionShortcuts[R]
+  Semantics
+  _FocusInheritedScope[R]
+  Focus[R]
+  Shortcuts[R]
+  _ActionsScope[R]
+  Actions[R]
+  SelectionCopyShortcuts[R]
+  LayoutBuilder
+  BlocListener<TextBookBloc, TextBookState>[R]
+  BlocBuilder<TextBookBloc, TextBookState>[R]
+  LineScrollScope[R]
+  _FocusInheritedScope[R]
+  Focus[R]
+  ExcludeFocus[R]
+  IgnorePointer
+  _Visibility
+  _VisibilityScope[R]
+  Visibility[R]
+  _FocusInheritedScope[R]
+  Focus[R]
+  ExcludeFocus[R]
+  Stack
+  InitialLinksCover[R]
+  CombinedView[D][R]
+  ListenableBuilder
+  BlocListener<TextBookBloc, TextBookState>
+  BlocListener<TabsBloc, TabsState>
+  PluginTextReader
+  Listener
+  Stack
+  _FocusInheritedScope
+  Focus
+  FocusTraversalGroup
+  KeyedSubtree
+  Expanded
+  Row
+  Stack
+  LayoutBuilder
+  _FocusInheritedScope
+  Focus
+  AdaptiveSidePane
+  LayoutBuilder
+  BlocListener<TextBookBloc, TextBookState>
+  BlocBuilder<TextBookBloc, TextBookState>
+  TextBookStateBuilder
+  BlocListener<TextBookBloc, TextBookState>
+  SplitedViewScreen
+  Expanded
+  Column
+  BlocListener<TextBookBloc, TextBookState>
+  BlocBuilder<TextBookBloc, TextBookState>
+  TextBookStateBuilder
+  TextBookScaffold
+  Semantics
+  _FocusInheritedScope
+  Focus
+  Semantics
+  _FocusInheritedScope
+  Focus
+  CallbackShortcuts
+  Listener
+  _GestureSemantics
+  RawGestureDetector
+  Padding
+  Listener
+  TrackpadPinchListener
+  CtrlWheelZoom
+  _FocusInheritedScope
+  Focus
+  FocusTraversalGroup
+  KeyedSubtree
+  Expanded
+  Row
+  Stack
+  LayoutBuilder
+  _FocusInheritedScope
+  Focus
+  AdaptiveSidePane
+  NavSidePanel
+  NotificationListener<ScrollNotification>
+  Listener
+  ChromeAutoHideScrollListener
+  Expanded
+  Column
+  Semantics
+  LayoutId[R]
+  _TopBarMultiChildLayout
+  AppTopBarLayout[D][R]
+  KeyedSubtree
+  _BodyBuilder
+  MediaQuery
+  LayoutId
+  CustomMultiChildLayout
+  _ActionsScope
+  Actions
+  Builder
+  DefaultTextStyle
+  AnimatedDefaultTextStyle
+  _InkFeatures
+  NotificationListener<LayoutChangedNotification>
+  PhysicalModel
+  AnimatedPhysicalModel
+  Material
+  _ScrollNotificationObserverScope
+  NotificationListener<ScrollNotification>
+  NotificationListener<ScrollMetricsNotification>
+  ScrollNotificationObserver
+  _ScaffoldScope
+  Scaffold
+  Semantics
+  _FocusInheritedScope
+  Focus
+  BlocListener<TextBookBloc, TextBookState>
+  BlocBuilder<TextBookBloc, TextBookState>
+  BlocConsumer<TextBookBloc, TextBookState>
+  BlocListener<SettingsBloc, SettingsState>
+  BlocBuilder<SettingsBloc, SettingsState>
+  LineScrollScope
+  TextBookViewerBloc
+  _TabVisibilityBridge
+  _InheritedProviderScope<TextBookBloc?>
+  InheritedProvider<TextBookBloc>
+  BlocProvider<TextBookBloc>
+  _InheritedProviderScope<PersonalNotesBloc?>
+  InheritedProvider<PersonalNotesBloc>
+  BlocProvider<PersonalNotesBloc>
+  Listener
+  ActivePaneMarker
+  _AppTopBarScopeData
+  AppTopBarScope
+  PaneDragHandleScope
+  ClipRRect
+  Padding
+  Stack
+  PaneCard[R]
+  BlocListener<TabsBloc, TabsState>[R]
+  BlocSelector<TabsBloc, TabsState, bool>[D][R]
+  NavPanelPaneWidthScope
+  LayoutBuilder
+  KeyedSubtree
+  ClipRect
+  SplitPaneView
+  Stack
+  MetaData
+  DragTarget<OpenedTab>
+  PaneDropTarget
+  CompanionBookSyncScope
+  OffscreenSelectionToolbarGuard[R]
+  DefaultSelectionStyle[R]
+  IconTheme[R]
+  IconTheme[R]
+  InheritedCupertinoTheme[R]
+  CupertinoTheme[R]
+  _InheritedTheme[R]
+  Theme[R]
+  DefaultSelectionStyle[R]
+  InheritedCupertinoTheme[R]
+  MediaQuery[R]
+  AnimatedBuilder[D][R]
+  _BackgroundTabMediaQuery[R]
+  TourTargetsScope[R]
+  roots: outside:_InheritedProviderScope<TabsBloc?><-InheritedProvider<TabsBloc><-BlocProvider<TabsBloc><-_NestedHook<-MultiBlocProvider<-_InheritedProviderScope<ShamorZachorProgressProvider?> x1
+         outside:BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState> x1
+         outside:ReaderSurfaceScope<-LayoutBuilder<-BlocListener<TabsBloc, TabsState><-BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook x1
+         outside:NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material<-_ScrollNotificationObserverScope<-NotificationListener<ScrollNotification> x1
+         outside:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material x1
+         outside:LayoutId<-CustomMultiChildLayout<-_ActionsScope<-Actions<-Builder<-DefaultTextStyle x2
+         outside:TabSwipeDetector<-SizedBox<-KeyedSubtree<-KeyedSubtree<-_BodyBuilder<-MediaQuery x1
+         outside:RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState><-TabSwipeDetector<-SizedBox<-KeyedSubtree x1
+         outside:PageView<-Listener<-_GestureSemantics<-RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState> x1
+         outside:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-Scrollable x1
+         outside:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         outside:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         outside:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         outside:SliverFillViewport<-Viewport<-IgnorePointer<-Semantics<-Listener<-_GestureSemantics x1
+         outside:KeyedSubtree<-_SliverFillViewportRenderObjectWidget<-_SliverFractionalPadding<-SliverFillViewport<-Viewport<-IgnorePointer x10
+         outside:ExcludeFocus<-RepaintBoundary<-IndexedSemantics<-_SelectionKeepAlive<-NotificationListener<KeepAliveNotification><-KeepAlive x10
+         tab0:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab1:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab2:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab3:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab4:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab5:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab6:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab7:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab8:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab9:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         outside:ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         outside:RotationTransition<-Transform<-ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery x1
+         tab0:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab0:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab0:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab0:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab0:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab0:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab0:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab0:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab0:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab0:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab0:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab0:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab0:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab0:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab0:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab0:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab0:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab0:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab0:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab1:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab1:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab1:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab1:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab1:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab1:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab1:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab1:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab1:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab1:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab1:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab1:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab1:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab1:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab1:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab1:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab1:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab1:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab0:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab0:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab0:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab0:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab1:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab1:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab1:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab1:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab1:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab1:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab1:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab1:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab1:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab1:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab1:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab0:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab0:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab0:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab0:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab0:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab0:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab0:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab0:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab0:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab0:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab0:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab0:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab0:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab1:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab1:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab1:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab0:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab0:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab0:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab0:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab0:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab0:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab0:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab0:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab0:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab0:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab0:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab0:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab0:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab0:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab0:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab0:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab0:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab0:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab0:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab0:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab0:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab0:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab0:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab0:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab0:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab0:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab0:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab0:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab0:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab0:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab0:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab1:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab1:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab1:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab1:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab1:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab1:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab1:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab1:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab1:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab1:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab1:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab1:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab1:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab1:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab1:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab1:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab1:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab1:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab1:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab1:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab1:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab1:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab1:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab1:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab1:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab1:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab1:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab1:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab0:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x29
+         tab0:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x29
+         tab1:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x68
+         tab1:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x68
+         outside:_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions<-Builder<-PageStorage x1
+         outside:_FocusInheritedScope<-Semantics<-_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions x1
+         tab0:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab0:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab1:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab1:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab0:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab0:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab0:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab0:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab0:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab0:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab0:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab0:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab0:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab0:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab0:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab0:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab0:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab0:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab0:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab0:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab0:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab0:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab0:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab0:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab0:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab0:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab0:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab0:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab1:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab1:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab1:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab1:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab1:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab1:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab1:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab1:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab1:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab1:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab1:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab1:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab1:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab1:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab1:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab1:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab1:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab1:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:AnimatedSwitcher<-Padding<-Column<-Center<-SizedBox<-Tab x1
+SWITCH 0->1 total=4133 perTab={outside: 111, tab0: 1834, tab1: 2028, tab2: 20, tab3: 20, tab4: 20, tab5: 20, tab6: 20, tab7: 20, tab8: 20, tab9: 20}
+  top: RawGestureDetector:302, SelectionRegistrarScope:276, Builder:166, KeyedSubtree:158, GestureDetector:150, AutomaticKeepAlive:146, KeepAlive:146, NotificationListener<KeepAliveNotification>:146, _SelectionKeepAlive:146, SelectionContainer:140, ItemSelectionContainer:136, BlocListener<SettingsBloc, SettingsState>:136, BlocBuilder<SettingsBloc, SettingsState>:136, ContextMenuRegion:136, AppContextMenuRegion:136, _ChildBuilder:136, EnhancedGestureDetector:136, SmartTextWidget:97, PluginCorrectionParagraph:97, SelectionFillText:97, ListenableBuilder:97, _FocusInheritedScope:83, Focus:78, IconTheme:54, DefaultSelectionStyle:45, _ActionsScope:34, Actions:34, InheritedCupertinoTheme:33, Theme:23, _InheritedTheme:23, CupertinoTheme:23, AnimatedBuilder:21, NotificationListener<ScrollNotification>:20, ExcludeFocus:14, Icon:14, Container:14, DefaultTextStyle:13, Material:13, NotificationListener<LayoutChangedNotification>:13, AnimatedDefaultTextStyle:13
+  roots: outside:_InheritedProviderScope<TabsBloc?><-InheritedProvider<TabsBloc><-BlocProvider<TabsBloc><-_NestedHook<-MultiBlocProvider<-_InheritedProviderScope<ShamorZachorProgressProvider?> x1
+         outside:BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState> x1
+         outside:ReaderSurfaceScope<-LayoutBuilder<-BlocListener<TabsBloc, TabsState><-BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook x1
+         outside:NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material<-_ScrollNotificationObserverScope<-NotificationListener<ScrollNotification> x1
+         outside:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material x1
+         outside:LayoutId<-CustomMultiChildLayout<-_ActionsScope<-Actions<-Builder<-DefaultTextStyle x2
+         outside:TabSwipeDetector<-SizedBox<-KeyedSubtree<-KeyedSubtree<-_BodyBuilder<-MediaQuery x1
+         outside:RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState><-TabSwipeDetector<-SizedBox<-KeyedSubtree x1
+         outside:PageView<-Listener<-_GestureSemantics<-RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState> x1
+         outside:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-Scrollable x1
+         outside:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         outside:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         outside:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         outside:SliverFillViewport<-Viewport<-IgnorePointer<-Semantics<-Listener<-_GestureSemantics x1
+         outside:KeyedSubtree<-_SliverFillViewportRenderObjectWidget<-_SliverFractionalPadding<-SliverFillViewport<-Viewport<-IgnorePointer x10
+         outside:ExcludeFocus<-RepaintBoundary<-IndexedSemantics<-_SelectionKeepAlive<-NotificationListener<KeepAliveNotification><-KeepAlive x10
+         tab0:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab1:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab2:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab3:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab4:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab5:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab6:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab7:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab8:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab9:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         outside:ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         outside:RotationTransition<-Transform<-ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery x1
+         tab1:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab1:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab1:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab1:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab1:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab1:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab1:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab1:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab1:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab1:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab1:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab1:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab1:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab1:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab1:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab1:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab1:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab1:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab2:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab2:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab2:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab2:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab2:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab2:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab2:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab2:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab2:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab2:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab2:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab2:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab2:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab2:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab2:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab2:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab2:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab2:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab2:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab1:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab1:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab1:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab2:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab2:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab2:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab2:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab2:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab2:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab2:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab2:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab2:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab2:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab2:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab2:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab2:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab2:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab1:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab1:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab1:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab1:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab1:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab1:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab1:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab1:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab1:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab2:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab2:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab2:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab1:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab1:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab1:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab1:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab1:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab1:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab1:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab1:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab1:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab1:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab1:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab1:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab1:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab1:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab1:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab1:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab1:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab1:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab1:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab1:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab1:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab1:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab1:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab1:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab1:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab1:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab1:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab1:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab2:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab2:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab2:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab2:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab2:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab2:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab2:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab2:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab2:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab2:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab2:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab2:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab2:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab2:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab2:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab2:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab2:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab2:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab2:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab2:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab2:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab2:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab2:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab2:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab2:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab2:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab2:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab2:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab2:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab2:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab2:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab1:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x29
+         tab1:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x29
+         tab2:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x68
+         tab2:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x68
+         outside:_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions<-Builder<-PageStorage x1
+         outside:_FocusInheritedScope<-Semantics<-_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions x1
+         tab1:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab1:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab2:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab2:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab1:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab1:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab1:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab1:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab1:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab1:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab1:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab1:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab1:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab1:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab1:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab1:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab1:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab1:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab1:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab1:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab1:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab1:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab1:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab2:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab2:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab2:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab2:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab2:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab2:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab2:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab2:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab2:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab2:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab2:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab2:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab2:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab2:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab2:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab2:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab2:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab2:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab2:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab2:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab2:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab2:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab2:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab2:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab2:AnimatedSwitcher<-Padding<-Column<-Center<-SizedBox<-Tab x1
+SWITCH 1->2 total=4133 perTab={outside: 111, tab0: 20, tab1: 1834, tab2: 2028, tab3: 20, tab4: 20, tab5: 20, tab6: 20, tab7: 20, tab8: 20, tab9: 20}
+  top: RawGestureDetector:302, SelectionRegistrarScope:276, Builder:166, KeyedSubtree:158, GestureDetector:150, AutomaticKeepAlive:146, KeepAlive:146, NotificationListener<KeepAliveNotification>:146, _SelectionKeepAlive:146, SelectionContainer:140, ItemSelectionContainer:136, BlocListener<SettingsBloc, SettingsState>:136, BlocBuilder<SettingsBloc, SettingsState>:136, ContextMenuRegion:136, AppContextMenuRegion:136, _ChildBuilder:136, EnhancedGestureDetector:136, SmartTextWidget:97, PluginCorrectionParagraph:97, SelectionFillText:97, ListenableBuilder:97, _FocusInheritedScope:83, Focus:78, IconTheme:54, DefaultSelectionStyle:45, _ActionsScope:34, Actions:34, InheritedCupertinoTheme:33, Theme:23, _InheritedTheme:23, CupertinoTheme:23, AnimatedBuilder:21, NotificationListener<ScrollNotification>:20, ExcludeFocus:14, Icon:14, Container:14, DefaultTextStyle:13, Material:13, NotificationListener<LayoutChangedNotification>:13, AnimatedDefaultTextStyle:13
+  roots: outside:_InheritedProviderScope<TabsBloc?><-InheritedProvider<TabsBloc><-BlocProvider<TabsBloc><-_NestedHook<-MultiBlocProvider<-_InheritedProviderScope<ShamorZachorProgressProvider?> x1
+         outside:BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState> x1
+         outside:ReaderSurfaceScope<-LayoutBuilder<-BlocListener<TabsBloc, TabsState><-BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook x1
+         outside:NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material<-_ScrollNotificationObserverScope<-NotificationListener<ScrollNotification> x1
+         outside:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material x1
+         outside:LayoutId<-CustomMultiChildLayout<-_ActionsScope<-Actions<-Builder<-DefaultTextStyle x2
+         outside:TabSwipeDetector<-SizedBox<-KeyedSubtree<-KeyedSubtree<-_BodyBuilder<-MediaQuery x1
+         outside:RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState><-TabSwipeDetector<-SizedBox<-KeyedSubtree x1
+         outside:PageView<-Listener<-_GestureSemantics<-RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState> x1
+         outside:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-Scrollable x1
+         outside:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         outside:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         outside:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         outside:SliverFillViewport<-Viewport<-IgnorePointer<-Semantics<-Listener<-_GestureSemantics x1
+         outside:KeyedSubtree<-_SliverFillViewportRenderObjectWidget<-_SliverFractionalPadding<-SliverFillViewport<-Viewport<-IgnorePointer x10
+         outside:ExcludeFocus<-RepaintBoundary<-IndexedSemantics<-_SelectionKeepAlive<-NotificationListener<KeepAliveNotification><-KeepAlive x10
+         tab0:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab1:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab2:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab3:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab4:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab5:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab6:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab7:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab8:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab9:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         outside:ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         outside:RotationTransition<-Transform<-ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery x1
+         tab2:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab2:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab2:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab2:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab2:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab2:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab2:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab2:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab2:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab2:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab2:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab2:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab2:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab2:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab2:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab2:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab2:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab2:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab2:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab1:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab1:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab1:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab1:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab1:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab1:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab1:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab1:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab1:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab1:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab1:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab1:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab1:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab1:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab1:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab1:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab1:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab1:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab2:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab2:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab2:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab2:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab1:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab1:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab1:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab1:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab1:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab1:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab1:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab1:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab1:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab1:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab1:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab2:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab2:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab2:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab2:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab2:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab2:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab2:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab2:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab2:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab2:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab2:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab2:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab2:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab1:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab1:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab1:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab2:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab2:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab2:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab2:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab2:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab2:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab2:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab2:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab2:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab2:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab2:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab2:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab2:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab2:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab2:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab2:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab2:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab2:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab2:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab2:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab2:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab2:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab2:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab2:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab2:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab2:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab2:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab2:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab2:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab2:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab2:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab1:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab1:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab1:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab1:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab1:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab1:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab1:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab1:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab1:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab1:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab1:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab1:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab1:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab1:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab1:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab1:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab1:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab1:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab1:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab1:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab1:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab1:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab1:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab1:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab1:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab1:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab1:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab1:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab2:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x29
+         tab2:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x29
+         tab1:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x68
+         tab1:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x68
+         outside:_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions<-Builder<-PageStorage x1
+         outside:_FocusInheritedScope<-Semantics<-_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions x1
+         tab2:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab2:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab1:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab1:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab2:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab2:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab2:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab2:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab2:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab2:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab2:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab2:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab2:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab2:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab2:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab2:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab2:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab2:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab2:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab2:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab2:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab2:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab2:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab2:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab2:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab2:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab2:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab2:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab1:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab1:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab1:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab1:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab1:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab1:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab1:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab1:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab1:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab1:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab1:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab1:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab1:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab1:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab1:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab1:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab1:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab1:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+SWITCH 2->1 total=4132 perTab={outside: 111, tab0: 20, tab1: 2027, tab2: 1834, tab3: 20, tab4: 20, tab5: 20, tab6: 20, tab7: 20, tab8: 20, tab9: 20}
+  top: RawGestureDetector:302, SelectionRegistrarScope:276, Builder:166, KeyedSubtree:158, GestureDetector:150, AutomaticKeepAlive:146, KeepAlive:146, NotificationListener<KeepAliveNotification>:146, _SelectionKeepAlive:146, SelectionContainer:140, ItemSelectionContainer:136, EnhancedGestureDetector:136, BlocListener<SettingsBloc, SettingsState>:136, BlocBuilder<SettingsBloc, SettingsState>:136, ContextMenuRegion:136, AppContextMenuRegion:136, _ChildBuilder:136, SmartTextWidget:97, PluginCorrectionParagraph:97, SelectionFillText:97, ListenableBuilder:97, _FocusInheritedScope:83, Focus:78, IconTheme:54, DefaultSelectionStyle:45, _ActionsScope:34, Actions:34, InheritedCupertinoTheme:33, Theme:23, _InheritedTheme:23, CupertinoTheme:23, AnimatedBuilder:21, NotificationListener<ScrollNotification>:20, Icon:14, ExcludeFocus:14, Container:14, Material:13, NotificationListener<LayoutChangedNotification>:13, AnimatedDefaultTextStyle:13, DefaultTextStyle:13
+  roots: outside:_InheritedProviderScope<TabsBloc?><-InheritedProvider<TabsBloc><-BlocProvider<TabsBloc><-_NestedHook<-MultiBlocProvider<-_InheritedProviderScope<ShamorZachorProgressProvider?> x1
+         outside:BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState><-_NestedHook<-BlocListener<TabsBloc, TabsState> x1
+         outside:ReaderSurfaceScope<-LayoutBuilder<-BlocListener<TabsBloc, TabsState><-BlocBuilder<TabsBloc, TabsState><-BlocListener<TabsBloc, TabsState><-_NestedHook x1
+         outside:NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material<-_ScrollNotificationObserverScope<-NotificationListener<ScrollNotification> x1
+         outside:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-PhysicalModel<-AnimatedPhysicalModel<-Material x1
+         outside:LayoutId<-CustomMultiChildLayout<-_ActionsScope<-Actions<-Builder<-DefaultTextStyle x2
+         outside:TabSwipeDetector<-SizedBox<-KeyedSubtree<-KeyedSubtree<-_BodyBuilder<-MediaQuery x1
+         outside:RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState><-TabSwipeDetector<-SizedBox<-KeyedSubtree x1
+         outside:PageView<-Listener<-_GestureSemantics<-RawGestureDetector<-Listener<-BlocListener<TabsBloc, TabsState> x1
+         outside:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-Scrollable x1
+         outside:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         outside:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         outside:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         outside:SliverFillViewport<-Viewport<-IgnorePointer<-Semantics<-Listener<-_GestureSemantics x1
+         outside:KeyedSubtree<-_SliverFillViewportRenderObjectWidget<-_SliverFractionalPadding<-SliverFillViewport<-Viewport<-IgnorePointer x10
+         outside:ExcludeFocus<-RepaintBoundary<-IndexedSemantics<-_SelectionKeepAlive<-NotificationListener<KeepAliveNotification><-KeepAlive x10
+         tab0:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab1:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab2:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab3:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab4:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab5:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab6:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab7:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab8:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         tab9:TourTargetsScope<-TabContentBoundary<-_EffectiveTickerMode<-TickerMode<-_FocusInheritedScope<-Focus x1
+         outside:ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         outside:RotationTransition<-Transform<-ScaleTransition<-Stack<-_FloatingActionButtonTransition<-MediaQuery x1
+         tab1:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab1:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab1:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab1:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab1:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab1:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab1:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab1:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab1:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab1:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab1:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab1:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab1:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab1:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab1:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab1:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab1:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab1:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab7:BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope<-LayoutBuilder<-KeyedSubtree<-ClipRect<-SplitPaneView x1
+         tab7:Positioned<-Stack<-PaneCard<-BlocListener<TabsBloc, TabsState><-BlocSelector<TabsBloc, TabsState, bool><-NavPanelPaneWidthScope x1
+         tab7:AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery<-LayoutId<-CustomMultiChildLayout x1
+         tab7:LayoutId<-_TopBarMultiChildLayout<-AppTopBarLayout<-KeyedSubtree<-_BodyBuilder<-MediaQuery x2
+         tab7:AnimatedBuilder<-Column<-MouseRegion<-Semantics<-LayoutId<-_TopBarMultiChildLayout x1
+         tab7:Focus<-Align<-ClipRect<-AnimatedBuilder<-Column<-MouseRegion x1
+         tab7:Consumer<ShamorZachorDataProvider><-ListenableBuilder<-ListenableBuilder<-Flexible<-Row<-LayoutId x1
+         tab7:Builder<-_FocusInheritedScope<-Focus<-ExcludeFocus<-_FoldingRowRenderWidget<-AppTopBarFoldingRow x1
+         tab7:IconButton<-Semantics<-MergeSemantics<-MouseRegion<-NavPanelToggleButton<-Builder x1
+         tab7:Material<-ConstrainedBox<-_InputPadding<-Semantics<-_IconButtonM3<-_SelectableIconButton x6
+         tab7:_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material<-ConstrainedBox<-_InputPadding x6
+         tab7:NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape<-_MaterialInterior<-Material x6
+         tab7:AnimatedDefaultTextStyle<-_InkFeatures<-NotificationListener<LayoutChangedNotification><-CustomPaint<-_ShapeBorderPaint<-PhysicalShape x6
+         tab7:AnimatedTheme<-MouseRegion<-Semantics<-Listener<-_ExclusiveMouseRegion<-Semantics x6
+         tab7:Builder<-MouseRegion<-Semantics<-_FocusInheritedScope<-Focus<-_ActionsScope x6
+         tab7:GestureDetector<-Semantics<-DefaultSelectionStyle<-Builder<-MouseRegion<-Semantics x6
+         tab7:AnimatedSwitcher<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab7:KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics<-Align<-Padding x1
+         tab7:Icon<-FadeTransition<-KeyedSubtree<-Stack<-AnimatedSwitcher<-Semantics x1
+         tab1:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab1:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab1:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab7:Actions<-_CompositionCallback<-EditableText<-UnmanagedRestorationScope<-RepaintBoundary<-_Decorator x1
+         tab7:UndoHistory<TextEditingValue><-MouseRegion<-TextFieldTapRegion<-Builder<-_ActionsScope<-Actions x1
+         tab7:RawGestureDetector<-Listener<-_ScrollableScope<-Scrollable<-NotificationListener<ScrollNotification><-_FocusInheritedScope x1
+         tab7:_ScribbleFocusable<-Semantics<-CompositedTransformTarget<-IgnorePointer<-Semantics<-Listener x1
+         tab7:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab7:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab7:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab7:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab7:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab7:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab7:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab7:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab7:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab7:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:Builder<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<ActionButtonData><-Builder x1
+         tab1:AnimatedContainer<-Padding<-BarButton<-IgnorePointer<-Opacity<-KeyedSubtree x2
+         tab1:IconButton<-Padding<-DecoratedBox<-Container<-AnimatedContainer<-Padding x5
+         tab1:Icon<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x4
+         tab1:BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x3
+         tab1:AnimatedContainer<-Padding<-BarButton<-Row<-LayoutBuilder<-ResponsiveActionBar x3
+         tab1:KeyedSubtree<-Row<-LayoutBuilder<-ResponsiveActionBar<-Consumer<ShamorZachorDataProvider><-ListenableBuilder x1
+         tab1:BarButton<-IgnorePointer<-Opacity<-KeyedSubtree<-AppPopupMenuButton<String><-KeyedSubtree x1
+         tab1:IconTheme<-Semantics<-Align<-Padding<-Listener<-RawGestureDetector x1
+         tab1:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab1:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab1:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab7:CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocListener<TabsBloc, TabsState><-PluginTextReader<-Listener x1
+         tab7:ExcludeFocus<-Stack<-InitialLinksCover<-CombinedView<-ListenableBuilder<-BlocListener<TextBookBloc, TextBookState> x1
+         tab7:ExcludeFocus<-IgnorePointer<-_Visibility<-_VisibilityScope<-Visibility<-_FocusInheritedScope x1
+         tab1:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab1:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab1:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab1:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab1:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab1:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab1:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab1:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab1:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab1:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab1:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab1:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab1:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab1:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab1:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab1:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab1:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab1:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab1:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab1:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab1:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab1:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab1:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab1:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab1:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab1:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab1:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab1:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab1:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab7:SelectionCopyShortcuts<-LayoutBuilder<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-LineScrollScope<-_FocusInheritedScope x1
+         tab7:RtlSelectionShortcuts<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-_ActionsScope x1
+         tab7:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-RtlSelectionShortcuts x1
+         tab7:SelectedTextDragRegion<-Listener<-_ActionsScope<-Actions<-Semantics<-_FocusInheritedScope x1
+         tab7:RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion<-DragPreservingSelectionArea<-SelectedTextDragRegion x1
+         tab7:Actions<-Listener<-RawGestureDetector<-CompositedTransformTarget<-TapRegion<-DragPreservingSelectableRegion x1
+         tab7:Shortcuts<-Listener<-_GestureSemantics<-RawGestureDetector<-PenSelectionGestures<-SelectionRegistrarScope x1
+         tab7:Actions<-Semantics<-_FocusInheritedScope<-Focus<-Shortcuts<-Listener x1
+         tab7:Expanded<-Row<-ScrollablePositionedListScrollbar<-_ActionsScope<-Actions<-Semantics x1
+         tab7:BlocBuilder<PersonalNotesBloc, PersonalNotesState><-Semantics<-_FocusInheritedScope<-Focus<-ProgressiveScroll<-ScrollConfiguration x1
+         tab7:ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-SmoothWheelScroll<-BlocListener<PersonalNotesBloc, PersonalNotesState> x1
+         tab7:GestureDetector<-Listener<-MouseRegion<-LayoutBuilder<-SizedBox<-Row x1
+         tab7:PositionedDirectional<-Stack<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector x1
+         tab7:Container<-FadeTransition<-AnimatedOpacity<-Positioned<-PositionedDirectional<-Stack x1
+         tab7:NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor<-_WheelSignalInterceptor<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification> x1
+         tab7:NotificationListener<ScrollStartNotification><-Listener<-PageStorage<-NotificationListener<ScrollNotification><-LayoutBuilder<-ScrollPositionReanchor x1
+         tab7:Expanded<-Column<-ValueListenableBuilder<bool><-ValueListenableBuilder<bool><-SplitBookNextPartButton<-NotificationListener<ScrollStartNotification> x1
+         tab7:NotificationListener<ScrollNotification><-Listener<-NotificationListener<ScrollNotification><-NotificationListener<ScrollMetricsNotification><-Expanded<-Column x1
+         tab7:ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder<-NotificationListener<ScrollNotification><-Listener x1
+         tab7:NotificationListener<ScrollUpdateNotification><-Listener<-ScrollablePositionedList<-LayoutBuilder<-ReadingExtentEstimation<-Builder x1
+         tab7:StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification><-StretchingOverscrollIndicator<-SelectionRegistrarScope x1
+         tab7:NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect<-AnimatedBuilder<-NotificationListener<ScrollNotification> x1
+         tab7:_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform<-StretchEffect<-ClipRect x1
+         tab7:RawGestureDetector<-Listener<-_ScrollableScope<-_ScrollSemantics<-NotificationListener<ScrollMetricsNotification><-Transform x1
+         tab7:KeyedSubtree<-SuperSliverList<-SliverPadding<-Viewport<-IgnorePointer<-Semantics x68
+         tab7:ItemSelectionContainer<-ReaderItemBox<-RepaintBoundary<-IndexedSemantics<-SelectionRegistrarScope<-_SelectionKeepAlive x68
+         tab7:Builder<-Column<-RepaintBoundary<-SelectionRegistrarScope<-SelectionContainer<-ItemSelectionContainer x68
+         tab7:EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder<-Column<-RepaintBoundary x68
+         tab7:_ChildBuilder<-Listener<-EnhancedGestureDetector<-Listener<-DecoratedBox<-Builder x68
+         tab7:RawGestureDetector<-Listener<-_GestureSemantics<-RawGestureDetector<-GestureDetector<-ContextMenuRegion x68
+         tab7:BlocBuilder<SettingsBloc, SettingsState><-Semantics<-Listener<-Listener<-_GestureSemantics<-RawGestureDetector x68
+         tab1:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x29
+         tab1:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x29
+         tab7:PluginCorrectionParagraph<-ReaderLineBlock<-Padding<-CustomPaint<-LayoutBuilder<-BlocListener<SettingsBloc, SettingsState> x68
+         tab7:SelectionFillText<-SizedBox<-ListenableBuilder<-SmartTextWidget<-PluginCorrectionParagraph<-ReaderLineBlock x68
+         outside:_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions<-Builder<-PageStorage x1
+         outside:_FocusInheritedScope<-Semantics<-_FocusScopeWithExternalFocusNode<-PrimaryScrollController<-_ActionsScope<-Actions x1
+         tab1:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab1:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab7:Focus<-BlocListener<TextBookBloc, TextBookState><-BlocBuilder<TextBookBloc, TextBookState><-BlocConsumer<TextBookBloc, TextBookState><-BlocListener<SettingsBloc, SettingsState><-BlocBuilder<SettingsBloc, SettingsState> x1
+         tab7:Focus<-AdaptiveSidePane<-NavSidePanel<-NotificationListener<ScrollNotification><-Listener<-ChromeAutoHideScrollListener x1
+         tab1:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab1:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab1:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab1:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab1:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab1:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab1:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab1:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab1:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab1:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab1:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab1:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab1:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab1:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab1:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab1:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab1:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab1:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab1:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab1:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab1:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab1:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab7:Focus<-FocusTraversalGroup<-KeyedSubtree<-Expanded<-Row<-Stack x1
+         tab7:Focus<-MouseRegion<-ResizableDragHandle<-Positioned<-Stack<-TweenAnimationBuilder<double> x1
+         tab7:Focus<-ExcludeSemantics<-KeyedSubtree<-ScrollConfiguration<-ScrollbarTheme<-DefaultTextStyle x1
+         tab7:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Focus<-ExcludeSemantics<-KeyedSubtree x1
+         tab7:FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope<-Focus<-FocusTraversalGroup x1
+         tab7:_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus<-NavPanelSearchScope<-_FocusInheritedScope x1
+         tab7:Focus<-FocusTraversalGroup<-_FocusInheritedScope<-Semantics<-FocusScope<-_NavPanelContentFocus x1
+         tab7:Focus<-_ActionsScope<-Actions<-_ParentInkResponseProvider<-_InkResponseStateWidget<-InkWell x2
+         tab7:Focus<-Expanded<-Row<-Padding<-_AnimatedSize<-AnimatedSize x1
+         tab7:Focus<-FocusTraversalGroup<-FocusTraversalOrder<-NavTreeFocusGroup<-NotificationListener<ScrollNotification><-NotificationListener<Notification> x1
+         tab7:OtzariaSearchField<-Semantics<-_FocusInheritedScope<-Focus<-Expanded<-Row x1
+         tab7:RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope<-OtzariaSearchField<-Semantics x1
+         tab7:CallbackShortcuts<-Listener<-RtlTextField<-SizedBox<-NotificationListener<ScrollMetricsNotification><-OtzariaSearchActionScope x1
+         tab7:Actions<-Semantics<-_FocusInheritedScope<-Focus<-CallbackShortcuts<-Listener x1
+         tab7:AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion<-TextField<-_ActionsScope x1
+         tab7:TextSelectionGestureDetector<-Semantics<-AnimatedBuilder<-IgnorePointer<-TextFieldTapRegion<-MouseRegion x1
+         tab7:AnimatedBuilder<-Listener<-RawGestureDetector<-TextSelectionGestureDetector<-Semantics<-AnimatedBuilder x1
+         tab7:UnmanagedRestorationScope<-RepaintBoundary<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder x1
+         tab7:AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab7:Text<-FadeTransition<-AnimatedOpacity<-_Decorator<-Semantics<-InputDecorator x1
+         tab7:Builder<-ConstrainedBox<-MouseRegion<-Center<-_Decorator<-Semantics x2
+         tab7:Icon<-Semantics<-IconButtonTheme<-IconTheme<-Builder<-ConstrainedBox x1
+         tab7:_HelperError<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab7:_BorderContainer<-_Decorator<-Semantics<-InputDecorator<-AnimatedBuilder<-Listener x1
+         tab7:AnimatedSwitcher<-Padding<-Column<-Center<-SizedBox<-Tab x1
+SWITCH 1->7 total=4133 perTab={outside: 111, tab0: 20, tab1: 1834, tab2: 20, tab3: 20, tab4: 20, tab5: 20, tab6: 20, tab7: 2028, tab8: 20, tab9: 20}
+  top: RawGestureDetector:302, SelectionRegistrarScope:276, Builder:166, KeyedSubtree:158, GestureDetector:150, AutomaticKeepAlive:146, KeepAlive:146, NotificationListener<KeepAliveNotification>:146, _SelectionKeepAlive:146, SelectionContainer:140, ItemSelectionContainer:136, BlocListener<SettingsBloc, SettingsState>:136, BlocBuilder<SettingsBloc, SettingsState>:136, ContextMenuRegion:136, AppContextMenuRegion:136, _ChildBuilder:136, EnhancedGestureDetector:136, SmartTextWidget:97, PluginCorrectionParagraph:97, SelectionFillText:97, ListenableBuilder:97, _FocusInheritedScope:83, Focus:78, IconTheme:54, DefaultSelectionStyle:45, _ActionsScope:34, Actions:34, InheritedCupertinoTheme:33, Theme:23, _InheritedTheme:23, CupertinoTheme:23, AnimatedBuilder:21, NotificationListener<ScrollNotification>:20, ExcludeFocus:14, Icon:14, Container:14, DefaultTextStyle:13, Material:13, NotificationListener<LayoutChangedNotification>:13, AnimatedDefaultTextStyle:13

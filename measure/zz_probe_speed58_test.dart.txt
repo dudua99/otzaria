@@ -1,0 +1,387 @@
+import 'package:otzaria/tour/tour_target_keys.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/gestures.dart';
+import 'package:otzaria/tabs/bloc/tabs_event.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/bookmarks/bloc/bookmark_bloc.dart';
+import 'package:otzaria/bookmarks/bloc/bookmark_state.dart';
+import 'package:otzaria/core/focus_repository.dart';
+import 'package:otzaria/data/data_providers/file_system_data_provider.dart';
+import 'package:otzaria/data/repository/data_repository.dart';
+import 'package:otzaria/library/models/library.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/models/links.dart';
+import 'package:otzaria/navigation/bloc/navigation_bloc.dart';
+import 'package:otzaria/navigation/bloc/navigation_event.dart';
+import 'package:otzaria/navigation/bloc/navigation_state.dart';
+import 'package:otzaria/navigation/side_panels/content_covered.dart';
+import 'package:otzaria/personal_notes/personal_notes_system.dart';
+import 'package:otzaria/search/models/search_configuration.dart';
+import 'package:otzaria/settings/engine/settings_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
+import 'package:otzaria/tabs/bloc/tabs_state.dart';
+import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/tabs/models/combined_tab.dart';
+import 'package:otzaria/tabs/reading_screen.dart';
+import 'package:otzaria/tabs/utils/trackpad_tab_swipe_recognizer.dart';
+import 'package:otzaria/history/bloc/history_bloc.dart';
+import 'package:otzaria/history/bloc/history_event.dart';
+import 'package:otzaria/history/bloc/history_state.dart';
+import 'package:otzaria/text_book/bloc/text_book_bloc.dart';
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
+import 'package:otzaria/data/repository/text_book_repository.dart';
+import 'package:otzaria/text_book/view/text_book_screen.dart';
+import 'package:otzaria/tools/shamor_zachor/providers/shamor_zachor_data_provider.dart';
+import 'package:otzaria/tools/shamor_zachor/providers/shamor_zachor_progress_provider.dart';
+import 'package:otzaria/tour/bloc/tour_cubit.dart';
+import 'package:provider/provider.dart';
+
+import '../test_helpers/memory_cache_provider.dart';
+import '../test_helpers/stub_settings_bloc.dart';
+
+/// שינוי גודל החלון עם כמה טאבים פתוחים: טאבי רקע חיים (KeepAlive) אינם
+/// מוצגים, ולכן אסור שייבנו וייפרסו מחדש בכל פריים של הגרירה.
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  final themeMode = ValueNotifier(ThemeMode.light);
+
+  late List<TextBookTab> tabs;
+  late _TestTabsBloc tabsBloc;
+
+  Future<void> pumpReadingScreen(
+    WidgetTester tester, {
+    int tabCount = 3,
+    TextDirection direction = TextDirection.rtl,
+    bool pageShape = false,
+  }) async {
+    await Settings.init(cacheProvider: MemoryCacheProvider());
+    DataRepository.instance.library = Future.value(
+      Library(categories: const []),
+    );
+    final focusRepository = FocusRepository()..resetForTesting();
+    final bookmarkBloc = _TestBookmarkBloc();
+    final personalNotesBloc = PersonalNotesBloc();
+    final tourCubit = TourCubit();
+    final historyBloc = _FakeHistoryBloc();
+    final settingsBloc = _ReaderSettingsBloc();
+    tabs = [
+      for (var i = 0; i < tabCount; i++)
+        () {
+          final book = TextBook(title: 'ספר $i');
+          return TextBookTab(
+            book: book,
+            index: 0,
+            blocOverride: _TestTextBookBloc(
+              _loadedState(book, pageShape: pageShape),
+            ),
+          );
+        }(),
+    ];
+    tabsBloc = _TestTabsBloc(TabsState(tabs: tabs, currentTabIndex: 0));
+
+    tester.view.physicalSize = const Size(1600, 900);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    addTearDown(() => themeMode.value = ThemeMode.light);
+    addTearDown(() async {
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      for (final tab in tabs) {
+        await tab.bloc.close();
+        tab.dispose();
+      }
+      await tabsBloc.close();
+      await settingsBloc.close();
+      await historyBloc.close();
+      await bookmarkBloc.close();
+      await personalNotesBloc.close();
+      await tourCubit.close();
+      focusRepository.resetForTesting();
+    });
+
+    await tester.pumpWidget(
+      MultiProvider(
+        providers: [
+          Provider<FocusRepository>.value(value: focusRepository),
+          ChangeNotifierProvider<ShamorZachorDataProvider>.value(
+            value: _FakeShamorZachorDataProvider(),
+          ),
+          ChangeNotifierProvider<ShamorZachorProgressProvider>.value(
+            value: _FakeShamorZachorProgressProvider(),
+          ),
+        ],
+        child: MultiBlocProvider(
+          providers: [
+            BlocProvider<TabsBloc>.value(value: tabsBloc),
+            BlocProvider<NavigationBloc>(
+              create: (_) => _ReadingNavigationBloc(),
+            ),
+            BlocProvider<SettingsBloc>.value(value: settingsBloc),
+            BlocProvider<BookmarkBloc>.value(value: bookmarkBloc),
+            BlocProvider<PersonalNotesBloc>.value(value: personalNotesBloc),
+            BlocProvider<TourCubit>.value(value: tourCubit),
+            BlocProvider<HistoryBloc>.value(value: historyBloc),
+          ],
+          child: ValueListenableBuilder<ThemeMode>(
+            valueListenable: themeMode,
+            builder: (context, mode, _) => MaterialApp(
+              theme: ThemeData(),
+              darkTheme: ThemeData.dark(),
+              themeMode: mode,
+              home: Directionality(
+                textDirection: direction,
+                child: const ReadingScreen(),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 500));
+    // ביקור בכל טאב כדי שייבנה ויישמר חי ברקע.
+    for (var i = tabCount - 1; i >= 0; i--) {
+      await showTab(tester, i);
+    }
+  }
+
+  testWidgets('probe speed58: tab switch rebuilds', (tester) async {
+    const n = 40;
+    await pumpReadingScreen(tester, tabCount: n);
+    await tester.pump(const Duration(seconds: 2));
+    for (final step in [(0, 1), (1, 2), (2, 1)]) {
+      final perType = <String, int>{};
+      final perTab = <String, int>{};
+      var total = 0;
+      final rebuilt = <Element>{};
+      final ownerOf = <Element, String>{};
+      final parentOf = <Element, Element?>{};
+      final tab0Types = <String, int>{};
+      final dirtySet = <Element>{};
+      var printedChain = false;
+      final chainOf = <Element, String>{};
+      debugOnRebuildDirtyWidget = (element, _) {
+        total++;
+        rebuilt.add(element);
+        final t = element.widget.runtimeType.toString();
+        perType[t] = (perType[t] ?? 0) + 1;
+        String owner = 'outside';
+        element.visitAncestorElements((a) {
+          final w = a.widget;
+          if (w is ExcludeFocus && w.key is ObjectKey) {
+            final tab = (w.key as ObjectKey).value;
+            owner = 'tab${tabs.indexOf(tab as TextBookTab)}';
+            return false;
+          }
+          return true;
+        });
+        perTab[owner] = (perTab[owner] ?? 0) + 1;
+        ownerOf[element] = owner;
+        if (owner == 'tab5' && step.$1 == 0) {
+          // ignore: avoid_print
+          print('T5 ${element.widget.runtimeType}');
+        }
+        if (element.dirty) dirtySet.add(element);
+        if ((owner == 'tab0' || owner == 'tab1') && element.widget.runtimeType.toString() == 'SmartTextWidget') {
+          var found = 'none';
+          final c = <String>[];
+          element.visitAncestorElements((a) {
+            c.add(a.widget.runtimeType.toString());
+            if (dirtySet.contains(a)) { found = '${a.widget.runtimeType} depth ${c.length}'; return false; }
+            return true;
+          });
+          if (owner == 'tab0' && !printedChain) {
+            printedChain = true;
+            final marks = <String>[];
+            element.visitAncestorElements((a) {
+              marks.add('${a.widget.runtimeType}${dirtySet.contains(a) ? '[D]' : ''}${rebuilt.contains(a) ? '[R]' : ''}');
+              return a.widget is! TourTargetsScope;
+            });
+            // ignore: avoid_print
+            print('CHAIN ${marks.join('\n  ')}');
+          }
+        }
+        if (owner == 'tab0' && step.$1 == 0 && element.dirty && false) {
+          final c = <String>[];
+          element.visitAncestorElements((a) { c.add(a.widget.runtimeType.toString()); return c.length < 8; });
+          // ignore: avoid_print
+          print('DIRTY0 ${element.widget.runtimeType} <- ${c.join(' <- ')}');
+        }
+        if (owner == 'tab0' && step.$1 == 0) {
+          tab0Types[element.widget.runtimeType.toString()] = (tab0Types[element.widget.runtimeType.toString()] ?? 0) + 1;
+        }
+        final chain = <String>[];
+        Element? parent;
+        element.visitAncestorElements((a) {
+          parent ??= a;
+          chain.add(a.widget.runtimeType.toString());
+          return chain.length < 5;
+        });
+        parentOf[element] = parent;
+        chain.insert(0, element.widget.runtimeType.toString());
+        chainOf[element] = chain.join('<-');
+      };
+      await showTab(tester, step.$2);
+      await tester.pump(const Duration(seconds: 2));
+      debugOnRebuildDirtyWidget = null;
+      final roots = <String, int>{};
+      for (final e in rebuilt) {
+        if (!rebuilt.contains(parentOf[e])) {
+          final k = "${ownerOf[e]}:${chainOf[e]}";
+          roots[k] = (roots[k] ?? 0) + 1;
+        }
+      }
+      // ignore: avoid_print
+      print('TAB0 ${(tab0Types.entries.toList()..sort((a, b) => b.value.compareTo(a.value))).take(60).map((e) => '${e.key}:${e.value}').join(', ')}');
+      // ignore: avoid_print
+      print('  roots: ${roots.entries.map((e) => '${e.key} x${e.value}').join('\n         ')}');
+      final top = perType.entries.toList()
+        ..sort((a, b) => b.value.compareTo(a.value));
+      // ignore: avoid_print
+      print('SWITCH ${step.$1}->${step.$2} total=$total perTab=$perTab');
+      // ignore: avoid_print
+      print('  top: ${top.take(40).map((e) => '${e.key}:${e.value}').join(', ')}');
+    }
+  });
+}
+
+Future<void> showTab(WidgetTester tester, int index) async {
+  final controller = tester
+      .widget<PageView>(find.byKey(const ValueKey('normal_tab_view')))
+      .controller!;
+  final bloc =
+      tester.element(find.byType(ReadingScreen)).read<TabsBloc>()
+          as _TestTabsBloc;
+  bloc.emit(TabsState(tabs: bloc.state.tabs, currentTabIndex: index));
+  await tester.pump();
+  controller.jumpToPage(index);
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 100));
+}
+
+/// האם האלמנט שייך למסך ספר שבטאב שאינו הפעיל.
+bool _isInsideBackgroundBook(Element element) {
+  var insideBook = element.widget is TextBookViewerBloc;
+  var background = false;
+  element.visitAncestorElements((ancestor) {
+    final widget = ancestor.widget;
+    if (widget is TextBookViewerBloc) insideBook = true;
+    if (widget is ExcludeFocus && widget.key is ObjectKey) {
+      background = widget.excluding;
+      return false;
+    }
+    return true;
+  });
+  return insideBook && background;
+}
+
+class _ReaderSettingsBloc extends StubSettingsBloc {
+  void setFontSize(double size) => emit(state.copyWith(fontSize: size));
+}
+
+class _FakeHistoryBloc extends Bloc<HistoryEvent, HistoryState>
+    implements HistoryBloc {
+  _FakeHistoryBloc() : super(HistoryInitial()) {
+    on<HistoryEvent>((event, emit) {});
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+TextBookLoaded _loadedState(TextBook book, {bool pageShape = false}) {
+  return TextBookLoaded(
+    book: book,
+    showLeftPane: true,
+    showPageShapeView: pageShape,
+    content: [for (var i = 0; i < 100; i++) 'שורה $i'],
+    fontSize: 18,
+    showSplitView: false,
+    activeCommentators: const [],
+    commentatorGroups: const [],
+    availableCommentators: const [],
+    links: const <Link>[],
+    visibleLinks: const <Link>[],
+    linksByLine: const {},
+    tableOfContents: const [],
+    removeNikud: false,
+    removePunctuation: false,
+    visibleIndices: const [0],
+    selectedIndex: 0,
+    searchText: '',
+    currentTitle: 'סימן א',
+    searchMode: SearchMode.exact,
+  );
+}
+
+class _TestTextBookBloc extends Bloc<TextBookEvent, TextBookState>
+    implements TextBookBloc {
+  _TestTextBookBloc(super.initialState) {
+    on<TextBookEvent>((event, emit) {
+      if (event is UpdateFontSize && state is TextBookLoaded) {
+        emit((state as TextBookLoaded).copyWith(fontSize: event.fontSize));
+      }
+    });
+  }
+
+  @override
+  final TextBookRepository repository = _FakeTextBookRepository();
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeTextBookRepository extends TextBookRepository {
+  _FakeTextBookRepository() : super(fileSystem: FileSystemData.instance);
+
+  @override
+  Future<String> getBookContent(TextBook book) async => 'שורה א\nשורה ב';
+}
+
+class _TestTabsBloc extends Cubit<TabsState> implements TabsBloc {
+  _TestTabsBloc(super.initialState);
+
+  @override
+  void add(TabsEvent event) {
+    if (event is SetCurrentTab) {
+      emit(state.copyWith(currentTabIndex: event.index));
+    }
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _TestBookmarkBloc extends Cubit<BookmarkState> implements BookmarkBloc {
+  _TestBookmarkBloc() : super(BookmarkState.initial());
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
+class _FakeShamorZachorDataProvider extends ShamorZachorDataProvider {
+  @override
+  bool get hasData => false;
+
+  @override
+  Future<void> ensureLoaded() async {}
+}
+
+class _FakeShamorZachorProgressProvider extends ShamorZachorProgressProvider {
+  @override
+  Future<void> ensureLoaded() async {}
+}
+
+class _ReadingNavigationBloc extends Bloc<NavigationEvent, NavigationState>
+    implements NavigationBloc {
+  _ReadingNavigationBloc()
+    : super(const NavigationState(currentScreen: Screen.reading)) {
+    on<NavigationEvent>((event, _) {});
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
