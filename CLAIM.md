@@ -469,3 +469,6 @@ T1 31.12 18:45Z: port — nothing (3a done). QA — no READY -g-fix without -g-q
 test/tool/validate_personal_db_test.dart | kept | T1 31.12 diff read (+book_partial table in the fixture → exact hasPartialBooks isTrue + in the full capabilities map)
 test/support/partial_books_harness.dart | kept | T1 31.12 new helper (seedPartialBooks) used by test/book_common/partial_book_mark_places_test + test/find_ref/find_ref_result_title_test
 T1 31.12: no commits (kept). ta1/ta5: no test file changed in this range. T1 31.12 run on dev b4d907044: green.
+
+## RUN T1 01.01 00:21Z — upstream/dev b4d907044 → 6bc207ac2
+CLAIM T1 01.01 00:55Z: test/tool/perf_probe/pdf_book_reader_probe_native_test.dart test/tool/perf_probe/pdf_reader_probe_native_test.dart (changed only by #8630: local _TabsRepository → shared EmptyTabsRepository) — auditing now.
