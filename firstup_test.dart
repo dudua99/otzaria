@@ -309,8 +309,50 @@ void main() {
       _note('indexing after wait ${DateTime.now().difference(t0).inSeconds}s: ${ctx.read<IndexingBloc>().state.runtimeType}');
     }
 
+    Future<void> searchUi(String label) async {
+      try {
+        final rail = find.text('חיפוש');
+        if (rail.evaluate().isEmpty) {
+          _note('SEARCH $label: no rail item');
+          return;
+        }
+        await tester.tap(rail.first, warnIfMissed: false);
+        await _pumpFor(tester, const Duration(seconds: 3));
+        final before = _screenTexts();
+        final fields = find.byType(EditableText);
+        _note('SEARCH $label: fields=${fields.evaluate().length}');
+        if (fields.evaluate().isEmpty) return;
+        await tester.enterText(fields.first, 'בראשית ברא');
+        await tester.testTextInput.receiveAction(TextInputAction.search);
+        await tester.testTextInput.receiveAction(TextInputAction.done);
+        await _pumpFor(tester, const Duration(seconds: 6));
+        for (final t in _screenTexts().difference(before).take(40)) {
+          _note('SEARCH $label TEXT: $t');
+        }
+        _dumpOverlays('search $label');
+      } catch (e) {
+        _note('SEARCH $label EXCEPTION $e');
+      }
+    }
+
+    if (_mode == 'check2') {
+      await searchUi('during-index');
+      final t0 = DateTime.now();
+      while (ctx.read<IndexingBloc>().state.runtimeType.toString() == 'IndexingInProgress' &&
+          DateTime.now().difference(t0) < const Duration(minutes: 30)) {
+        await _pumpFor(tester, const Duration(seconds: 10));
+        for (final s in _screenTexts()) {
+          if (!s.startsWith('התקדמות') && !RegExp(r'^\d+%$').hasMatch(s) && seen.add(s)) {
+            _note('TEXT during-index: $s');
+          }
+        }
+      }
+      _note('indexing after wait ${DateTime.now().difference(t0).inSeconds}s: ${ctx.read<IndexingBloc>().state.runtimeType}');
+      await searchUi('after-index');
+    }
+
     // ---------- report (both modes) ----------
-    for (final k in [..._settings.keys, TourSteps.statusKey]) {
+    for (final k in [..._settings.keys, TourSteps.statusKey, 'key-default-sidebar-open']) {
       _note('SETTING $k = ${Settings.getValue<Object>(k)}');
     }
     final tabsState = ctx.read<TabsBloc>().state;
