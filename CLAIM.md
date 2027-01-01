@@ -11,3 +11,4 @@ done so far:
 - diff reviewed (hasUnindexedBooks empty-library early return; awaitReady removed)
 - new repo tests: fail on dev b06af8482 (2), pass on branch
 next: related tests (73 files, /tmp/w/rel.txt = tests importing indexing_repository/indexing_bloc + test/indexing + startup_*) -j 1 on branch and base worktree ../base (upstream/dev b06af8482), then analyze/format/ui_lint, merge-tree vs open PRs
+done: prbody/noidx8711-qa f67e9cdb6 (READY, no new commits, branch head efce97b47) 2027-01-01T12:15:40Z
