@@ -10,3 +10,11 @@ done so far:
 - pushed tmp/wc0101-run1 -> Actions run 53170388623 (windows-2025, 110 min limit); results land in tmp/wc0101-out-53170388623
 next: wait for the run, read C:\wc files from tmp/wc0101-out-53170388623, write prbody/wincheck0101-fix; tmp branches to delete: tmp/wc0101-run1, tmp/wc0101-out-*
 heartbeat: 2027-01-01T17:20:33Z (loop, waiting on run 53170388623)
+
+progress 2027-01-01T17:32:30Z:
+wip: wip/fix-wincheck0101 c9c9ce31f
+done so far:
+- run1 53170388623 -> tmp/wc0101-out-53170388623: #8485 real Inno 6.7.1 routine: FINDING s1 normal swap: all user files moved, yet "User files could not be moved, keeping the library backup" and the whole old library (old seforim.db) stays in .otzaria-books-backup. FPC test on Linux asserts the opposite (probe line 423). Junction/locked/collision/pdf cases behave as designed.
+- run1 app driver found no window (fixed in run2); lifecycle test failed only because the release app was still running (single-instance mutex); otzaria.iss compile needs tool/release/fetch_assistant_art.ps1 first
+- run2 53172987186 (tmp/wc0101-run2): diag8485 logs per-entry IsManagedLibraryEntry + literal length
+next: read tmp/wc0101-out-53172987186; explain the s1 finding; write prbody/wincheck0101-fix; delete tmp/wc0101-run1, -run2, -out-* or list them for manual deletion
