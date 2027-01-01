@@ -13,3 +13,4 @@ heartbeat: 2027-01-01T19:52:04Z (loop, waiting on actions run 53188901311)
 - 8730: dev bug seen at B->A->B (source tab relabeled B); PR keeps A. run2 logs live history.
 run2 = 53191450301 (tmp/win8734-run2, wip 1758f7f18, 8730+8729 only). 8731 not run (needs library).
 next: read run2 outputs, write prbody/win8734-fix (BODY+VERDICT+TABLE), list tmp branches to delete
+heartbeat: 2027-01-01T20:07:07Z (loop, waiting on actions run 53188901311)
