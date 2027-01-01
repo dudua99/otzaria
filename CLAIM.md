@@ -519,3 +519,6 @@ CLAIM T1 01.01 00:55Z (dev 6bc207ac2): test/search/merged_siblings_expanded_sema
 test/search/merged_siblings_expanded_semantics_test.dart | kept | T1 01.01 read fully (new, #8603, 1 case): the merged-results counter reports isButton + expanded state false→true, and the sibling row appears only after the tap. The other MergedSiblingsSection tap test (tantivy_search_results_parasha_test.dart:500) checks labels/opening, not semantics. Green on 6bc207ac2.
 test/search/semantic_merged_siblings_keyboard_test.dart | kept | T1 01.01 read fully (new, #8603, 1 case): Enter / numpadEnter on the counter toggle the sibling row without onKeyboardOpen; Enter on the card opens (exact 0/0/1). No other test covers onKeyboardOpen. Green on 6bc207ac2.
 T1 01.01: no commits.
+
+## RUN T2 01.01 03:47Z — upstream/dev 23f98fdfd → 1c6c0fe91 (#8576 #8591 #8595 #8601 #8654 #8659 …)
+CLAIM T2 01.01 04:00Z: test/search/literal_search_pattern_test.dart (+60, #8591 issue #8552) test/search/partial_regular_letter_primed_test.dart (new, #8591) — no open PR head (65 open, fetched 03:55Z) touches them; auditing now. Any change → NEW group test/audit-ta6c.
