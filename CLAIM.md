@@ -11,3 +11,8 @@ done so far:
 - plan: re-measure speed31 scenario (wip/fix-speed31 measure31/reading_test.dart + action_probe_quiet.patch, tools of perf/action-probe-btn) on #8678 head, normal + weak, CPU profile, look for removable work
 running: tool/perf_probe/setup_linux_probe_env.sh + fetch_real_library.sh (v44)
 next: profile build of reading_test, runs weak/normal, compare with speed31 dev numbers
+heartbeat: 2027-01-01T07:34:44Z
+- env ready (setup_linux_probe_env.sh, v44 in ~/.cache/otzaria-real-library), profile build of reading_test OK
+running: ACTION_PROBE_QUIET_NO_LAG=1 tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reading_test.dart --cpu weak --data real --runs 2 --warm 2 --no-build --out base-weak.tsv
+  (scenario = measure31/reading_test.dart, main() trimmed to ברכות, בראשית scroll + tail בראשית, plus a [PANE] print)
+- candidate A: text_book_screen.dart _focusContentAfterFrame (post-frame on every loaded build) runs isContentCovered + isTextInputFocusNode (2 ancestor walks) before the cheap "content already focused" check; reorder = same behaviour (speed31 profile: isTextInputFocusNode ~2%)
