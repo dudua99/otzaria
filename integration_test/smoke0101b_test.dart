@@ -237,8 +237,18 @@ void main() {
         ];
         final rashi = paneTexts.where((t) => RegExp('רש.י').hasMatch(t)).length;
         if (mode == 'below') {
-          final inline = find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().length;
-          _note('  below: רש"י text (רבי יצחק) shown inline in the reader: $inline');
+          var inline = find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().length;
+          _note('  below: רש"י text (רבי יצחק) shown inline before a tap: $inline');
+          final verse = find.textContaining('בָּרָ֣א אֱלֹהִ֑ים', findRichText: true);
+          _note('  below: verse widgets=${verse.evaluate().length}');
+          if (verse.evaluate().isNotEmpty) {
+            await tester.tap(verse.first, warnIfMissed: false);
+            await _pumpFor(tester, const Duration(seconds: 5));
+          }
+          inline = find.textContaining('רַבִּי יִצְחָק', findRichText: true).evaluate().length;
+          final list = _textsUnder('CommentaryListBase', max: 12);
+          _note('  below: after tapping verse 1: inline=$inline list=$list tabTexts=${_textsUnder('TabbedCommentaryPanel', max: 12)}');
+          _res('#8606 below+tap', inline > 0 || list.any((t) => RegExp('רש.י').hasMatch(t)), 'below: רש"י shown after selecting verse 1');
         }
         _note('  $mode: commentators=${tab.commentators} paneTexts=${paneTexts.take(10).toList()}');
         final texts = find.textContaining('בראשית').evaluate().length;
