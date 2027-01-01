@@ -13,3 +13,4 @@ done so far: fix 2 = Ctrl+Shift+C open of the commentary pane: no setState (assi
 next: related tests test/pdf_book + test/tabs branch vs base 59cb228f4 (worktree /home/user/base92), analyze, ui_lint, merge-tree with open PRs, TABLE.tsv, prbody/speed92-fix
 2027-01-01T22:46:31Z done so far: related tests branch 2499/0 failed; analyze/format/ui_lint clean; no new conflicts with open PRs; merge with dev d568bacbf clean. Draft BODY/TABLE in container only.
 next: base run (/home/user/base92, /tmp/claude-0/runrel.sh) then prbody/speed92-fix
+2027-01-01T22:50:20Z done: prbody/speed92-fix 81a207c (branch perf/pdfpage-0101 @ 4122e0def)
