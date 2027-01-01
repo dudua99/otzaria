@@ -31,14 +31,39 @@ class TabBackgroundPainter extends CustomPainter {
       ..color = color
       ..style = PaintingStyle.fill;
 
-    final path = Path();
-    const topRadius = AppTokens.radius;
-    const bottomRadius = _tabFlareRadius;
-
     // הצורה יושבת בתוך הגבולות, מ-[topInset] ועד `size.height`, ומוסיפה רק
     // [_tabBottomBleed] מתחת לסרגל — ראו [_topBarHeight]. המירכוז נעשה כאן ולא
     // בפריסה, כי ה-widget מקבל את כל גובה הסרגל והכרטיסיה נמוכה ממנו.
     final topInset = math.max(0.0, (size.height - bodyHeight) / 2);
+
+    canvas.drawPath(_bodyPath(size, topInset), paint);
+
+    final flare = flareOutline;
+    if (flare != null) {
+      canvas.drawPath(
+        _flareOutlinePath(size, topInset),
+        Paint()
+          ..color = flare
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = AppTokens.borderThin,
+      );
+    }
+
+    final border = borderColor;
+    if (border == null) return;
+    canvas.drawPath(
+      _borderPath(size, topInset),
+      Paint()
+        ..color = border
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = AppTokens.multiSelectedBorderWidth,
+    );
+  }
+
+  Path _bodyPath(Size size, double topInset) {
+    final path = Path();
+    const topRadius = AppTokens.radius;
+    const bottomRadius = _tabFlareRadius;
 
     path.moveTo(-bottomRadius, size.height + _tabBottomBleed);
     path.lineTo(-bottomRadius, size.height);
@@ -74,50 +99,45 @@ class TabBackgroundPainter extends CustomPainter {
     path.lineTo(size.width + bottomRadius, size.height + _tabBottomBleed);
 
     path.close();
-    canvas.drawPath(path, paint);
+    return path;
+  }
 
-    final flare = flareOutline;
-    if (flare != null) {
-      // אותה צורה בלי הבסיס, חצי קו פנימה. הקו של השורה הוא מסגרת ה-Container
-      // שמכווצת את התוכן, ולכן הוא יושב מיד מתחת לצייר: הכנפיים נגמרות בתוכו.
-      const i = AppTokens.borderThin / 2;
-      final h = size.height;
-      final outline = Path()
-        ..moveTo(-bottomRadius, h + i)
-        ..arcToPoint(
-          Offset(i, h - bottomRadius),
-          radius: const Radius.circular(bottomRadius),
-          clockwise: false,
-        )
-        ..lineTo(i, topInset + topRadius)
-        ..arcToPoint(
-          Offset(topRadius, topInset + i),
-          radius: const Radius.circular(topRadius - i),
-        )
-        ..lineTo(size.width - topRadius, topInset + i)
-        ..arcToPoint(
-          Offset(size.width - i, topInset + topRadius),
-          radius: const Radius.circular(topRadius - i),
-        )
-        ..lineTo(size.width - i, h - bottomRadius)
-        ..arcToPoint(
-          Offset(size.width + bottomRadius, h + i),
-          radius: const Radius.circular(bottomRadius),
-          clockwise: false,
-        );
-      canvas.drawPath(
-        outline,
-        Paint()
-          ..color = flare
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = AppTokens.borderThin,
+  Path _flareOutlinePath(Size size, double topInset) {
+    // אותה צורה בלי הבסיס, חצי קו פנימה. הקו של השורה הוא מסגרת ה-Container
+    // שמכווצת את התוכן, ולכן הוא יושב מיד מתחת לצייר: הכנפיים נגמרות בתוכו.
+    const topRadius = AppTokens.radius;
+    const bottomRadius = _tabFlareRadius;
+    const i = AppTokens.borderThin / 2;
+    final h = size.height;
+    return Path()
+      ..moveTo(-bottomRadius, h + i)
+      ..arcToPoint(
+        Offset(i, h - bottomRadius),
+        radius: const Radius.circular(bottomRadius),
+        clockwise: false,
+      )
+      ..lineTo(i, topInset + topRadius)
+      ..arcToPoint(
+        Offset(topRadius, topInset + i),
+        radius: const Radius.circular(topRadius - i),
+      )
+      ..lineTo(size.width - topRadius, topInset + i)
+      ..arcToPoint(
+        Offset(size.width - i, topInset + topRadius),
+        radius: const Radius.circular(topRadius - i),
+      )
+      ..lineTo(size.width - i, h - bottomRadius)
+      ..arcToPoint(
+        Offset(size.width + bottomRadius, h + i),
+        radius: const Radius.circular(bottomRadius),
+        clockwise: false,
       );
-    }
+  }
 
-    final border = borderColor;
-    if (border == null) return;
+  Path _borderPath(Size size, double topInset) {
+    const topRadius = AppTokens.radius;
     const inset = AppTokens.multiSelectedBorderWidth / 2;
-    final outline = Path()
+    return Path()
       ..moveTo(inset, size.height)
       ..lineTo(inset, topInset + topRadius)
       ..arcToPoint(
@@ -130,13 +150,6 @@ class TabBackgroundPainter extends CustomPainter {
         radius: const Radius.circular(topRadius - inset),
       )
       ..lineTo(size.width - inset, size.height);
-    canvas.drawPath(
-      outline,
-      Paint()
-        ..color = border
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = AppTokens.multiSelectedBorderWidth,
-    );
   }
 
   @override
