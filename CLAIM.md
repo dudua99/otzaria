@@ -6,3 +6,4 @@ next: read prbody/tourclose0101-fix, fetch branch fix/tour-close-0101, tests vs 
 - done: 2 new tests fail on dev d568bacbf (2/2) and pass on branch (32/32); code review ok (dispose clears hook before cubit close; loop waits new window)
 running: related 143 files -j 2 on branch (/tmp/w/qa) and base (/tmp/w/app = dev): bash /tmp/w/qa_run.sh <dir> <log>
 next: counts, analyze/format/ui_lint, merge-tree vs dev + open PRs, push QA commit to fix/tour-close-0101, prbody/tourclose0101-qa
+heartbeat: 2027-01-01T22:44:11Z (loop)
