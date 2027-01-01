@@ -17,3 +17,5 @@ branch fix/english-texts-0101 @ ad192263e (pushed; test + fix, advanced_search_c
 related tests (96 files) branch: +1248 -1 (guard, fixed: rerun 178 pass); base run in /work/base -> /work/out/rel_base.log
 real app: /work/app (detached dev) + integration_test/en0101b_shots_test.dart (copy in /work/out), run: bash /work/out/run.sh before|after
 next: BEFORE run (building), then checkout fix branch in /work/app, AFTER run, qa-shots/en0101b-real, prbody/en0101b-fix
+
+done: prbody/en0101b-fix 7cd669542 (branch fix/english-texts-0101 @ ad192263e, shots qa-shots/en0101b-real @ bf9c7c474) 2027-01-01T19:00:37Z
