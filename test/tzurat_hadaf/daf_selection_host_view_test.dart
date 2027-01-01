@@ -1,3 +1,4 @@
+import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:flutter/gestures.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
@@ -443,6 +444,64 @@ void main() {
     await t.tapAt(at, kind: PointerDeviceKind.mouse);
     await settle(t);
   }
+
+  testWidgets('a caret or a wider drag rebuilds no page', (
+    t,
+  ) async {
+    final host = _Host();
+    final (_, point) = await open(t, host);
+    final pageBuilds = <int>[0];
+    addTearDown(() => debugOnRebuildDirtyWidget = null);
+    debugOnRebuildDirtyWidget = (element, _) {
+      if (element.widget is DafSelectablePage) pageBuilds[0]++;
+    };
+
+    await t.tapAt(
+      point(8),
+      buttons: kSecondaryMouseButton,
+      kind: PointerDeviceKind.mouse,
+    );
+    await settle(t);
+    expect(find.text('פריט בדיקה'), findsOneWidget);
+    expect(pageBuilds[0], 0);
+    await t.sendKeyEvent(LogicalKeyboardKey.escape);
+    await settle(t);
+
+    // גרירה: אחרי שיש בחירה, הרחבתה אינה בונה את העמודים.
+    await t.pump(const Duration(milliseconds: 600));
+    final drag = await t.startGesture(point(1), kind: PointerDeviceKind.mouse);
+    await drag.moveTo(point(3));
+    await t.pump();
+    pageBuilds[0] = 0;
+    for (final offset in [4, 5, 6, 8]) {
+      await drag.moveTo(point(offset));
+      await t.pump();
+    }
+    final duringDrag = pageBuilds[0];
+    await drag.up();
+    await settle(t);
+    debugOnRebuildDirtyWidget = null;
+    expect(duringDrag, 0);
+  });
+
+  testWidgets('the copy button follows whether there is a selection', (
+    t,
+  ) async {
+    final host = _Host();
+    final (pager, point) = await open(t, host);
+    final copy = find.byIcon(FluentIcons.copy_24_regular);
+    expect(copy, findsNothing);
+
+    await doubleClick(t, point(1));
+    expect(pager.selection.hasSelection, isTrue);
+    expect(copy, findsOneWidget);
+
+    await t.pump(const Duration(milliseconds: 600));
+    await t.tapAt(point(8), kind: PointerDeviceKind.mouse);
+    await settle(t);
+    expect(pager.selection.hasSelection, isFalse);
+    expect(copy, findsNothing);
+  });
 
   testWidgets('shortcuts with extra modifiers pass through to the app', (
     t,
