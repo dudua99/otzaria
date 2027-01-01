@@ -3,3 +3,4 @@ instructions: WORKER.md + notes/jan01.md fresh0101 rules + section fresh0101b/fr
 plan: list our merged PRs (from dudua99/) into upstream/dev 20.12..29.12, read diffs, look for faults, prove with failing tests
 wip: wip/freshc-<n> (none yet)
 next: list merges
+2027-01-01T04:17:32Z progress: 134 merged PRs from dudua99 20.12-29.12 listed; reviewed #8394 #8124 #8310 #8386 #8316 #8117 #8121 #8164 #8240 (no fault found yet); next: #8160 #8122 #8245 #8303 #8344 #8349
