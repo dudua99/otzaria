@@ -18,3 +18,5 @@ heartbeat: 2027-01-01T18:38:39Z (loop, waiting on actions run 53179951523)
 next: read tmp/chk8257-out-53183285669 dev.log / before.log P8257 lines; write prbody/chk8257-fix; delete tmp/chk8257-* branches
 heartbeat: 2027-01-01T18:53:42Z (loop, waiting on actions run 53179951523)
 heartbeat: 2027-01-01T19:08:44Z (loop, waiting on actions run 53179951523)
+2027-01-01T19:12:24Z progress: run2 53183285669 inconclusive (window 224x201, click missed the page; keys reached Flutter in both, focus never left FLUTTERVIEW). run4 = 53185944547 on tmp/chk8257-run4 (window 1100x800, click on the input). run3 cancelled.
+next: read tmp/chk8257-out-53185944547; write prbody/chk8257-fix; delete tmp/chk8257-run1..4 and tmp/chk8257-out-* (or list them)
