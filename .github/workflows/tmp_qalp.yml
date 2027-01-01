@@ -1,0 +1,46 @@
+name: tmp-qa-lowpath0101
+on:
+  push:
+    branches: ['tmp/qa-lowpath0101-run*']
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: windows-2025
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with: {fetch-depth: 1}
+      - name: Inno Setup
+        shell: pwsh
+        timeout-minutes: 10
+        run: |
+          .\installer\install_inno_setup.ps1
+          $iscc = (Get-ChildItem "C:\Program Files*\Inno Setup 6\ISCC.exe", "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe" -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName)
+          "ISCC=$iscc" | Out-File -FilePath $env:GITHUB_ENV -Append
+          (Get-Item $iscc).VersionInfo.ProductVersion
+      - name: Probes
+        shell: pwsh
+        timeout-minutes: 5
+        continue-on-error: true
+        run: |
+          New-Item -ItemType Directory -Force C:\qa | Out-Null
+          (Get-Item $env:ISCC).VersionInfo.ProductVersion | Out-File C:\qa\summary.txt -Encoding utf8
+          foreach ($v in 'base','fix','full') {
+            & $env:ISCC "tool\qalp\probe_$v.iss" 2>&1 | Out-File "C:\qa\compile_$v.log" -Encoding utf8
+            "compile $v exit=$LASTEXITCODE" | Tee-Object -FilePath C:\qa\summary.txt -Append
+            $p = Start-Process "tool\qalp\probe_$v.exe" -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES',"/LOG=C:\qa\$v.inno.log" -Wait -PassThru
+            Get-Content "C:\qa\$v.inno.log" -Encoding UTF8 | Select-String ' QA ' | ForEach-Object { $_.Line } | Out-File C:\qa\summary.txt -Append -Encoding utf8
+          }
+          Get-WinSystemLocale | Out-String | Out-File C:\qa\summary.txt -Append -Encoding utf8
+      - name: Push results
+        if: always()
+        shell: bash
+        run: |
+          mkdir -p /c/qa && cd /c/qa
+          git init -q -b out
+          git config user.name dudua99
+          git config user.email 99@9900.co.il
+          git add -A
+          git commit -qm "qa-lowpath0101 ${{ github.run_id }}"
+          git push -q "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" out:refs/heads/tmp/qa-lowpath0101-out-${{ github.run_id }}
