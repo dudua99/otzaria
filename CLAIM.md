@@ -3,3 +3,8 @@ instructions: WORKER.md + notes/jan01.md sections firstup0101 + firstup0101b (+ 
 plan: real app (Linux) on a data folder made by 0.9.98.3 with personal books, attached library, PDF with notes, smart search vectors, two windows, Hebrew data path; then dev on it
 done so far: -
 next: read prbody/firstup0101-fix + wip/firstup-*
+2027-01-01T19:58:00Z progress:
+- env: Flutter 3.47.7 (/opt/f3.47.7) + 3.50.4, WPE old/new, library v41 db verified, qa491 model+vectors downloading to /work/sem
+- worktrees /work/old (0.9.98.3+809), /work/new (dev 0f5df3b1c)
+- plan HOME=/work/בית (Hebrew data root), personal folder with Hebrew path (txt + pdf), attached fixture db, notes on pdf, semantic staged import, second window
+next: build old linux debug (running), write harness integration_test/fu2_test.dart
