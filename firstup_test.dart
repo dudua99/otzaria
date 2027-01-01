@@ -10,6 +10,8 @@ import 'dart:io';
 
 import 'package:archive/archive.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:otzaria/navigation/side_panels/side_panels_controller.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
@@ -313,18 +315,21 @@ void main() {
 
     Future<void> searchUi(String label) async {
       try {
-        final rail = find.text('חיפוש');
-        if (rail.evaluate().isEmpty) {
-          _note('SEARCH $label: no rail item');
-          return;
-        }
-        await tester.tap(rail.first, warnIfMissed: false);
+        SidePanelsController.current.openSearch();
         await _pumpFor(tester, const Duration(seconds: 3));
+        _note('SEARCH $label panel: containers=${find.byType(IndexingWarningContainer).evaluate().length} '
+            'warning=${find.byType(IndexingWarning).evaluate().length}');
         final before = _screenTexts();
-        final fields = find.byType(EditableText);
-        _note('SEARCH $label: fields=${fields.evaluate().length}');
-        if (fields.evaluate().isEmpty) return;
-        await tester.enterText(fields.first, 'בראשית ברא');
+        final all = find.byType(EditableText);
+        final focused = [
+          for (final e in all.evaluate())
+            if ((e.widget as EditableText).focusNode.hasFocus) e,
+        ];
+        _note('SEARCH $label: fields=${all.evaluate().length} focused=${focused.length}');
+        if (focused.isEmpty) return;
+        await tester.enterText(find.byWidget(focused.first.widget), 'בראשית ברא');
+        await _pumpFor(tester, const Duration(milliseconds: 500));
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await tester.testTextInput.receiveAction(TextInputAction.search);
         await tester.testTextInput.receiveAction(TextInputAction.done);
         await _pumpFor(tester, const Duration(seconds: 6));
@@ -337,7 +342,7 @@ void main() {
             'container=${find.byType(IndexingWarningContainer).evaluate().length} '
             'providerInit=${prov.isInitialized.value} indexedBooks=${prov.indexedFilePaths.length} '
             'deferred=${prov.isIndexingDeferred.value} indexing=${ctx.read<IndexingBloc>().state.runtimeType}');
-        if (_mode == 'check3') {
+        if (_mode == 'check3' || _mode == 'check4') {
           for (final t in _screenTexts()) {
             _note('SEARCH $label ALL: $t');
           }
@@ -347,7 +352,7 @@ void main() {
       }
     }
 
-    if (_mode == 'check3') {
+    if (_mode == 'check3' || _mode == 'check4') {
       await searchUi('during-index');
       await _pumpFor(tester, const Duration(seconds: 20));
       await searchUi('during-index-2');
