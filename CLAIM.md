@@ -9,3 +9,4 @@ done so far:
 - rows "only Windows" of prbody/smoke0101-fix TABLE.tsv: #8516 touch kbd, #8536 minimise, #8464 hang diag, #8485 installer; #8576 skipped (accessibility stop)
 - pushed tmp/wc0101-run1 -> Actions run 53170388623 (windows-2025, 110 min limit); results land in tmp/wc0101-out-53170388623
 next: wait for the run, read C:\wc files from tmp/wc0101-out-53170388623, write prbody/wincheck0101-fix; tmp branches to delete: tmp/wc0101-run1, tmp/wc0101-out-*
+heartbeat: 2027-01-01T17:20:33Z (loop, waiting on run 53170388623)
