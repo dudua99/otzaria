@@ -72,12 +72,19 @@ void main() {
           ),
         );
         await tester.pumpAndSettle();
+        // המקורות מקופלים כברירת מחדל; פותחים אותם כדי שגם קישור המקור ייבדק.
+        await tester.ensureVisible(find.text('הצג מקורות'));
+        await tester.pump();
+        await tester.tap(find.text('הצג מקורות'));
+        await tester.pumpAndSettle();
         expect(tester.takeException(), isNull);
         final paragraphs = tester.renderObjectList<RenderParagraph>(
           find.byType(RichText),
         );
+        var sourcesChecked = 0;
         for (final paragraph in paragraphs) {
           final text = paragraph.text.toPlainText();
+          if (text.startsWith('מקור מפורט')) sourcesChecked++;
           if (text.contains(name) ||
               text.contains(relation) ||
               text.contains(description) ||
@@ -89,6 +96,7 @@ void main() {
             expect(rect.right, lessThanOrEqualTo(width));
           }
         }
+        expect(sourcesChecked, 1);
         await tester.ensureVisible(find.text(name));
         await tester.tap(find.text(name));
         await tester.pumpAndSettle();
@@ -97,9 +105,6 @@ void main() {
         final original = UrlLauncherPlatform.instance;
         UrlLauncherPlatform.instance = launcher;
         addTearDown(() => UrlLauncherPlatform.instance = original);
-        await tester.ensureVisible(find.text('הצג מקורות'));
-        await tester.tap(find.text('הצג מקורות'));
-        await tester.pumpAndSettle();
         final source = find.text(biography.sources.single.title!);
         await tester.ensureVisible(source);
         await tester.pump();
