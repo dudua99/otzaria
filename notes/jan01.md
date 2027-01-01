@@ -509,3 +509,33 @@ didChangeAppLifecycleState and window focus listeners all over lib (git grep): w
 
 ## smoke0101d
 Like smoke0101c: record, clear, a shortcut that is taken, reset, restart, shortcuts really work afterwards, also those that were set before #8679. English too. errors.txt must stay empty.
+
+## 22:15Z
+dev is d568bacbfc. New PR: 8745. 8737 got speed87. A speed change without a saving that can be measured in time or in built widgets is not submitted (speed88). Limits as in 18:25Z.
+
+## railtap0101 (note for the QA)
+The comment in nav_rail_item.dart tells history (779e0b85f): AGENTS.md forbids it. Shorten it to what the code does now, 2 lines at most. The new indentation makes a diff of 130 lines: if a small wrapper (one place, no new file) gives a short diff, prefer it.
+
+## oldvectors0101 (note for the QA)
+Shots: no real set of 2 GB is needed. A small file with the header of the old format that the engine answers with "oxv" is enough. Settings and the panel of the smart search, Hebrew and English.
+
+## pdfctrlc0101
+prbody/winpdfrx0101-fix, "לא הוכרע". Harness wip/fix-winpdfrx0101. SendInput with scan codes, check first with a key that surely works (Ctrl+F). dev only. Job with a time limit. If it works: say so, no code.
+
+## enrest0101
+prbody/en0101b-qa, "להחלטת המתחזקים": the two texts "השינויים נשמרים לספר זה" and "יחולו על ... בכל שולחנות העבודה". Based on fix/english-texts-0101 (#8740). If #8740 is still open when it is ready: say so, the coordinator adds it to #8740.
+
+## pluginbridge0101
+prbody/stack0101b-fix. Is it only the environment (root, missing library)? If yes: NO CHANGE and one line in TABLE.tsv. If a user can meet it: a bug row.
+
+## speed92
+Like speed87, on the branch of #8737 (perf/round-0101b). Numbers of built widgets for page change, zoom, opening and closing of the side panel.
+
+## speed93
+Rules of speed81, older TABLE.tsv first (speed52 speed65 speed76). #8678 and #8737 are in.
+
+## speed94
+What is built in the first book when the second one opens, and for every move of the divider.
+
+## bmlib0101
+prbody/libupd0101-fix finding 1, wip/libupd-1 @ 1ed3c4d5a. No code. Table: what is saved in a bookmark and in a history row today (maybe the heading or ref is already there and is enough to find the place without a new field), how NoteLocator works, how many of 200 places of v44 would be found in v45 by each way. Since when (git log) and open issues on it (search "סימניה" with closed ones too).
