@@ -386,6 +386,25 @@ void main() {
     );
   });
 
+  test('ישות HTML שאינה בטבלת stripHtml אינה מזיזה את הסימון', () {
+    // הדפדפן (html_parser) מפענח את &copy; לתו, ו-stripHtml מוחק אותה.
+    for (final entity in ['&copy;', '&rsquo;', '&rlm;']) {
+      final raw = 'אב$entity גד';
+      final result = renderer.renderWithRanges(
+        bookId: 'book',
+        sectionIndex: 0,
+        rawText: raw,
+        processedHtml: raw,
+        highlights: [_highlight(id: 'x', start: 3, end: 5, exactText: 'גד')],
+      );
+      expect(
+        [for (final r in result.ranges) result.text.substring(r.start, r.end)],
+        ['גד'],
+        reason: entity,
+      );
+    }
+  });
+
   test('ranges and spans after <br> follow the text nodes, not stripHtml', () {
     const raw = 'אב<br>גד';
     final result = renderer.renderWithRanges(
