@@ -103,6 +103,20 @@ void main() {
           ),
           cancelRequestId: LexicalSearchRequestIds.next(),
         );
+        final restartMs = int.parse(env['CNT_RESTART_MS'] ?? '0');
+        if (restartMs > 0) {
+          // as speed93's probe did: the tab runs the query when it is shown,
+          // then the same query is sent again; the bloc cancels the first
+          final first = request.copyWith(
+            cancelRequestId: LexicalSearchRequestIds.next(),
+          );
+          final sub = repository
+              .searchTextsStreamWithCounts(first, chunkSize: 50)
+              .listen((_) {});
+          await Future<void>.delayed(Duration(milliseconds: restartMs));
+          await repository.cancelLexicalSearch(first.cancelRequestId!);
+          await sub.cancel();
+        }
         final sw = Stopwatch()..start();
         int? firstCountMs;
         int? firstResultsMs;
@@ -135,7 +149,7 @@ void main() {
           }
         }
         note(
-          'query="$query" round=$round firstCountMs=$firstCountMs '
+          'query="$query" round=$round restartMs=$restartMs firstCountMs=$firstCountMs '
           'firstResultsMs=$firstResultsMs finalCountMs=$finalCountMs '
           'streamEndMs=${sw.elapsedMilliseconds} total=$total '
           'progressEvents=$progress shown=$shown timedOut=$timedOut',
