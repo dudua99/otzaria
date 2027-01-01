@@ -38,3 +38,4 @@ heartbeat: 2027-01-01T09:44:02Z
 next: counts, analyze, ui_lint, TABLE/BODY/VERDICT
 heartbeat: 2027-01-01T09:55:37Z (suites running: branch +2543, base +2960; analyze clean, ui_lint --check 0 new; TABLE.tsv drafted)
 heartbeat: 2027-01-01T10:13:08Z (suites still running, ~+7350)
+done: prbody/speed67-fix 2c4de26f6 (READY, perf/settings3-0101 @ efd7f7222; 3 places left out for open PRs #8693 #8606, pairs on wip/fix-speed67) 2027-01-01T10:22:52Z
