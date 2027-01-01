@@ -6,3 +6,4 @@ wip: wip/fix-speed90 (probe test test/zz_speed90/probe_test.dart on dev d568bacb
 done so far:
 - probe on dev: open tab 873 builds/272 reads; toggle a topic 1436 builds/270 reads (model re-read); recording: J (save) 818 reads; typing in search 270 reads + 699-1709 builds per key
 next: find what in the save path reads 818 times; decide what can go without new state
+done: prbody/speed90-fix 49df42aad3e120e4bbc16904f95b7d50d65f6e3f (NOT READY, scout: no change) 2027-01-01T22:02:24Z
