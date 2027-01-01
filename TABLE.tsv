@@ -1,0 +1,4 @@
+קובץ מקורי	שורות לפני	שורות אחרי	קובץ חדש	שורות	מה עבר לשם	commit
+lib/core/info/view/app_info_dialog.dart	817	162	lib/core/info/view/info_section_view.dart	668	מקטע נושא אחד בדיאלוג המידע (InfoSectionView, לפני כן ‎_InfoSection) וכל הכרטיסים שלו: תיקיות, ספרייה מצורפת, נתיב, תוספים, שגיאות, "עוד"; וגם InfoTopicIcon, ‏‎_canOpenPaths ו-‎_openInfoPath	7ff16c3916
+lib/utils/file/legacy_word_to_otzaria.dart	821	563	lib/utils/file/legacy_word_paragraphs.dart	265	בניית הפסקאות מזרם התווים של Word הישן: buildLegacyWordParagraphs (לפני כן ‎_buildParagraphs), ‏legacyWordPlainText (לפני כן ‎_plainText), ‏LegacyWordText (לפני כן ‎_Text), מחסנית השדות ותווי הבקרה	b49a9f618b
+lib/data/data_providers/sqlite_data_provider.dart	806	734	lib/data/data_providers/book_toc_reader.dart	80	קריאת תוכן העניינים של ספר: readBookTocTree, ‏readBookTocEntries ו-‎_bookTocJob	01c44dd3ce
