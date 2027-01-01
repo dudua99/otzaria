@@ -1,0 +1,45 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+
+import '../library/view/library_panel_harness.dart';
+import '../test_helpers/memory_cache_provider.dart';
+
+void main() {
+  setUp(() => Settings.init(cacheProvider: MemoryCacheProvider()));
+
+  testWidgets('probe: time of the search-start frame', (tester) async {
+    final library = panelLibrary([]);
+    library.books.addAll([
+      for (var i = 0; i < 200; i++)
+        TextBook(title: 'ספר $i', order: i, category: library),
+    ]);
+    final harness = await LibraryPanelHarness.live(
+      tester,
+      library: library,
+      search: (q) async {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        return panelResults(library.books.sublist(0, 200 - (q.length % 7)));
+      },
+    );
+    await harness.search(tester, 'ספר');
+    final start = <int>[];
+    final arrive = <int>[];
+    const words = ['ספרא', 'ספרב', 'ספרג', 'ספרד', 'ספרה', 'ספרו', 'ספרז',
+      'ספרח', 'ספרט', 'ספרי', 'ספרכ', 'ספרל', 'ספרמ', 'ספרנ', 'ספרס'];
+    for (final w in words) {
+      await tester.enterText(panelSearchField, w);
+      await tester.pump();
+      final sw = Stopwatch()..start();
+      await tester.pump(const Duration(milliseconds: 260));
+      start.add(sw.elapsedMicroseconds);
+      sw.reset();
+      await tester.pump(const Duration(milliseconds: 150));
+      arrive.add(sw.elapsedMicroseconds);
+      await harness.settle(tester);
+    }
+    int med(List<int> l) => (List.of(l)..sort())[l.length ~/ 2];
+    // ignore: avoid_print
+    print('TIME start_med_us=${med(start.sublist(3))} arrive_med_us=${med(arrive.sublist(3))}');
+  });
+}

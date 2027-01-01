@@ -1,0 +1,84 @@
+import 'package:flutter/widgets.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:otzaria/library/view/library_rows.dart';
+import 'package:otzaria/library/view/library_panel.dart' show zzTreeRows;
+import 'package:otzaria/models/books.dart';
+import 'package:otzaria/settings/engine/app_settings_store.dart';
+
+import '../library/view/library_panel_harness.dart';
+import '../test_helpers/memory_cache_provider.dart';
+
+void main() {
+  setUp(() => Settings.init(cacheProvider: MemoryCacheProvider()));
+
+  testWidgets('probe: builds per letter in the library filter', (tester) async {
+    final library = panelLibrary([
+      for (var c = 0; c < 30; c++) panelCategory('קטגוריה $c', order: c),
+    ]);
+    library.books.addAll([
+      for (var i = 0; i < 200; i++)
+        TextBook(title: 'ספר $i', order: i, category: library),
+    ]);
+    final counts = <String, int>{};
+    var total = 0;
+    debugOnRebuildDirtyWidget = (element, _) {
+      total++;
+      final n = element.widget.runtimeType.toString();
+      counts[n] = (counts[n] ?? 0) + 1;
+    };
+    addTearDown(() => debugOnRebuildDirtyWidget = null);
+    final harness = await LibraryPanelHarness.live(
+      tester,
+      library: library,
+      search: (q) async {
+        await Future<void>.delayed(const Duration(milliseconds: 100));
+        return panelResults(q == 'ספר' ? library.books : library.books.sublist(0, 200 - q.length * 3));
+      },
+    );
+    final rows = find.byType(LibraryRow, skipOffstage: false).evaluate().length;
+    final top = (counts.entries.toList()
+          ..sort((a, b) => b.value.compareTo(a.value)))
+        .take(15)
+        .map((e) => '${e.key}=${e.value}')
+        .join(' ');
+    // ignore: avoid_print
+    print('OPEN treeRows=$zzTreeRows total=$total rowsOnScreen=$rows rowBuilds=${counts['LibraryRow']} :: $top');
+    total = 0;
+    counts.clear();
+    await harness.search(tester, 'ספר');
+    // ignore: avoid_print
+    print('FIRST SEARCH total=$total');
+    for (final word in ['ספרי', 'ספרים', 'ספרימ']) {
+      total = 0;
+      counts.clear();
+      await tester.enterText(panelSearchField, word);
+      await tester.pump();
+      final letter = total;
+      final top = (counts.entries.toList()
+            ..sort((a, b) => b.value.compareTo(a.value)))
+          .take(25)
+          .map((e) => '${e.key}=${e.value}')
+          .join(' ');
+      // ignore: avoid_print
+      print('LETTER $word total=$letter :: $top');
+      total = 0;
+      counts.clear();
+      await tester.pump(const Duration(milliseconds: 260));
+      // ignore: avoid_print
+      print('  after debounce (search started) total=$total');
+      total = 0;
+      await tester.pump(const Duration(milliseconds: 50));
+      // ignore: avoid_print
+      print('  mid-search total=$total');
+      total = 0;
+      await tester.pump(const Duration(milliseconds: 100));
+      // ignore: avoid_print
+      print('  results arrived total=$total');
+      total = 0;
+      await harness.settle(tester);
+      // ignore: avoid_print
+      print('RESULTS $word total=$total');
+    }
+    debugOnRebuildDirtyWidget = null;
+  });
+}
