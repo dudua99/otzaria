@@ -6,3 +6,5 @@ running: flutter analyze in both; then full suite: cd /root/u && flutter test -j
 next: compare failures per test (only failures dev lacks count), bisect pair of commits for each, BODY/VERDICT -> prbody/union0101-qa
 note: upstream/dev moved to ca66bd5a2 (#8657, #8650 merged); merge-tree check vs it at the end
 heartbeat: 2027-01-01T00:40:29Z
+done so far: flutter analyze: No issues found on 65bc22bddf and on dev b9993cfda
+running since 2027-01-01T00:42:13Z: both full suites (-j 2 each), logs /root/res/u.log d.log
