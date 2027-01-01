@@ -9,3 +9,4 @@ done so far:
 - flutter 3.50.1 in ~/sdk (needs apt libgtk-3-dev for super_native_extensions build)
 - new test passes on branch 9d11a006f, fails on dev 32216a1b2 with "Bad state: seforim.db is held for an external write"
 next: review callers/bloc, related tests branch vs ../base, analyze/format/ui_lint, merge-tree
+done: prbody/indexrace0101-qa 282f98c9d 2027-01-01T09:55:12Z
