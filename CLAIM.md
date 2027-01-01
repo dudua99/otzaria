@@ -27,3 +27,4 @@ progress 2027-01-01T18:06:10Z:
 - fix B (tool/wc0101/fixB_cleanup.iss: raw Pos first, then Lowercase) proven on real Inno in run4 (53177357698, cancelled after the Inno step): s1 backup removed, all user files kept; s5/s6/s7 as designed
 - run3 53176739274 running: fixed app driver (#8536/#8464/#8516)
 next: proposal branch wip/wincheck-8485 (FPC probe emulates Inno Lowercase -> failing test, then fix); read run3 drive results; write prbody/wincheck0101-fix
+heartbeat: 2027-01-01T18:20:43Z (loop, waiting on run 53170388623)
