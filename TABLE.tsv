@@ -1,0 +1,12 @@
+area	0.9.98.3 (create3)	dev 0f5df3b1c (first start + second start)	result
+data folder with a Hebrew path	/work/בית/.local/share/otzaria	same path, all files read	kept
+personal folder (Hebrew path) 2 txt + 1 PDF	3 books, source u	3 books, source u, folder exists, db=false	kept
+attached library (Hebrew file name)	"ספרייה מצורפת", link, 3 books	same after LoadAttachedLibraries (the bloc loads on demand)	kept
+notes: personal txt, txt in a subfolder, PDF page 2, attached book	4 notes, all located	4 notes, all located	kept
+bookmarks on a personal book and on an attached book	2	2	kept
+tabs in the main window incl. PDF page 2	4 (slot 1)	4, PDF page 2, file exists	kept
+second window with 2 tabs (opened by ctrl+alt+n, books by the library field), app ended by SIGTERM	slot 2: ברכות, שבת, own bounds	real app: 2 windows, same tabs, same positions	kept
+dev own second window round trip	-	opened, SIGTERM, restart: 2 windows, same tabs	kept
+smart search qa491 (model + 2.0 GB OXV set)	ready, hybrid search returned results	needsDownload, vectors absent; settings: "הנתונים עוד לא הורדו"	FINDING 1
+errors.txt	-	only "Library Update Error 403" (proxy of this machine)	clean
+first 20 s on screen	-	only the index rebuild dialog (auto index update was off in this data; old-engine index)	true message
