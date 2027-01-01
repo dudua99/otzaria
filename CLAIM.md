@@ -6,3 +6,4 @@ instructions: notes/jan01.md merge0101 + FIX.md
 2027-01-01T17:07:56Z progress: harness /work/app/integration_test/merge0101_test.dart (copy goes to prbody), run1 running (all groups, index build ~30 min). re-run: bash /work/out/run.sh <outdir> [--dart-define=ONLY=find,notes]
 2027-01-01T17:17:51Z progress: run1 results in /work/run1 (PASS #8710 #8675 #8685 find-both #8698 #8692 #8699 #8676; #8696 FAIL needs run2 with instrumentation; #8686 needs packaged plugins -> run2). suite ~6700 tests. next: run2 ONLY=pdf,plugins after run1 search
 2027-01-01T17:31:47Z heartbeat: run1 indexing 4829/8321, suite 8359 pass 0 fail so far
+2027-01-01T17:48:56Z heartbeat: run1 indexing 7663/8321, suite 12644 pass 0 fail
