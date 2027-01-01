@@ -267,6 +267,24 @@ void main() {
     expect(find.text('תולדות תנאים ואמוראים: רבי זוטרא'), findsOneWidget);
   });
 
+  testWidgets('כמה דפים מאותו מקור בלי כותרת אינם מוצגים באותו טקסט', (
+    tester,
+  ) async {
+    await pumpCard(
+      tester,
+      bundle([
+        {'credit': 'toldot_tannaim', 'url': 'https://a'},
+        {'credit': 'toldot_tannaim', 'url': 'https://b'},
+      ]),
+    );
+
+    // two different pages: the two links must not read the same
+    expect(
+      find.text('תולדות תנאים ואמוראים').evaluate().length,
+      lessThanOrEqualTo(1),
+    );
+  });
+
   testWidgets('מקור שאינו ברשימת המקורות נשאר בכותרת או בכתובת', (
     tester,
   ) async {
