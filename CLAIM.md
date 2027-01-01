@@ -706,3 +706,5 @@ T1 01.01 note (not an audit): 27 test/pdf_book files changed on b4d907044..6bc20
 
 ## RUN T3 01.01 01:50Z (helping; ta11–ta14 done) — upstream/dev 23f98fdfd
 CLAIM T3 01.01 01:50Z: test/tzurat_hadaf/talmud_daf_index_map_test.dart — changed on dev after the last read (ca66bd5a2), no open PR head touches it; auditing now.
+test/tzurat_hadaf/talmud_daf_index_map_test.dart | kept | T3 01.01 read the new group 'titleForPages (issue #8633)' (5 tests, protected tag) on dev 23f98fdfd + lib titleForPages (talmud_daf_index_map.dart:84, only caller talmud_daf_strategy.dart:477): introductions / intro+verse, verse page, commentary page → verse before it (_lastLineBefore), cross-chapter range (_withoutSharedHead), null refs → null. Mutations: drop ?? _lastLineBefore → 'commentary page' fails; '$start–$end' → 3 fail. No other test of titleForPages. Rest of file unchanged since its audit.
+T3 01.01: no commits (kept).
