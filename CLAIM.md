@@ -16,3 +16,4 @@ heartbeat: 2027-01-01T07:34:44Z
 running: ACTION_PROBE_QUIET_NO_LAG=1 tool/perf_probe/run_action_probe.sh --scenario integration_test/action_probe/reading_test.dart --cpu weak --data real --runs 2 --warm 2 --no-build --out base-weak.tsv
   (scenario = measure31/reading_test.dart, main() trimmed to ברכות, בראשית scroll + tail בראשית, plus a [PANE] print)
 - candidate A: text_book_screen.dart _focusContentAfterFrame (post-frame on every loaded build) runs isContentCovered + isTextInputFocusNode (2 ancestor walks) before the cheap "content already focused" check; reorder = same behaviour (speed31 profile: isTextInputFocusNode ~2%)
+done: prbody/speed63-fix 85bcdf6 (SCOUT DONE, no change; data wip/fix-speed63 81fa1e9) 2027-01-01T08:03:37Z
