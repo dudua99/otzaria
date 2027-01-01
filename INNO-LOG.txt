@@ -1,0 +1,90 @@
+== dev exit=1
+2027-01-01 20:30:47.420   LP variant=dev ACP=1252 Lowercase="d:\תוכנות\אוצריא"
+2027-01-01 20:30:47.420   LP d1 literal Lowercase: len=6 [100 58 92 1488 1489 59 ]
+2027-01-01 20:30:47.420   LP d2 var(registry) raw: len=6 [68 58 92 1488 1489 59 ] Lowercase: len=6 [100 58 92 1488 1489 59 ]
+2027-01-01 20:30:47.420   LP d3 needle var: len=7 [59 100 58 92 63 63 59 ] needle array: len=7 [59 100 58 92 63 63 59 ]
+2027-01-01 20:30:47.420   LP d4 Lowercase(";"+var): len=7 [59 100 58 92 1488 1489 59 ] Pos(needle)=0 Pos(array)=0
+2027-01-01 20:30:47.420   LP d5 Lowercase(var literal-assigned): len=5 [100 58 92 1488 1489 ] AnsiLowercase: len=5 [100 58 92 63 63 ]
+2027-01-01 20:30:47.422   LP p10-hebrew-user remove("C:\Users\משה\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other" -> "C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other"
+2027-01-01 20:30:47.422   LP p11-hebrew-user contains("C:\Users\משה\AppData\Local\Programs\Otzaria") in "C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other" = True
+2027-01-01 20:30:47.422   LP p1-install contains("D:\תוכנות\אוצריא") in "C:\Tools;D:\תוכנות\פייתון;C:\Other" = True
+2027-01-01 20:30:47.422   LP p2-uninstall remove("D:\תוכנות\אוצריא") from "C:\Tools;D:\תוכנות\פייתון;D:\תוכנות\אוצריא;C:\Other" -> "C:\Tools;D:\תוכנות\פייתון;D:\תוכנות\אוצריא;C:\Other"
+2027-01-01 20:30:47.422   LP p3-uninstall-slash remove("D:\תוכנות\אוצריא") from "D:\תוכנות\פייתון\;D:\תוכנות\אוצריא\" -> "D:\תוכנות\פייתון\;D:\תוכנות\אוצריא\"
+2027-01-01 20:30:47.422   LP p4-same-hebrew contains("D:\תוכנות\אוצריא") in "C:\Tools;D:\תוכנות\אוצריא\;C:\Other" = True
+2027-01-01 20:30:47.422   LP p5-same-hebrew remove("D:\תוכנות\אוצריא") from "C:\Tools;D:\תוכנות\אוצריא;D:\תוכנות\אוצריא\;C:\Other" -> "C:\Tools;D:\תוכנות\אוצריא;D:\תוכנות\אוצריא\;C:\Other"
+2027-01-01 20:30:47.422   LP p6-ascii-case contains("C:\Program Files\Otzaria") in "C:\Tools;C:\PROGRAM FILES\OTZARIA\;C:\Other" = True
+2027-01-01 20:30:47.422   LP p7-ascii-case remove("C:\Program Files\Otzaria") from "C:\Tools;C:\PROGRAM FILES\OTZARIA\;c:\program files\otzaria;C:\Other" -> "C:\Tools;C:\Other"
+2027-01-01 20:30:47.422   LP p8-mixed-case remove("C:\Users\משה\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\OTZARIA" -> "C:\Users\משה\AppData\Local\Programs\OTZARIA"
+2027-01-01 20:30:47.422   LP p9-user-dir remove("C:\Users\דוד\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\Otzaria" -> "C:\Users\משה\AppData\Local\Programs\Otzaria"
+2027-01-01 20:30:47.423   LP n1 LibraryPathsOverlap(D:\ספרים\books, D:\אוצרי\books) = False
+2027-01-01 20:30:47.423   LP n2 LibraryPathsOverlap(D:\ספרים\books, D:\ספרים\index) = False
+2027-01-01 20:30:47.423   LP n3 LibraryPathsOverlap(D:\ספרים\books, D:\ספרים\.otzaria-library-install) = False
+2027-01-01 20:30:47.423   LP n4 PathStartsWith(C:\משתמש\Otzaria, {commonpf}) = False commonpf="C:\Program Files (x86)"
+2027-01-01 20:30:47.423   LP n5 PathStartsWith(C:\PROGRAM FILES\Otzaria, {commonpf}) = False
+2027-01-01 20:30:47.435   LP n6 IsPathUnder(Lowercase(C:\תכנית\x\), {win}) = False win="C:\Windows" commonappdata="C:\ProgramData"
+2027-01-01 20:30:47.435   LP n7 IsPathUnder(Lowercase(C:\PROGRAM FILES\Otzaria\), {commonpf}) = False
+2027-01-01 20:30:47.435   LP n8 GetLibraryIndexPath condition Pos(Lowercase(D:\אוצרי\), Lowercase(D:\ספרים\books)) = 1
+2027-01-01 20:30:47.435   LP n9 CompareText(D:\אוצרי, D:\ספרים) = -17
+2027-01-01 20:30:47.469   LP n10 userappdata="C:\Users\runneradmin\AppData\Roaming" autopf="C:\Users\runneradmin\AppData\Local\Programs"
+== fix exit=1
+2027-01-01 20:30:48.304   LP variant=fix ACP=1252 Lowercase="d:\תוכנות\אוצריא"
+2027-01-01 20:30:48.306   LP d1 literal Lowercase: len=6 [100 58 92 1488 1489 59 ]
+2027-01-01 20:30:48.306   LP d2 var(registry) raw: len=6 [68 58 92 1488 1489 59 ] Lowercase: len=6 [100 58 92 1488 1489 59 ]
+2027-01-01 20:30:48.306   LP d3 needle var: len=7 [59 100 58 92 63 63 59 ] needle array: len=7 [59 100 58 92 63 63 59 ]
+2027-01-01 20:30:48.306   LP d4 Lowercase(";"+var): len=7 [59 100 58 92 1488 1489 59 ] Pos(needle)=0 Pos(array)=0
+2027-01-01 20:30:48.306   LP d5 Lowercase(var literal-assigned): len=5 [100 58 92 1488 1489 ] AnsiLowercase: len=5 [100 58 92 63 63 ]
+2027-01-01 20:30:48.306   LP p10-hebrew-user remove("C:\Users\משה\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other" -> "C:\Other"
+2027-01-01 20:30:48.306   LP p11-hebrew-user contains("C:\Users\משה\AppData\Local\Programs\Otzaria") in "C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other" = True
+2027-01-01 20:30:48.306   LP p1-install contains("D:\תוכנות\אוצריא") in "C:\Tools;D:\תוכנות\פייתון;C:\Other" = False
+2027-01-01 20:30:48.306   LP p2-uninstall remove("D:\תוכנות\אוצריא") from "C:\Tools;D:\תוכנות\פייתון;D:\תוכנות\אוצריא;C:\Other" -> "C:\Tools;D:\תוכנות\פייתון;C:\Other"
+2027-01-01 20:30:48.306   LP p3-uninstall-slash remove("D:\תוכנות\אוצריא") from "D:\תוכנות\פייתון\;D:\תוכנות\אוצריא\" -> "D:\תוכנות\פייתון\"
+2027-01-01 20:30:48.306   LP p4-same-hebrew contains("D:\תוכנות\אוצריא") in "C:\Tools;D:\תוכנות\אוצריא\;C:\Other" = True
+2027-01-01 20:30:48.306   LP p5-same-hebrew remove("D:\תוכנות\אוצריא") from "C:\Tools;D:\תוכנות\אוצריא;D:\תוכנות\אוצריא\;C:\Other" -> "C:\Tools;C:\Other"
+2027-01-01 20:30:48.308   LP p6-ascii-case contains("C:\Program Files\Otzaria") in "C:\Tools;C:\PROGRAM FILES\OTZARIA\;C:\Other" = True
+2027-01-01 20:30:48.308   LP p7-ascii-case remove("C:\Program Files\Otzaria") from "C:\Tools;C:\PROGRAM FILES\OTZARIA\;c:\program files\otzaria;C:\Other" -> "C:\Tools;C:\Other"
+2027-01-01 20:30:48.308   LP p8-mixed-case remove("C:\Users\משה\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\OTZARIA" -> ""
+2027-01-01 20:30:48.308   LP p9-user-dir remove("C:\Users\דוד\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\Otzaria" -> "C:\Users\משה\AppData\Local\Programs\Otzaria"
+2027-01-01 20:30:48.308   LP n1 LibraryPathsOverlap(D:\ספרים\books, D:\אוצרי\books) = False
+2027-01-01 20:30:48.308   LP n2 LibraryPathsOverlap(D:\ספרים\books, D:\ספרים\index) = False
+2027-01-01 20:30:48.308   LP n3 LibraryPathsOverlap(D:\ספרים\books, D:\ספרים\.otzaria-library-install) = False
+2027-01-01 20:30:48.308   LP n4 PathStartsWith(C:\משתמש\Otzaria, {commonpf}) = False commonpf="C:\Program Files (x86)"
+2027-01-01 20:30:48.308   LP n5 PathStartsWith(C:\PROGRAM FILES\Otzaria, {commonpf}) = False
+2027-01-01 20:30:48.310   LP n6 IsPathUnder(Lowercase(C:\תכנית\x\), {win}) = False win="C:\Windows" commonappdata="C:\ProgramData"
+2027-01-01 20:30:48.310   LP n7 IsPathUnder(Lowercase(C:\PROGRAM FILES\Otzaria\), {commonpf}) = False
+2027-01-01 20:30:48.310   LP n8 GetLibraryIndexPath condition Pos(Lowercase(D:\אוצרי\), Lowercase(D:\ספרים\books)) = 1
+2027-01-01 20:30:48.310   LP n9 CompareText(D:\אוצרי, D:\ספרים) = -17
+2027-01-01 20:30:48.312   LP n10 userappdata="C:\Users\runneradmin\AppData\Roaming" autopf="C:\Users\runneradmin\AppData\Local\Programs"
+== full exit=1
+2027-01-01 20:30:49.042   LP variant=full ACP=1252 Lowercase="d:\תוכנות\אוצריא"
+2027-01-01 20:30:49.043   LP d1 literal Lowercase: len=6 [100 58 92 1488 1489 59 ]
+2027-01-01 20:30:49.043   LP d2 var(registry) raw: len=6 [68 58 92 1488 1489 59 ] Lowercase: len=6 [100 58 92 1488 1489 59 ]
+2027-01-01 20:30:49.043   LP d3 needle var: len=7 [59 100 58 92 63 63 59 ] needle array: len=7 [59 100 58 92 63 63 59 ]
+2027-01-01 20:30:49.043   LP d4 Lowercase(";"+var): len=7 [59 100 58 92 1488 1489 59 ] Pos(needle)=0 Pos(array)=0
+2027-01-01 20:30:49.043   LP d5 Lowercase(var literal-assigned): len=5 [100 58 92 1488 1489 ] AnsiLowercase: len=5 [100 58 92 63 63 ]
+2027-01-01 20:30:49.043   LP p10-hebrew-user remove("C:\Users\משה\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other" -> "C:\Other"
+2027-01-01 20:30:49.043   LP p11-hebrew-user contains("C:\Users\משה\AppData\Local\Programs\Otzaria") in "C:\Users\משה\AppData\Local\Programs\Otzaria;C:\Other" = True
+2027-01-01 20:30:49.043   LP p1-install contains("D:\תוכנות\אוצריא") in "C:\Tools;D:\תוכנות\פייתון;C:\Other" = False
+2027-01-01 20:30:49.043   LP p2-uninstall remove("D:\תוכנות\אוצריא") from "C:\Tools;D:\תוכנות\פייתון;D:\תוכנות\אוצריא;C:\Other" -> "C:\Tools;D:\תוכנות\פייתון;C:\Other"
+2027-01-01 20:30:49.043   LP p3-uninstall-slash remove("D:\תוכנות\אוצריא") from "D:\תוכנות\פייתון\;D:\תוכנות\אוצריא\" -> "D:\תוכנות\פייתון\"
+2027-01-01 20:30:49.043   LP p4-same-hebrew contains("D:\תוכנות\אוצריא") in "C:\Tools;D:\תוכנות\אוצריא\;C:\Other" = True
+2027-01-01 20:30:49.045   LP p5-same-hebrew remove("D:\תוכנות\אוצריא") from "C:\Tools;D:\תוכנות\אוצריא;D:\תוכנות\אוצריא\;C:\Other" -> "C:\Tools;C:\Other"
+2027-01-01 20:30:49.045   LP p6-ascii-case contains("C:\Program Files\Otzaria") in "C:\Tools;C:\PROGRAM FILES\OTZARIA\;C:\Other" = True
+2027-01-01 20:30:49.046   LP p7-ascii-case remove("C:\Program Files\Otzaria") from "C:\Tools;C:\PROGRAM FILES\OTZARIA\;c:\program files\otzaria;C:\Other" -> "C:\Tools;C:\Other"
+2027-01-01 20:30:49.046   LP p8-mixed-case remove("C:\Users\משה\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\OTZARIA" -> ""
+2027-01-01 20:30:49.046   LP p9-user-dir remove("C:\Users\דוד\AppData\Local\Programs\Otzaria") from "C:\Users\משה\AppData\Local\Programs\Otzaria" -> "C:\Users\משה\AppData\Local\Programs\Otzaria"
+2027-01-01 20:30:49.046   LP n1 LibraryPathsOverlap(D:\ספרים\books, D:\אוצרי\books) = False
+2027-01-01 20:30:49.046   LP n2 LibraryPathsOverlap(D:\ספרים\books, D:\ספרים\index) = False
+2027-01-01 20:30:49.046   LP n3 LibraryPathsOverlap(D:\ספרים\books, D:\ספרים\.otzaria-library-install) = False
+2027-01-01 20:30:49.046   LP n4 PathStartsWith(C:\משתמש\Otzaria, {commonpf}) = False commonpf="C:\Program Files (x86)"
+2027-01-01 20:30:49.046   LP n5 PathStartsWith(C:\PROGRAM FILES\Otzaria, {commonpf}) = False
+2027-01-01 20:30:49.048   LP n6 IsPathUnder(Lowercase(C:\תכנית\x\), {win}) = False win="C:\Windows" commonappdata="C:\ProgramData"
+2027-01-01 20:30:49.048   LP n7 IsPathUnder(Lowercase(C:\PROGRAM FILES\Otzaria\), {commonpf}) = False
+2027-01-01 20:30:49.048   LP n8 GetLibraryIndexPath condition Pos(Lowercase(D:\אוצרי\), Lowercase(D:\ספרים\books)) = 1
+2027-01-01 20:30:49.048   LP n9 CompareText(D:\אוצרי, D:\ספרים) = -17
+2027-01-01 20:30:49.048   LP n10 userappdata="C:\Users\runneradmin\AppData\Roaming" autopf="C:\Users\runneradmin\AppData\Local\Programs"
+
+LCID             Name             DisplayName
+----             ----             -----------
+1033             en-US            English (United States)
+
+
