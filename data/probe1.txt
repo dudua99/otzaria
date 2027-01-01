@@ -1,0 +1,47 @@
+S72 W=3 T=20 run=2 total=7622us mutate=5542us
+S72 W=3 T=20 run=3 total=8581us mutate=6072us
+S72 W=3 T=20 run=4 total=6023us mutate=4339us
+S72 W=3 T=20 run=5 total=6053us mutate=4314us
+S72 W=3 T=20 run=6 total=6455us mutate=4378us
+S72 W=3 T=20 run=7 total=6299us mutate=4135us
+S72 W=3 T=20 run=8 total=6419us mutate=4677us
+S72 W=3 T=20 run=9 total=7158us mutate=5431us
+S72 W=3 T=20 run=10 total=5876us mutate=4036us
+S72 W=3 T=20 run=11 total=5364us mutate=3727us
+S72 SUMMARY W=3 T=20 median_total=6297us clone20tabs=652us
+S72 W=31 T=20 run=2 total=24139us mutate=22745us
+S72 W=31 T=20 run=3 total=19922us mutate=18560us
+S72 W=31 T=20 run=4 total=21376us mutate=19876us
+S72 W=31 T=20 run=5 total=20104us mutate=18693us
+S72 W=31 T=20 run=6 total=21488us mutate=19885us
+S72 W=31 T=20 run=7 total=38785us mutate=35995us
+S72 W=31 T=20 run=8 total=19615us mutate=17981us
+S72 W=31 T=20 run=9 total=19538us mutate=18228us
+S72 W=31 T=20 run=10 total=18103us mutate=16800us
+S72 W=31 T=20 run=11 total=17708us mutate=16474us
+S72 SUMMARY W=31 T=20 median_total=20102us clone20tabs=163us
+S72 W=3 T=60 run=2 total=6257us mutate=4920us
+S72 W=3 T=60 run=3 total=6422us mutate=5037us
+S72 W=3 T=60 run=4 total=7683us mutate=6348us
+S72 W=3 T=60 run=5 total=6351us mutate=4954us
+S72 W=3 T=60 run=6 total=6273us mutate=4856us
+S72 W=3 T=60 run=7 total=7457us mutate=6173us
+S72 W=3 T=60 run=8 total=5691us mutate=4537us
+S72 W=3 T=60 run=9 total=5952us mutate=4728us
+S72 W=3 T=60 run=10 total=7164us mutate=5842us
+S72 W=3 T=60 run=11 total=5832us mutate=4628us
+S72 SUMMARY W=3 T=60 median_total=6350us clone60tabs=163us
+S72 W=10 T=60 run=2 total=15975us mutate=14636us
+S72 W=10 T=60 run=3 total=15996us mutate=14560us
+S72 W=10 T=60 run=4 total=16394us mutate=15050us
+S72 W=10 T=60 run=5 total=16894us mutate=15574us
+S72 W=10 T=60 run=6 total=16711us mutate=15242us
+S72 W=10 T=60 run=7 total=17418us mutate=15941us
+S72 W=10 T=60 run=8 total=16521us mutate=15100us
+S72 W=10 T=60 run=9 total=16218us mutate=14928us
+S72 W=10 T=60 run=10 total=16695us mutate=15143us
+S72 W=10 T=60 run=11 total=16809us mutate=15103us
+S72 SUMMARY W=10 T=60 median_total=16692us clone60tabs=1396us
+S72 CAL n=0 median=24us
+S72 CAL n=50 median=1244us
+S72 CAL n=500 median=6333us
