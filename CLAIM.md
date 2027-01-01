@@ -10,3 +10,6 @@ heartbeat: 2027-01-01T20:55:01Z (loop, full suite on /work/stack)
 heartbeat: 2027-01-01T21:10:04Z (loop, full suite on /work/stack)
 heartbeat: 2027-01-01T21:25:07Z (loop, full suite on /work/stack)
 heartbeat: 2027-01-01T21:40:09Z (loop, full suite on /work/stack)
+2027-01-01T21:51:31Z progress: full suite on stack 35e465e8f6 done: +42877 ~456 -27, 16 files (/tmp/c/ffiles.txt); ui_lint 0 new; analyze clean
+running: rerun of the 16 files on stack and on dev 0f5df3b1c (-j 2)
+next: compare, write prbody/stack0101b-fix
