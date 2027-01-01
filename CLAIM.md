@@ -6,3 +6,5 @@ running: full suite flutter test -j 2 on /home/user/otzaria (branch) and /home/u
 next: flutter analyze, format, ui_lint, scripts/split_check.py per split, merge-tree vs open PRs, BODY tables
 heartbeat: 2027-01-01T03:32:05Z (loop, full suites running)
 heartbeat: 2027-01-01T03:47:08Z (loop, full suites running)
+progress 2027-01-01T03:55:35Z: done: 40 commits of the 12 branches patch-equivalent in the union (git cherry), no file touched by two branches; split_check union MISSING 69 = sum of the twelve (renames+extractions), names gone = 6 renamed privates; flutter analyze: 1 error also on dev (test/tzurat_hadaf/daf_selection_actions_test.dart:275 DafBookLayout.pairs, from 74acaa4b5); format 50 files clean; ui_lint 0; baseline.json unchanged; merge-tree vs 65 open PRs: 0 new conflicts; #8678 merged with union analyzes clean; func40 diffs read: equivalent. BODY draft /tmp/w/u/BODY_HEAD.md (not pushed yet)
+running: full suites (11k tests done each)
