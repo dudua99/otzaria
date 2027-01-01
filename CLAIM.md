@@ -13,3 +13,4 @@ progress 2027-01-01T14:42:26Z: wip/fix-smokepdf0101 1e2624d
 next: after run6 -> #8481 #8445 results; then write TABLE.tsv / BODY / VERDICT to prbody/smokepdf0101-fix
 heartbeat: 2027-01-01T14:50:37Z (loop, search run with index of a small library)
 heartbeat: 2027-01-01T15:05:40Z (loop, search run with index of a small library)
+done: prbody/smokepdf0101-fix 159e5e11f (2027-01-01T15:15:07Z)
