@@ -11,3 +11,9 @@ done so far:
 - commit 2 fix: 11 keys (12 rows of TABLE.tsv) via settingsText + arb + regenerated catalog; l10n tests 157 pass
 - excluded: context_menu_utils 'פתח ועבור לכרטיסייה' (#5564 only fixed spelling, whole menu untranslated), 2x file name 'ייצוא הערות אוצריא' (data)
 next: related tests branch vs base; Linux build env (/work/out/setup.sh) for real app English check + shots of 2 screens
+
+progress 2027-01-01T18:40:52Z:
+branch fix/english-texts-0101 @ ad192263e (pushed; test + fix, advanced_search_controls dropped: conflicts with open PR #8600; guard test of #8022 skips the generated catalog)
+related tests (96 files) branch: +1248 -1 (guard, fixed: rerun 178 pass); base run in /work/base -> /work/out/rel_base.log
+real app: /work/app (detached dev) + integration_test/en0101b_shots_test.dart (copy in /work/out), run: bash /work/out/run.sh before|after
+next: BEFORE run (building), then checkout fix branch in /work/app, AFTER run, qa-shots/en0101b-real, prbody/en0101b-fix
