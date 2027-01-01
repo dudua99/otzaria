@@ -27,6 +27,13 @@ const _texts = <String, String>{
       'Changes apply to this tab only; commentary markers are saved for the '
       'sefer',
   'אין מפרשים לשורה זו': 'No commentaries for this line',
+  'המפרשים והטורים המוסתרים יחולו על "{book}" בשולחן העבודה הנוכחי בלבד':
+      'The hidden commentaries and columns will apply to "{book}" in the '
+      'current workspace only',
+  'המפרשים והטורים המוסתרים יחולו על "{book}" בכל שולחנות העבודה':
+      'The hidden commentaries and columns will apply to "{book}" in every '
+      'workspace',
+  'השינויים נשמרים לספר זה': 'Changes are saved for this sefer',
 };
 
 void main() {
@@ -59,6 +66,15 @@ void main() {
         args: {'count': 12},
       ),
       'Load more results (12)',
+    );
+    expect(
+      resolveSettingsText(
+        'המפרשים והטורים המוסתרים יחולו על "{book}" בכל שולחנות העבודה',
+        language: SettingsLanguage.english,
+        args: {'book': 'בראשית'},
+      ),
+      'The hidden commentaries and columns will apply to '
+      '"\u2068בראשית\u2069" in every workspace',
     );
   });
 }
