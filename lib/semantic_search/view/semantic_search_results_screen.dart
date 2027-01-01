@@ -839,37 +839,35 @@ class _SemanticSearchResultsScreenState
             searchPreviewAvailable(context) && settings.searchShowPreview;
         return ValueListenableBuilder<SearchPreviewTarget?>(
           valueListenable: widget.tab.previewTarget,
-          builder: (context, previewTarget, _) => LayoutBuilder(
-            builder: (context, listConstraints) {
-              _anchor.onWidth(listConstraints.maxWidth);
-              return Listener(
-                onPointerDown: (_) => _anchor.clear(),
-                onPointerSignal: (_) => _anchor.clear(),
-                onPointerPanZoomStart: (_) => _anchor.clear(),
-                child: SuperListView.builder(
-                  controller: _scrollController,
-                  listController: _listController,
-                  padding: const EdgeInsets.all(16),
-                  itemCount: itemCount,
-                  itemBuilder: (context, index) {
-                    if (index == state.items.length) {
-                      return _buildLoadMore(state);
-                    }
-                    final card = _buildCard(
-                      state,
-                      index,
-                      settings,
-                      previewEnabled: previewEnabled,
-                      previewTarget: previewTarget,
-                    );
-                    final trace = _bloc.paintTrace;
-                    return trace != null && trace.searchId == state.searchId
-                        ? SearchResultPaintProbe(trace: trace, child: card)
-                        : card;
-                  },
-                ),
-              );
-            },
+          builder: (context, previewTarget, _) => SelectedResultAnchorWidth(
+            anchor: _anchor,
+            child: Listener(
+              onPointerDown: (_) => _anchor.clear(),
+              onPointerSignal: (_) => _anchor.clear(),
+              onPointerPanZoomStart: (_) => _anchor.clear(),
+              child: SuperListView.builder(
+                controller: _scrollController,
+                listController: _listController,
+                padding: const EdgeInsets.all(16),
+                itemCount: itemCount,
+                itemBuilder: (context, index) {
+                  if (index == state.items.length) {
+                    return _buildLoadMore(state);
+                  }
+                  final card = _buildCard(
+                    state,
+                    index,
+                    settings,
+                    previewEnabled: previewEnabled,
+                    previewTarget: previewTarget,
+                  );
+                  final trace = _bloc.paintTrace;
+                  return trace != null && trace.searchId == state.searchId
+                      ? SearchResultPaintProbe(trace: trace, child: card)
+                      : card;
+                },
+              ),
+            ),
           ),
         );
       },
