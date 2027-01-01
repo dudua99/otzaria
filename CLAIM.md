@@ -11,3 +11,4 @@ done so far:
 - every PR merged with dev (synthetic commit), pairwise merge-tree with base dev: pairs/pairs.tsv. Conflicts: 8661x8510, 8649x8510 (talmud_daf_view.dart); 8620 conflicts with dev itself.
 next: flutter 3.50.1 in /opt/fl; dart analyze of the 24 clean pairs that share a lib file; then BODY.md table + VERDICT.
 heartbeat: 2027-01-01T08:31:53Z (loop, analyze of pairs running: /tmp/pairs/analyze.sh)
+done: prbody/pairs0101-fix 88d7bbd (2027-01-01T08:39:21Z)
