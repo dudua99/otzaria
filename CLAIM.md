@@ -6,3 +6,4 @@ done so far:
 - Flutter 3.50.4 installed, rebase clean
 next: flutter build linux --profile -t test_driver/lindestroy_probe.dart; run_probe.sh <tree> <log> 0 50 (PDF only)
 running: flutter build linux --profile -t test_driver/lindestroy_probe.dart (2027-01-01T18:41:00Z)
+done: prbody/lindestroy2-fix 6763221 2027-01-01T18:45:29Z (NOT READY: crash 2/2 at cycle 2 on 3.50.4)
