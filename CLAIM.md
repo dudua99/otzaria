@@ -16,3 +16,4 @@ next: snapshot data root, MODE=upd, MODE=after, compare with v45.db
 heartbeat: 2027-01-01T19:57:34Z (loop)
 heartbeat: 2027-01-01T20:12:36Z (loop)
 heartbeat: 2027-01-01T20:27:39Z (loop)
+2027-01-01T20:30:21Z done: prbody/libupd0101-fix da8604d6c (READY, check; faults wip/libupd-1 1ed3c4d5a, wip/libupd-2 50025fa8f, wip/libupd-3 01297098a; tools wip/fix-libupd0101 7dec53bb3)
