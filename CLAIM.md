@@ -1,3 +1,7 @@
 claim: fix-lindestroy2 2027-01-01T18:36:16Z worker 00-D
 instructions: notes/jan01.md section lindestroy2 + FIX.md
 plan: read prbody/lindestroy-fix + wip/fix-lindestroy, 50x open/close on a profile build with Flutter 3.50.4
+wip: wip/fix-lindestroy2 716e0821d (wip/fix-lindestroy rebased clean on upstream/dev 8bd2d6a12)
+done so far:
+- Flutter 3.50.4 installed, rebase clean
+next: flutter build linux --profile -t test_driver/lindestroy_probe.dart; run_probe.sh <tree> <log> 0 50 (PDF only)
