@@ -17,3 +17,4 @@ next: econ run (running), then rebuild with IDXNOANIM + order dump, app normal I
 heartbeat: 2027-01-01T22:03:45Z (loop: real-app index runs /work/run.sh)
 heartbeat: 2027-01-01T22:18:48Z (loop: real-app index runs /work/run.sh)
 heartbeat: 2027-01-01T22:33:51Z (loop: real-app index runs /work/run.sh)
+done: prbody/idxapp0101-fix 6274b25 (2027-01-01T22:34:44Z)
