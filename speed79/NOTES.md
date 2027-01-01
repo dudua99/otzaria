@@ -1,0 +1,4 @@
+speed79 probes (base = #8678 head 0b92e019e, Flutter 3.50.1, debug widget tests)
+- zz_backup_probe_test.dart: copy into test/settings/services/, run `flutter test` on it. Times BackupService.analyzeBackupStatus for a backup 3 days old (66 KB: 7.2 ms, 1.39 MB: 21.2 ms avg of 5).
+- library tab probe: test/settings/tabs/library_settings_tab_rebuild_test.dart harness + debugOnRebuildDirtyWidget; after the first frame (1,378 element builds) the tab rebuilds 2x (2,097 builds). Same 2 with default-path setState removed and with index+db combined: the loads coalesce.
+- settings screen probe: test/settings/settings_screen_test.dart harness; first frame 1,420, after open 56 (focus), tab switch 1,276-1,423 in the frame + 150-224 after (ScaleTransition / AnimatedDefaultTextStyle of the sidebar selection = visible animation).
