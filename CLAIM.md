@@ -2,3 +2,4 @@ claim: 2027-01-01T13:46:47Z worker 00-C
 will do: independent QA of prbody/histws0101-fix per QA.md + notes/jan01.md histws0101
 instructions: QA.md + notes/jan01.md histws0101
 2027-01-01T13:55:16Z progress: QA found: tab opened in current workspace while switch waits on I/O lost its capture (dev captured it with the right workspace). Pushed 4665ddcd6 (test) + 9afa91382 (condition: no tab of previous list remains). next: related tests (/tmp/w/rel2.txt 142 files) branch vs base b06af8482, merge-tree, prbody
+heartbeat: 2027-01-01T14:03:11Z (loop) related tests /tmp/w/run2.sh branch then base
