@@ -14,3 +14,4 @@ still running: suites (logs /tmp/w/suite_*.log in this container only; rerun: fl
 next: counts -> prbody/fix7883-qa (VERDICT READY if suites equal)
 heartbeat: 2027-01-01T15:26:55Z (loop, related suites)
 heartbeat: 2027-01-01T15:41:58Z (loop, related suites)
+done: prbody/fix7883-qa 00819f5a0 (READY; branch fix/disabled-plugin-tabs-7883-v6 @ 5bb1c2004) 2027-01-01T15:56:48Z
