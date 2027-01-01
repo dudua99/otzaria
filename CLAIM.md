@@ -8,3 +8,4 @@ done so far:
 next: flutter 3.50.1, pub get, flutter analyze on wip/stack0101, full suite -j 2 on stack and failing files on dev b4e7207779; a test that fails only together = finding
 heartbeat: 2027-01-01T17:36:38Z (loop: full suite stack+dev running: /tmp/w/suite.sh <dir> <out>, flutter test -j 2 --reporter json)
 heartbeat: 2027-01-01T17:51:40Z (loop: full suite stack+dev running: /tmp/w/suite.sh <dir> <out>, flutter test -j 2 --reporter json)
+heartbeat: 2027-01-01T18:06:43Z (loop: full suite stack+dev running: /tmp/w/suite.sh <dir> <out>, flutter test -j 2 --reporter json)
