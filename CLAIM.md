@@ -23,3 +23,8 @@ heartbeat: 2027-01-01T21:01:53Z (loop)
 - running: run89.sh upd (output /tmp/w/out/p89-60s.json, p89-all.json, log-upd.txt)
 next: read counts, decide
 heartbeat: 2027-01-01T21:16:56Z (loop)
+2027-01-01T21:31:55Z progress:
+- ROOT: after the swap the catalog is built twice: search tab parasha labels (tantivy_search_results.dart _buildResultsContent post-frame -> resolveBookForIndexedPath -> DataRepository.library) during LibraryBloc refresh, then reloadLibrary. ~340-400 ms each (run2 stack in wip measure89/run2)
+- branch perf/afterupdate-0101 @ de7b9e7b4 (test 478ba5cde fails on dev, fix de7b9e7b4), pushed
+- running: run 3 = same scenario with the fix (probe worktree /home/user/p89)
+next: compare fs.getLibrary counts, related tests branch vs dev, analyze/format/ui_lint, merge-tree, result
