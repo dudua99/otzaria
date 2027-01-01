@@ -500,6 +500,54 @@ void main() {
       });
     }
 
+    if (_want('pdftime')) {
+      await guard('#8696-time', () async {
+        final pdf = bookWhere<PdfBook>((b) => b.title == 'ברכות')!;
+        final t0 = DateTime.now();
+        String ms() => '${DateTime.now().difference(t0).inMilliseconds}ms';
+        final tl = <String>[];
+        final tab = PdfBookTab(book: pdf, pageNumber: 5, openLeftPane: true);
+        tab.outline.addListener(() => tl.add('${ms()} outline=${identityHashCode(tab.outline.value)}'));
+        tab.documentRef.addListener(() => tl.add('${ms()} documentRef=${identityHashCode(tab.documentRef.value)}'));
+        tabs.add(AddTab(tab));
+        await _waitUntil(tester, () => tab.pdfViewerController.isReady, timeout: const Duration(minutes: 2));
+        tl.add('${ms()} ready');
+        await _pumpFor(tester, const Duration(seconds: 30));
+        _note('pdftime no interaction, 30s: $tl');
+        // entries of the outline: first leaves with their pages
+        final view = (tester.widget(find.byType(OutlineView)) as OutlineView).outline!;
+        final leaves = <String>[];
+        void walk(PdfOutlineNode n, String path) {
+          if (n.children.isEmpty) {
+            leaves.add('${n.title}@${n.dest?.pageNumber}');
+          } else {
+            for (final c in n.children) {
+              walk(c, '$path/${n.title}');
+            }
+          }
+        }
+        view.forEach((n) => walk(n, ''));
+        _note('pdftime leaves: ${leaves.take(12).toList()}');
+        // collapse now (no more reloads expected) and page inside one entry
+        List<String> rows() => [
+          for (final e in find.descendant(of: find.byType(OutlineView), matching: find.byType(Text)).evaluate())
+            (e.widget as Text).data ?? '',
+        ].where((t) => t.isNotEmpty && t != 'חיפוש סימניה...').toList();
+        final c = tab.pdfViewerController;
+        await tester.tap(find.byTooltip('כווץ הכל').first);
+        await _pumpFor(tester, const Duration(seconds: 2));
+        final seq = <String>['collapsed page=${c.pageNumber} rows=${rows().length}'];
+        for (final p in [6, 7, 8, 9, 10]) {
+          await wait(c.goToPage(pageNumber: p));
+          await _pumpFor(tester, const Duration(seconds: 2));
+          seq.add('page=${c.pageNumber} rows=${rows().length}');
+        }
+        _note('pdftime paging after collapse: $seq; timeline now: $tl');
+        tabs.add(RemoveTab(tab));
+        await _pumpFor(tester, const Duration(seconds: 2));
+      });
+    }
+
     // ---------------- plugins (#8686) ----------------
     if (_want('plugins')) {
       await guard('#8686', () async {
@@ -513,7 +561,7 @@ void main() {
           File('${dir.path}/manifest.json').writeAsStringSync(jsonEncode({
             'schemaVersion': 1,
             'id': id,
-            'name': 'בדיקה $id',
+            'name': 'בדיקה ${id.substring(id.length - 1)}',
             'version': '1.0.0',
             'entrypoint': 'index.html',
             'permissions': [],

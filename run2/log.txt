@@ -1,0 +1,47 @@
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=1774 only="pdf,plugins"
+rail [ספרייה=1, חיפוש=1, הגדרות=1, Library=0, Settings=0]
+books=8359 pdf=38
+pdf: ברכות=/root/.local/share/otzaria/books/תלמוד בבלי/ברכות.pdf
+pdf #8696[settled 12s] tab outline top=1 depth=2; view outline top=1 depth=3
+pdf #8696[settled 12s] open: page=5 rows=18 expandAll=0 collapseAll=1 outlineId=477785063 tabOutlineChanges=1 [ברכות, ברכות, מאימתי, דף ב., דף ב:, דף ג., דף ג:, דף ד.]
+pdf #8696[settled 12s] collapse +100ms: page=5 rows=2 expandAll=1 collapseAll=0 outlineId=477785063 tabOutlineChanges=1 [ברכות, ברכות]
+pdf #8696[settled 12s] collapse +1s: page=5 rows=18 expandAll=0 collapseAll=1 outlineId=145852079 tabOutlineChanges=2 [ברכות, ברכות, מאימתי, דף ב., דף ב:, דף ג.]
+pdf #8696[settled 12s] collapse +4s: page=5 rows=18 expandAll=0 collapseAll=1 outlineId=145852079 tabOutlineChanges=2 [ברכות, ברכות, מאימתי, דף ב., דף ב:, דף ג.]
+pdf #8696[settled 12s] paging: [page=6 rows=18 expandAll=0 collapseAll=1 outlineId=145852079 tabOutlineChanges=2, page=7 rows=19 expandAll=0 collapseAll=1 outlineId=145852079 tabOutlineChanges=2, page=8 rows=19 expandAll=0 collapseAll=1 outlineId=145852079 tabOutlineChanges=2, page=60 rows=19 expandAll=0 collapseAll=0 outlineId=145852079 tabOutlineChanges=2]
+pdf #8696[settled 12s] far rows: [ברכות, מאימתי, דף ב., דף ב:, דף ג., דף ג:, דף ד., דף ד:, דף ה., דף ה:]
+RESULT	#8696	FAIL	[settled 12s] ברכות PDF outline: after "כווץ הכל" 18 rows; kept while paging 5->6->7->8: false; far page 60 opens its chain (19 rows)
+pdf #8696[early 2s] tab outline top=1 depth=2; view outline top=1 depth=3
+pdf #8696[early 2s] open: page=5 rows=18 expandAll=0 collapseAll=1 outlineId=497899393 tabOutlineChanges=1 [ברכות, ברכות, מאימתי, דף ב., דף ב:, דף ג., דף ג:, דף ד.]
+pdf #8696[early 2s] collapse +100ms: page=5 rows=2 expandAll=1 collapseAll=0 outlineId=497899393 tabOutlineChanges=1 [ברכות, ברכות]
+pdf #8696[early 2s] collapse +1s: page=5 rows=2 expandAll=1 collapseAll=0 outlineId=497899393 tabOutlineChanges=1 [ברכות, ברכות]
+pdf #8696[early 2s] collapse +4s: page=5 rows=2 expandAll=1 collapseAll=0 outlineId=497899393 tabOutlineChanges=1 [ברכות, ברכות]
+pdf #8696[early 2s] paging: [page=6 rows=2 expandAll=1 collapseAll=0 outlineId=497899393 tabOutlineChanges=1, page=7 rows=19 expandAll=0 collapseAll=1 outlineId=497899393 tabOutlineChanges=1, page=8 rows=19 expandAll=0 collapseAll=1 outlineId=497899393 tabOutlineChanges=1, page=60 rows=19 expandAll=0 collapseAll=0 outlineId=497899393 tabOutlineChanges=1]
+pdf #8696[early 2s] far rows: [ברכות, מאימתי, דף ב., דף ב:, דף ג., דף ג:, דף ד., דף ד:, דף ה., דף ה:]
+RESULT	#8696	FAIL	[early 2s] ברכות PDF outline: after "כווץ הכל" 2 rows; kept while paging 5->6->7->8: false; far page 60 opens its chain (19 rows)
+pdf #8676 zoom=2.302191071054598 short={fingers: 30.0, during: [10.0, 20.0, 30.0], settled: 60.0}
+pdf #8676 drag={fingers: 180.0, during: [6.0, 12.0, 18.0, 24.0, 30.0, 36.0, 42.0, 48.0, 54.0, 60.0, 66.0, 72.0, 78.0, 84.0, 90.0, 96.0, 102.0, 108.0, 114.0, 120.0, 126.0, 132.0, 138.0, 144.0, 150.0, 156.0, 162.0, 168.0, 174.0, 180.0], settled: 180.0}
+RESULT	#8676	PASS	trackpad on ברכות PDF: short 30px gesture settles at 60.0px (not thrown), slow 180px drag settles at 180.0px
+RESULT	#8686	FAIL	EXCEPTION שגיאת ולידציה: Exception: שם התוסף חייב להכיל לכל היותר 14 תווים #0      main.<anonymous closure>.wait (file:///work/app/integration_test/merge0101_test.dart:186:26) | <asynchronous suspension> | #1      main.<anonymous closure>.<anonymous closure> (file:///work/app/integration_test/merge0101_test.dart:522:24) | <asynchronous suspension>
+indexing states: [17:59:54 IndexingComplete null/null]
+errors.txt size 1774 -> 3074
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T17:59:54.670863Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+RESULT	errors.txt	FAIL	no new line in errors.txt during the session
