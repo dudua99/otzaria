@@ -1,0 +1,10 @@
+what	dev 0f5df3b1c normal (economy=false)	dev economy (automatic on 4 CPUs = lowCpu)	source
+prepare (needs, hashes)	0.1 s	0.1 s	log-*.tsv: start -> prepared
+indexing 8270 books (read + engine), until committed	452 s	858 s	log-*.tsv: committed
+of it: reading seforim.db only (SQLite + zstd, one thread, 7,934,869 lines)	87 s	87 s (same work)	read_time_test.dart
+of it: the rest after each book (_rest(_work.elapsed))	0	~406 s	858 - 452
+background merge after the last commit	115 s	126 s	log-*.tsv: committed -> done
+commits (booksWritten, 200,000 lines each)	40	40	log-*.tsv
+total in the harness (no UI)	567 s	984 s	log-*.tsv: done
+in the app, firstup0101 (Xvfb, same 4-CPU class)	not measured	1470 s (errors.txt 1495 s)	prbody/firstup0101-fix
+0.9.98.3 in the app, firstup0101	299 s (its engine, no economy mode by default)		prbody/firstup0101-fix
