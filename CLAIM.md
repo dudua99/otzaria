@@ -10,3 +10,4 @@ next: flag in SemanticAvailability from RoutingSemanticBackend format check, fai
 - wip: wip/fix-oldvectors0101b cee440ad6 (clean 2 commits: test 230fdafaf fails on dev d568bacbf, fix cee440ad6); wip/fix-oldvectors0101 = obsolete first test
 - test: test/settings/panels/semantic_data_panel_previous_format_test.dart 2/2 on branch
 next: related tests branch vs base (/tmp/w/base worktree), ui_lint, merge-tree, prbody
+2027-01-01T21:50:04Z running: related tests on base: /tmp/w/run.sh /tmp/w/base /tmp/w/base.log (branch: +3141 ~15 -5)
