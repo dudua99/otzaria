@@ -11,3 +11,4 @@ heartbeat: 2027-01-01T08:35:17Z
 wip: wip/fix-flaky0101 9b166c60a
 found: library_index_life_test "an update while the first build runs is built too": 1/24 under load on dev (Bad state: seforim.db is held for an external write, from the first index() -> _untilSearchable -> _openNow). Deterministic proof: a 1 s external write -> 4/4 fail on dev; waiting for libraryJob==build first -> pass.
 next: stress repaired test 8x3 under load, related tests, BODY/VERDICT
+done: prbody/flaky0101-fix 9714b6b6e (tests/flaky-0101 @ 7f9252b2d) 2027-01-01T08:49:32Z
