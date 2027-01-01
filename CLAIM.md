@@ -5,3 +5,4 @@ wip: wip/fix-speed94 (none yet)
 done so far:
 - claimed
 next: read rules, older speed TABLE.tsv, measure split view open + divider drag
+done: prbody/speed94-fix 8feefa7 (SCOUT DONE, no change; harness wip/fix-speed94 2848e4e2b) 2027-01-01T22:27:34Z
