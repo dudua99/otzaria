@@ -5,3 +5,6 @@ instructions: WORKER.md + QA.md + notes/jan01.md section fix8445 + prbody/fix844
 plan: independent QA of fix/facet-jump-while-loading-7625 @ 69247e74c
 wip: wip/qa-fix8445 (none yet)
 next: read prbody/fix8445-fix + notes
+progress 2027-01-01T03:49:02Z: own tests (failed page load, close while waiting, earlier page) added, file: branch +17, dev +13 -4. wip/qa-fix8445.
+running: flutter test -j 2 -r json test/search on branch (/root/s_br.json) and dev 1c6c0fe91 (/root/s_base.json)
+next: counts, analyze/format/ui_lint, merge-tree vs 65 open PRs, BODY/VERDICT -> prbody/fix8445-qa
