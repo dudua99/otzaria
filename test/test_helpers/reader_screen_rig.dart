@@ -48,7 +48,7 @@ class ReaderRig {
   ReaderRig._(this.book, this.bloc, this.tab, this.tabsBloc);
 
   final TextBook book;
-  final StubTextBookBloc bloc;
+  final EmittingStubTextBookBloc bloc;
   final TextBookTab tab;
   final StubTabsBloc tabsBloc;
   final settingsBloc = StubSettingsBloc(SettingsState.initial());
@@ -101,7 +101,7 @@ class ReaderRig {
         searchMode: SearchMode.exact,
       ),
     };
-    final bloc = StubTextBookBloc(state);
+    final bloc = EmittingStubTextBookBloc(state);
     final tab = TextBookTab(book: book, index: 0, blocOverride: bloc);
     final tabsBloc = StubTabsBloc(TabsState(tabs: [tab], currentTabIndex: 0));
     return ReaderRig._(book, bloc, tab, tabsBloc);
