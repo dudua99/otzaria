@@ -3743,6 +3743,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
         );
     if (segments == null) return buildList(null, null);
     return BlocBuilder<SettingsBloc, SettingsState>(
+      buildWhen: SettingsState.changedForReader,
       builder: (context, settings) {
         final family = widget.fontFamily ?? settings.fontFamily;
         final weight = settings.fontBold ? FontWeight.bold : null;
@@ -3886,6 +3887,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
       decoration: BoxDecoration(color: backgroundColor),
       padding: const EdgeInsets.symmetric(horizontal: 4.0, vertical: 2.0),
       child: BlocBuilder<SettingsBloc, SettingsState>(
+        buildWhen: SettingsState.changedForReader,
         builder: (context, settingsState) {
           final lineContext = _readerLineContext(state, settingsState, noteMap);
           if (isMultiLine) {
@@ -4202,6 +4204,7 @@ class _SimpleTextViewerState extends State<SimpleTextViewer> {
     TextBookLoaded state,
     List<InlineSectionHeading> headings,
   ) => BlocBuilder<SettingsBloc, SettingsState>(
+    buildWhen: SettingsState.changedForReader,
     builder: (context, settingsState) => SmartTextWidget(
       text: sectionHeadingsHtml(headings),
       settings: RenderSettings.fromProfile(
