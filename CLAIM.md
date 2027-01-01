@@ -401,3 +401,6 @@ T2 31.12 16:05Z: link_target_report_dialog_test still skipped (open PR #8570). P
 ## RUN T1 31.12 21:21Z (helping) — upstream/dev b4d907044 → 7758b738e (#8599)
 test/tabs/reading_screen_background_resize_test.dart | kept | T1 31.12 21:35Z diff read on dev 7758b738e (+1, #8418: dialog + menu open/close rebuild no tab wrapper (ExcludeFocus ObjectKey / normal_tab_view) with 4 tabs — exact empty list, rebuild-count perf guard, kept by rule). Run on dev: green (17/0/0 with library_panel_mark_rebuild_test).
 T1 31.12: no commits (kept).
+
+## RUN T2 01.01 00:47Z — upstream/dev 7758b738e → ca66bd5a2 (#8630 #8650 #8657 …)
+CLAIM T2 01.01 01:00Z: test/tabs/bloc/active_pane_test.dart (+43, 00f53838e mem31) — auditing now. test/tabs/tab_swipe_detector_test.dart changed only by #8630 (shared EmptyTabsRepository) — body unchanged.
