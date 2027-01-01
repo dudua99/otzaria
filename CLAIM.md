@@ -21,3 +21,5 @@ progress 2027-01-01T13:56:59Z:
 wip: wip/fix-speed77 5fd565f44 (probe + run.sh)
 - run on 0b92e019e: launch heap 174.2, 18 tabs 302.8, closed-all-but-one 195.5, after 2 min 200.8; cycles 1-5 heap 200.7 203.7 216.1 194.8 198.1 (flat); RSS native grows as in perf30-mem
 next: finish 12 cycles, read CYCLEGROW, push logs to wip
+
+done: prbody/speed77-fix cb178eb09 (2027-01-01T14:02:59Z) SCOUT DONE no change
