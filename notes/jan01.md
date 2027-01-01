@@ -539,3 +539,30 @@ What is built in the first book when the second one opens, and for every move of
 
 ## bmlib0101
 prbody/libupd0101-fix finding 1, wip/libupd-1 @ 1ed3c4d5a. No code. Table: what is saved in a bookmark and in a history row today (maybe the heading or ref is already there and is enough to find the place without a new field), how NoteLocator works, how many of 200 places of v44 would be found in v45 by each way. Since when (git log) and open issues on it (search "סימניה" with closed ones too).
+
+## 23:15Z
+dev is d568bacbfc. New PRs: 8746 8747. 8737 got speed89 and idxwait0101, 8740 got enrest0101. fix/english-texts-0101c is deleted. Limits as in 18:25Z. Do not write names of rows (speed.., ..0101) in the subject of a commit.
+
+## oldvecshots0101
+No set of 2 GB is needed: a small folder with the header of the old format that SemanticEngine.vectorsFormat answers with "oxv" (see segment_set in the engine and dev/engine-tests/ffi/sss.rs). Real app on Linux, before (dev) and after: the card in the settings and the panel of the smart search, Hebrew and English. Then the two panels of #8740 in English. qa-shots/ branches, ready lines for the bodies.
+
+## speed95
+prbody/idxapp0101-fix: the meter paints the window about 10 times a second, and the ring of isFinalizing takes 2.7 of 4 cores in software rendering. Is a RepaintBoundary around the meter enough (no state, no comparison)? Count painted layers and measure CPU in the real app with a slow build of the index, before and after. How it looks must not change. Every place that shows the meter.
+
+## cnttwo0101
+prbody/speed93-fix, "ממצא של המנוע". Compare with 0.9.98.3 on the same library (time until the count is done). Look if it is already in the issues of KleiKodesh SeforimSearchEngine (#106, #110 and newer). No issue and no PR there: text for an issue in prbody (English, Today / Expected, measurements, no solution).
+
+## openupd0101
+prbody/speed89-fix, the two notes at the end. Can a user meet them, what does he see, since when. No code; a proposal for a row if it is a bug.
+
+## speed96
+ReadingScreen saves history and tabs on every inactive (fd9b73c3b). What is written when nothing changed, how long, and is there already a mark that says that nothing changed. Data must never be lost: if there is doubt, NO CHANGE.
+
+## speed97
+setState and wide listeners of TextBookScreen on: change of the program, minimize, opening and closing of the side panel, shortcuts. Rules of speed81.
+
+## enpanel0101
+prbody/enrest0101-fix, last lines. Based on fix/english-texts-0101 (#8740). Only settingsText and the arb, Hebrew stays the same letter by letter. A list of the texts first.
+
+## smoke0102a
+Merge like stack0101b, add 8744 8745 8746 8747 and the new head of 8737 8740. Real app: real use of every change, errors.txt empty.
