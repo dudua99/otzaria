@@ -127,6 +127,10 @@ class DatabaseConstants {
     return _buildDbPath(libraryPath, folderName);
   }
 
+  /// "אין ספרייה": seforim.db לא נמצא בנתיב הנוכחי (התקנה חדשה). מצב ולא
+  /// שגיאה — האיתור, החיפוש והכלים אומרים זאת למשתמש, ונפתחים כשהספרייה מגיעה.
+  static Future<bool> databaseExists() => File(getDatabasePath()).exists();
+
   /// Gets the directory that contains the main database file.
   /// When keyDbEffectivePath is set (Android copy to internal storage),
   /// this still returns the ORIGINAL library directory so that sibling

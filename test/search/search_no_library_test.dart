@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:otzaria/search/bloc/search_bloc.dart';
@@ -7,6 +8,7 @@ import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/models/search_engine_types.dart';
 import 'package:otzaria/search/search_repository.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/settings/engine/settings_repository.dart';
 
 import '../test_helpers/memory_cache_provider.dart';
 
@@ -27,33 +29,53 @@ class _NoLibraryRepository extends SearchRepository {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  late Directory library;
+
   setUp(() async {
+    library = await Directory.systemTemp.createTemp('search_no_library_');
     await Settings.init(cacheProvider: MemoryCacheProvider());
+    await Settings.setValue<String>(
+      SettingsRepository.keyLibraryPath,
+      library.path,
+    );
   });
+
+  tearDown(() => library.delete(recursive: true));
+
+  Future<String?> failedSearchMessage() async {
+    final bloc = SearchBloc(
+      initialConfiguration: SearchConfiguration(
+        currentFacets: const ['/'],
+        searchScopeFacets: const ['/'],
+      ),
+      repository: _NoLibraryRepository(),
+    );
+    addTearDown(bloc.close);
+
+    bloc.add(UpdateSearchQuery('ברכות'));
+    await pumpEventQueue();
+    await pumpEventQueue();
+    return bloc.state.errorMessage;
+  }
 
   test(
     'בלי ספרייה החיפוש אומר שאין ספרייה, ולא "אירעה שגיאה בעת החיפוש" (firstrun0101)',
     () async {
-      final bloc = SearchBloc(
-        initialConfiguration: SearchConfiguration(
-          currentFacets: const ['/'],
-          searchScopeFacets: const ['/'],
-        ),
-        repository: _NoLibraryRepository(),
-      );
-      addTearDown(bloc.close);
+      final message = await failedSearchMessage();
 
-      bloc.add(UpdateSearchQuery('ברכות'));
-      await pumpEventQueue();
-      await pumpEventQueue();
-
-      expect(bloc.state.errorMessage, isNotNull);
+      expect(message, isNotNull);
       expect(
-        bloc.state.errorMessage,
+        message,
         isNot('אירעה שגיאה בעת החיפוש'),
         reason: 'משתמש חדש בלי ספרייה מקבל שגיאה כללית שאינה אומרת לו מה לעשות',
       );
-      expect(bloc.state.errorMessage, contains('ספרייה'));
+      expect(message, contains('ספרייה'));
     },
   );
+
+  test('עם ספרייה, כשל של המנוע עדיין מוצג כשגיאה (nolib0101)', () async {
+    await File('${library.path}/seforim.db').writeAsString('');
+
+    expect(await failedSearchMessage(), 'אירעה שגיאה בעת החיפוש');
+  });
 }

@@ -6,7 +6,9 @@ import 'package:otzaria/tools/gematria/widgets/gematria_status_bar.dart';
 import 'package:otzaria/widgets/feedback/loading_indicator.dart';
 import 'package:otzaria_icons/otzaria_icons.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
+import 'package:otzaria/core/messages/common_messages.dart';
 import 'package:otzaria/core/messages/tools_messages.dart';
+import 'package:otzaria/data/constants/database_constants.dart';
 import 'package:otzaria/core/ui_snack.dart';
 import 'package:otzaria/settings/settings_exports.dart';
 import 'package:otzaria/tools/gematria/gematria_search.dart';
@@ -49,6 +51,7 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
   int? _lastGematriaValue; // ערך הגימטריה האחרון שחיפשנו
   bool _hasMoreResults = false; // האם יש יותר תוצאות מהמקסימום
   bool _hasSearched = false; // האם בוצע חיפוש בפועל
+  bool _libraryMissing = false; // אין במה לחפש: לא "לא נמצאו תוצאות"
   bool _showingSettings = false;
   List<String> _activeParams = []; // פרמטרי החיפוש האחרון, לתצוגה למשתמש
   int _latestSearchId = 0;
@@ -291,6 +294,8 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
         bookTitles: bookTitlesToSearch,
       );
 
+      final libraryMissing =
+          allResults.isEmpty && !await DatabaseConstants.databaseExists();
       if (!mounted || !isLatestSearch(searchId, _latestSearchId)) return;
 
       // בדיקה אם יש יותר תוצאות מהמקסימום
@@ -313,6 +318,7 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
 
       // המרת התוצאות לפורמט של המסך
       setState(() {
+        _libraryMissing = libraryMissing;
         _hasMoreResults = hasMoreResults;
         _searchResults = finalResults.map((result) {
           // חילוץ שם הקובץ
@@ -479,9 +485,11 @@ class GematriaSearchScreenState extends State<GematriaSearchScreen>
     }
 
     if (_searchResults.isEmpty && _hasSearched) {
-      return const OtzariaEmptyState(
+      return OtzariaEmptyState(
         icon: OtzariaIcons.search_in_numbered_list_24_regular,
-        title: 'לא נמצאו תוצאות',
+        title: _libraryMissing
+            ? CommonMessages.libraryMissing
+            : 'לא נמצאו תוצאות',
       );
     }
 

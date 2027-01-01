@@ -9,6 +9,7 @@ import 'package:otzaria/settings/engine/app_settings_store.dart';
 
 import 'dart:convert';
 
+import 'package:otzaria/core/messages/common_messages.dart';
 import 'package:otzaria/data/constants/database_constants.dart';
 import 'package:otzaria/data/data_providers/book_database_resolver.dart';
 import 'package:otzaria/data/data_providers/sqlite_data_provider.dart';
@@ -296,6 +297,14 @@ class ShamorZachorDataProvider with ChangeNotifier {
 
       if (!_isCurrent(generation)) return;
       if (_sqliteDataProvider?.repository == null) {
+        if (!await DatabaseConstants.databaseExists()) {
+          if (!_isCurrent(generation)) return;
+          _error = const ShamorZachorError(
+            type: ShamorZachorErrorType.libraryMissing,
+            message: CommonMessages.libraryMissing,
+          );
+          return;
+        }
         throw Exception('Database repository not initialized');
       }
 
