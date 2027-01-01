@@ -1,0 +1,16 @@
+check	PR	action in the real app	result	note
+#8678 library tree	#8678	library panel (SidePanel.library), tap the folder "תנ״ך", 4x arrow down, arrow up	PASS	"תורה" shown under the folder, 4,567 -> 5,086 elements, no error (run 1 looked for the ASCII quote תנ"ך and did not find the folder: harness mistake, fixed in run 2)
+#8678 find-ref typing	#8678	find-ref panel, type "בראשית א ב" one letter at a time	PASS	results from the third letter (22), "בראשית א " 32, "בראשית א ב" 20, first result בראשית, א, ב
+#8678 bookmarks	#8678	BookmarkBloc.addBookmarkAndSave on בראשית, then removeBookmarkAndSave	PASS	0 -> 1 -> 0
+#8678 history	#8678	בראשית open, AddHistory + FlushHistory, then RemoveHistory	PASS	1 -> 0
+#8678 40 tabs	#8678	40 tabs of בראשית, SetCurrentTab over them	PASS	40 open, no error
+#8621 wide book	#8621	1400x900, a book open, Screen.settings, tap "חזרה לקריאה"	PASS	back to Screen.reading
+#8621 wide search	#8621	1400x900, a search tab active, settings, tap "חזרה לקריאה"	PASS	back to Screen.search
+#8621 narrow book	#8621	700x900, a book open, settings, tap "חזרה לקריאה"	PASS	back to Screen.reading
+#8621 narrow search	#8621	700x900, a search tab active, settings, tap "חזרה לקריאה"	PASS	back to Screen.search
+second window	-	real app (flutter build linux --debug), Ctrl+Alt+N through xdotool	PASS	2 windows of 1400x900; no errors.txt line. Debug console: 3 RenderFlex overflow assertions in the first frame of the new view (title bar Row custom_title_bar.dart:376 laid out 1 px wide). Debug only, not in errors.txt, row from db78da0f23 (2026-09), not from this round
+second window from the second window	-	Ctrl+Alt+N sent to window 2	NOT SHOWN	still 2 windows; xdotool focus under openbox may not have reached window 2, not a finding
+#8673 reset	#8673	font Noto Sans Hebrew, a bookmark, key sz:smoke0101c; SettingsResetFlow.run -> "אפס הגדרות"	PASS	after the restart: font FrankRuhlCLM (default), bookmark kept, "שמור וזכור" key kept, backup taken without the failure dialog
+errors.txt run 1	-	errors.txt before/after	INFO	two entries: the 403 of the library update check (proxy), and "Indexing run ... Duration 166s Completed: false Processed: 0/8321": the first index build started at app start and was stopped by the reset; IndexingFailureReporter writes every slow run by design (isSlowRun). No FLUTTER ERROR
+errors.txt run 2	-	errors.txt before/after	PASS	only the 403 of the library update check
+errors.txt second window	-	errors.txt before/after	PASS	only the 403 of the library update check

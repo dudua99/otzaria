@@ -1,0 +1,142 @@
+### run 1 (harness v1) 
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=0
+rail [ספרייה=1, איתור=1, עיון=0, חיפוש=1, כלים=1, הרחבות=1, הגדרות=1, Library=0, Settings=0]
+  library: panel=SidePanel.library folderTexts=0 {LibraryPanel: 1}
+RESULT	#8678 library tree	FAIL	EXCEPTION Bad state: no תנ"ך folder #0      main.<anonymous closure>.<anonymous closure> (file:///home/user/base/integration_test/smoke0101c_test.dart:235:38) | <asynchronous suspension> | #1      main.<anonymous closure>.guard (file:///home/user/base/integration_test/smoke0101c_test.dart:193:9)
+  findRef: panel=SidePanel.findRef fields=1
+  findRef: ["ב":0, "בר":FindRefLoading, "ברא":22, "בראש":22, "בראשי":22, "בראשית":22, "בראשית ":22, "בראשית א":FindRefLoading, "בראשית א ":32, "בראשית א ב":20] first=DbReferenceResult(title: בראשית, reference: בראשית, א, ב, segment: 3, isPdf: false, isAltToc: false, tocLevel: 3)
+RESULT	#8678 find-ref typing	PASS	typing "בראשית א ב" letter by letter gives results, first is בראשית
+  bookmarks: 0 -> add(true) 1 -> remove(true) 0
+RESULT	#8678 bookmarks	PASS	add a bookmark and remove it
+  history: after add=1 index=0 after remove=0
+RESULT	#8678 history	PASS	a history entry of בראשית is added and removed
+  40 tabs: open=40 current=0
+RESULT	#8678 40 tabs	PASS	40 tabs of בראשית, switching through them
+  #8621 wide book: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(1400.0, 900.0)
+  #8621 wide book: after tap screen=Screen.reading
+RESULT	#8621 wide book	PASS	settings -> "חזרה לקריאה" returns to Screen.reading
+  #8621 wide search: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(1400.0, 900.0)
+  #8621 wide search: after tap screen=Screen.search
+RESULT	#8621 wide search	PASS	settings -> "חזרה לקריאה" returns to Screen.search
+  #8621 narrow book: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(700.0, 900.0)
+  #8621 narrow book: after tap screen=Screen.reading
+RESULT	#8621 narrow book	PASS	settings -> "חזרה לקריאה" returns to Screen.reading
+  #8621 narrow search: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(700.0, 900.0)
+  #8621 narrow search: after tap screen=Screen.search
+RESULT	#8621 narrow search	PASS	settings -> "חזרה לקריאה" returns to Screen.search
+  second window: opened=false views 1 -> 1 apps=1 {MainWindowScreen: 1}
+  second window: first window tabs=1
+RESULT	second window	FAIL	Ctrl+Alt+N path (WindowOpener.openEmptyWindow) opens a second view
+  reset: before font="Noto Sans Hebrew" bookmarks=1 sz=keep autoIndex=false
+  reset: dialog confirm buttons=1 texts=1
+  reset: after font="FrankRuhlCLM" bookmarks=1 keptBookmark=1 sz=keep tour=null
+RESULT	#8673 reset	PASS	font back to default, bookmark and "שמור וזכור" key kept
+errors.txt size 0 -> 1758 flutterErrors=0
+  ERRLINE === Indexing run 2027-01-01T20:31:06.923686Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Duration: 166s
+  ERRLINE Completed: false
+  ERRLINE Processed: 0/8321
+  ERRLINE Indexed: 0
+  ERRLINE Failures: 0
+  ERRLINE Retryable: 0
+  ERRLINE Warnings: 0
+  ERRLINE Memory: processRssMb=2271 processPeakRssMb=2479 totalRamMb=16087 availableRamMb=13424
+  ERRLINE Recovery at start: false
+  ERRLINE Work times (overlapping stages; not additive):
+  ERRLINE   engineWait: 1986854us
+  ERRLINE   engine: 163457834us
+  ERRLINE Resources: mode=automatic reason=lowCpu cpu=4 totalRamMb=16087 availableRamMb=14371
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T20:31:33.807413Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+errors.txt entries=2 otherThanProxy403=1
+RESULT	errors.txt	FAIL	no new errors.txt entry except the library update check that the proxy blocks (403)
+
+### run 2 (harness v2, final)
+lib=/root/.local/share/otzaria/books errors=/root/.local/share/otzaria/logs/errors.txt size0=1758
+rail [ספרייה=1, איתור=1, עיון=0, חיפוש=1, כלים=1, הרחבות=1, הגדרות=1, Library=0, Settings=0]
+  library: texts=[, ספרייה, ספרייה, , , חיפוש ספר או מחבר, חיפוש ספר או מחבר, , , תנ״ך, תנ״ך, , , , מדרש, מדרש, , , , משנה, משנה, , , , תלמוד בבלי]
+  library: panel=SidePanel.library folderTexts=1 {LibraryPanel: 1}
+  library: after opening תנ"ך: "תורה" texts=1 elements 4567 -> 5086
+RESULT	#8678 library tree	PASS	library panel, open the folder תנ"ך, arrows down/up
+  findRef: panel=SidePanel.findRef fields=1
+  findRef: ["ב":0, "בר":30, "ברא":22, "בראש":22, "בראשי":22, "בראשית":22, "בראשית ":22, "בראשית א":32, "בראשית א ":32, "בראשית א ב":20] first=DbReferenceResult(title: בראשית, reference: בראשית, א, ב, segment: 3, isPdf: false, isAltToc: false, tocLevel: 3)
+RESULT	#8678 find-ref typing	PASS	typing "בראשית א ב" letter by letter gives results, first is בראשית
+  bookmarks: 0 -> add(true) 1 -> remove(true) 0
+RESULT	#8678 bookmarks	PASS	add a bookmark and remove it
+  history: after add=1 index=0 after remove=0
+RESULT	#8678 history	PASS	a history entry of בראשית is added and removed
+  40 tabs: open=40 current=0
+RESULT	#8678 40 tabs	PASS	40 tabs of בראשית, switching through them
+  #8621 wide book: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(1400.0, 900.0)
+  #8621 wide book: after tap screen=Screen.reading
+RESULT	#8621 wide book	PASS	settings -> "חזרה לקריאה" returns to Screen.reading
+  #8621 wide search: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(1400.0, 900.0)
+  #8621 wide search: after tap screen=Screen.search
+RESULT	#8621 wide search	PASS	settings -> "חזרה לקריאה" returns to Screen.search
+  #8621 narrow book: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(700.0, 900.0)
+  #8621 narrow book: after tap screen=Screen.reading
+RESULT	#8621 narrow book	PASS	settings -> "חזרה לקריאה" returns to Screen.reading
+  #8621 narrow search: screen=Screen.settings item=1 text=1 arrowIcons=1 size=Size(700.0, 900.0)
+  #8621 narrow search: after tap screen=Screen.search
+RESULT	#8621 narrow search	PASS	settings -> "חזרה לקריאה" returns to Screen.search
+  second window: opened=false views 1 -> 1 apps=1 {MainWindowScreen: 1}
+  second window: first window tabs=1
+RESULT	second window	FAIL	Ctrl+Alt+N path (WindowOpener.openEmptyWindow) opens a second view
+  reset: before font="Noto Sans Hebrew" bookmarks=1 sz=keep autoIndex=false
+  reset: dialog confirm buttons=1 texts=1
+  reset: after font="FrankRuhlCLM" bookmarks=1 keptBookmark=1 sz=keep tour=null
+RESULT	#8673 reset	PASS	font back to default, bookmark and "שמור וזכור" key kept
+errors.txt size 1758 -> 3058 flutterErrors=0
+  ERRLINE === Library Update Error (checkForUpdate) 2027-01-01T20:35:57.236416Z ===
+  ERRLINE Version: 0.9.98+99803
+  ERRLINE Exception: שגיאה בקבלת רשימת ה-releases: 403
+  ERRLINE Stack:
+  ERRLINE #0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+  ERRLINE <asynchronous suspension>
+  ERRLINE #7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+  ERRLINE <asynchronous suspension>
+errors.txt entries=1 otherThanProxy403=0
+RESULT	errors.txt	PASS	no new errors.txt entry except the library update check that the proxy blocks (403)
+
+### second window, real app (flutter build linux --debug, xdotool)
+errors size0=3058
+--- windows before
+8388611 אוצריא Window 8388611   Position: 320,180 (screen: 0)   Geometry: 1400x900
+--- windows after ctrl+alt+n
+8388611 אוצריא Window 8388611   Position: 320,180 (screen: 0)   Geometry: 1400x900
+8389573 אוצריא Window 8389573   Position: 0,0 (screen: 0)   Geometry: 1400x900
+count=2
+--- after second ctrl+alt+n from window 2 (xdotool): still 2 windows
+errors size1=4358: one entry, Library Update Error (checkForUpdate) ... releases: 403
+app console (debug): 3 RenderFlex overflow assertions right after the second window opened; the first: Row at lib/navigation/view/custom_title_bar.dart:376:28, constraints 0<=w<=1.0, h<=31 (first frame of the new view, width 1 px), then "overflowed by 31 pixels on the bottom" and "by 15 pixels on the right"
