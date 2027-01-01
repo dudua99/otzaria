@@ -8,3 +8,4 @@ next: compare counts and failing names, analyze/format/ui_lint, merge-tree vs de
 progress 2027-01-01T05:03:06Z: format/analyze clean on 3 files; ui_lint 0 new, baseline unchanged; merge-tree dev clean; no unmerged upstream PR >=7600 touches the 3 files; round-0101 + perf/round-0101 merge clean. Differential probe (833 outcomes: 42 search-dialog payloads, 25 toolbar templates, 768 file-server requests GET/HEAD/OPTIONS/DELETE x origins x ranges x types incl. deleted file + bad token): identical dev vs branch. Probe source kept in /tmp/probe (will be in BODY).
 running: related suite as user tester (notes RECIPE of prbody/tests0101-fix): /tmp/runt.sh wb then wd, files = test/plugins + tests importing package:otzaria/plugins (170)
 next: compare counts + failing names, write prbody/func41-qa
+heartbeat: 2027-01-01T05:11:42Z (loop)
