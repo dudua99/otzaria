@@ -9,3 +9,4 @@ next: widget counting probe (rebuilds / DbReadWorker / bloc events per page turn
 heartbeat 2027-01-01T04:39:24Z: first flutter test build (rust native assets) running; probe test/qa_probe/speed55_probe_test.dart. Candidate: _refreshPagesProtection (talmud_daf_strategy.dart:589) setState every page turn even when protection unchanged -> whole TalmudDafBookView rebuild.
 progress 2027-01-01T04:53:40Z: wip: wip/fix-speed55 513425a1f (1a00c10d7 count test fails on dev [1,1,1] vs [0,1,1]; 513425a1f fix: no setState in _refreshPagesProtection when protection unchanged). Probe (local, /tmp): element rebuilds over 3 page turns 1192 -> 597.
 next: related tests branch vs base (test/tzurat_hadaf + importers), analyze, ui_lint, merge-tree vs open PRs, then prbody/speed55-fix with TABLE.tsv.
+done: prbody/speed55-fix 62ddbb4 (branch perf/dafview-0101 @ 513425a1f)
