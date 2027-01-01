@@ -8,3 +8,4 @@ next: read older TABLE.tsv files
 done so far: read speed45/speed48/speed68/idle32/perf30-first2 verdicts (idle steady-state already clean; speed48: post-show work N=680ms UI in 30s; buildBookOrder built twice = 1-3ms UI).
 next: flutter build linux --profile (plain + Zone-counter instrumented copy), then measure the first 180 s after start with no input: timers, isolates, DB/file reads.
 heartbeat: 2027-01-01T17:33:39Z (loop)
+heartbeat: 2027-01-01T17:48:42Z (loop)
