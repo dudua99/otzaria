@@ -86,6 +86,7 @@ PdfBookTab _pdf(int page) => PdfBookTab(
 // --- build counting per view ---
 final Map<int, int> _builds = {};
 final Map<int, Map<String, int>> _types = {};
+final Map<int, Map<String, int>> _roots = {};
 bool _counting = false;
 
 void _onRebuild(Element e, bool builtOnce) {
@@ -94,6 +95,16 @@ void _onRebuild(Element e, bool builtOnce) {
   final id = v?.view.viewId ?? -1;
   _builds[id] = (_builds[id] ?? 0) + 1;
   final t = e.widget.runtimeType.toString();
+  var depth = 0;
+  final chain = <String>[];
+  e.visitAncestorElements((a) {
+    depth++;
+    if (chain.length < 14) chain.add(a.widget.runtimeType.toString());
+    return true;
+  });
+  final key = '$t <- ${chain.join(' <- ')}';
+  final r = _roots.putIfAbsent(id, () => {});
+  r[key] = depth;
   final m = _types.putIfAbsent(id, () => {});
   m[t] = (m[t] ?? 0) + 1;
 }
@@ -101,6 +112,7 @@ void _onRebuild(Element e, bool builtOnce) {
 void _start() {
   _builds.clear();
   _types.clear();
+  _roots.clear();
   _counting = true;
 }
 
@@ -117,7 +129,13 @@ Future<Map<String, Object?>> _stop(String what, Stopwatch sw) async {
     final l = e.value.entries.toList()..sort((a, b) => b.value - a.value);
     top['${e.key}'] = {for (final x in l.take(12)) x.key: x.value};
   }
+  final roots = <String, Object?>{};
+  for (final e in _roots.entries) {
+    final l = e.value.entries.toList()..sort((a, b) => a.value - b.value);
+    roots['${e.key}'] = [for (final x in l.take(6)) '${x.value}: ${x.key}'];
+  }
   return {
+    'roots': roots,
     'what': what,
     'ms': sw.elapsedMilliseconds,
     'builds': {for (final e in _builds.entries) '${e.key}': e.value},
