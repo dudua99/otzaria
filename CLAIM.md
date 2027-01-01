@@ -11,3 +11,7 @@ heartbeat: 2027-01-01T08:33:52Z
 wip: wip/fix-speed65 fb4a0eefd (test 7dd0b80f2 fails on base: 20 handle builds; fix fb4a0eefd)
 - probe test/probe/speed65_probe_test.dart (local, not committed): click with preview 560 -> 408 widget builds; preview off: tap 32/12 builds, hide/show 3 -> nothing to remove
 next: preview -> open in reader: is the content loaded twice? related tests branch vs base, analyze, ui_lint, merge-tree, BODY/VERDICT/TABLE
+heartbeat: 2027-01-01T08:42:25Z
+- merge-tree: clean with dev 1eb40eb62 and with all 80 open upstream PRs (no new conflict; #8156 touches adaptive_side_pane, clean)
+running: related tests (test/widgets test/search test/design_system/responsive + every test that uses AdaptiveSidePane) -j 2, branch /tmp/rel_branch.log, base worktree /home/user/base /tmp/rel_base.log (re-run: bash /tmp/runrel.sh <dir> <log>)
+next: counts, ui_lint, BODY/VERDICT/TABLE (draft TABLE ready)
