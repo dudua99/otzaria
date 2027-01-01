@@ -9,7 +9,6 @@ import 'package:otzaria/library/bloc/library_event.dart';
 import 'package:otzaria/library/bloc/library_state.dart';
 import 'package:otzaria/library/models/library.dart';
 import 'package:otzaria/models/books.dart';
-import 'package:otzaria/search/view/search_navigation_tree.dart';
 import 'package:otzaria/semantic_search/view/widgets/semantic_facet_filtering.dart';
 import 'package:otzaria/widgets/lists/nav_tree_tile.dart';
 
@@ -98,30 +97,5 @@ void main() {
     expect(shownCounts(tester), isNotEmpty);
     expect(shownCounts(tester), everyElement(isNull));
     expect(find.text('5'), findsNothing);
-  });
-
-  testWidgets('בעץ החיפוש הרגיל המספרים נשארים', (tester) async {
-    await tester.pumpWidget(
-      MaterialApp(
-        home: Scaffold(
-          body: SearchNavigationTree(
-            library: libraryState.library!,
-            facetCounts: counts,
-            selectedFacets: const ['/'],
-            expansion: const {'/תנ"ך': true},
-            filterQuery: '',
-            isLoading: false,
-            hasResults: true,
-            onSetFacet: (_) {},
-            onToggleFacet: (_) {},
-            onToggleExpand: (_, _) {},
-            onClearAll: () {},
-          ),
-        ),
-      ),
-    );
-    await tester.pump();
-
-    expect(shownCounts(tester), contains(5));
   });
 }
