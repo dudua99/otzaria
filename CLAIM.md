@@ -15,3 +15,4 @@ wip: wip/fix-speed50 c5b09dce4 (has a fixup commit); clean local branch perf/lis
 done so far: pair 1 bookmark add in worker (test fails on dev 3001 != 0, passes), pair 2 RemoveHistory in worker (3000 != 0, passes); fakes: InlineBookmarkRemoval renamed InlineBookmarkWrites (+add)
 running: related tests (/tmp/union.txt = files importing bookmark_bloc/bookmark_repository/history_bloc/history_repository/helpers) branch /home/user/w50 and dev /home/user/base50, flutter test -j 2
 next: compare counts, measure N=1000 dev vs branch (measure/lists_scale_test.dart.txt), analyze/format/ui_lint, merge-tree, prbody
+heartbeat: 2027-01-01T02:56:14Z (loop)
