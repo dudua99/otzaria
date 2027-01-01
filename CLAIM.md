@@ -777,3 +777,7 @@ test/tzurat_hadaf/talmud_daf_turn_rebuild_test.dart | kept | T2 01.01 full read 
 T2 01.01: 20 files (ta6/ta7/ta10 claims of this run) green on dev 0f5df3b1c: 163/0/0.
 T2 01.01 19:40Z: QA of prbody/ta4h-g-fix (T1, READY 18:46Z, no -qa) → prbody/ta4h-g-qa READY (claim/qa-ta4h-g). Port: nothing. Other -g-fix: all READY have -g-qa; ta3e/ta4e NOT READY; ta7 IN PROGRESS (blockers #8224 #3036 #8337 still open). No commits on any group branch; prbody/ta7-g-fix stays IN PROGRESS. No QUEUE CLOSE line.
 T2 01.01 19:13Z: correction — the '19:05Z' claim stamps of this run (claim/ta6, ta7, ta10) were written at ~18:57Z and the '19:40Z' stamps (ledgers, claim/qa-ta4h-g) at ~19:10Z. upstream/dev still 0f5df3b1c; no test file of ta6/ta7/ta10 left unaudited; other areas' changes since 8bd2d6a12 (#8621 ta8, mac_menu_bar ta11) already done by T1 18:47–18:54Z. Run ends.
+
+## RUN T2 01.01 21:47Z — upstream/dev 0f5df3b1c → d568bacbf (#8679)
+T2 01.01 21:55Z: no test file of ta7 changed on dev in this range; all in the ledger. No commits.
+T2 01.01 21:55Z: prbody/ta7-g-fix stays IN PROGRESS — #8224 #3036 #8337 still open (search 21:50Z). No -g-fix READY without -g-qa (ta4h-g-qa done 19:11Z). ta6/ta6b/ta7/ta10/ta10b/ta10c merge-tree with d568bacbf clean. Other areas' changes in 0f5df3b1c..d568bacbf (#8679: settings/, shortcuts/, design_system/, helpers/, core/, plugins/services/, unit/, text_book/) claimed by T1 21:27Z — not taken. Run ends.
