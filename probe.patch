@@ -1,0 +1,218 @@
+diff --git a/lib/indexing/models/indexing_resource_policy.dart b/lib/indexing/models/indexing_resource_policy.dart
+index 150006558..023f62b47 100644
+--- a/lib/indexing/models/indexing_resource_policy.dart
++++ b/lib/indexing/models/indexing_resource_policy.dart
+@@ -17,9 +17,12 @@ enum IndexingResourceMode {
+ 
+   /// הבחירה השמורה. בלי הגדרות מאותחלות (בדיקות) — [automatic].
+   static IndexingResourceMode readStored() => fromStorage(
+-    Settings.isInitialized
+-        ? Settings.getValue<String>(SettingsRepository.keyIndexingResourceMode)
+-        : null,
++    Platform.environment['IDXMODE'] ??
++        (Settings.isInitialized
++            ? Settings.getValue<String>(
++                SettingsRepository.keyIndexingResourceMode,
++              )
++            : null),
+   );
+ }
+ 
+diff --git a/lib/indexing/repository/indexing_repository.dart b/lib/indexing/repository/indexing_repository.dart
+index 89f0323ae..a4d3ec383 100644
+--- a/lib/indexing/repository/indexing_repository.dart
++++ b/lib/indexing/repository/indexing_repository.dart
+@@ -1,4 +1,5 @@
+ import 'package:otzaria/indexing/models/pdf_indexing_progress.dart';
++import 'package:otzaria/zz/idx_probe.dart';
+ import 'package:otzaria/indexing/models/indexing_resource_policy.dart';
+ import 'package:otzaria/search/models/search_engine_types.dart';
+ import 'package:otzaria/search/utils/book_fingerprints.dart';
+@@ -772,8 +773,13 @@ class IndexingRepository {
+   /// גם באמצע הבנייה ואחרי עצירה: מה שכבר נבנה זמין לחיפוש.
+   Future<void> _readIndexedBooks() async {
+     try {
++      final zsw = Stopwatch()..start();
+       final generation = _tantivyDataProvider.indexedFilePathsGeneration;
+       final keys = await (await _writer()).getIndexedFilePaths();
++      idxLog(
++        'readIndexed',
++        'ms=${zsw.elapsedMilliseconds} keys=${keys.length}',
++      );
+       if (generation == _tantivyDataProvider.indexedFilePathsGeneration) {
+         _tantivyDataProvider.addBuiltLibraryKeys(keys);
+       }
+diff --git a/lib/search/seforim/library_index_job.dart b/lib/search/seforim/library_index_job.dart
+index d18ad4239..4457fc475 100644
+--- a/lib/search/seforim/library_index_job.dart
++++ b/lib/search/seforim/library_index_job.dart
+@@ -15,6 +15,8 @@ import 'package:otzaria_search/seforim_db.dart';
+ 
+ import 'app_sql_connection.dart';
+ 
++import 'package:otzaria/zz/idx_probe.dart';
++
+ /// What a library index needs for the seforim.db beside it.
+ class LibraryIndexNeeds {
+   const LibraryIndexNeeds({
+@@ -647,15 +649,23 @@ class _JobRun {
+         index,
+         db,
+         // the engine logs after each of its commits
+-        log: builds ? (_) => _send(_JobEvent.booksWritten) : null,
++        log: builds
++            ? (_) {
++                _zLog('jobCommit');
++                _send(_JobEvent.booksWritten);
++              }
++            : null,
+         cancelled: _cancelled,
+         linesPerCommit: builds ? _a.buildLinesPerCommit : 20000,
+       );
+       if (!report.applicable) throw StateError(report.reason);
++      _zWork += _work.elapsed;
++      _zLog('jobWritten');
+       db.release();
+       _send(_JobEvent.databaseReleased);
+       _send(_JobEvent.committed);
+       _waitForMerge(index);
++      idxLog('jobMerged');
+       if (report.skipped.isNotEmpty) {
+         _markDamaged(index, {for (final line in report.skipped) line.bookId});
+       }
+@@ -691,9 +701,21 @@ class _JobRun {
+     index.waitBackgroundMerge();
+   }
+ 
++  final _zRest = Stopwatch();
++  Duration _zWork = Duration.zero;
++  int _zBooks = 0;
++  void _zLog(String e) => idxLog(
++    e,
++    'books=$_zBooks work=${_zWork.inMilliseconds} rest=${_zRest.elapsedMilliseconds} economy=${_economy()} bg=$_background',
++  );
++
+   void _beforeBook() {
+     _setBackground(_economy());
++    _zWork += _work.elapsed;
++    if (++_zBooks % 500 == 0) _zLog('jobBooks');
++    _zRest.start();
+     _rest(_work.elapsed);
++    _zRest.stop();
+     while (_control[LibraryIndexJob._pauseByte] != 0) {
+       if (_heldProgress case final held?) _sendProgress(held, now: true);
+       _checkCancelled();
+diff --git a/lib/search/seforim/seforim_backend.dart b/lib/search/seforim/seforim_backend.dart
+index 165828809..06b582dd2 100644
+--- a/lib/search/seforim/seforim_backend.dart
++++ b/lib/search/seforim/seforim_backend.dart
+@@ -7,6 +7,8 @@ import 'dart:convert' show latin1;
+ import 'dart:io';
+ import 'dart:isolate';
+ 
++import 'package:otzaria/zz/idx_probe.dart';
++
+ import 'package:collection/collection.dart';
+ import 'package:flutter/foundation.dart';
+ import 'package:flutter/services.dart' show rootBundle;
+@@ -783,13 +785,20 @@ class SeforimBackend {
+ 
+   Future<void> _syncNow(_OpenIndex open, {required bool update}) async {
+     if (!identical(open, _ready)) return;
++    final zsw = Stopwatch()..start();
+     await open.lib.reload();
++    final zr = zsw.elapsedMilliseconds;
+     _generation++;
+     if (!identical(open, _ready)) return;
+     final info = await open.lib.info();
++    final zi = zsw.elapsedMilliseconds;
+     final needs = await _holdingFiles(
+       () => openLibraryIndexNeeds(open.dbPath, info, indexOptions, open.order),
+     );
++    idxLog(
++      'sync',
++      'update=$update reload=$zr info=${zi - zr} needs=${zsw.elapsedMilliseconds - zi} total=${zsw.elapsedMilliseconds} $needs',
++    );
+     if (!identical(open, _ready)) return;
+     // the next open makes an index of ours in its place
+     if (needs == null) return close();
+@@ -911,6 +920,10 @@ class SeforimBackend {
+     _jobBuilds = build;
+     _jobOfRun = ofRun;
+     Future<void>? committed;
++    idxLog(
++      'jobStart',
++      'build=$build economy=$economyIndexing order=${open.order.length} first=${open.order.take(5).toList()}',
++    );
+     final job = _job = LibraryIndexJob.start(
+       dbPath: open.dbPath,
+       dir: open.dir,
+@@ -919,12 +932,15 @@ class SeforimBackend {
+       build: build,
+       economy: economyIndexing,
+       onProgress: report,
+-      onBooksWritten: () => _sync(open, update: false).then((_) {
+-        // a caller's read would open again a library that was closed
+-        if (identical(open, _ready)) onBooksWritten?.call();
+-      }).ignore(),
+-      onCommitted: () =>
+-          committed = _sync(open).then((_) => onSearchable?.call())..ignore(),
++      onBooksWritten: () =>
++          (idxLog('booksWritten'), _sync(open, update: false)).$2.then((_) {
++            // a caller's read would open again a library that was closed
++            if (identical(open, _ready)) onBooksWritten?.call();
++          }).ignore(),
++      onCommitted: () => committed = (
++        idxLog('committed'),
++        _sync(open),
++      ).$2.then((_) => onSearchable?.call())..ignore(),
+     );
+     job.paused = _paused;
+     var databaseChanged = false, stopped = false;
+@@ -946,6 +962,7 @@ class SeforimBackend {
+       _jobEnded = null;
+       ended.complete();
+     }
++    idxLog('jobDone', 'stopped=$stopped changed=$databaseChanged');
+     await committed;
+     if (!identical(open, _ready)) {
+       if (stopped) throw const IndexBuildCancelled();
+diff --git a/pubspec.lock b/pubspec.lock
+index f6f2ef503..90235e078 100644
+--- a/pubspec.lock
++++ b/pubspec.lock
+@@ -2138,8 +2138,8 @@ packages:
+     dependency: "direct main"
+     description:
+       path: "packages/window_manager"
+-      ref: "a318dc7a0fe7eba386aa2862bf4c88e2dfe24454"
+-      resolved-ref: "a318dc7a0fe7eba386aa2862bf4c88e2dfe24454"
++      ref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454
++      resolved-ref: a318dc7a0fe7eba386aa2862bf4c88e2dfe24454
+       url: "https://github.com/Otzaria/window_manager"
+     source: git
+     version: "0.5.2"
+diff --git a/lib/zz/idx_probe.dart b/lib/zz/idx_probe.dart
+new file mode 100644
+index 000000000..7153a849d
+--- /dev/null
++++ b/lib/zz/idx_probe.dart
+@@ -0,0 +1,18 @@
++// LOCAL ONLY (idxapp0101 measurement), never committed to an app PR.
++import 'dart:io';
++
++final _path = Platform.environment['IDXLOG'];
++final _t0 =
++    int.tryParse(Platform.environment['IDXT0'] ?? '') ??
++    DateTime.now().millisecondsSinceEpoch;
++
++bool idxLog(String event, [String detail = '']) {
++  final p = _path;
++  if (p == null) return true;
++  final ms = DateTime.now().millisecondsSinceEpoch;
++  File(p).writeAsStringSync(
++    '$ms\t${ms - _t0}\t$event\t$detail\n',
++    mode: FileMode.append,
++  );
++  return true;
++}
