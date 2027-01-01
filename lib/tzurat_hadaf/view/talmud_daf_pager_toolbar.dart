@@ -2,6 +2,7 @@ part of 'talmud_daf_pager.dart';
 
 extension _DafPagerToolbar on TalmudDafPagerState {
   Widget _toolbar() {
+    _toolbarHasSelection = selection.hasSelection;
     final compact = AppDensity.of(context).isCompact;
     String t(String hebrew) => context.settingsText(hebrew);
     ActionButtonData action(
@@ -86,7 +87,7 @@ extension _DafPagerToolbar on TalmudDafPagerState {
                   ),
               ],
             ),
-          if (selection.hasSelection)
+          if (_toolbarHasSelection)
             action(
               FluentIcons.copy_24_regular,
               t(DafToolbarLabels.copy),
