@@ -11,3 +11,8 @@ next: read candidates, split 3-5 clearest, one commit each
 heartbeat: 2027-01-01T09:35:39Z
 - wip/fix-func46: 1965724f8 _buildTocCacheForBook 229->127; next commit buildDafPrintPdf 194->154 (_sheetPage)
 next: markShamorZachorProgress (_sectionAt, _firstFreeColumn), then tests of the 3 files branch vs base (base = c64795f63), analyze whole project, ui_lint, merge-tree, TABLE/BODY/VERDICT
+heartbeat: 2027-01-01T09:37:23Z
+- wip/fix-func46 @ 538ea9efe: 3 commits (seforim_repository _buildTocCacheForBook, daf_print buildDafPrintPdf, reader_shamor_zachor markShamorZachorProgress)
+- ui_lint --check 0 new; merge with dev clean; no open PR touches the 3 files; baseline.json unchanged
+running: related tests 130 entries (/tmp/claude-0/s/rel46t.txt) branch vs base worktree ../base46 (c64795f63), flutter test -j 2
+next: counts, flutter analyze whole project, push refactor/func46, TABLE/BODY/VERDICT
