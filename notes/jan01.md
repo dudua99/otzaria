@@ -135,3 +135,18 @@ Rules of speed43 to speed45; older TABLE.tsv first (speed52, speed53, perf29, pe
 
 ## split40 / func43
 Base: refactor/split-round-0101 (the open PR) plus split39 and func42 if they are ready. Files and methods not touched there.
+
+## sweep0201
+Like sweep0101 (its TABLE.tsv first). Every open issue without an open PR: new words of a maintainer, a reporter who answered, a milestone that was set, a fault that dev repaired meanwhile (name the commit and prove it with a test). Table: issue, state, what to do next, who. Leave out: crashes and hangs, accessibility, the linker, issues of palmoni5, 1.1.0.
+
+## fresh0101f
+Rules of fresh0101c, each test on wip/freshf-<n>. At most five faults. Leave out crash and hang work, accessibility, the linker.
+
+## tmpdirs0101
+Found by uploads0101 (#8697): otzaria_font_faces, otzaria_update and more. Same repair as #8697 (uid in the name on Linux). Base: fix/plugin-uploads-private-temp; move pluginUserTempDir to a general place only if that stays a small diff. First prove with two users which of them really fail; a folder that works for both stays as it is.
+
+## speed61 / speed62 / speed63
+Rules of speed43 to speed45; older TABLE.tsv first. New base: the head of #8678 (perf/round-0101), not dev: everything of the last rounds is there.
+
+## split41 / func44
+Base: refactor/split-round-0101 plus split39, split40, func42, func43 as far as they are ready. Files and methods not touched there.
