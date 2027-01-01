@@ -1,0 +1,88 @@
+diff --git a/lib/indexing/bloc/indexing_bloc.dart b/lib/indexing/bloc/indexing_bloc.dart
+index 0b57eec1b..ff9da8034 100644
+--- a/lib/indexing/bloc/indexing_bloc.dart
++++ b/lib/indexing/bloc/indexing_bloc.dart
+@@ -1,3 +1,5 @@
++import 'dart:io' show stdout;
++import 'package:otzaria/indexing/utils/indexing_yield.dart';
+ import 'package:otzaria/indexing/models/pdf_indexing_progress.dart';
+ 
+ import 'dart:async';
+@@ -485,6 +487,7 @@ class IndexingBloc extends Bloc<IndexingEvent, IndexingState> {
+   }
+ 
+   void _reportRunFailures(IndexingRunResult result, Duration elapsed) {
++    stdout.writeln('IDXW END ${DateTime.now().toIso8601String()} elapsedMs=${elapsed.inMilliseconds} processed=${result.processedBooks}/${result.totalBooks} indexed=${result.indexedBooks} ${idxwSummary()}');
+     if (result.failures.isNotEmpty ||
+         IndexingFailureReporter.isSlowRun(elapsed)) {
+       _reportFailures(result, elapsed);
+diff --git a/lib/indexing/repository/indexing_repository.dart b/lib/indexing/repository/indexing_repository.dart
+index 40f59cb7a..51e2a98e2 100644
+--- a/lib/indexing/repository/indexing_repository.dart
++++ b/lib/indexing/repository/indexing_repository.dart
+@@ -1200,7 +1200,8 @@ class IndexingRepository {
+         final book = allBooks[bookIndex];
+         await _waitWhilePaused();
+         // ספר שאצוות ספרייה כבר הוסיפה רק נספר כאן, ואין עבודה שתעכב פריים.
+-        if (!libraryBatches.handled.contains(book)) {
++        if (!libraryBatches.handled.contains(book) ||
++            Platform.environment['IDXW_DEV'] == '1') {
+           await yieldToIndexingForeground();
+         }
+         if (!_tantivyDataProvider.isIndexing.value) {
+@@ -1406,7 +1407,7 @@ class IndexingRepository {
+ 
+           if (processedBooks % 50 == 0) {
+             debugPrint(
+-              '📈 התקדמות: $processedBooks/$totalBooks (מאונדקסים: $actuallyIndexed, דולגו: $skipped, שגיאות: $errors, ${totalStopwatch.elapsed})',
++              '📈 התקדמות: $processedBooks/$totalBooks (מאונדקסים: $actuallyIndexed, דולגו: $skipped, שגיאות: $errors, ${totalStopwatch.elapsed}) ${DateTime.now().toIso8601String()} ${idxwSummary()}',
+             );
+           }
+ 
+diff --git a/lib/indexing/utils/indexing_yield.dart b/lib/indexing/utils/indexing_yield.dart
+index 7170cb482..e526c694d 100644
+--- a/lib/indexing/utils/indexing_yield.dart
++++ b/lib/indexing/utils/indexing_yield.dart
+@@ -1,16 +1,35 @@
+ import 'dart:async';
+ 
++import 'package:flutter/foundation.dart';
+ import 'package:flutter/scheduler.dart';
+ 
++// MEASURE ONLY (idxwait0101): counters of the yield.
++int idxwCalls = 0;
++int idxwFrameWaits = 0;
++int idxwTimeouts = 0;
++final Stopwatch idxwWatch = Stopwatch();
++String idxwSummary() =>
++    'IDXW yield calls=$idxwCalls frameWaits=$idxwFrameWaits timeouts=$idxwTimeouts waitedMs=${idxwWatch.elapsedMilliseconds}';
++
+ /// ממתין לפריים שכבר התבקש לפני תחילת אצוות רקע נוספת.
+ Future<void> yieldToIndexingForeground() async {
+   final scheduler = SchedulerBinding.instance;
+-  if (scheduler.hasScheduledFrame && scheduler.framesEnabled) {
+-    await scheduler.endOfFrame.timeout(
+-      const Duration(milliseconds: 50),
+-      onTimeout: () {},
+-    );
+-  } else {
+-    await Future<void>.delayed(Duration.zero);
++  idxwCalls++;
++  idxwWatch.start();
++  try {
++    if (scheduler.hasScheduledFrame && scheduler.framesEnabled) {
++      idxwFrameWaits++;
++      await scheduler.endOfFrame.timeout(
++        const Duration(milliseconds: 50),
++        onTimeout: () {
++          idxwTimeouts++;
++        },
++      );
++    } else {
++      await Future<void>.delayed(Duration.zero);
++    }
++  } finally {
++    idxwWatch.stop();
++    if (idxwCalls % 500 == 0) debugPrint('${DateTime.now().toIso8601String()} ${idxwSummary()}');
+   }
+ }

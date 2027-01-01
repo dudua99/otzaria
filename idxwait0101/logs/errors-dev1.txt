@@ -1,0 +1,20 @@
+=== Indexing run 2027-01-01T22:13:23.282917Z ===
+Version: 0.9.98+99803
+Duration: 117s
+Completed: true
+Processed: 3000/3000
+Indexed: 3000
+Failures: 0
+Retryable: 0
+Warnings: 0
+Memory: processRssMb=1127 processPeakRssMb=1139 totalRamMb=16087 availableRamMb=14899
+Recovery at start: false
+Work times (overlapping stages; not additive):
+  engineWait: 111us
+  preparation: 32420us
+  engine: 12169us
+  commit: 14us
+  optimize: 8us
+documents: 3000
+Resources: mode=automatic reason=lowCpu cpu=4 totalRamMb=16087 availableRamMb=14908
+

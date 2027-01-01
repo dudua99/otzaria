@@ -1,0 +1,3 @@
+IDXW END 2027-01-01T22:14:30.649237 elapsedMs=13038 processed=3000/3000 indexed=3000 IDXW yield calls=3013 frameWaits=86 timeouts=63 waitedMs=8536
+MINIMIZED 22:14:23 2 windows
+📚 התחלת אינדוקס: 3000 ספרים (3000 מוחלפים)
