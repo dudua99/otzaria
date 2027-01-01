@@ -4,3 +4,8 @@ instructions: WORKER.md + FIX.md + notes/jan01.md (speed43..45, 11:10Z, speed78)
 wip: wip/fix-speed78 (not yet)
 done so far: -
 next: read older TABLE.tsv (speed38, speed46, speed61), set up flutter, counting test
+heartbeat: 2027-01-01T13:36:38Z
+base: pr-8678 head 0b92e019e (Otzaria PR #8678, not merged yet), branch perf/panelopen-0101
+finding 1: library panel _buildContent buildWhen rebuilds on isSearching false->true although with non-empty old results the output is identical: 4,090 builds (200 rows) per search start (probe test/zz_probe/speed78_library_probe_test.dart, local only)
+per letter in library filter: 99 builds only (already lean, speed31b/46)
+next: failing count test in test/library/view/library_results_rebuild_test.dart, then buildWhen fix; then find-ref panel open + library panel open breakdown
