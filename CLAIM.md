@@ -5,3 +5,4 @@ instructions: FIX.md + notes/jan01.md stack0101b/stack0101 + prbody/stack0101-fi
 - all 19 merges clean (no conflict); flutter analyze on the stack: No issues found
 running: full suite on the stack: flutter test -j 4 --no-pub --reporter=failures-only --file-reporter json:/work/suite-stack.json test
 next: rerun failing files on stack and on dev 0f5df3b1c, write prbody/stack0101b-fix (BODY, VERDICT, TABLE.tsv)
+heartbeat: 2027-01-01T20:39:59Z (loop, full suite on /work/stack)
