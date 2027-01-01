@@ -13,3 +13,4 @@ done so far:
 - branch perf/scrollcomm-0101 @ c035bc16b: test 69133ea9b (expects 0 panel rebuilds; dev 10 for 5 steps) + fix c035bc16b (1 line)
 - widget test numbers: 5 steps all element rebuilds 10,835 -> 9,750 (-10%); 80 steps 171,635 -> 154,275, time 11.3 -> 10.4 s (-8%, 5 runs each)
 next: test fails on base check, related tests branch vs base (test/text_book + test/book_common + importers), analyze, merge-tree, prbody with TABLE.tsv
+done: prbody/speed75-fix cec13ef6e (READY below 20% bar; perf/scrollcomm-0101 @ c035bc16b) 2027-01-01T12:46:21Z
