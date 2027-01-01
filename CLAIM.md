@@ -252,3 +252,7 @@ T2 29.12 01:04Z: QA ta5d-g READY → prbody/ta5d-g-qa d9fe5d38e (claim/qa-ta5d-g
 test/utils/remove_punctuation_word_separation_test.dart | skipped(open PR #8337 #3036) | T1 31.12 changed on dev by 0214a7037 (shared text anchor, +2/−3); both open PRs edit it
 test/utils/text_manipulation_test.dart | skipped(open PR #8337 #3036) | T1 31.12 changed on dev by 0214a7037 (+28); both open PRs edit it
 T1 31.12: no other test/utils file changed or new since cb4800b9e; every test/utils *_test.dart on aa70ad07f is in this ledger. No commits.
+
+## RUN T2 01.01 00:56Z (helping) — upstream/dev aa70ad07f → ca66bd5a2
+test/utils/book_open_coordinator_mark_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake repository now mixes in the shared test helper (#8650 writes moved to the worker isolate) (InlineWorkerMutation<Bookmark>) + dart format of one call; test bodies unchanged.
+test/utils/external_action_dispatcher_test.dart | kept | T2 01.01 diff read on dev ca66bd5a2: only the fake repository now mixes in the shared test helper (#8650 writes moved to the worker isolate) (InlineWorkerMutation<Bookmark>); bodies unchanged.
