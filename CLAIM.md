@@ -21,3 +21,5 @@ heartbeat: 2027-01-01T09:56:06Z
 - strace 90 s idle: no file write (only event-loop pipe/eventfd)
 - running: instr-ten on :99 core 3 (ends ~10:10Z)
 next: counters -> TABLE.tsv, BODY/VERDICT
+wip: wip/fix-speed68 b8a3886
+done: prbody/speed68-fix 6bd1442 (no change: idle with 10 tabs + 2nd window has nothing to remove)
