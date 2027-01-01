@@ -1,0 +1,9 @@
+READY
+QA עצמאי של הסקירה fresh0101f ‏(prbody/fresh0101f-fix ‏@ f831b7847), על dev ‏1eb40eb62. המסקנה של הסקירה עומדת: לא מצאתי תקלה שבדיקה נכשלת מוכיחה. אין ענף wip/freshf-*, ואין שורה חדשה לתור.
+- הסריקה המכנית שוחזרה בכלי משלי: 583 קומיטים ב-first-parent של dev מ-10.12 00:00Z עד 20.12 23:59Z, מהם 244 משנים את lib, ו-38,297 שורות נוספו ל-lib. מתוכן 190 שורות מסוכנות (‎.first/.last/.single, ‏map[key]!, ‏firstWhere בלי orElse, ‏reduce) עדיין קיימות ב-dev. זה קרוב ל-171 של הסקירה. ההפרש נובע מגבולות הטווח.
+- בדקתי בהקשר שורות שהסקירה לא הזכירה: printing_screen ‏linesInRange(...).first (הפונקציה מחזירה תמיד לפחות שורה אחת, גם לטקסט ריק). text_book_bloc ‏visibleIndecies.first (אחרי isNotEmpty). talmud_daf_strategy ‏firstWhere בלי orElse (בתוך try/catch שמחזיר BookProtection.none). semantic_result_item ו-window_persistence (יש orElse). measurement_converter ‏_units[...]!.first. כולם מוגנים.
+- קראתי מחדש מיזוג אחד שסומן נקי, #7242: ‏capPerGroup ו-BackupImportMerge.mergeHistory. התקרה (200) זהה ל-HistoryBloc, ו-historyKey כולל את השולחן, כך שאין מיזוג בין שולחנות. לא מצאתי תקלה.
+- קראתי חלק ממה שהסקירה לא קראה, #7386 ו-#7763 (כונן מראה, yeuda-zaksh), בקוד הנוכחי: mirror_read_monitor.dart, ‏semantic_drive_files.dart, ‏local_source_client.dart, ‏atomic_text_write.dart, ‏native_sha256.dart, ‏author_biography_links.dart, ‏github_release_api.dart (אותיות קטנות ב-digest), ואת החלק הראשון של mirror_companion_gate.dart ושל semantic_mirror_update.dart. לא מצאתי תקלה שאפשר להוכיח.
+- עדיין לא נקראו: companion_assets_service.dart, השינויים של #7386 ב-library_update_bloc.dart, ‏biographies_downloader.dart ‏magic_dictionary_downloader.dart, ההמשך של mirror_companion_gate.dart ושל semantic_mirror_update.dart, והמיזוגים של צורת הדף הקבועה (כמו בסקירה, עדיף על הראש של #8584).
+לא הורץ flutter test: אין ממצא לבדוק, ולא נכתב קוד.
+המלצה: אין צורך בשורת תיקון. אם רוצים כיסוי מלא, אפשר לפתוח יחידת סקירה אחת לקבצים שעדיין לא נקראו ב-#7386 ו-#7763.
