@@ -255,7 +255,8 @@ void main() {
       currentWorkspaceId: 'workspace-1',
     );
 
-    expect(find.text('This Sefer'), findsOneWidget);
+    // "ספר זה" מוצע גם בבורר תחום התצוגה שמעליו.
+    expect(find.text('This Sefer'), findsNWidgets(2));
     expect(find.text('Workspace Sefer'), findsOneWidget);
     await tester.tap(find.text('Workspace Sefer'));
     await tester.pumpAndSettle();

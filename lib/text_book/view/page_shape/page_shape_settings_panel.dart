@@ -416,9 +416,11 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
     if (scope == PageShapeDisplaySettingsScope.global) {
       final confirm = await showWarningDialog(
         context: context,
-        title: 'חזרה להגדרות גלובליות',
-        content: 'האם לאפס את הגדרות התצוגה המקומיות ולחזור להגדרות הגלובליות?',
-        confirmText: 'אפס',
+        title: context.settingsText('חזרה להגדרות גלובליות'),
+        content: context.settingsText(
+          'האם לאפס את הגדרות התצוגה המקומיות ולחזור להגדרות הגלובליות?',
+        ),
+        confirmText: context.settingsText('אפס'),
       );
       if (mounted && confirm == true) {
         await _resetDisplaySettingsToGlobal();
@@ -459,22 +461,29 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
   String get _displaySettingsTitle {
     switch (_displaySettingsScope) {
       case PageShapeDisplaySettingsScope.book:
-        return 'הגדרות תצוגה לספר זה';
+        return context.settingsText('הגדרות תצוגה לספר זה');
       case PageShapeDisplaySettingsScope.workspace:
-        return 'הגדרות תצוגה לשולחן עבודה זה';
+        return context.settingsText('הגדרות תצוגה לשולחן עבודה זה');
       case PageShapeDisplaySettingsScope.global:
-        return 'הגדרות תצוגה גלובליות';
+        return context.settingsText('הגדרות תצוגה גלובליות');
     }
   }
 
   String get _displaySettingsSubtitle {
     switch (_displaySettingsScope) {
       case PageShapeDisplaySettingsScope.book:
-        return 'הדגשת פרשנים קשורים תחול רק על "${widget.bookTitle}"';
+        return context.settingsText(
+          'הדגשת פרשנים קשורים תחול רק על "{book}"',
+          args: {'book': widget.bookTitle},
+        );
       case PageShapeDisplaySettingsScope.workspace:
-        return 'הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי';
+        return context.settingsText(
+          'הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי',
+        );
       case PageShapeDisplaySettingsScope.global:
-        return 'הדגשת פרשנים קשורים תחול על כל הספרים';
+        return context.settingsText(
+          'הדגשת פרשנים קשורים תחול על כל הספרים',
+        );
     }
   }
 
@@ -502,9 +511,9 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
           label: context.settingsText('ספר זה בשולחן'),
         ),
       if (_availableCategories.isNotEmpty)
-        const SegmentOption(
+        SegmentOption(
           value: CommentatorSaveScope.category,
-          label: 'קטגוריה',
+          label: context.settingsText('קטגוריה'),
         ),
       if (widget.tabLayout != null)
         SegmentOption(
@@ -575,12 +584,15 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
   Future<void> _resetCommentators() async {
     final confirm = await showWarningDialog(
       context: context,
-      title: 'איפוס הגדרות מפרשים',
-      content: 'האם לאפס את הגדרות המפרשים לברירות המחדל?',
-      subtitle:
-          'פעולה זו תמחק את ההגדרות השמורות ותטען את המפרשים '
-          'המתאימים לפי סוג הספר.',
-      confirmText: 'אפס',
+      title: context.settingsText('איפוס הגדרות מפרשים'),
+      content: context.settingsText(
+        'האם לאפס את הגדרות המפרשים לברירות המחדל?',
+      ),
+      subtitle: context.settingsText(
+        'פעולה זו תמחק את ההגדרות השמורות ותטען את המפרשים '
+        'המתאימים לפי סוג הספר.',
+      ),
+      confirmText: context.settingsText('אפס'),
     );
 
     if (!mounted || confirm != true) return;
@@ -620,7 +632,7 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
           child: ActionButton.warningSoft(
             onPressed: _resetCommentators,
             icon: FluentIcons.arrow_reset_24_regular,
-            text: 'איפוס מפרשים',
+            text: context.settingsText('איפוס מפרשים'),
           ),
         ),
       ],
@@ -635,18 +647,18 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
           icon: _displaySettingsIcon,
           title: _displaySettingsTitle,
           subtitle: _displaySettingsSubtitle,
-          options: const [
+          options: [
             SegmentOption(
               value: PageShapeDisplaySettingsScope.book,
-              label: 'ספר זה',
+              label: context.settingsText('ספר זה'),
             ),
             SegmentOption(
               value: PageShapeDisplaySettingsScope.workspace,
-              label: 'שולחן עבודה זה',
+              label: context.settingsText('שולחן עבודה זה'),
             ),
             SegmentOption(
               value: PageShapeDisplaySettingsScope.global,
-              label: 'גלובלי',
+              label: context.settingsText('גלובלי'),
             ),
           ],
           currentValue: _displaySettingsScope,
@@ -654,8 +666,10 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
         ),
         SettingsSwitchTile(
           icon: OtzariaIcons.book_alef_rashi_24_regular,
-          title: 'הדגש פרשנים קשורים',
-          subtitle: 'הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה',
+          title: context.settingsText('הדגש פרשנים קשורים'),
+          subtitle: context.settingsText(
+            'הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה',
+          ),
           value: _highlightRelatedCommentators,
           onChanged: (value) {
             setState(() {
@@ -681,13 +695,13 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
   Widget _buildCommentatorsCard(BuildContext context) {
     final showScopeChoice = _commentatorSaveScopeOptions.length > 1;
     return SettingsCard(
-      title: 'בחר מפרשים להצגה',
-      subtitle: 'לחץ על סמל העין כדי להציג או להסתיר טור',
+      title: context.settingsText('בחר מפרשים להצגה'),
+      subtitle: context.settingsText('לחץ על סמל העין כדי להציג או להסתיר טור'),
       children: [
         if (showScopeChoice)
           SettingsSegmentedTile<CommentatorSaveScope>(
             icon: FluentIcons.save_24_regular,
-            title: 'שמירת בחירת מפרשים',
+            title: context.settingsText('שמירת בחירת מפרשים'),
             subtitle: _commentatorSaveScopeSubtitle,
             options: _commentatorSaveScopeOptions,
             currentValue: _commentatorSaveScope,
@@ -696,14 +710,14 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
         else
           SettingsActionTile.text(
             icon: FluentIcons.save_24_regular,
-            title: 'שמירת בחירת מפרשים',
+            title: context.settingsText('שמירת בחירת מפרשים'),
             subtitle: _commentatorSaveScopeSubtitle,
           ),
         if (_commentatorSaveScope == CommentatorSaveScope.category &&
             _availableCategories.isNotEmpty)
           SettingsDropdownTile<String>(
             icon: FluentIcons.folder_24_regular,
-            title: 'בחר קטגוריה',
+            title: context.settingsText('בחר קטגוריה'),
             value: _selectedCategory,
             entries: _availableCategories
                 .map(
@@ -777,7 +791,7 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
   /// גודל וגופן המפרשים, באותן שורות כמו "הגדרות גופן ועיצוב" בהגדרות התצוגה.
   Widget _buildFontCard(BuildContext context) {
     return SettingsCard(
-      title: 'גופן ועיצוב מפרשים',
+      title: context.settingsText('גופן ועיצוב מפרשים'),
       children: [
         Padding(
           padding: const EdgeInsets.symmetric(
@@ -785,13 +799,13 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
             vertical: AppTokens.spaceSMD,
           ),
           child: PageShapeCommentaryFontSizeSlider(
-            title: 'גודל גופן מפרשים',
+            title: context.settingsText('גודל גופן מפרשים'),
             onSaved: widget.onSettingsChanged,
           ),
         ),
         SettingsActionTile.text(
           icon: OtzariaIcons.beit_behind_alef_24_filled,
-          title: 'גופן מפרשים תחתונים',
+          title: context.settingsText('גופן מפרשים תחתונים'),
           stacked: true,
           actions: [
             SizedBox(
@@ -836,7 +850,7 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
                   : FluentIcons.eye_off_24_regular,
             ),
             isSelected: isVisible,
-            tooltip: isVisible ? 'הסתר טור' : 'הצג טור',
+            tooltip: context.settingsText(isVisible ? 'הסתר טור' : 'הצג טור'),
             onPressed: () => _toggleColumnVisibility(visibilityKey, !isVisible),
           ),
           const SizedBox(width: AppTokens.spaceXS),
@@ -856,13 +870,13 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
               value: value ?? _noneCommentatorValue,
               entries: menuData.entries,
               enableSearch: true,
-              decoration: const InputDecoration(
-                hintText: 'חיפוש מפרש...',
+              decoration: InputDecoration(
+                hintText: context.settingsText('חיפוש מפרש...'),
               ),
               filterLabels: menuData.filterLabels,
               filterPredicates: menuData.filterPredicates,
               labelBuilder: (v) => v == _noneCommentatorValue
-                  ? 'ללא מפרש'
+                  ? context.settingsText('ללא מפרש')
                   : formatPageShapeCommentatorSelection(v),
               onSelected: (selected) => onChanged(
                 selected == _noneCommentatorValue ? null : selected,
@@ -891,9 +905,9 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
     }
 
     final entries = <AppMenuEntry<String>>[
-      const AppMenuEntry(
+      AppMenuEntry(
         value: _noneCommentatorValue,
-        label: 'ללא מפרש',
+        label: context.settingsText('ללא מפרש'),
       ),
     ];
 
@@ -938,7 +952,10 @@ class _PageShapeSettingsPanelState extends State<PageShapeSettingsPanel> {
 
     // "ללא מפרש" אינו משויך לדור — יופיע רק תחת "הכל".
     final groupTitles = [...nonEmptyGroups.map((g) => g.title), ...superGroups];
-    final filterLabels = <String>['הכל', ...groupTitles];
+    final filterLabels = <String>[
+      context.settingsText('הכל'),
+      ...groupTitles,
+    ];
     final filterPredicates = <bool Function(AppMenuEntry<String>)?>[
       null,
       for (final group in groupTitles) (entry) => eraOf[entry.value] == group,
