@@ -516,3 +516,6 @@ T3 31.12: no commits (all kept).
 
 ## RUN T1 01.01 00:21Z (helping) — upstream/dev b4d907044 → 6bc207ac2 (#8603)
 CLAIM T1 01.01 00:55Z (dev 6bc207ac2): test/search/merged_siblings_expanded_semantics_test.dart test/search/semantic_merged_siblings_keyboard_test.dart (new, #8603 a11y31) — auditing now.
+test/search/merged_siblings_expanded_semantics_test.dart | kept | T1 01.01 read fully (new, #8603, 1 case): the merged-results counter reports isButton + expanded state false→true, and the sibling row appears only after the tap. The other MergedSiblingsSection tap test (tantivy_search_results_parasha_test.dart:500) checks labels/opening, not semantics. Green on 6bc207ac2.
+test/search/semantic_merged_siblings_keyboard_test.dart | kept | T1 01.01 read fully (new, #8603, 1 case): Enter / numpadEnter on the counter toggle the sibling row without onKeyboardOpen; Enter on the card opens (exact 0/0/1). No other test covers onKeyboardOpen. Green on 6bc207ac2.
+T1 01.01: no commits.
