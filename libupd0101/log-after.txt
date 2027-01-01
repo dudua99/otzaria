@@ -1,0 +1,58 @@
+mode=after root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index errors=/root/.local/share/otzaria/logs/errors.txt size0=10731
+UPDSTATE checking hasUpdate=false changed=0 fullRefresh=false tags=[] err=null
+UPDSTATE disconnected hasUpdate=false changed=0 fullRefresh=false tags=[] err=null
+LIBRARY books=8321
+NOTE-STORED רלב"ג ביאור המלות על התורה line=6064 status=PersonalNoteStatus.located "libupd fuzzy 3552:6064"
+NOTE-STORED רלב"ג ביאור המלות על התורה line=6076 status=PersonalNoteStatus.located "libupd moved 3552:6076"
+NOTE-PLACED רלב"ג ביאור המלות על התורה line=6064 end=null status=PersonalNoteStatus.located anchor="והיה כי יבאו עליך כל הדברים הא" "libupd fuzzy 3552:6064"
+NOTE-PLACED רלב"ג ביאור המלות על התורה line=6076 end=null status=PersonalNoteStatus.located anchor="תקיימו אלו הדברים עם שהם כמו ע" "libupd moved 3552:6076"
+NOTE-STORED דרכי תשובה - ד line=1802 status=PersonalNoteStatus.located "libupd moved 7617:1800"
+NOTE-STORED דרכי תשובה - ד line=null status=PersonalNoteStatus.missing "libupd fuzzy 7617:1688"
+NOTE-PLACED דרכי תשובה - ד line=1802 end=null status=PersonalNoteStatus.located anchor="גון ביצה וכיוצא בה ביאור הגר"" "libupd moved 7617:1800"
+NOTE-PLACED דרכי תשובה - ד line=null end=null status=PersonalNoteStatus.missing anchor="(סז) וכן שאר בני מעיים עי בי" "libupd fuzzy 7617:1688"
+NOTE-STORED מנחת שי על תהלים line=2310 status=PersonalNoteStatus.located "libupd moved 3704:2310"
+NOTE-PLACED מנחת שי על תהלים line=2310 end=null status=PersonalNoteStatus.located anchor="והגימל רפויה ועיין מש מכלל" "libupd moved 3704:2310"
+NOTE-STORED קיצור בעל הטורים על בראשית line=269 status=PersonalNoteStatus.located "libupd moved 3655:263"
+NOTE-STORED קיצור בעל הטורים על בראשית line=564 status=PersonalNoteStatus.located "libupd fuzzy 3655:553"
+NOTE-PLACED קיצור בעל הטורים על בראשית line=269 end=null status=PersonalNoteStatus.located anchor="והוא עולה בחשבון יצחק וכן ארב" "libupd moved 3655:263"
+NOTE-PLACED קיצור בעל הטורים על בראשית line=564 end=null status=PersonalNoteStatus.located anchor="ברכתך ב במסורה ויקח ברכתך על" "libupd fuzzy 3655:553"
+NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=25 status=PersonalNoteStatus.located "libupd moved 2853:21"
+NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=26 status=PersonalNoteStatus.located "libupd fuzzy 2853:22"
+NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=25 end=null status=PersonalNoteStatus.located anchor="פרשי בספר אינה אלא רנה של תור" "libupd moved 2853:21"
+NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=26 end=null status=PersonalNoteStatus.located anchor="תח מרבים שלום בעולם שנאמר וכל" "libupd fuzzy 2853:22"
+BOOKMARK "libupd 3552:6076" book="רלב"ג ביאור המלות על התורה" index=6076
+BOOKMARK "libupd 7617:1800" book="דרכי תשובה - ד" index=1800
+BOOKMARK "libupd 3704:2310" book="מנחת שי על תהלים" index=2310
+BOOKMARK "libupd 3655:263" book="קיצור בעל הטורים על בראשית" index=263
+BOOKMARK "libupd 2853:21" book="מהרש"א - חידושי אגדות על תמיד" index=21
+HISTORY "libupd hist 2853:22" book="מהרש"א - חידושי אגדות על תמיד" index=22
+HISTORY "libupd hist 3655:553" book="קיצור בעל הטורים על בראשית" index=553
+HISTORY "libupd hist 7617:1688" book="דרכי תשובה - ד" index=1688
+HISTORY "libupd hist 3552:6064" book="רלב"ג ביאור המלות על התורה" index=6064
+FINAL index={"library":"open","libraryIndex":"current","libraryBooks":8321,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete([]) upd=disconnected
+ERRORS-ADDED 1300 bytes:
+=== Library Update Error (checkForUpdate) 2027-01-01T20:27:41.673069Z ===
+Version: 0.9.98+99803
+Exception: שגיאה בקבלת רשימת ה-releases: 403
+
+Stack:
+#0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+<asynchronous suspension>
+#1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+<asynchronous suspension>
+#2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+<asynchronous suspension>
+#4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+<asynchronous suspension>
+#5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+<asynchronous suspension>
+#6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+<asynchronous suspension>
+#7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+
+
+
+DONE

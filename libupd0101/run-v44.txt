@@ -1,0 +1,220 @@
+dbus-daemon[20219]: [session uid=0 pid=20219] org.freedesktop.DBus.Error.AccessDenied: Failed to set fd limit to 65536: Operation not permitted
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/user/otzaria/integration_test/libupd0101_test.dart
+Building Linux application...                                   
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/FetchContent.cmake:1331 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:76 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+✓ Built build/linux/x64/debug/bundle/otzaria
+dbus-daemon[20219]: [session uid=0 pid=20219] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=0 pid=20666 comm="/home/user/otzaria/build/linux/x64/debug/bundle/ot")
+dbus-daemon[20219]: [session uid=0 pid=20219] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=0 pid=20677 comm="/usr/libexec/xdg-document-portal")
+dbus-daemon[20219]: [session uid=0 pid=20219] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[20219]: [session uid=0 pid=20219] Successfully activated service 'org.freedesktop.portal.Documents'
+Ignoring invalid max threads value 4294967295 > max (100000).
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+[W][01061.414650] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][01061.414659] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[20219]: [session uid=0 pid=20219] Successfully activated service 'org.freedesktop.portal.Desktop'
+00:00 +0: libupd v44
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+[LIBUPD] mode=v44 root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index errors=/root/.local/share/otzaria/logs/errors.txt size0=0
+Window resized
+Window moved
+Window moved
+Window moved
+⏱️ Metadata + providers init: 8ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching workspace.changed
+[GenerationCache] Loaded generations for 8285 books (+0 user books)
+⏱️ Transaction (books+categories): 648ms (8372 books, 1498 categories)
+💾 Loaded 1497 categories
+💾 Found 16 root categories
+INFO: BackupService: Creating backup at: /root/.local/share/otzaria/backups/otzaria_backup_2027-01-01T19-44-17.376352.json
+INFO: BackupService: Backup directory: /root/.local/share/otzaria/backups
+[BooksCache] Loaded 8372 books into shared cache
+[AcronymsCache] Loaded 41579 acronyms for 6459 books
+⏱️ Category tree build: 1263ms
+INFO: BackupService: Writing backup data (20 keys)...
+💾 Database catalog built with 1495 categories and 8372 books from DB
+✅ Library catalog built with 16 top-level categories
+⏱️ Total getLibrary: 2459ms
+INFO: BackupService: JSON size: 1736 characters
+INFO: BackupService: Backup file written successfully
+[BookFacetMetadataCache] Loaded authors for 7441 books, 386 base books
+INFO: BackupService: File exists: true, Size: 1746 bytes
+[ReferenceBooksCache] Ready with 8372 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /root/.local/share/otzaria/databases/cache.db
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+[LIBUPD] INDEX v44-build t=5s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":8372,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=10s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":8180,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=35s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":8020,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=60s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7870,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=81s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7698,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=106s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7546,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=126s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":7127,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=157s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":6396,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=177s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":6302,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=208s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5884,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=238s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5869,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=263s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5855,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=299s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5632,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=334s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":5292,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=385s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4813,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=431s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4608,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=446s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4547,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=471s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4520,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=486s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4487,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=506s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4440,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=552s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":4016,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=613s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":3534,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=719s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1828,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=805s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1622,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=845s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1543,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=871s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1482,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=906s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1411,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=951s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1274,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=966s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1257,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=992s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1240,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1042s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":1054,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1093s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":910,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1144s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":768,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1189s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":662,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1214s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":576,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1250s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":395,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1295s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":270,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1340s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":147,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1371s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":63,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+[LIBUPD] INDEX v44-build t=1401s {"library":"open","libraryIndex":"needsBuild","libraryBooks":8372,"booksToWrite":57,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build"} indexing=IndexingInProgress
+⚡ אין ספרים לאינדוקס — כל הספרים כבר מאונדקסים
+[LIBUPD] INDEX v44-build t=1421s {"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false,"libraryJob":"build","libraryJobProgress":"merging 0/0"} indexing=IndexingComplete
+[LIBUPD] INDEX v44-build t=1584s {"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete
+[LIBUPD] INDEX v44-build done after 1609s maxBooksToWrite=8372 final={"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete([])
+[LIBUPD] BOOK רלב"ג ביאור המלות על התורה found=true
+[LIBUPD] NOTE-ADD רלב"ג ביאור המלות על התורה line=6077 -> 1 notes
+[LIBUPD] BOOKMARK-ADD רלב"ג ביאור המלות על התורה index=6076 ok=true
+[LIBUPD] NOTE-ADD רלב"ג ביאור המלות על התורה line=6065 -> 2 notes
+[LIBUPD] BOOK דרכי תשובה - ד found=true
+[LIBUPD] NOTE-ADD דרכי תשובה - ד line=1801 -> 1 notes
+[LIBUPD] BOOKMARK-ADD דרכי תשובה - ד index=1800 ok=true
+[LIBUPD] NOTE-ADD דרכי תשובה - ד line=1689 -> 2 notes
+[LIBUPD] BOOK מנחת שי על תהלים found=true
+[LIBUPD] NOTE-ADD מנחת שי על תהלים line=2311 -> 1 notes
+[LIBUPD] BOOKMARK-ADD מנחת שי על תהלים index=2310 ok=true
+[LIBUPD] BOOK קיצור בעל הטורים על בראשית found=true
+[LIBUPD] NOTE-ADD קיצור בעל הטורים על בראשית line=264 -> 1 notes
+[LIBUPD] BOOKMARK-ADD קיצור בעל הטורים על בראשית index=263 ok=true
+[LIBUPD] NOTE-ADD קיצור בעל הטורים על בראשית line=554 -> 2 notes
+[LIBUPD] BOOK מהרש"א - חידושי אגדות על תמיד found=true
+[LIBUPD] NOTE-ADD מהרש"א - חידושי אגדות על תמיד line=22 -> 1 notes
+[LIBUPD] BOOKMARK-ADD מהרש"א - חידושי אגדות על תמיד index=21 ok=true
+[LIBUPD] NOTE-ADD מהרש"א - חידושי אגדות על תמיד line=23 -> 2 notes
+[LIBUPD] LIBRARY books=8372
+[LIBUPD] NOTE-STORED רלב"ג ביאור המלות על התורה line=6065 status=PersonalNoteStatus.located "libupd fuzzy 3552:6064"
+[LIBUPD] NOTE-STORED רלב"ג ביאור המלות על התורה line=6077 status=PersonalNoteStatus.located "libupd moved 3552:6076"
+[LIBUPD] NOTE-PLACED רלב"ג ביאור המלות על התורה line=6065 end=null status=PersonalNoteStatus.located anchor="והיה כי יבאו עליך כל הדברים הא" "libupd fuzzy 3552:6064"
+[LIBUPD] NOTE-PLACED רלב"ג ביאור המלות על התורה line=6077 end=null status=PersonalNoteStatus.located anchor="תקיימו אלו הדברים עם שהם כמו ע" "libupd moved 3552:6076"
+[LIBUPD] NOTE-STORED דרכי תשובה - ד line=1689 status=PersonalNoteStatus.located "libupd fuzzy 7617:1688"
+[LIBUPD] NOTE-STORED דרכי תשובה - ד line=1801 status=PersonalNoteStatus.located "libupd moved 7617:1800"
+[LIBUPD] NOTE-PLACED דרכי תשובה - ד line=1689 end=null status=PersonalNoteStatus.located anchor="(סז) וכן שאר בני מעיים עי בי" "libupd fuzzy 7617:1688"
+[LIBUPD] NOTE-PLACED דרכי תשובה - ד line=1801 end=null status=PersonalNoteStatus.located anchor="גון ביצה וכיוצא בה ביאור הגר"" "libupd moved 7617:1800"
+[LIBUPD] NOTE-STORED מנחת שי על תהלים line=2311 status=PersonalNoteStatus.located "libupd moved 3704:2310"
+[LIBUPD] NOTE-PLACED מנחת שי על תהלים line=2311 end=null status=PersonalNoteStatus.located anchor="והגימל רפויה ועיין מש מכלל" "libupd moved 3704:2310"
+[LIBUPD] NOTE-STORED קיצור בעל הטורים על בראשית line=264 status=PersonalNoteStatus.located "libupd moved 3655:263"
+[LIBUPD] NOTE-STORED קיצור בעל הטורים על בראשית line=554 status=PersonalNoteStatus.located "libupd fuzzy 3655:553"
+[LIBUPD] NOTE-PLACED קיצור בעל הטורים על בראשית line=264 end=null status=PersonalNoteStatus.located anchor="והוא עולה בחשבון יצחק וכן ארב" "libupd moved 3655:263"
+[LIBUPD] NOTE-PLACED קיצור בעל הטורים על בראשית line=554 end=null status=PersonalNoteStatus.located anchor="ברכתך ב במסורה ויקח ברכתך על" "libupd fuzzy 3655:553"
+[LIBUPD] NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=22 status=PersonalNoteStatus.located "libupd moved 2853:21"
+[LIBUPD] NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=23 status=PersonalNoteStatus.located "libupd fuzzy 2853:22"
+[LIBUPD] NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=22 end=null status=PersonalNoteStatus.located anchor="פרשי בספר אינה אלא רנה של תור" "libupd moved 2853:21"
+[LIBUPD] NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=23 end=null status=PersonalNoteStatus.located anchor="תח מרבים שלום בעולם שנאמר וכל" "libupd fuzzy 2853:22"
+[LIBUPD] BOOKMARK "libupd 3552:6076" book="רלב"ג ביאור המלות על התורה" index=6076
+[LIBUPD] BOOKMARK "libupd 7617:1800" book="דרכי תשובה - ד" index=1800
+[LIBUPD] BOOKMARK "libupd 3704:2310" book="מנחת שי על תהלים" index=2310
+[LIBUPD] BOOKMARK "libupd 3655:263" book="קיצור בעל הטורים על בראשית" index=263
+[LIBUPD] BOOKMARK "libupd 2853:21" book="מהרש"א - חידושי אגדות על תמיד" index=21
+[LIBUPD] HISTORY "libupd hist 2853:22" book="מהרש"א - חידושי אגדות על תמיד" index=22
+[LIBUPD] HISTORY "libupd hist 3655:553" book="קיצור בעל הטורים על בראשית" index=553
+[LIBUPD] HISTORY "libupd hist 7617:1688" book="דרכי תשובה - ד" index=1688
+[LIBUPD] HISTORY "libupd hist 3552:6064" book="רלב"ג ביאור המלות על התורה" index=6064
+[LIBUPD] FINAL index={"library":"open","libraryIndex":"current","libraryBooks":8372,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete([]) upd=idle
+[LIBUPD] ERRORS-ADDED 474 bytes:
+=== Indexing run 2027-01-01T20:08:09.004438Z ===
+Version: 0.9.98+99803
+Duration: 1428s
+Completed: true
+Processed: 0/0
+Indexed: 0
+Failures: 0
+Retryable: 0
+Warnings: 0
+Memory: processRssMb=2858 processPeakRssMb=3023 totalRamMb=16087 availableRamMb=13045
+Recovery at start: false
+Work times (overlapping stages; not additive):
+  engineWait: 4217us
+  engine: 1428130102us
+  preparation: 330us
+Resources: mode=automatic reason=lowCpu cpu=4 totalRamMb=16087 availableRamMb=14320
+[LIBUPD] DONE
+[LibraryChanges] Bad state: No element
+#0      Stream.firstWhere.<anonymous closure> (dart:async/stream.dart:1790:32)
+<asynchronous suspension>
+#1      MainWindowScreenState._tourFinished (package:otzaria/navigation/view/main_window_screen.dart:1064:5)
+<asynchronous suspension>
+#2      LibraryChangesNotes.showPending (package:otzaria/library_update/changes_notes/library_changes_notes.dart:97:7)
+<asynchronous suspension>
+#3      LibraryChangesNotes.onStartup (package:otzaria/library_update/changes_notes/library_changes_notes.dart:82:7)
+<asynchronous suspension>
+#4      _runDeferredLibraryChangesNotes (package:otzaria/main.dart:1282:5)
+<asynchronous suspension>
+Startup library update failed: Bad state: No element
+#0      Stream.firstWhere.<anonymous closure> (dart:async/stream.dart:1790:32)
+<asynchronous suspension>
+#1      MainWindowScreenState._tourFinished (package:otzaria/navigation/view/main_window_screen.dart:1064:5)
+<asynchronous suspension>
+#2      runStartupUpdatesBeforeIndexing (package:otzaria/navigation/view/startup_work_gate.dart:219:3)
+<asynchronous suspension>
+#3      MainWindowScreenState._runStartupSequence.<anonymous closure> (package:otzaria/navigation/view/main_window_screen.dart:1173:13)
+<asynchronous suspension>
+#4      runStartupIndexingSequence (package:otzaria/navigation/view/startup_work_gate.dart:145:5)
+<asynchronous suspension>
+#5      MainWindowScreenState._runStartupSequence (package:otzaria/navigation/view/main_window_screen.dart:1144:7)
+<asynchronous suspension>
+27:22 +1: (tearDownAll)
+27:23 +1: All tests passed!
+RUN-EXIT=0

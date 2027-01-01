@@ -1,0 +1,157 @@
+dbus-daemon[23965]: [session uid=0 pid=23965] org.freedesktop.DBus.Error.AccessDenied: Failed to set fd limit to 65536: Operation not permitted
+   Woah! You appear to be trying to run flutter as root.
+   We strongly recommend running the flutter tool without superuser privileges.
+  /
+📎
+00:00 +0: loading /home/user/otzaria/integration_test/libupd0101_test.dart
+Building Linux application...                                   
+CMake Warning (dev) at /usr/share/cmake-3.28/Modules/FetchContent.cmake:1331 (message):
+  The DOWNLOAD_EXTRACT_TIMESTAMP option was not given and policy CMP0135 is
+  not set.  The policy's OLD behavior will be used.  When using a URL
+  download, the timestamps of extracted files should preferably be that of
+  the time of extraction, otherwise code that depends on the extracted
+  contents might not be rebuilt if the URL changes.  The OLD behavior
+  preserves the timestamps from the archive instead, but this is usually not
+  what you want.  Update your project to the NEW behavior or specify the
+  DOWNLOAD_EXTRACT_TIMESTAMP option with a value of true to avoid this
+  robustness issue.
+Call Stack (most recent call first):
+  CMakeLists.txt:76 (FetchContent_Declare)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+✓ Built build/linux/x64/debug/bundle/otzaria
+dbus-daemon[23965]: [session uid=0 pid=23965] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.0' (uid=0 pid=24443 comm="/home/user/otzaria/build/linux/x64/debug/bundle/ot")
+dbus-daemon[23965]: [session uid=0 pid=23965] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.3' (uid=0 pid=24454 comm="/usr/libexec/xdg-document-portal")
+dbus-daemon[23965]: [session uid=0 pid=23965] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[23965]: [session uid=0 pid=23965] Successfully activated service 'org.freedesktop.portal.Documents'
+Ignoring invalid max threads value 4294967295 > max (100000).
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+[W][03662.381044] pw.conf      | [          conf.c: 1031 try_load_conf()] can't load config client.conf: No such file or directory
+[E][03662.381053] pw.conf      | [          conf.c: 1060 pw_conf_load_conf_for_context()] can't load config client.conf: No such file or directory
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Activated service 'org.freedesktop.impl.portal.desktop.gtk' failed: Process org.freedesktop.impl.portal.desktop.gtk exited with status 1
+dbus-daemon[23965]: [session uid=0 pid=23965] Successfully activated service 'org.freedesktop.portal.Desktop'
+00:00 +0: libupd after
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Initialized connection types cache: {COMMENTARY: 1, SUPER_COMMENTARY: 2, TARGUM: 3, REFERENCE: 4, SOURCE: 5, MIDRASH: 6, QUOTATION: 7, MESORAT_HASHAS: 8, EIN_MISHPAT: 9, DIBUR_HAMATCHIL: 10, PARSHANUT: 11, MISHNAH_IN_TALMUD: 12, RELATED: 13, OTHER: 14, LINKER: 15, SIFREI_MITZVOT: 16, ESSAY: 17, ALLUSION: 18, LITURGY: 19, ELUCIDATION: 20, EXPLICATION: 21, LAW: 22, SUMMARY: 23, FOOTNOTES: 24}
+Pdfrx cache directory set to: /tmp
+💾 DatabaseLibraryProvider initialized
+✅ Initialized provider: מסד נתונים
+📁 FileSystemLibraryProvider initialized
+✅ Initialized provider: קבצים
+📚 LibraryProviderManager initialized with 2 providers
+Library providers initialized in FileSystemData
+[LIBUPD] mode=after root=/root/.local/share/otzaria lib=/root/.local/share/otzaria/books index=/root/.local/share/otzaria/index errors=/root/.local/share/otzaria/logs/errors.txt size0=10731
+Window resized
+Window moved
+Window moved
+Window moved
+⏱️ Metadata + providers init: 25ms
+📚 Building catalog from מסד נתונים
+💾 Building library catalog from database...
+PluginRuntimeDispatcher: Dispatching workspace.changed
+PluginRuntimeDispatcher: Dispatching calendar.date_changed
+⏱️ Transaction (books+categories): 450ms (8321 books, 1491 categories)
+[GenerationCache] Loaded generations for 8241 books (+0 user books)
+💾 Loaded 1490 categories
+💾 Found 15 root categories
+[BooksCache] Loaded 8321 books into shared cache
+⏱️ Category tree build: 1183ms
+📚 [UserBooksDB] Opening user_books.db at /root/.local/share/otzaria/databases/user_books.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+💾 Database catalog built with 1488 categories and 8321 books from DB
+✅ Library catalog built with 15 top-level categories
+⏱️ Total getLibrary: 2366ms
+[AcronymsCache] Loaded 41523 acronyms for 6458 books
+[BookFacetMetadataCache] Loaded authors for 7387 books, 386 base books
+[ReferenceBooksCache] Ready with 8321 DB books + 0 FS PDF books
+🗂️ [CacheDB] Opening cache.db at /root/.local/share/otzaria/databases/cache.db
+INFO: SeforimRepository: Initializing SeforimRepository
+INFO: SeforimRepository: Database contains 0 books
+INFO: SeforimRepository: Initialized connection types cache: {OTHER: 1, COMMENTARY: 2, SOURCE: 3, TARGUM: 4, REFERENCE: 5}
+[LIBUPD] UPDSTATE checking hasUpdate=false changed=0 fullRefresh=false tags=[] err=null
+[LibraryUpdate] ERROR in checkForUpdate: שגיאה בקבלת רשימת ה-releases: 403
+#0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+<asynchronous suspension>
+#1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+<asynchronous suspension>
+#2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+<asynchronous suspension>
+#4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+<asynchronous suspension>
+#5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+<asynchronous suspension>
+#6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+<asynchronous suspension>
+#7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+[LIBUPD] UPDSTATE disconnected hasUpdate=false changed=0 fullRefresh=false tags=[] err=null
+INFO: BackgroundSyncInitializer: Scheduling background sync in 2 seconds...
+INFO: BackgroundSyncInitializer: Starting background file sync...
+INFO: BackgroundSyncInitializer: Background sync completed: FileSyncResult(added: 0, updated: 0, categories: 0, skipped: 0, errors: 0, duration: 0s)
+[LIBUPD] LIBRARY books=8321
+[LIBUPD] NOTE-STORED רלב"ג ביאור המלות על התורה line=6064 status=PersonalNoteStatus.located "libupd fuzzy 3552:6064"
+[LIBUPD] NOTE-STORED רלב"ג ביאור המלות על התורה line=6076 status=PersonalNoteStatus.located "libupd moved 3552:6076"
+[LIBUPD] NOTE-PLACED רלב"ג ביאור המלות על התורה line=6064 end=null status=PersonalNoteStatus.located anchor="והיה כי יבאו עליך כל הדברים הא" "libupd fuzzy 3552:6064"
+[LIBUPD] NOTE-PLACED רלב"ג ביאור המלות על התורה line=6076 end=null status=PersonalNoteStatus.located anchor="תקיימו אלו הדברים עם שהם כמו ע" "libupd moved 3552:6076"
+[LIBUPD] NOTE-STORED דרכי תשובה - ד line=1802 status=PersonalNoteStatus.located "libupd moved 7617:1800"
+[LIBUPD] NOTE-STORED דרכי תשובה - ד line=null status=PersonalNoteStatus.missing "libupd fuzzy 7617:1688"
+[LIBUPD] NOTE-PLACED דרכי תשובה - ד line=1802 end=null status=PersonalNoteStatus.located anchor="גון ביצה וכיוצא בה ביאור הגר"" "libupd moved 7617:1800"
+[LIBUPD] NOTE-PLACED דרכי תשובה - ד line=null end=null status=PersonalNoteStatus.missing anchor="(סז) וכן שאר בני מעיים עי בי" "libupd fuzzy 7617:1688"
+[LIBUPD] NOTE-STORED מנחת שי על תהלים line=2310 status=PersonalNoteStatus.located "libupd moved 3704:2310"
+[LIBUPD] NOTE-PLACED מנחת שי על תהלים line=2310 end=null status=PersonalNoteStatus.located anchor="והגימל רפויה ועיין מש מכלל" "libupd moved 3704:2310"
+[LIBUPD] NOTE-STORED קיצור בעל הטורים על בראשית line=269 status=PersonalNoteStatus.located "libupd moved 3655:263"
+[LIBUPD] NOTE-STORED קיצור בעל הטורים על בראשית line=564 status=PersonalNoteStatus.located "libupd fuzzy 3655:553"
+[LIBUPD] NOTE-PLACED קיצור בעל הטורים על בראשית line=269 end=null status=PersonalNoteStatus.located anchor="והוא עולה בחשבון יצחק וכן ארב" "libupd moved 3655:263"
+[LIBUPD] NOTE-PLACED קיצור בעל הטורים על בראשית line=564 end=null status=PersonalNoteStatus.located anchor="ברכתך ב במסורה ויקח ברכתך על" "libupd fuzzy 3655:553"
+[LIBUPD] NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=25 status=PersonalNoteStatus.located "libupd moved 2853:21"
+[LIBUPD] NOTE-STORED מהרש"א - חידושי אגדות על תמיד line=26 status=PersonalNoteStatus.located "libupd fuzzy 2853:22"
+[LIBUPD] NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=25 end=null status=PersonalNoteStatus.located anchor="פרשי בספר אינה אלא רנה של תור" "libupd moved 2853:21"
+[LIBUPD] NOTE-PLACED מהרש"א - חידושי אגדות על תמיד line=26 end=null status=PersonalNoteStatus.located anchor="תח מרבים שלום בעולם שנאמר וכל" "libupd fuzzy 2853:22"
+[LIBUPD] BOOKMARK "libupd 3552:6076" book="רלב"ג ביאור המלות על התורה" index=6076
+[LIBUPD] BOOKMARK "libupd 7617:1800" book="דרכי תשובה - ד" index=1800
+[LIBUPD] BOOKMARK "libupd 3704:2310" book="מנחת שי על תהלים" index=2310
+[LIBUPD] BOOKMARK "libupd 3655:263" book="קיצור בעל הטורים על בראשית" index=263
+[LIBUPD] BOOKMARK "libupd 2853:21" book="מהרש"א - חידושי אגדות על תמיד" index=21
+[LIBUPD] HISTORY "libupd hist 2853:22" book="מהרש"א - חידושי אגדות על תמיד" index=22
+[LIBUPD] HISTORY "libupd hist 3655:553" book="קיצור בעל הטורים על בראשית" index=553
+[LIBUPD] HISTORY "libupd hist 7617:1688" book="דרכי תשובה - ד" index=1688
+[LIBUPD] HISTORY "libupd hist 3552:6064" book="רלב"ג ביאור המלות על התורה" index=6064
+[LIBUPD] FINAL index={"library":"open","libraryIndex":"current","libraryBooks":8321,"booksToWrite":0,"staleBooks":0,"userDocuments":0,"translations":false,"acronyms":false,"morphology":false} indexing=IndexingComplete([]) upd=disconnected
+[LIBUPD] ERRORS-ADDED 1300 bytes:
+=== Library Update Error (checkForUpdate) 2027-01-01T20:27:41.673069Z ===
+Version: 0.9.98+99803
+Exception: שגיאה בקבלת רשימת ה-releases: 403
+Stack:
+#0      CachedLibraryReleaseClient._fetchListingJson (package:otzaria/library_update/services/cached_library_release_client.dart:169:9)
+<asynchronous suspension>
+#1      CachedLibraryReleaseClient.fetchReleases (package:otzaria/library_update/services/cached_library_release_client.dart:91:20)
+<asynchronous suspension>
+#2      LibraryUpdateDiscovery.discover (package:seforim_library_updater/src/services/library_update_discovery.dart:69:7)
+<asynchronous suspension>
+#3      NetworkLibraryUpdatePlans.plan (package:otzaria/library_update/repository/library_update_plans.dart:31:20)
+<asynchronous suspension>
+#4      LibraryUpdateRepository.checkForUpdate (package:otzaria/library_update/repository/library_update_repository.dart:437:18)
+<asynchronous suspension>
+#5      LibraryUpdateBloc._check (package:otzaria/library_update/bloc/library_update_bloc.dart:360:20)
+<asynchronous suspension>
+#6      LibraryUpdateBloc._onStart (package:otzaria/library_update/bloc/library_update_bloc.dart:298:5)
+<asynchronous suspension>
+#7      Bloc.on.<anonymous closure>.handleEvent (package:bloc/src/bloc.dart:226:13)
+<asynchronous suspension>
+[LIBUPD] DONE
+00:24 +1: (tearDownAll)
+00:24 +1: All tests passed!
+RUN-EXIT=0
