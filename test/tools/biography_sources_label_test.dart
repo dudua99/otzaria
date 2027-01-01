@@ -285,6 +285,24 @@ void main() {
     );
   });
 
+  testWidgets('שני דפים מאותו מקור עם אותה כותרת אינם מוצגים באותו טקסט', (
+    tester,
+  ) async {
+    // כמו בנתונים האמיתיים (tta-333176, release v0.6.2): אותו ערך בשתי אותיות
+    await pumpCard(
+      tester,
+      bundle([
+        {'credit': 'toldot_tannaim', 'title': 'אבא צידוני', 'url': 'https://a'},
+        {'credit': 'toldot_tannaim', 'title': 'אבא צידוני', 'url': 'https://b'},
+      ]),
+    );
+
+    expect(
+      find.text('תולדות תנאים ואמוראים: אבא צידוני').evaluate().length,
+      lessThanOrEqualTo(1),
+    );
+  });
+
   testWidgets('מקור שאינו ברשימת המקורות נשאר בכותרת או בכתובת', (
     tester,
   ) async {
