@@ -13,3 +13,7 @@ next: build old linux debug (running), write harness integration_test/fu2_test.d
 - create on 0.9.98.3 done (log-create.txt): personal folder Hebrew path (2 txt + pdf), attached db, 4 notes incl PDF, 2 bookmarks, 4 tabs, qa491 vectors ready (hybrid search 131), errors.txt empty during run
 - real app bundles in /work/app-old, /work/app-new (flutter test overwrites build bundle)
 next: win.sh old open (2nd window via ctrl+alt+n + deep links), snapshot, dev report run + dev real app windows
+2027-01-01T20:30:41Z progress:
+- 0.9.98.3 data recreated (log-create2), 2nd window via ctrl+alt+n + deep links, ended by SIGTERM with both windows (win-open2); snapshot /work/snap (container)
+- dev first real start (win-devfirst): both windows restored, main title shows 7 tabs (old had 4) -> checking; errors.txt only proxy 403
+next: dev harness report (running: bash /work/run.sh new report devreport), then dev window persistence test
