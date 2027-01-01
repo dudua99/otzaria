@@ -13,13 +13,14 @@
 
 ## התיקון
 - `page_shape_settings_panel.dart`: שני הטקסטים עוברים דרך `context.settingsText` עם `{book}` כ-placeholder, כמו `{category}` שלידם. שם הספר מבודד כיווניות (FSI/PDI) בתוך המשפט האנגלי, כמו בשאר הטקסטים.
-- `text_display_bar_button.dart`: "השינויים נשמרים לספר זה" עובר דרך `context.settingsText`.
+- `text_display_bar_button.dart`: "השינויים נשמרים לספר זה" ושם התצוגה "תצוגה רגילה" (שכבר היה בקטלוג, "Regular View") עוברים דרך `context.settingsText`.
 - שלושה מפתחות ב-`settings_en.arb`, והקטלוג `settings_catalogs.g.dart` נוצר מחדש ב-`dart run tool/generate_settings_l10n.dart`.
 - בעברית הטקסט זהה תו בתו, גם עם שם הספר. אין הגדרה חדשה.
 - ההערה ביקשה שני טקסטים. הוספתי גם את "בשולחן העבודה הנוכחי בלבד", כי הוא באותה פונקציה וכל האפשרויות האחרות בה כבר מתורגמות.
 
 ## בדיקות
-- `test/settings/l10n/english_texts_0101_test.dart`: נוספו שלושת הטקסטים לטבלה (תרגום באנגלית, ובעברית זהה למקור), ובדיקה ששם הספר נכנס למקומו באנגלית ובעברית. על ראש #8740 ‏(ad192263e) שתי הבדיקות בקובץ נכשלות, ובענף עוברות.
+- הענף fix/english-texts-0101c @ 60bc48b3b: בדיקות ווידג'ט ב-`page_shape_settings_panel_test.dart` וב-`text_book_display_panel_test.dart` דרך הרכיבים האמיתיים בממשק באנגלית. על ראש #8740 ‏(ad192263e) הבדיקה של פאנל התצוגה נכשלת, ובענף עוברת. בדיקות קשורות (אותה קבוצה כמו למטה) על 60bc48b3b: ‏800 עברו, 0 נכשלו.
+- ענף מקביל wip/fix-enrest0101 @ afc4ee774 (אותו שינוי ב-lib בלי "תצוגה רגילה"): `test/settings/l10n/english_texts_0101_test.dart`: נוספו שלושת הטקסטים לטבלה (תרגום באנגלית, ובעברית זהה למקור), ובדיקה ששם הספר נכנס למקומו באנגלית ובעברית. על ראש #8740 ‏(ad192263e) שתי הבדיקות בקובץ נכשלות, ובענף עוברות.
 - בדיקות קשורות (`flutter test -j 2`, Flutter 3.50.4): `test/settings/l10n`, `test/text_book/view/page_shape`, `test/text_display` וכל קובץ בדיקה שמייבא את `page_shape_settings_panel.dart` או את `text_display_bar_button.dart`:
   - ענף: 798 עברו, 0 נכשלו, 0 דולגו.
   - ראש #8740 ‏(ad192263e, עם קובץ הבדיקה של הענף): 796 עברו, 2 נכשלו (שתי הבדיקות של הקובץ), 0 דולגו.
