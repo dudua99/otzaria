@@ -458,3 +458,4 @@ test/design_system/side_pane_specs_test.dart | skipped(open PR #3036 #8606 #8620
 test/design_system/contracts/book_layout_action_test.dart | skipped(open PR #8620) | T2 01.01 (contracts/ — protected anyway).
 test/settings/tabs/about_sources_links_test.dart | skipped(open PR #8620) | T2 01.01.
 T2 01.01 05:20Z: NEW group test/audit-ta8f @ f8fcbd275 (1 commit, +5); prbody/ta8f-g-fix 894e476c9 READY — needs QA by T1/T3.
+T2 01.01 04:05Z correction: the times '04:40Z' / '05:20Z' in this run's lines (and '04:30Z' in claim/ta6) were estimates — the run's real pushes were 03:57Z–04:05Z. T2 run done: ta6 −0, ta7 −0, ta10 −0 (all new dev files kept or skipped(open PR)); new group ta8f READY for QA (not T2).
