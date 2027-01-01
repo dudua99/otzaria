@@ -1,0 +1,38 @@
+lib=/root/.local/share/otzaria/books
+tour visible: 0
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+tabs at start: 0
+phase=after
+[loaded] +7ms blocZoom=1.0000 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[after-load idle] zoomBar seen during 6000ms: 0
+[before first wheel] +6019ms blocZoom=1.0000 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+xwininfo:  Absolute upper-left X: 0 Absolute upper-left Y: 0 Width: 1280 Height: 800 
+window origin x=0 y=0
+[after mouse move (no wheel)] +6437ms blocZoom=1.0000 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[after mouse move] zoomBar seen during 1000ms: 0
+  +7519ms bloc: zoom=1.9525 showZoomBar=false
+[wheel down #1 +0] +7590ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[wheel down #1] zoomBar seen during 2600ms: 0
+[wheel down #1 +2.6s] +10202ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[wheel down #2 +0] +10347ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[wheel down #2] zoomBar seen during 2600ms: 0
+[wheel down #2 +2.6s] +12971ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[wheel down #3 +0] +13107ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[wheel down #3] zoomBar seen during 2600ms: 0
+[wheel down #3 +2.6s] +15752ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[wheel up] zoomBar seen during 2600ms: 0
+[end] +18516ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+  +18660ms bloc: zoom=1.9822 showZoomBar=false
+  +18662ms bloc: zoom=1.9822 showZoomBar=true
+  +18711ms bloc: zoom=2.0065 showZoomBar=true
+[ctrl+wheel up +0] +18893ms blocZoom=2.0065 controllerZoom=2.0065 showZoomBar=true zoomBarWidgets=1 page=1 showsSoFar=2
+  +18910ms bloc: zoom=2.0981 showZoomBar=true
+  +18935ms bloc: zoom=2.1108 showZoomBar=true
+  +19036ms bloc: zoom=2.1149 showZoomBar=true
+  +19183ms bloc: zoom=2.1160 showZoomBar=true
+[ctrl+wheel up] zoomBar seen during 1500ms: 1
+[ctrl+wheel up +1.5s] +20419ms blocZoom=2.1160 controllerZoom=2.1163 showZoomBar=true zoomBarWidgets=1 page=1 showsSoFar=6
+  +21057ms bloc: zoom=2.1160 showZoomBar=false
+[ctrl+wheel up +3.5s (bars=0)] +22448ms blocZoom=2.1160 controllerZoom=2.1163 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=6
+total showZoomBar=true emissions: 6
+done

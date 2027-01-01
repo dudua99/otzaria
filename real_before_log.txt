@@ -1,0 +1,28 @@
+lib=/root/.local/share/otzaria/books
+tour visible: 1
+env LANG=he_IL.UTF-8 platformLocale=he settingsLanguage=he
+tabs at start: 0
+phase=before
+[loaded] +0ms blocZoom=1.0000 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[after-load idle] zoomBar seen during 6000ms: 0
+[before first wheel] +6084ms blocZoom=1.0000 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+xwininfo:  Absolute upper-left X: 0 Absolute upper-left Y: 0 Width: 1280 Height: 800 
+window origin x=0 y=0
+[after mouse move (no wheel)] +6586ms blocZoom=1.0000 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=0
+[after mouse move] zoomBar seen during 1000ms: 0
+  +7812ms bloc: zoom=1.9525 showZoomBar=false
+  +7814ms bloc: zoom=1.9525 showZoomBar=true
+[wheel down #1 +0] +7918ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=true zoomBarWidgets=1 page=1 showsSoFar=1
+  +9817ms bloc: zoom=1.9525 showZoomBar=false
+[wheel down #1] zoomBar seen during 2600ms: 1
+[wheel down #1 +2.6s] +10601ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=1
+[wheel down #2 +0] +10773ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=1
+[wheel down #2] zoomBar seen during 2600ms: 0
+[wheel down #2 +2.6s] +13426ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=1
+[wheel down #3 +0] +13596ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=1
+[wheel down #3] zoomBar seen during 2600ms: 0
+[wheel down #3 +2.6s] +16215ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=1
+[wheel up] zoomBar seen during 2600ms: 0
+[end] +19055ms blocZoom=1.9525 controllerZoom=1.9525 showZoomBar=false zoomBarWidgets=0 page=1 showsSoFar=1
+total showZoomBar=true emissions: 1
+done
