@@ -19,3 +19,4 @@ wip: wip/fix-grip8467f a35db2dbd (qa-shots/8467-autoscroll 5c617c9ed already pus
 instructions: FIX.md + notes/dec31.md section grip8467f
 done so far (re-verified by 00-C): targeted tests 107/107 pass at a35db2dbd; analyze + format clean on touched files; ui_lint 0 new
 next: related tests branch vs 6584a7626, verify tests fail without fix, merge-tree, BODY/VERDICT -> prbody/grip8467f-fix
+heartbeat: 2027-01-01T00:24:49Z verified: new tests fail on 6584a7626 lib (+99 -8, the 8 new autoscroll/wheel/id tests), pass on a35db2dbd (107/107). Running related tests (163 files from /tmp/relt.txt = test files importing lib/widgets/lists or lib/workspaces) branch (/root/g) and base 6584a7626 (/root/b), flutter test -j 2.
