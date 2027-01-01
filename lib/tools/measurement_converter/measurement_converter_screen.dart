@@ -680,7 +680,7 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
               children: [
                 _buildInputCard(),
                 const SizedBox(height: AppTokens.spaceMD),
-                _buildResultCard(),
+                _resultCardListeningToFields(),
                 const SizedBox(height: AppTokens.spaceMD),
                 _buildUnitColumns(),
               ],
@@ -908,12 +908,12 @@ class _MeasurementConverterScreenState extends State<MeasurementConverterScreen>
   // ── תוצאה ─────────────────────────────────────────────────────────────────
   /// השורה מאזינה לשדות, ולכן ספרה שמוקלדת בונה מחדש רק אותה (ואת כפתור
   /// הניקוי) ולא את כל המסך.
-  Widget _buildResultCard() => ListenableBuilder(
+  Widget _resultCardListeningToFields() => ListenableBuilder(
     listenable: Listenable.merge([_inputController, _resultController]),
-    builder: (context, _) => _buildResultCardContent(),
+    builder: (context, _) => _buildResultCard(),
   );
 
-  Widget _buildResultCardContent() {
+  Widget _buildResultCard() {
     final cs = Theme.of(context).colorScheme;
     final text = _resultController.text;
     final hasResult = text.isNotEmpty;
