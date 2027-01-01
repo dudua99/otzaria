@@ -1,0 +1,409 @@
+lib=/root/.local/share/otzaria/books exists=false files=-1
+== start +2s texts=30 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+  HIT: פתיחת אינדקס החיפוש נכשלה — האינדוקס הושהה. ודא שהתיקייה נגישה וניתנת לכתיבה, או החזר את נתיב האינדקס לברירת המחדל בהגדרות הספרייה. אם זה לא עוזר, הפעל מחדש את התוכנה.
+  txt: 
+  txt: 
+  txt: 
+  txt: עיון
+  txt: 
+  txt: ספרייה
+  txt: 
+  txt: איתור
+  txt: 
+  txt: 
+  txt: חיפוש
+  txt: 
+  txt: כלים
+  txt: 
+  txt: הרחבות
+  txt: 
+  txt: הגדרות
+  txt: לא נמצאה ספריית ספרים
+  txt: ניתן להוריד את הספרייה מהאינטרנט, להצביע על ספרייה קיימת שכבר יש במחשב, או לייבא אותה מהתיקייה שבה נמצאים קובצי הספרייה.
+  txt: בחר מיקום או הורד ספרייה
+  txt: 
+  txt: 
+  txt: ברוכים הבאים לאוצריא
+  txt: ספרייה תורנית דיגיטלית חינמית ופתוחה. מאחר שעדיין לא טענת ספרייה, יוצג כעת סיור מקוצר. לאחר טעינת הספרייה תוכל להפעיל שוב את הסיור המלא מ: הגדרות ← מערכת. הטקסטים הוגהו בעמל רב, אך ייתכנו טעויות — ״שג
+  txt: 
+  txt: דלג — אגלה לבד
+  txt: בוא נתחיל
+  txt: 
+  txt: 
+  txt: פתיחת אינדקס החיפוש נכשלה — האינדוקס הושהה. ודא שהתיקייה נגישה וניתנת לכתיבה, או החזר את נתיב האינדקס לברירת המחדל בהגדרות הספרייה. אם זה לא עוזר, הפעל מחדש את התוכנה.
+== start +4s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +6s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +8s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +10s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +12s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +14s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +16s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +18s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start +20s texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== start full texts=28 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+  txt: 
+  txt: 
+  txt: 
+  txt: עיון
+  txt: 
+  txt: ספרייה
+  txt: 
+  txt: איתור
+  txt: 
+  txt: 
+  txt: חיפוש
+  txt: 
+  txt: כלים
+  txt: 
+  txt: הרחבות
+  txt: 
+  txt: הגדרות
+  txt: לא נמצאה ספריית ספרים
+  txt: ניתן להוריד את הספרייה מהאינטרנט, להצביע על ספרייה קיימת שכבר יש במחשב, או לייבא אותה מהתיקייה שבה נמצאים קובצי הספרייה.
+  txt: בחר מיקום או הורד ספרייה
+  txt: 
+  txt: 
+  txt: ברוכים הבאים לאוצריא
+  txt: ספרייה תורנית דיגיטלית חינמית ופתוחה. מאחר שעדיין לא טענת ספרייה, יוצג כעת סיור מקוצר. לאחר טעינת הספרייה תוכל להפעיל שוב את הסיור המלא מ: הגדרות ← מערכת. הטקסטים הוגהו בעמל רב, אך ייתכנו טעויות — ״שג
+  txt: 
+  txt: דלג — אגלה לבד
+  txt: בוא נתחיל
+  txt: 
+tap "דלג — אגלה לבד" found=1
+== after "דלג — אגלה לבד" texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== after esc texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+tap "ספרייה" found=1
+== screen ספרייה texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+  fields=0
+tap "איתור" found=1
+== screen איתור texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+  fields=0
+tap "עיון" found=2
+== screen עיון texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+tap "חיפוש" found=1
+== screen חיפוש texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+  fields=0
+tap "כלים" found=1
+== screen כלים texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+tap "הרחבות" found=1
+== screen הרחבות texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+tap "הגדרות" found=1
+== screen הגדרות texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+== tool builtin.calendar texts=169 snackbars=0 dialogs=0
+  txt: 
+  txt: 
+  txt: לוח שנה
+  txt: 
+  txt: 
+  txt: שבוע
+  txt: 
+  txt: חודש
+  txt: 
+  txt: היום
+  txt: 
+  txt: 
+  txt: כב טבת ה׳תשפ״ז • 1 ינואר 2027
+  txt: 
+  txt: 
+  txt: 
+  txt: 
+  txt: ראשון
+  txt: שני
+  txt: שלישי
+  txt: רביעי
+  txt: חמישי
+  txt: שישי
+  txt: שבת
+  txt: 6
+  txt: כו
+  txt: נר ב דחנוכה
+  txt: 
+  txt: 7
+  txt: כז
+  txt: נר ג דחנוכה
+  txt: 8
+  txt: כח
+  txt: נר ד דחנוכה
+  txt: 9
+  txt: כט
+  txt: נר ה דחנוכה
+  txt: 10
+  txt: ל
+  txt: ר"ח
+  txt: נר ו דחנוכה
+  txt: 11
+  txt: א
+  txt: נר ז דחנוכה
+  txt: 12
+  txt: ב
+  txt: מקץ
+  txt: נר ח דחנוכה
+  txt: 13
+  txt: ג
+  txt: 14
+  txt: ד
+  txt: 15
+  txt: ה
+  txt: 16
+  txt: ו
+  txt: 17
+  txt: ז
+  txt: 18
+  txt: ח
+  txt: 19
+  txt: ט
+  txt: ויגש
+  txt: 20
+  txt: י
+  txt: עשרה בטבת
+  txt: 21
+  txt: יא
+  txt: 22
+  txt: יב
+  txt: 23
+  txt: יג
+  txt: 24
+  txt: יד
+  txt: 25
+  txt: טו
+  txt: 26
+  txt: טז
+  txt: ויחי
+  txt: 27
+  txt: יז
+  txt: 28
+  txt: יח
+  txt: 29
+  txt: יט
+  txt: 30
+  txt: כ
+  txt: 31
+  txt: כא
+  txt: 1
+  txt: כב
+  txt: 2
+  txt: כג
+  txt: שמות
+  txt: 3
+  txt: כד
+  txt: 4
+  txt: כה
+  txt: 5
+  txt: וארא
+  txt: בא
+  txt: 
+  txt: ירושלים
+  txt: אין לסמוך על הזמנים כלל!
+  txt: 
+  txt: עלות השחר
+  txt: 72 דק׳ (מעלות)
+  txt: 
+  txt: ⁦05:21.⁩⁦.⁩
+  txt: 90 דק׳ (מעלות)
+  txt: ⁦05:03.⁩⁦.⁩
+  txt: זמן ציצית ותפילין
+  txt: ⁦05:50:⁩⁦:⁩
+  txt: הנץ הנראה
+  txt: ⁦06:39.⁩⁦.⁩
+  txt: סוף זמן ק"ש
+  txt: מג"א
+  txt: ⁦08:22:⁩⁦:⁩
+  txt: גר"א
+  txt: ⁦09:10:⁩⁦:⁩
+  txt: סוף זמן תפילה
+  txt: ⁦09:29:⁩⁦:⁩
+  txt: ⁦10:01.⁩⁦.⁩
+  txt: חצות היום
+  txt: ⁦11:42:⁩⁦:⁩
+  txt: מנחה גדולה
+  txt: המאוחר
+  txt: ⁦12:12:⁩⁦:⁩
+  txt: מנחה קטנה
+  txt: ⁦14:39:⁩⁦:⁩
+  txt: פלג המנחה
+  txt: ⁦15:42:⁩⁦:⁩
+  txt: הדלקת נרות
+  txt: ⁦16:10:⁩⁦:⁩
+  txt: שקיעה מישורית
+  txt: ⁦16:46.⁩⁦.⁩
+  txt: שקיעה
+  txt: ⁦16:50:⁩⁦:⁩
+  txt: רבנו תם
+  txt: 72 דק׳ (שוות)
+  txt: ⁦18:02:⁩⁦:⁩
+  txt: צאת הכוכבים
+  txt: טיקוצ׳ינסקי
+  txt: ⁦17:04.⁩⁦.⁩
+  txt: 18 דקות
+  txt: ⁦17:08:⁩⁦:⁩
+  txt: חצות לילה
+  txt: ⁦23:42:⁩⁦:⁩
+  txt: 
+  txt: דף היומי: תמורה יב
+  txt: פרשת השבוע: שמות
+== tool builtin.gematria texts=25 snackbars=0 dialogs=0
+  txt: 
+  txt: גימטריה
+  txt: חפש גימטריה...
+  txt: 
+  txt: הזן ערך לחיפוש גימטריה
+== tool builtin.measurements texts=65 snackbars=0 dialogs=0
+  txt: 
+  txt: מדות ושיעורים
+  txt: 
+  txt: המרת אורך
+  txt: 
+  txt: אורך
+  txt: 
+  txt: שטח
+  txt: 
+  txt: נפח
+  txt: 
+  txt: משקל
+  txt: זמן
+  txt: ערך להמרה
+  txt: שיטה
+  txt: רמב"ם
+  txt: 1 אצבעות =
+  txt: 1 אצבעות
+  txt: 
+  txt: 
+  txt: 
+  txt: המר מ:
+  txt: חז"ל
+  txt: אצבעות
+  txt: טפחים
+  txt: זרתות
+  txt: אמות
+  txt: קנים
+  txt: מילים
+  txt: פרסאות
+  txt: מודרני
+  txt: מ"מ
+  txt: ס"מ
+  txt: מטר
+  txt: ק"מ
+  txt: אמריקאי
+  txt: אינץ'
+  txt: רגל
+  txt: יארד
+  txt: מייל
+  txt: 
+  txt: 
+  txt: המר ל:
+  txt: [field] 1
+== tool builtin.acronyms_dictionary texts=25 snackbars=0 dialogs=0
+  txt: 
+  txt: ראשי תיבות
+  txt: חפש ראשי תיבות...
+  txt: 
+  txt: הזן ראשי תיבות לחיפוש במילון
+== tool builtin.aramaic_dictionary texts=43 snackbars=0 dialogs=0
+  txt: 
+  txt: מילון ארמי-עברי
+  txt: חפש מילה בארמית...
+  txt: 
+  txt: ארמית לעברית
+  txt: עברית לארמית
+  txt: א-
+  txt: 
+  txt: על (כמו - אגיטא = על גט)
+  txt: 
+  txt: א''א
+  txt: אי אפשר, אי אפשי - לא רוצה , אי אמרת-אם אמרת
+  txt: אא"ב
+  txt: אם אתה אומר בשלום (נניח שמה שאתה אומר ... מתקבל על הדעת, אבל ...)
+  txt: אִי אמרת בשלמא
+  txt: אי אמרת בשלמא (אם היית אומר נניח ש... עדיין אפשר להבין אבל ...)
+  txt: אַאָגוּרַיְיהוּ
+  txt: על שוכריהם
+  txt: אאיסדן
+  txt: למראשותי
+== tool builtin.biographies texts=28 snackbars=0 dialogs=0
+  HIT: טעינת הביוגרפיות נכשלה
+  txt: 
+  txt: ביוגרפיות
+  txt: חפש רב לפי שם, כינוי או חיבור...
+  txt: 
+  txt: טעינת הביוגרפיות נכשלה
+  txt: 
+  txt: נסה שוב
+== tool builtin.notes texts=35 snackbars=0 dialogs=0
+  txt: 
+  txt: הערות אישיות
+  txt: 
+  txt: חפש בהערות...
+  txt: 
+  txt: 
+  txt: 
+  txt: 
+  txt: 
+  txt: 
+  txt: 
+  txt: 
+  txt: אין הערות להצגה
+== tool builtin.shamor_zachor texts=35 snackbars=0 dialogs=0
+  HIT: שגיאה בטעינת הנתונים
+  txt: 
+  txt: שמור וזכור
+  txt: 
+  txt: בתהליך
+  txt: 
+  txt: הושלם
+  txt: הכל
+  txt: חפש...
+  txt: 
+  txt: שגיאה בטעינת הנתונים
+== tool builtin.tikkun_korim texts=30 snackbars=0 dialogs=0
+  HIT: שגיאה בטעינת התיקון: Exception: Book not found: בראשית
+  txt: 
+  txt: תיקון קוראים
+  txt: תורה
+  txt: רמ"ה
+  txt: כל הפרשה
+  txt: 
+  txt: שגיאה בטעינת התיקון: Exception: Book not found: בראשית
+== end texts=21 snackbars=0 dialogs=0
+  HIT: לא נמצאה ספריית ספרים
+  txt: 
+  txt: 
+  txt: 
+  txt: עיון
+  txt: 
+  txt: ספרייה
+  txt: 
+  txt: איתור
+  txt: 
+  txt: 
+  txt: חיפוש
+  txt: 
+  txt: כלים
+  txt: 
+  txt: הרחבות
+  txt: 
+  txt: הגדרות
+  txt: לא נמצאה ספריית ספרים
+  txt: ניתן להוריד את הספרייה מהאינטרנט, להצביע על ספרייה קיימת שכבר יש במחשב, או לייבא אותה מהתיקייה שבה נמצאים קובצי הספרייה.
+  txt: בחר מיקום או הורד ספרייה
+  txt: 
+finished
