@@ -1,0 +1,21 @@
+item	result	detail
+NOTE	OK	 רלב"ג ביאור המלות על התורה moved old=6077 expected=6076 got=6076 status=PersonalNoteStatus.located OK sel_in_line=True
+BOOKMARK	WRONG	 רלב"ג ביאור המלות על התורה index=6076 expected=6075 WRONG text_at_index='החיים והמות נתתי לפניך. הזכיר לזכור תחיל' expected_text='העידותי בכם היום את השמים ואת הארץ. נתן '
+NOTE	OK	 רלב"ג ביאור המלות על התורה fuzzy old=6065 expected=6064 got=6064 status=PersonalNoteStatus.located OK sel_in_line=True
+HISTORY	WRONG	 רלב"ג ביאור המלות על התורה index=6064 expected=6063 WRONG
+NOTE	OK	 דרכי תשובה - ד moved old=1801 expected=1802 got=1802 status=PersonalNoteStatus.located OK sel_in_line=True
+BOOKMARK	WRONG	 דרכי תשובה - ד index=1800 expected=1801 WRONG text_at_index="(מט) יש מי שאומר וכו'. עיין בחידושי הגרע" expected_text='(נ) אם האיסור בעין. כגון ביצה וכיוצא בה.'
+HISTORY	WRONG	 דרכי תשובה - ד index=1688 expected=1689 WRONG
+NOTE	OK	 מנחת שי על תהלים moved old=2311 expected=2310 got=2310 status=PersonalNoteStatus.located OK sel_in_line=True
+BOOKMARK	WRONG	 מנחת שי על תהלים index=2310 expected=2309 WRONG text_at_index='פסוק ה' expected_text='ועגב. חסר וא"ו אחר עי"ן והגימ"ל רפויה וע'
+NOTE	OK	 קיצור בעל הטורים על בראשית moved old=264 expected=269 got=269 status=PersonalNoteStatus.located OK sel_in_line=True
+BOOKMARK	WRONG	 קיצור בעל הטורים על בראשית index=263 expected=268 WRONG text_at_index="ברחת. ב' במסורה הכא ואידך מקול פרש ורומי" expected_text='שני פעמים אב המון בפרשה והוא עולה בחשבון'
+NOTE	OK	 קיצור בעל הטורים על בראשית fuzzy old=554 expected=564 got=564 status=PersonalNoteStatus.located OK sel_in_line=False
+HISTORY	WRONG	 קיצור בעל הטורים על בראשית index=553 expected=563 WRONG
+NOTE	OK	 מהרש"א - חידושי אגדות על תמיד moved old=22 expected=25 got=25 status=PersonalNoteStatus.located OK sel_in_line=True
+BOOKMARK	WRONG	 מהרש"א - חידושי אגדות על תמיד index=21 expected=24 WRONG text_at_index='א״ל זה השער לה׳ צדיקים וגו׳. זה השער הוא' expected_text='כל העוסק בתורה בלילה כו׳. דרנת תפלה קבוע'
+NOTE	OK	 מהרש"א - חידושי אגדות על תמיד fuzzy old=23 expected=26 got=26 status=PersonalNoteStatus.located OK sel_in_line=True
+HISTORY	WRONG	 מהרש"א - חידושי אגדות על תמיד index=22 expected=25 WRONG
+index	OK	engine wrote 835 books (834 changed+added); current after 324s; no rebuild on restart
+update	OK	delta 44->45 in 163s, completed, unverified=false
+NOTE	MISSING	 דרכי תשובה - ד fuzzy old=1689 expected=1690 status=missing (selected words changed in v45: עי' -> עיין); kept in the list, by NoteLocator rule
