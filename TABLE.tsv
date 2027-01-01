@@ -1,0 +1,5 @@
+איפה	מה המשתמש עושה	לפני	אחרי	מה השתנה	commit
+lib/text_book/view/combined_view/combined_book_screen.dart (cacheExtentScreens לפי TickerMode, ב-2 ה-ScrollablePositionedList)	מעבר טאב (3/10/40 טאבי טקסט)	הטאב היוצא 1,834 ווידג'טים והנכנס 2,028 בכל מעבר (79% מהספירה ב-40 טאבים)	—	לא שונה: זו העבודה ששומרת/משחררת זיכרון של טאב ברקע (37e6429fa); החבילה positioned_sliver_list חיצונית	—
+lib/tabs/reading_screen.dart (BlocBuilder של ה-PageView, עוטפי הטאבים)	מעבר טאב	20 ווידג'טים לכל טאב רקע + 6-7 לטאב מחוץ לו: 760+291 ב-40 טאבים (21%), כ-9% ב-15	—	לא שונה: ווידג'טים שקופים וזולים; התיקון מטמון עוטפים = יותר שורות, מתחת לרף	—
+lib/text_book/view/widgets/reading_extent_estimation.dart (didChangeDependencies תלוי ב-TickerMode)	מעבר טאב	4,133 (10 טאבים)	4,133 בניסוי עם getValuesNotifier	נדחה והוחזר: CombinedView מעליו בונה אותו בכל מקרה	—
+lib/tabs/reading_screen.dart (_BackgroundTabMediaQuery: AnimatedBuilder על ה-PageController בכל טאב)	החלקת טאבים במגע	לא נמדד (לפי הקוד כ-12 ווידג'טים לכל טאב בכל פריים)	—	מועמד לבדיקה במכשיר מגע	—
