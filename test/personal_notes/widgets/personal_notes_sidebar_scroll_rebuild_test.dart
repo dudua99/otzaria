@@ -17,8 +17,9 @@ import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import '../../test_helpers/memory_cache_provider.dart';
 import '../../test_helpers/stub_text_book_bloc.dart';
 
-/// כשהסינון "רק לטקסט הנראה" כבוי, גלילה בקורא אינה משנה דבר בחלונית
-/// ההערות, ולכן אינה בונה מחדש את הכותרת ואת כרטיסי ההערות.
+/// גלילה בקורא בונה מחדש את הכותרת ואת כרטיסי ההערות רק כשהיא משנה את
+/// ההערות המוצגות: לא כשהסינון "רק לטקסט הנראה" כבוי, ולא כשאותן הערות
+/// נשארות גלויות.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -72,6 +73,7 @@ void main() {
   Future<Map<Type, int>> countScrollRebuilds(
     WidgetTester tester,
     EmittingStubTextBookBloc textBookBloc,
+    List<List<int>> steps,
   ) async {
     final counts = <Type, int>{};
     widgets.debugOnRebuildDirtyWidget = (element, builtOnce) {
@@ -81,8 +83,8 @@ void main() {
       }
     };
     addTearDown(() => widgets.debugOnRebuildDirtyWidget = null);
-    for (var first = 3; first < 30; first += 3) {
-      textBookBloc.emitState(_loaded([first, first + 1, first + 2]));
+    for (final lines in steps) {
+      textBookBloc.emitState(_loaded(lines));
       await tester.pump();
       await tester.pump();
     }
@@ -98,12 +100,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('40/40'), findsOneWidget);
 
-    final counts = await countScrollRebuilds(tester, textBookBloc);
+    final counts = await countScrollRebuilds(tester, textBookBloc, [
+      for (var first = 3; first < 30; first += 3) [first, first + 1, first + 2],
+    ]);
 
     expect(counts[NotesSearchHeader] ?? 0, 0);
     expect(counts[NoteTile] ?? 0, 0);
     expect(find.text('40/40'), findsOneWidget);
     expect(find.text('הערה בשורה 1'), findsOneWidget);
+  });
+
+  testWidgets('עם סינון: גלילה שאינה משנה את ההערות המוצגות אינה בונה מחדש', (
+    tester,
+  ) async {
+    final (_, textBookBloc) = await pumpSidebar(tester);
+    expect(find.text('3/40'), findsOneWidget);
+
+    // שורות בלי הערות נכנסות ויוצאות, ואותן שלוש הערות נשארות גלויות
+    final counts = await countScrollRebuilds(tester, textBookBloc, [
+      for (var extra = 100; extra < 109; extra++) [0, 1, 2, extra],
+    ]);
+
+    expect(counts[NotesSearchHeader] ?? 0, 0);
+    expect(counts[NoteTile] ?? 0, 0);
+    expect(find.text('3/40'), findsOneWidget);
   });
 
   testWidgets('עם סינון: גלילה עדיין מחליפה את ההערות המוצגות', (
