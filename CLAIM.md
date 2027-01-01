@@ -12,3 +12,4 @@ done so far:
 - finding: dev removed setting keys key-library-view-mode, key-library-show-preview (5acf9a271), key-restore-all-windows (98b43d0f7), key-talmud-bavli-open-format (d249af7b9), key-enable-html-links (46ad8e537) - deliberate
 next: build 0.9.98.3 linux debug (running), run MODE=create, snapshot data, build dev, run MODE=check
 2027-01-01T17:32:54Z heartbeat: MODE=create run on 0.9.98.3 (bash /work/run.sh old create), waiting for its own index run to finish; wip/fix-firstup0101 @ edfe4ce has the harness
+2027-01-01T17:42:24Z progress: 0.9.98.3 data made and snapshot at /work/snap098 (container only; logs + file list on wip/fix-firstup0101 @ e81b776). next: dev linux build (running), then bash /work/run.sh new check on a fresh copy of the snapshot
