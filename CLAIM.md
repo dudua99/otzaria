@@ -10,3 +10,5 @@ done so far:
 - setup note: apt-get install libgtk-3-dev needed for super_native_extensions build
 next: wire helper into plugin_file_server _uploadDir, plugin_remote_file_cache root+fetch, system_font_locator_io _resolveFace; update tests using systemTemp/otzaria_plugin_uploads
 heartbeat: 2027-01-01T12:00:51Z fix wired (helper + 3 users), wip c748ee642; a race of parallel isPrivateDirectory probes fixed by one in-flight check; running related tests
+done: prbody/re8697-fix 9d63c51 (READY, branch fix/private-temp-dirs-linux @ cc56500b0) 2027-01-01T12:13:13Z
+note: wip/fix-re8697 was force-pushed by mistake once (no work lost)
