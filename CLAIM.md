@@ -13,3 +13,4 @@ next: Linux build env per notes/linuxshots/SHOTS.md (Flutter 3.50.4), pick 5 boo
 - harness integration_test/libupd0101_test.dart MODE=v44|upd|after (local, will be on wip/fix-libupd0101)
 running: MODE=v44 (index build on v44 ~25 min, then notes/bookmarks/history)
 next: snapshot data root, MODE=upd, MODE=after, compare with v45.db
+heartbeat: 2027-01-01T19:57:34Z (loop)
