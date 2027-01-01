@@ -10,3 +10,4 @@ instructions: notes/jan01.md merge0101 + FIX.md
 2027-01-01T18:03:57Z progress: run1 done (PASS #8684 too); run2: #8696 outline collapse lost when tab.outline is replaced ~13s after open (investigating, run3 pdftime probe); #8686 plugin name too long, fixed in run3
 2027-01-01T18:09:10Z progress: run3: #8686 PASS (packaged plugins). PDF: document loaded twice on open -> onViewerReady twice -> outline replaced ~16s -> collapse-all lost. run4 = same probe on ce32edec4 (before today's merges) in /work/app (checked out ce32edec4; switch back to b4e7207779 after)
 2027-01-01T18:14:31Z progress: real app done (TABLE.tsv on wip/fix-merge0101; run4 on ce32edec4 proves the double PDF load is pre-existing). waiting for full suite (1566/3140 files at 18:14). next: parse /work/out/suite.json with /work/out/parse.py, compare with prbody/tests0101-fix TABLE.tsv, write prbody/merge0101-fix
+2027-01-01T18:32:20Z heartbeat: suite 2077/3140 files, 26199 pass 0 fail
