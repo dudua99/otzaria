@@ -5,3 +5,4 @@ next: review diff c1361f2ea, tests branch vs base
 done so far: diff reviewed (listEquals on Equatable PersonalNote with full props incl. pdfAnchor/updatedAt: edits still rebuild); count test fails on base 3b3a31089 (1 build) and passes on branch; own QA test (move + delete a point note updates marker) passes on both; analyze/format clean; merge-tree clean vs f56d59296 and upstream/dev
 running: flutter test -j 1 test/pdf_book test/personal_notes on branch (/home/user/otzaria) and base (/tmp/w/base70), logs /tmp/w/suite_*.log
 next: compare counts, write prbody/speed70-qa
+heartbeat: 2027-01-01T11:38:18Z suites running
