@@ -482,3 +482,8 @@ NEW group ta4g: test/audit-ta4g @ 38093ab60 (1 commit on upstream/dev 23f98fdfd)
 
 ## RUN T1 01.01 03:21Z — upstream/dev 23f98fdfd → 1c6c0fe91 (#8654)
 CLAIM T1 01.01 03:50Z (dev 1c6c0fe91): test/tools/tikkun_korim/bloc/tikkun_calendar_land_persistence_test.dart test/tools/tikkun_korim/bloc/tikkun_settings_sync_test.dart (new) test/tools/tikkun_korim/support/tikkun_fakes.dart test/tools/tikkun_korim/view/tikkun_settings_panel_test.dart — auditing now. Any change → NEW group test/audit-ta4h.
+test/tools/tikkun_korim/bloc/tikkun_calendar_land_persistence_test.dart | kept | T1 01.01 diff = save(..., {previous}) signature only (#8654).
+test/tools/tikkun_korim/support/tikkun_fakes.dart | kept | T1 01.01 helper; diff = save signature only.
+test/tools/tikkun_korim/view/tikkun_settings_panel_test.dart | kept | T1 01.01 diff = onChanged now takes a change function (#8654); assertions unchanged.
+test/tools/tikkun_korim/bloc/tikkun_settings_sync_test.dart | kept | T1 01.01 NEW file full read (8 cases, #8654): zoom keeps values changed in settings (6 exact fields); settings change reaches open tool; nusach change reloads haftara (waits for isLoading, 5s timeout); city change derives nusachLand and writes nothing; tool change writes only the zoom key (exact list); two windows both kept; stale panel tap keeps new nusach; close stops listening. Mutation: drop _storedSettingsChanges.cancel() in close() → 'סגירת הכלי מפסיקה להאזין' fails (Bad state: add after close) — its ashkenaz assertion is not the only check. Compared with tikkun_settings_store_test (store layer, load/save) — no overlap.
+T1 01.01: ta4 done for dev 1c6c0fe91; no commits. test/tools/tikkun_korim green.
