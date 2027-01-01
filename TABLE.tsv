@@ -1,0 +1,30 @@
+pr	head	base	behind_dev	merge_with_dev_0f5df3b1c	analyze_after_merge	pr_tests_after_merge	same_file_as_8606_8611_8678	code_still_runs	note
+8734	89679c9b7	8bd2d6a12	6	clean	no issues	+23: All tests passed!	-	yes	
+8735	c2e6bce0f	b06af8482	218	clean	no issues	+54 -2: Some tests failed.	lib/tools/gematria/gematria_search_screen.dart@8bd2d6a12	yes	2 failures in library_index_life_test (chmod tests): the same 2 fail on plain dev in this container (root ignores chmod) - not the PR
+8736	b69550a3a	b4e720777	95	clean	no issues	+249: All tests passed!	-	yes	
+8737	495d3c197	8bd2d6a12	6	clean	no issues	+102: All tests passed!	-	yes	
+8733	fe0a44dc3	b4e720777	95	clean	no issues	+62: All tests passed!	lib/tzurat_hadaf/view/talmud_daf_strategy.dart@8bd2d6a12	yes	hunks next to #8606 code in talmud_daf_strategy.dart, but the PR is based after #8606 (b4e720777)
+8732	953e5e877	b4e720777	95	clean	no issues	+13: All tests passed!	-	yes	
+8731	b1209fad8	b06af8482	218	clean	no issues	+4: All tests passed!	-	yes	
+8730	ed751a260	b06af8482	218	clean	no issues	+3: All tests passed!	lib/tabs/reading_screen.dart@8bd2d6a12	yes	
+8729	70b19b9be	ce32edec4	217	clean	no issues	+13: All tests passed!	-	yes	
+8726	4a9176daf	b4e720777	95	clean	no issues	+108: All tests passed!	lib/pdf_book/view/pdf_book_screen.dart@8bd2d6a12; lib/text_book/view/text_book_screen.dart@8bd2d6a12	yes	
+8722	f3be6605f	b06af8482	218	clean	no issues	+128 -1: Some tests failed.	-	yes	1 failure library_package_import_bloc_test (chmod test): same failure on plain dev (root) - not the PR
+8721	cc56500b0	2504df15e	225	clean	no issues	+398 ~1 -1: Some tests failed.	docs/design-system/DESIGN_SYSTEM.md@b818cdd39	yes	1 failure plugin_bridge_adapter_test (chmod test): same failure on plain dev (root) - not the PR
+8720	396ef20b6	b06af8482	218	clean	no issues	+7: All tests passed!	-	yes	
+8719	efce97b47	2bb43aed6	235	clean	no issues	+294: All tests passed!	-	yes	
+8714	f9c3a069f	672cd162e	242	clean	no issues	+58: All tests passed!	-	yes	
+8713	c8d98ac10	32216a1b2	249	clean	no issues	+38: All tests passed!	lib/library/view/library_panel.dart@8bd2d6a12	yes	
+8660	5a59050bf	7c7efc06c	428	clean	no issues	+145: All tests passed!	test/text_book/view/text_book_screen_actions_test.dart@207557743	yes	
+8600	fe4b7b46b	aa70ad07f	433	clean	no issues	+22: All tests passed!	-	yes	
+8593	db707b445	aa70ad07f	433	clean	no issues	+74: All tests passed!	-	yes	
+8590	e25f43b7c	aa70ad07f	433	clean	no issues	+29: All tests passed!	-	yes	
+8588	727226e8c	2a6796c22	457	clean	no issues	+174: All tests passed!	lib/services/target_line_links_service.dart@8bd2d6a12; lib/text_book/view/combined_view/combined_book_screen.dart@8bd2d6a12; test/services/target_line_links_service_test.dart@8bd2d6a12	yes	
+8482	626bb6fd1	bcaafd11b	749	clean	no issues	+8: All tests passed!	-	yes	
+8440	6415911fa	26d891e0d	802	clean	no issues	+8: All tests passed!	lib/text_book/view/text_book_search_screen.dart@8bd2d6a12	yes	
+8428	49442182d	ca66bd5a2	324	CONFLICT docs/design-system/CI_ENFORCEMENT.md,	no issues (after the doc resolution)	+199: All tests passed! (its tests + ci_enforcement_catalog; ui_lint --check 0)	docs/design-system/CI_ENFORCEMENT.md@b818cdd39	yes	conflict only in docs: take dev's CI_ENFORCEMENT.md (Flutter 3.50.4 line, allows 47) and set baseline 483, UIL-020 100, UIL-029 64 = merged tool/ui_lint/baseline.json; with that ci_enforcement_catalog_test 5/5 and ui_lint 0 new
+8397	2438a0820	68c5cad04	926	CONFLICT test/navigation/small_screens/small_screens_bottom_bar_test.dart,	no issues (after keep-both)	+3 -2 (its test file; PR head alone +4)	lib/navigation/view/main_window_screen.dart@b818cdd39	yes, tests need rework	NEEDS REWORK: conflict = both sides add tests at the same place (keep both). After merge analyze is clean but 2 of its 4 tests fail: #8621 (cd63f16f9) replaced NavigationBar by MainNavigationBar (find.byType(NavigationBar) finds nothing) and nothing is selected while reading, so the 'ספרייה' label is no longer the selected one the test expects cut. PR head alone: 4/4 pass. The lib change (BottomNavLabels.oneLine on each destination) still runs: MainNavigationBar extends NavigationBar
+8322	b73449c5f	e34af2750	949	clean	no issues	+27: All tests passed!	lib/text_book/bloc/text_book_bloc.dart@8bd2d6a12	yes	
+8144	6c5b52e05	b4e720777	95	clean	no issues	+31: All tests passed!	lib/text_book/view/combined_view/combined_book_screen.dart@8bd2d6a12	yes	
+7939	9ac844d4a	7c7efc06c	428	clean	no issues	+36: All tests passed!	lib/text_book/bloc/text_book_bloc.dart@8bd2d6a12; lib/text_book/view/combined_view/combined_book_screen.dart@8bd2d6a12; lib/text_book/view/text_book_search_screen.dart@8bd2d6a12	yes	
+7417	71bf16eb2	7758b738e	388	clean	no issues	+26: All tests passed!	lib/tabs/reading_screen.dart@8bd2d6a12	yes	
