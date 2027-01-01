@@ -315,3 +315,6 @@ T3 31.12: no commits (kept). Run on dev: green.
 CLAIM T1 31.12 21:35Z: test/core/windowing/mac_edit_menu_shortcuts_test.dart — new/changed on dev since 7c7efc06c; auditing now.
 test/core/windowing/mac_edit_menu_shortcuts_test.dart | kept | T1 31.12 diff read (#8586 flag removed from lib: 4 flag cases → 1 exact shortcut map of the 6 items; kMacEditMenuShortcutsEnabled no longer exists on dev)
 T1 31.12: no commits (kept). T1 31.12 run on dev b4d907044: green.
+
+## RUN T3 01.01 01:20Z — upstream/dev 0cb9cc1b4 → 23f98fdfd (#8650 #8657 #8433 #8587 #8597 #8614 #8651)
+CLAIM T3 01.01 01:35Z: test/core/windowing/app_virtual_window_frame_test.dart (+28, #8597 nav toggle semantics) — no open PR head (73) touches it; auditing now. Any change → NEW group test/audit-ta11c.
