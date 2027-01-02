@@ -1,0 +1,38 @@
+paths root=/work/h-shots/.local/share/otzaria lib=/work/h-shots/.local/share/otzaria/books index=/work/h-shots/.local/share/otzaria/index
+workspace active=1798849443729157-0
+nav rail: 
+language=en
+gear icons: 3
+panel open: 1
+tap in PageShapeDisplaySettingsScope "ספר זה" tiles=4 found=1
+1_this_book panel=1 texts(43):  | הגדרות תצוגה לספר זה | הדגשת פרשנים קשורים תחול רק על "ברכות" | ספר זה | שולחן עבודה זה | גלובלי |  | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה |  | Apply the page width | The page width limit from the settings will also apply to the whole page | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור |  | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | This Sefer | Workspace Sefer | קטגוריה | This tab |  | בחר קטגוריה | תלמוד בבלי |  |  | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים |  | גודל גופן מפרשים | 16 |  | גופן מפרשים תחתונים |  | פרנק-רוהל |  | איפוס מפרשים
+1_this_book hebrew: הגדרות תצוגה לספר זה | הדגשת פרשנים קשורים תחול רק על "ברכות" | ספר זה | שולחן עבודה זה | גלובלי | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | קטגוריה | בחר קטגוריה | תלמוד בבלי | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים | גודל גופן מפרשים | גופן מפרשים תחתונים | פרנק-רוהל | איפוס מפרשים
+1_this_book dialogs=0
+1_this_book indexing-texts=0 progress=0
+ready 1_this_book window=1600x1150
+tap in PageShapeDisplaySettingsScope "שולחן עבודה זה" tiles=4 found=1
+tap in CommentatorSaveScope "קטגוריה" tiles=6 found=1
+2_workspace_category panel=1 texts(43):  | הגדרות תצוגה לשולחן עבודה זה | הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי | ספר זה | שולחן עבודה זה | גלובלי |  | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה |  | Apply the page width | The page width limit from the settings will also apply to the whole page | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור |  | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | This Sefer | Workspace Sefer | קטגוריה | This tab |  | בחר קטגוריה | תלמוד בבלי |  |  | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים |  | גודל גופן מפרשים | 16 |  | גופן מפרשים תחתונים |  | פרנק-רוהל |  | איפוס מפרשים
+2_workspace_category hebrew: הגדרות תצוגה לשולחן עבודה זה | הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי | ספר זה | שולחן עבודה זה | גלובלי | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | קטגוריה | בחר קטגוריה | תלמוד בבלי | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים | גודל גופן מפרשים | גופן מפרשים תחתונים | פרנק-רוהל | איפוס מפרשים
+2_workspace_category dialogs=0
+2_workspace_category indexing-texts=0 progress=0
+ready 2_workspace_category window=1600x1150
+right field found=1
+menu check "ללא מפרש": hebrew=true english("⁨ללא מפרש⁩")=false
+menu check "הכל": hebrew=true english("All")=false
+menu check "חיפוש מפרש...": hebrew=true english("⁨חיפוש מפרש...⁩")=false
+menu check "מפרש ימני": hebrew=false english("⁨מפרש ימני⁩")=true
+text fields hints: [חיפוש מפרש...]
+3_right_commentator_open panel=1 texts(43):  | הגדרות תצוגה לשולחן עבודה זה | הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי | ספר זה | שולחן עבודה זה | גלובלי |  | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה |  | Apply the page width | The page width limit from the settings will also apply to the whole page | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור |  | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | This Sefer | Workspace Sefer | קטגוריה | This tab |  | בחר קטגוריה | תלמוד בבלי |  |  | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים |  | גודל גופן מפרשים | 16 |  | גופן מפרשים תחתונים |  | פרנק-רוהל |  | איפוס מפרשים
+3_right_commentator_open hebrew: הגדרות תצוגה לשולחן עבודה זה | הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי | ספר זה | שולחן עבודה זה | גלובלי | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | קטגוריה | בחר קטגוריה | תלמוד בבלי | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים | גודל גופן מפרשים | גופן מפרשים תחתונים | פרנק-רוהל | איפוס מפרשים
+3_right_commentator_open dialogs=0
+3_right_commentator_open indexing-texts=0 progress=0
+ready 3_right_commentator_open window=1600x1150
+tap "איפוס מפרשים" found=1
+4_reset_dialog panel=1 texts(43):  | הגדרות תצוגה לשולחן עבודה זה | הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי | ספר זה | שולחן עבודה זה | גלובלי |  | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה |  | Apply the page width | The page width limit from the settings will also apply to the whole page | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור |  | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | This Sefer | Workspace Sefer | קטגוריה | This tab |  | בחר קטגוריה | תלמוד בבלי |  |  | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים |  | גודל גופן מפרשים | 16 |  | גופן מפרשים תחתונים |  | פרנק-רוהל |  | איפוס מפרשים
+4_reset_dialog hebrew: הגדרות תצוגה לשולחן עבודה זה | הדגשת פרשנים קשורים תחול רק בשולחן העבודה הנוכחי | ספר זה | שולחן עבודה זה | גלובלי | הדגש פרשנים קשורים | הדגשת קטעים בפרשנים הקשורים לשורה שנבחרה | בחר מפרשים להצגה | לחץ על סמל העין כדי להציג או להסתיר טור | שמירת בחירת מפרשים | The hidden commentaries and columns will apply to every sefer in "⁨תלמוד בבלי⁩" | קטגוריה | בחר קטגוריה | תלמוד בבלי | ⁨מפרש ימני⁩ | רש"י על ברכות | ⁨מפרש שמאלי⁩ | תוספות על ברכות | ⁨מפרש תחתון⁩ | ללא מפרש | ⁨מפרש תחתון נוסף⁩ | גופן ועיצוב מפרשים | גודל גופן מפרשים | גופן מפרשים תחתונים | פרנק-רוהל | איפוס מפרשים
+4_reset_dialog dialogs=1
+4_reset_dialog dialog texts:  | איפוס הגדרות מפרשים | איפוס הגדרות מפרשים | האם לאפס את הגדרות המפרשים לברירות המחדל? | האם לאפס את הגדרות המפרשים לברירות המחדל? | פעולה זו תמחק את ההגדרות השמורות ותטען את המפרשים המתאימים לפי סוג הספר. | פעולה זו תמחק את ההגדרות השמורות ותטען את המפרשים המתאימים לפי סוג הספר. | Cancel | Cancel | אפס | אפס
+4_reset_dialog indexing-texts=0 progress=0
+ready 4_reset_dialog window=1600x1150
+finished
