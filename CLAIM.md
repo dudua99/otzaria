@@ -13,7 +13,7 @@ done so far:
 - no open PR touches lib/work_status; merge-tree: no new conflict (13 PRs conflict with dev already)
 - fix probe run: index 384 painted objects/s (dev 1045), window layer no longer re-recorded; merge llvmpipe 2.68 cores = unchanged (full-frame software raster, not paint)
 - related tests: branch 321 pass, dev 317 pass; ui_lint 0 new
-running: chain: dev noprobe then fix noprobe (marker /work/chain.done), ~00:16Z
-next: compare llvmpipe/ui cores in index phase dev vs fix (analyze.py <out> with the time window of the probe run phases); decide READY vs no change; TABLE/BODY/VERDICT
 heartbeat: 2027-01-02T00:00:30Z (loop)
 heartbeat: 2027-01-02T00:15:33Z (loop)
+- noprobe runs: index llvmpipe dev 454 / fix 475 CPU-s, UI 37/37, merge 2.69/2.67 cores = no CPU gain
+done: prbody/speed95-fix fc1bcdda2 (NOT READY: no CPU gain; branch perf/index-ring-0102 @ 379e95db0 for reference) 2027-01-02T00:17:29Z
