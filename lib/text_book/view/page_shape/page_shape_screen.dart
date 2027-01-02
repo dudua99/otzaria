@@ -160,8 +160,9 @@ class _PageShapeScreenState extends State<PageShapeScreen>
   );
 
   // פאנל הגדרות צורת הדף (overlay צף בצד הימני). המפתח מאולץ מחדש בכל פתיחה
-  // כדי שהפאנל ייטען עם הערכים העדכניים גם אחרי שינויים במסך.
-  bool _isSettingsPaneOpen = false;
+  // כדי שהפאנל ייטען עם הערכים העדכניים גם אחרי שינויים במסך. רק הפאנל
+  // מאזין לפתיחה: הטורים והטקסט אינם תלויים בה.
+  final _settingsPaneOpen = ValueNotifier<bool>(false);
   int _settingsPaneKey = 0;
   final GlobalKey _mainTextViewerKey = GlobalKey();
 
@@ -1156,27 +1157,18 @@ class _PageShapeScreenState extends State<PageShapeScreen>
   /// בקשה מכפתור גלגל השיניים בסרגל העליון — טוגל פאנל ההגדרות.
   void _handleOpenSettingsRequest() {
     if (!mounted) return;
-    setState(() {
-      _isSettingsPaneOpen = !_isSettingsPaneOpen;
-      if (_isSettingsPaneOpen) _settingsPaneKey++;
-    });
+    if (!_settingsPaneOpen.value) _settingsPaneKey++;
+    _settingsPaneOpen.value = !_settingsPaneOpen.value;
   }
 
   /// פתיחת פאנל ההגדרות (למשל מכפתור "בחר מפרש" בטור ריק).
   void _openSettingsPane() {
-    if (!mounted || _isSettingsPaneOpen) return;
-    setState(() {
-      _isSettingsPaneOpen = true;
-      _settingsPaneKey++;
-    });
+    if (!mounted || _settingsPaneOpen.value) return;
+    _settingsPaneKey++;
+    _settingsPaneOpen.value = true;
   }
 
-  void _closeSettingsPane() {
-    if (!_isSettingsPaneOpen) return;
-    setState(() {
-      _isSettingsPaneOpen = false;
-    });
-  }
+  void _closeSettingsPane() => _settingsPaneOpen.value = false;
 
   @override
   void initState() {
@@ -1219,6 +1211,7 @@ class _PageShapeScreenState extends State<PageShapeScreen>
     widget.tab?.pageShapePluginController.detach();
     _tabLayout?.removeListener(_onTabLayoutChanged);
     _pane.dispose();
+    _settingsPaneOpen.dispose();
     super.dispose();
   }
 
@@ -1343,7 +1336,7 @@ class _PageShapeScreenState extends State<PageShapeScreen>
 
   /// פאנל הגדרות צורת הדף — overlay צף בצד הימני הויזואלי.
   Widget _buildSettingsOverlay(TextBookLoaded state) => ContextOverlayPanel(
-    isOpen: _isSettingsPaneOpen,
+    isOpen: _settingsPaneOpen.value,
     onClose: _closeSettingsPane,
     alignment: AlignmentDirectional.centerStart,
     title: context.settingsText('הגדרות תצוגת טורים'),
@@ -1825,7 +1818,11 @@ class _PageShapeScreenState extends State<PageShapeScreen>
                         ),
                       ),
                       // פאנל הגדרות צורת הדף — overlay צף בצד הימני הויזואלי
-                      _buildSettingsOverlay(state),
+                      ValueListenableBuilder<bool>(
+                        valueListenable: _settingsPaneOpen,
+                        builder: (context, _, _) =>
+                            _buildSettingsOverlay(state),
+                      ),
                     ],
                   ),
                 );
