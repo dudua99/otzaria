@@ -1,6 +1,8 @@
 // הפאנל נגלל ב-ContextOverlayPanel; כאן נדרשת מעטפת גלילה מקבילה.
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:otzaria/book_common/models/book_sort_order.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -13,6 +15,7 @@ import 'package:otzaria/text_book/view/page_shape/utils/page_shape_commentary_se
 import 'package:otzaria/text_book/view/page_shape/utils/page_shape_settings_manager.dart';
 import 'package:otzaria/theme/app_tokens.dart';
 import 'package:otzaria/utils/text/text_manipulation.dart' as text_utils;
+import 'package:otzaria/widgets/layout/side_pane_specs.dart';
 import 'package:otzaria/widgets/misc/app_menu_exports.dart';
 
 import '../../../test_helpers/memory_cache_provider.dart';
@@ -41,27 +44,37 @@ void main() {
     List<String> availableCommentators = const ['רש"י על בראשית'],
     Map<String, int> commentatorDeathYears = const {},
     Map<String, String> superCommentatorParents = const {},
+    double? width,
+    ThemeData? theme,
   }) async {
     await tester.pumpWidget(
       SettingsTextScope(
         language: language,
         child: MaterialApp(
+          theme: theme,
           home: Directionality(
             textDirection: TextDirection.rtl,
             child: Scaffold(
               body: SingleChildScrollView(
-                child: PageShapeSettingsPanel(
-                  availableCommentators: availableCommentators,
-                  commentatorDeathYears: commentatorDeathYears,
-                  bookTitle: bookTitle,
-                  heCategories: heCategories,
-                  currentWorkspaceId: currentWorkspaceId,
-                  currentLeft: currentLeft,
-                  currentRight: currentRight,
-                  currentBottom: currentBottom,
-                  currentBottomRight: currentBottomRight,
-                  superCommentatorParents: superCommentatorParents,
-                  onSettingsChanged: onSettingsChanged,
+                // ברוחב נתון: כמו ב-ContextOverlayPanel שבו הפאנל מוצג.
+                child: Align(
+                  alignment: AlignmentDirectional.topStart,
+                  child: SizedBox(
+                    width: width,
+                    child: PageShapeSettingsPanel(
+                      availableCommentators: availableCommentators,
+                      commentatorDeathYears: commentatorDeathYears,
+                      bookTitle: bookTitle,
+                      heCategories: heCategories,
+                      currentWorkspaceId: currentWorkspaceId,
+                      currentLeft: currentLeft,
+                      currentRight: currentRight,
+                      currentBottom: currentBottom,
+                      currentBottomRight: currentBottomRight,
+                      superCommentatorParents: superCommentatorParents,
+                      onSettingsChanged: onSettingsChanged,
+                    ),
+                  ),
                 ),
               ),
             ),
@@ -361,9 +374,42 @@ void main() {
     await tester.pumpAndSettle();
 
     // שדה מפרש פתוח: רמז החיפוש, "ללא מפרש" ו"הכל".
-    await tester.tap(find.text('No Commentary').first);
+    await tester.tap(find.text('None').first);
     await tester.pumpAndSettle();
     expect(hebrewTexts(), isEmpty);
+  });
+
+  testWidgets('בממשק באנגלית אף טקסט בפאנל אינו נקטע ברוחב ברירת המחדל', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1200, 3000);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.reset);
+    // גופן אמיתי במקום גופן הבדיקות (כל אות ריבוע ברוחב em). Rubik רחב מעט
+    // מ-Segoe UI, ולכן מה שנכנס כאן נכנס גם ב-Windows.
+    await tester.runAsync(() async {
+      final loader = FontLoader('Rubik')
+        ..addFont(rootBundle.load('fonts/Rubik-VariableFont_wght.ttf'));
+      await loader.load();
+    });
+    List<String> cutTexts() => [
+      for (final element in tester.allElements)
+        if (element.renderObject case final RenderParagraph paragraph
+            when paragraph.hasSize && paragraph.didExceedMaxLines)
+          paragraph.text.toPlainText(),
+    ];
+
+    // רוחב התוכן של ContextOverlayPanel: רוחב הפאנל פחות 16 מכל צד.
+    await pumpPanel(
+      tester,
+      language: SettingsLanguage.english,
+      currentWorkspaceId: 'workspace-1',
+      heCategories: 'סדר מועד, מסכת שבת',
+      width: SidePaneSpecs.overlayPanelWidth - 32,
+      theme: ThemeData(fontFamily: 'Rubik'),
+    );
+    await tester.pumpAndSettle();
+    expect(cutTexts(), isEmpty);
   });
 
   testWidgets('בלי שולחן פעיל, בורר שמירת המפרשים אינו מוצג', (tester) async {
