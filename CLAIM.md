@@ -9,3 +9,7 @@ done so far:
 - env setup + v44 DB download running in /tmp/w (mysetup.sh, mydata.sh) — container-local
 - design: text_book_screen _userBookChangedByLibraryReload -> also official books in changedBooksToIndex; second window: LibraryChangedInOtherWindow path never sees changed books -> static refresh stream in LibraryBloc
 next: failing widget test in test/text_book/view/text_book_screen_user_book_reload_test.dart, then fix, then real app run
+heartbeat: 2027-01-02T00:26:52Z
+wip: wip/fix-updopen0102 d451fe648 (failing widget test)
+- real-app BEFORE run started: integration_test/updopen_test.dart (local only, will be pushed to wip under measure/), /tmp/w/run.sh before
+next: fix in text_book_screen.dart + LibraryBloc static refresh stream; AFTER run; compare dumps with sqlite truth
