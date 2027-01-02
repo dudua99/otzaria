@@ -4,3 +4,8 @@ instructions: QA.md + notes/jan01.md section enpanel0101
 wip: wip/qa-enpanel0101 (none yet)
 done so far: -
 next: setup flutter, checkout branch, fail-on-base proof
+2027-01-02T00:07:43Z progress:
+- flutter 3.50.4 at /work/flutter; needs apt libgtk-3-dev (super_native_extensions build)
+- fail-on-base: page_shape_settings_panel_test.dart base 60bc48b3b +24 -2 (new test + updated This Sefer count), branch 26/26 pass
+- diff reviewed: all Hebrew literals in panel go through settingsText; arb no duplicate keys; generator output unchanged
+next: related suite (/work/related.txt = l10n + page_shape + importers) branch vs base -j 1, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
