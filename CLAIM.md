@@ -12,3 +12,4 @@ next: read prbody/stack0101b-fix + smoke0101d-fix, build merge
 next: write integration_test/smoke0102a_test.dart (template prbody/smoke0101c-fix), build linux debug, run phases
 2027-01-01T23:47:09Z progress: harness integration_test/smoke0102a_test.dart on wip/smoke0102a; running PHASE=he (flutter test ... -d linux --dart-define=OUT=/tmp/w/out --dart-define=PHASE=he), then en, then empty (HOME=empty dir, PUB_CACHE=/root/.pub-cache)
 next: collect RESULT lines, TABLE.tsv, BODY, VERDICT
+heartbeat: 2027-01-02T00:02:18Z (loop)
