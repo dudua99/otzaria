@@ -28,6 +28,8 @@ import 'package:otzaria/settings/engine/settings_event.dart';
 import 'package:otzaria/tabs/bloc/tabs_bloc.dart';
 import 'package:otzaria/tabs/bloc/tabs_event.dart';
 import 'package:otzaria/tabs/models/text_tab.dart';
+import 'package:otzaria/text_book/bloc/text_book_event.dart';
+import 'package:otzaria/text_book/bloc/text_book_state.dart';
 import 'package:otzaria/tabs/models/pdf_tab.dart';
 import 'package:otzaria/tabs/models/searching_tab.dart';
 import 'package:otzaria/tour/models/tour_steps.dart';
@@ -51,6 +53,8 @@ import 'package:window_manager/window_manager.dart';
 
 const _out = String.fromEnvironment('OUT');
 const _phase = String.fromEnvironment('PHASE', defaultValue: 'he');
+const _only = String.fromEnvironment('ONLY');
+bool _want(String k) => _only.isEmpty || _only.split(',').contains(k);
 
 void _note(String s) {
   // ignore: avoid_print
@@ -163,6 +167,8 @@ void main() {
     await _pumpFor(tester, const Duration(seconds: 1));
 
     Future<void> guard(String pr, Future<void> Function() body) async {
+      final k = RegExp(r'#(\d+)').firstMatch(pr)?.group(1) ?? pr;
+      if (!_want(k)) return;
       final e0 = _flutterErrors;
       _note('-- $pr');
       try {
@@ -236,8 +242,10 @@ void main() {
             await _pumpFor(tester, const Duration(seconds: 1));
           }
           _note('  $results');
-          final ok = results.any((r) => r.startsWith('חיפוש') && r.contains('->Screen.search')) &&
-              results.any((r) => r.startsWith('הגדרות') && r.contains('->Screen.settings'));
+          final ok = results.any((r) => r.startsWith('חיפוש') && r.contains('->SidePanel.search')) &&
+              results.any((r) => r.startsWith('הגדרות') && r.contains('->Screen.settings')) &&
+              results.any((r) => r.startsWith('איתור') && r.contains('->SidePanel.findRef')) &&
+              results.any((r) => r.startsWith('ספרייה') && r.contains('->SidePanel.library'));
           _res('#8746 rail label', ok, 'a tap on the word under the icon opens the screen (search, settings, findRef, library)');
         });
 
@@ -248,7 +256,7 @@ void main() {
           await _pumpFor(tester, const Duration(seconds: 6));
           final cal = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'CalendarWidget');
           _note('  calendar widgets=${cal.evaluate().length}');
-          CalendarCubit cubit() => tester.element(find.byType(TextField).first).read<CalendarCubit>();
+          CalendarCubit cubit() => tester.element(find.descendant(of: cal, matching: find.byType(Text)).first).read<CalendarCubit>();
           Future<String> jump(String input) async {
             var btn = find.byTooltip('מעבר לתאריך');
             if (btn.evaluate().isEmpty) throw StateError('no jump button');
@@ -324,11 +332,36 @@ void main() {
           tabs.add(AddTab(TextBookTab(book: genesis, index: 0)));
           nav.add(const NavigateToScreen(Screen.reading));
           await _pumpFor(tester, const Duration(seconds: 6));
-          final tour = ctx.read<TourCubit>();
-          final line = find.byWidgetPredicate((w) => w is RichText && w.text.toPlainText().contains('בראשית ברא'));
+          final lines0 = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'ReaderParagraphLines');
+          final t0 = DateTime.now();
+          final okLines = await _waitUntil(tester, () => lines0.evaluate().isNotEmpty, timeout: const Duration(seconds: 90));
+          _note('  lines shown=$okLines after ${DateTime.now().difference(t0).inSeconds}s state=${tabs.state.tabs.whereType<TextBookTab>().first.bloc.state.runtimeType}');
+          await _pumpFor(tester, const Duration(seconds: 2));
+          final tour = tester.element(find.byType(Scaffold).first).read<TourCubit>();
+          final line = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'ReaderParagraphLines');
           _note('  genesis line richTexts=${line.evaluate().length} tip0=${tour.state.activeLiveTipId}');
+          final typeCounts = <String, int>{};
+          for (final e in find.byWidgetPredicate((_) => true).evaluate()) {
+            final n = e.widget.runtimeType.toString();
+            if (n.contains('Reader') || n.contains('TextBook') || n.contains('Commentar') || n.contains('Line') || n.contains('Selection')) typeCounts[n] = (typeCounts[n] ?? 0) + 1;
+          }
+          final under = <String, int>{};
+          for (final e in find.descendant(of: find.byWidgetPredicate((w) => w.runtimeType.toString() == 'TextBookScaffold'), matching: find.byWidgetPredicate((_) => true)).evaluate()) {
+            final n = e.widget.runtimeType.toString();
+            under[n] = (under[n] ?? 0) + 1;
+          }
+          final ltexts = <String>[];
+          for (final e in find.descendant(of: find.byWidgetPredicate((w) => w.runtimeType.toString() == 'TextBookScaffold'), matching: find.byWidgetPredicate((w) => w is RichText)).evaluate()) {
+            final t = (e.widget as RichText).text.toPlainText();
+            if (t.length > 20) ltexts.add(t.substring(0, 40));
+          }
+          _note('  under scaffold: ${under.length} types, longTexts=${ltexts.length} ${ltexts.take(5).toList()}');
+          _note('  under types: ${under.keys.where((k) => !k.startsWith('_') && !k.contains('Padding') && !k.contains('Semantics')).take(300).join(',')}');
+          _note('  types=$typeCounts screen=${nav.state.currentScreen} tabs=${[for (final t in tabs.state.tabs) t.title]} current=${tabs.state.currentTabIndex}');
           if (line.evaluate().isEmpty) throw StateError('no first verse');
-          final r = tester.getRect(line.first);
+          final rb = tester.getRect(line.first);
+          final r = Rect.fromLTWH(rb.left, rb.top, rb.width, 20);
+          _note('  paragraph rect=$rb');
           final start = Offset(r.right - 4, r.top + 8);
           final gesture = await tester.startGesture(start, kind: PointerDeviceKind.mouse);
           for (var i = 1; i <= 25; i++) {
@@ -374,9 +407,10 @@ void main() {
           await _pumpFor(tester, const Duration(seconds: 1));
 
           // second selection (by drag) -> the tip may come now
-          final line2 = find.byWidgetPredicate((w) => w is RichText && w.text.toPlainText().contains('בראשית ברא'));
+          final line2 = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'ReaderParagraphLines');
           if (line2.evaluate().isNotEmpty) {
-            final r2 = tester.getRect(line2.first);
+            final rb2 = tester.getRect(line2.first);
+            final r2 = Rect.fromLTWH(rb2.left, rb2.top, rb2.width, 20);
             final g2 = await tester.startGesture(Offset(r2.right - 4, r2.top + 8), kind: PointerDeviceKind.mouse);
             for (var i = 1; i <= 15; i++) {
               await g2.moveTo(Offset(r2.right - 4 - i * (r2.width * 0.4 / 15), r2.top + 8));
@@ -387,6 +421,38 @@ void main() {
             _note('  #8743 second drag: tip=${tour.state.activeLiveTipId}');
             _res('#8743 second drag', null, 'after a second selection the tip is ${tour.state.activeLiveTipId}');
           }
+          await escapes();
+        });
+
+        // ---------- #8144: "go to commentator" in the selection list ----------
+        await guard('#8144 go to commentator', () async {
+          await closeAll();
+          tabs.add(AddTab(TextBookTab(book: genesis, index: 3)));
+          nav.add(const NavigateToScreen(Screen.reading));
+          await _pumpFor(tester, const Duration(seconds: 6));
+          final ttab = tabs.state.tabs.whereType<TextBookTab>().first;
+          ttab.bloc.add(const ToggleSplitView(true));
+          await _pumpFor(tester, const Duration(seconds: 6));
+          final st = ttab.bloc.state;
+          _note('  split: ${st is TextBookLoaded ? 'split=${st.showSplitView} active=${st.activeCommentators.take(8).toList()}' : st.runtimeType}');
+          final filter = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'CommentatorsFilterButton');
+          await _waitUntil(tester, () => filter.evaluate().isNotEmpty, timeout: const Duration(seconds: 60));
+          _note('  filter buttons=${filter.evaluate().length}');
+          if (filter.evaluate().isEmpty) throw StateError('no filter button');
+          await tester.tap(filter.first, warnIfMissed: false);
+          await _pumpFor(tester, const Duration(seconds: 3));
+          final panel = find.byWidgetPredicate((w) => w.runtimeType.toString() == 'CommentatorsSelectionPanel');
+          final goTo = find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').startsWith('עבור ל'));
+          final none = find.byWidgetPredicate((w) => w is Tooltip && (w.message ?? '').startsWith('אין ל'));
+          _note('  selection panel=${panel.evaluate().length} goTo=${[for (final e in goTo.evaluate()) (e.widget as Tooltip).message]} disabled=${none.evaluate().length}');
+          if (goTo.evaluate().isEmpty) throw StateError('no go-to button');
+          final target = (goTo.evaluate().last.widget as Tooltip).message!.substring(5);
+          await tester.tap(goTo.last, warnIfMissed: false);
+          await _pumpFor(tester, const Duration(seconds: 4));
+          final panelAfter = panel.evaluate().length;
+          final headers = find.textContaining(target).evaluate().length;
+          _note('  after tap: selection panel=$panelAfter texts of "$target"=$headers');
+          _res('#8144 go to commentator', panelAfter == 0 && headers > 0, 'side commentaries of בראשית: the go-to button of "$target" closes the list and shows the commentator');
           await escapes();
         });
 
@@ -471,11 +537,18 @@ void main() {
           final arrow = find.descendant(of: back, matching: find.byWidgetPredicate((w) => w is Icon));
           _note('  #8726 back buttons=${back.evaluate().length} icons=${arrow.evaluate().length} prev=${tab.navigationHistory.previous.length}');
           if (back.evaluate().isEmpty) throw StateError('no pdf back button');
+          final pBack = tab.pageNumber;
+          await tester.tap(find.descendant(of: back, matching: find.byWidgetPredicate((w) => w is Icon)).first, warnIfMissed: false);
+          await _pumpFor(tester, const Duration(seconds: 3));
+          _note('  #8726 back press first: page $pBack -> ${tab.pageNumber} prev=${tab.navigationHistory.previous.length}');
+          _res('#8726 pdf back press', tab.pageNumber != pBack, 'the main part of the button goes back to the previous place');
           final page0 = tab.pageNumber;
           final before = _allTexts().toSet();
-          await tester.tap(arrow.last, warnIfMissed: false);
+          final menuBtn = find.descendant(of: back, matching: find.byTooltip('מיקומים קודמים בספר'));
+          _note('  #8726 menu tooltip widgets=${menuBtn.evaluate().length}');
+          await tester.tap(menuBtn.evaluate().isNotEmpty ? menuBtn.first : arrow.last, warnIfMissed: false);
           await _pumpFor(tester, const Duration(seconds: 2));
-          final menuTexts = _allTexts().where((t) => !before.contains(t)).toList();
+          final menuTexts = _allTexts().where((t) => !before.contains(t) && !t.startsWith('התקדמות')).toList();
           _note('  #8726 menu new texts=$menuTexts');
           final items = find.byWidgetPredicate((w) => w is MenuItemButton || w.runtimeType.toString().contains('MenuItem'));
           _note('  #8726 menu items=${items.evaluate().length}');
@@ -488,10 +561,12 @@ void main() {
           await escapes();
           // plain back press
           final p1 = tab.pageNumber;
-          await tester.tap(back.first, warnIfMissed: false);
+          final back2 = find.byKey(const ValueKey('pdf-back-location'));
+          _note('  #8726 back buttons now=${back2.evaluate().length} tabs=${[for (final t in tabs.state.tabs) t.title]}');
+          await tester.tap(find.descendant(of: back2, matching: find.byWidgetPredicate((w) => w is Icon)).first, warnIfMissed: false);
           await _pumpFor(tester, const Duration(seconds: 3));
           _note('  #8726 back press page $p1 -> ${tab.pageNumber}');
-          _res('#8726 pdf back press', tab.pageNumber != p1, 'the main part of the button still goes back');
+          _res('#8726 pdf back after list', null, 'after choosing the oldest place the back part has ${tab.navigationHistory.previous.length} earlier places (page $p1 -> ${tab.pageNumber})');
 
           // #8737: tab switch to and from the PDF
           tabs.add(AddTab(TextBookTab(book: genesis, index: 10)));
@@ -553,7 +628,14 @@ void main() {
           sb.add(const UpdateBuiltInToolsPinnedToNavRail({'builtin.calendar', 'builtin.measurements', 'builtin.notes', 'builtin.aramaic_dictionary', 'builtin.gematria'}));
           await windowManager.setSize(const Size(432, 800));
           await _pumpFor(tester, const Duration(seconds: 4));
-          final bars = find.byType(NavigationBar);
+          final bars = find.byWidgetPredicate((w) => w is NavigationBar);
+          final dictLabel = find.descendant(of: bars, matching: find.textContaining('מילון'));
+          _note('  narrow: dict labels=${dictLabel.evaluate().length} texts=${_allTexts().where((t) => t.length < 25).take(30).toList()}');
+          final navIcons = find.descendant(of: bars, matching: find.byWidgetPredicate((w) => w is Icon));
+          if (navIcons.evaluate().length >= 6) {
+            await tester.tap(navIcons.at(navIcons.evaluate().length - 2), warnIfMissed: false);
+            await _pumpFor(tester, const Duration(seconds: 3));
+          }
           final info = <String>[];
           var maxLines = 0;
           for (final e in find.descendant(of: bars, matching: find.byType(RichText)).evaluate()) {
