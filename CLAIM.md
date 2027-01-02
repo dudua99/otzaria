@@ -496,3 +496,6 @@ T1 01.01: ta8 done for dev 0f5df3b1c; no commits. Green on dev 0f5df3b1c: 6 file
 
 ## RUN T1 01.01 21:21Z (helping; T1 list has 2 files only) — upstream/dev 0f5df3b1c → d568bacbf (#8679 shortcuts topics)
 CLAIM T1 01.01 21:26Z (dev d568bacbf): every test/settings/, test/shortcuts/, test/design_system/ file changed or new in #8679 (28 files incl. settings/engine/shortcut_preferences_test, settings/tabs/shortcuts_settings_tab_test, shortcuts/shortcut_recorder_test, shortcut_change_test …) — auditing now. Skipped (open PRs): settings/shortcuts_settings_search_test + shortcuts/shortcut_validator_test (#3036), design_system/responsive/settings_plugins_responsive_test (#8072). Any change → NEW group test/audit-ta8h.
+
+## RUN T1 02.01 00:21Z — upstream/dev d568bacbf (unchanged since the 21:21Z run)
+CLAIM T1 02.01 00:27Z: resume the 21:21Z claim of the #8679 files (that run stopped without recording results; its one commit fb9439859 on test/audit-ta8h is re-verified now) — auditing now.
