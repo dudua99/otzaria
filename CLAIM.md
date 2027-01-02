@@ -15,3 +15,4 @@ done so far:
 - related tests: branch 321 pass, dev 317 pass; ui_lint 0 new
 running: chain: dev noprobe then fix noprobe (marker /work/chain.done), ~00:16Z
 next: compare llvmpipe/ui cores in index phase dev vs fix (analyze.py <out> with the time window of the probe run phases); decide READY vs no change; TABLE/BODY/VERDICT
+heartbeat: 2027-01-02T00:00:30Z (loop)
