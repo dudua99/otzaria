@@ -1,0 +1,5 @@
+t0=1798847053189
+pid=30058
+end=560183
+1.8G	/work/h-A2/.local/share/otzaria/index
+RUN-DONE

@@ -1,12 +1,13 @@
-diff --git a/lib/indexing/indexing_work_status.dart b/lib/indexing/indexing_work_status.dart
-index 125cb9aa5..4cffb2ff5 100644
---- a/lib/indexing/indexing_work_status.dart
-+++ b/lib/indexing/indexing_work_status.dart
-@@ -39,6 +39,7 @@ WorkStatusItem indexingWorkStatusItem(
-       title: 'אינדוקס ספרים',
-       message: 'מסיים ומאחד את קבצי האינדקס',
-       detail: 'כל הספרים אונדקסו; הפעולה עשויה להימשך מספר דקות',
-+      progress: 1.0,
-       onTap: onTap,
-       closeTooltip: _closeTooltip,
-     );
+diff --git a/lib/search/seforim/seforim_index_work_status.dart b/lib/search/seforim/seforim_index_work_status.dart
+index a9a79bc12..4ba0738ec 100644
+--- a/lib/search/seforim/seforim_index_work_status.dart
++++ b/lib/search/seforim/seforim_index_work_status.dart
+@@ -25,7 +25,7 @@ WorkStatusItem seforimIndexWorkStatusItem(IndexBuildProgress progress) {
+         : 'אפשר להמשיך לחפש',
+     progress: counting
+         ? (progress.done / progress.total).clamp(0.0, 1.0)
+-        : null,
++        : (progress.stage == IndexBuildStage.merging ? 1.0 : null),
+   );
+ }
+ 

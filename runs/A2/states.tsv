@@ -1,0 +1,22 @@
+1798847055457	SPINNERS	none
+1798847055657	IndexingInProgress fin=false scan=false	0/8270
+1798847072300	IndexingInProgress fin=false scan=false	512/8270
+1798847087900	IndexingInProgress fin=false scan=false	1001/8270
+1798847094110	IndexingInProgress fin=false scan=false	1501/8270
+1798847103234	IndexingInProgress fin=false scan=false	2000/8270
+1798847129460	IndexingInProgress fin=false scan=false	2500/8270
+1798847145372	IndexingInProgress fin=false scan=false	3015/8270
+1798847159291	IndexingInProgress fin=false scan=false	3501/8270
+1798847196747	IndexingInProgress fin=false scan=false	4001/8270
+1798847206123	IndexingInProgress fin=false scan=false	4506/8270
+1798847228892	IndexingInProgress fin=false scan=false	5063/8270
+1798847229662	IndexingInProgress fin=false scan=false	5541/8270
+1798847254871	IndexingInProgress fin=false scan=false	6012/8270
+1798847256563	IndexingInProgress fin=false scan=false	6529/8270
+1798847329942	IndexingInProgress fin=false scan=false	7002/8270
+1798847378186	IndexingInProgress fin=false scan=false	7501/8270
+1798847421752	IndexingInProgress fin=false scan=false	8000/8270
+1798847453946	IndexingInProgress fin=true scan=false	8269/8270
+1798847454141	IndexingComplete fin=false scan=false	0/null
+1798847455460	SPINNERS	CircularProgressIndicator ticker=true <- DefaultSelectionStyle < NotificationListener<ScrollMetricsNotification> < NotificationListener<ScrollNotification> < NotificationListener<ScrollMetricsNotification> < Scrollbar < NotificationListener<ScrollMetricsNotification> < ScrollbarGutter < Scrollable < SingleChildScrollView < PhysicalShape < BlocListener<WorkStatusCubit, WorkStatusState> < BlocBuilder<WorkStatusCubit, WorkStatusState> < WorkStatusOverlay < MediaQuery < LayoutId < CustomMultiChildLayout < AnimatedPhysicalModel < NotificationListener<ScrollNotification> < NotificationListener<ScrollMetricsNotification> < ScrollNotificationObserver < Scaffold < PopScope<Object> < ManagedUpdateScope < ManagedUpdateHost < MyUpdatWidget < FocusScope < KeyboardShortcuts < MediaQuery < SafeArea < AnnotatedRegion<SystemUiOverlayStyle> < BlocListener<NavigationBloc, NavigationState> < BlocBuilder<NavigationBloc, NavigationState> < BlocListener<PluginSystemBloc, PluginSystemState> < BlocListener<PluginSystemBloc, PluginSystemState> < BlocListener<TabsBloc, TabsState> < BlocListener<PluginSystemBloc, PluginSystemState> < BlocListener<WorkspaceBloc, WorkspaceState> < BlocListener<TabsBloc, TabsState> < BlocListener<CalendarCubit, CalendarState> < BlocListener<TabsBloc, TabsState>
+1798847589458	SPINNERS	none

@@ -26,6 +26,12 @@ s0=idx[0]; c=comp[0]
 # merge end: last spinner->none after complete, else process idle
 mend=[t for t,s in sp if t>c and s=='none']
 mend=mend[0] if mend else None
+# independent end: first sample after complete from which the process uses < 0.2 core
+idle=None
+for (a,pa),(b,pb) in zip(S,S[1:]):
+    if a>c+3 and (pb-pa)/100/(b-a)<0.2: idle=a; break
+print(f' process idle from {idle}s (merge by CPU {idle-c if idle else None:.0f}s)')
+mend=mend or idle
 print(f'{N}: indexing {s0:.1f}->{c:.1f} = {c-s0:.0f}s; merge(after IndexingComplete, spinner shown until) {mend}; merge {mend-c if mend else None}')
 print(' spinners:',sp)
 print(' cores indexing',cores(s0+5,c-2))
