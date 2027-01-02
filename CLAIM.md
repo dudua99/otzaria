@@ -9,3 +9,8 @@ next: setup flutter, checkout branch, fail-on-base proof
 - fail-on-base: page_shape_settings_panel_test.dart base 60bc48b3b +24 -2 (new test + updated This Sefer count), branch 26/26 pass
 - diff reviewed: all Hebrew literals in panel go through settingsText; arb no duplicate keys; generator output unchanged
 next: related suite (/work/related.txt = l10n + page_shape + importers) branch vs base -j 1, analyze/format/ui_lint, merge-tree vs open PRs, BODY/VERDICT
+2027-01-02T00:13:37Z progress:
+- FOUND: branch conflicted with dev d568bacbf in settings_catalogs.g.dart (author said clean). Merged dev + regenerated: ec199c2b0 on wip/qa-enpanel0101
+- FOUND: English text cut with ellipsis at real panel content width 318 (350 - 32 padding), Arial metrics: 'Highlight Related Commentaries', 'Second Bottom Commentary', 'No Commentary'. Scratch test test/zz_qa_scratch_test.dart (not committed)
+- running: related suites (/work/suite.sh) branch (dev+8740+ours) vs base (dev merged into 60bc48b3b + new test)
+next: shorten 3 translations ('Highlight Related', '2nd Bottom Commentary', 'None'), update test, re-measure, rerun panel tests; BODY/VERDICT
