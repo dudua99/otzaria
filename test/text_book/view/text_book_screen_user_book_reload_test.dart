@@ -12,6 +12,8 @@ import 'package:otzaria/core/focus_repository.dart';
 import 'package:otzaria/core/messages/settings_messages.dart';
 import 'package:otzaria/core/ui_snack.dart';
 import 'package:otzaria/data/book_identity.dart';
+import 'package:otzaria/data/data_providers/file_system_data_provider.dart';
+import 'package:otzaria/data/data_providers/tantivy_data_provider.dart';
 import 'package:otzaria/data/repository/data_repository.dart';
 import 'package:otzaria/history/bloc/history_bloc.dart';
 import 'package:otzaria/history/bloc/history_event.dart';
@@ -19,6 +21,8 @@ import 'package:otzaria/history/bloc/history_state.dart';
 import 'package:otzaria/library/bloc/library_bloc.dart';
 import 'package:otzaria/library/bloc/library_event.dart';
 import 'package:otzaria/library/bloc/library_state.dart';
+import 'package:otzaria/library/hidden/hidden_library_selection.dart';
+import 'package:otzaria/library/hidden/hidden_library_store.dart';
 import 'package:otzaria/library/models/library.dart';
 import 'package:otzaria/migration/sync/file_sync_service.dart';
 import 'package:otzaria/models/book_source.dart';
@@ -236,15 +240,100 @@ void main() {
     expect(events.whereType<ReplaceTab>(), isEmpty);
   });
 
-  testWidgets('ספר רשמי אינו נטען מחדש גם בייבוא נתוני משתמש', (tester) async {
+  testWidgets('ספר רשמי שלא השתנה אינו נטען מחדש גם בייבוא נתוני משתמש', (
+    tester,
+  ) async {
     final events = await reloadLibrary(
       tester,
       openBook: officialBook,
-      changedBooks: [officialBook],
+      // ספר אישי עם אותו מזהה הוא ספר אחר.
+      changedBooks: [userBook],
       userContentChanged: true,
     );
 
     expect(events.whereType<ReplaceTab>(), isEmpty);
+  });
+
+  testWidgets('ספר רשמי שתוכנו השתנה בעדכון הספרייה נטען מחדש באותו מיקום', (
+    tester,
+  ) async {
+    final events = await reloadLibrary(
+      tester,
+      openBook: officialBook,
+      changedBooks: [TextBook(id: 5, title: 'ספר רשמי')],
+    );
+
+    final replace = events.whereType<ReplaceTab>().single;
+    expect(replace.oldTab.title, officialBook.title);
+    expect(identical(replace.newTab, replace.oldTab), isFalse);
+  });
+
+  group('רענון שרץ בחלון אחר', () {
+    late FileSystemData previousFiles;
+    late TantivyDataProvider previousIndex;
+
+    setUp(() {
+      previousFiles = FileSystemData.instance;
+      previousIndex = TantivyDataProvider.instance;
+      TantivyDataProvider.instance = _ReadyIndex();
+    });
+
+    tearDown(() {
+      FileSystemData.instance = previousFiles;
+      TantivyDataProvider.instance = previousIndex;
+    });
+
+    /// החלון הפותח מחזיק את העדכון ומריץ את הרענון, וכאן רק העץ נבנה מחדש.
+    Future<List<TabsEvent>> refreshInOtherWindow(
+      WidgetTester tester, {
+      required TextBook openBook,
+      required Set<String> changedBookKeys,
+    }) async {
+      final tabsBloc = await pumpReader(
+        tester,
+        openBook,
+        libraryBloc: _TestLibraryBloc(),
+      );
+      await tester.runAsync(() async {
+        final files = _Files(_libraryWith(openBook));
+        FileSystemData.instance = files;
+        final repository = DataRepository(fileSystemData: files)
+          ..library = Future.value(Library(categories: const []));
+        final owner = LibraryBloc(
+          hiddenStore: const _EmptyHiddenStore(),
+          repository: repository,
+        );
+        final done = owner.stream.firstWhere(
+          (state) => !state.isLoading && state.library != null,
+        );
+        owner.add(RefreshLibrary(changedBookKeys: changedBookKeys));
+        await done;
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+        await owner.close();
+      });
+      await _settleRealAsync(tester);
+      return List.of(tabsBloc.events);
+    }
+
+    testWidgets('ספר שהשתנה נטען מחדש גם בחלון השני', (tester) async {
+      final events = await refreshInOtherWindow(
+        tester,
+        openBook: officialBook,
+        changedBookKeys: {BookIdentity.keyOf(officialBook)},
+      );
+
+      expect(events.whereType<ReplaceTab>(), hasLength(1));
+    });
+
+    testWidgets('ספר שלא השתנה אינו נטען מחדש בחלון השני', (tester) async {
+      final events = await refreshInOtherWindow(
+        tester,
+        openBook: officialBook,
+        changedBookKeys: {BookIdentity.officialBookKey(7)},
+      );
+
+      expect(events.whereType<ReplaceTab>(), isEmpty);
+    });
   });
 
   group('F5 מרענן ספר אישי פתוח (issue #5296)', () {
@@ -397,6 +486,46 @@ TextBookLoaded _loadedState(TextBook book) {
     currentTitle: 'פרק',
     searchMode: SearchMode.exact,
   );
+}
+
+Library _libraryWith(Book book) {
+  final root = Library(categories: []);
+  root.subCategories.add(
+    Category(
+      title: 'קטגוריה',
+      description: '',
+      shortDescription: '',
+      order: 1,
+      subCategories: [],
+      books: [book],
+      parent: root,
+    ),
+  );
+  return root;
+}
+
+class _Files extends Fake implements FileSystemData {
+  _Files(this.library);
+  final Library library;
+
+  @override
+  String libraryPath = '.';
+
+  @override
+  Future<Library> getLibrary({bool sharePendingReaderMetadata = false}) async =>
+      library;
+}
+
+class _ReadyIndex extends Fake implements TantivyDataProvider {
+  @override
+  Future<bool> reopenIndex({bool force = false}) async => true;
+}
+
+class _EmptyHiddenStore extends HiddenLibraryStore {
+  const _EmptyHiddenStore();
+
+  @override
+  HiddenLibrarySelection load() => const HiddenLibrarySelection();
 }
 
 class _TestTabsBloc extends Cubit<TabsState> implements TabsBloc {
