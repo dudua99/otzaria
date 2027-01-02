@@ -265,3 +265,6 @@ T1 01.01: ta12 done for dev 8bd2d6a12; no commits.
 
 ## RUN T1 01.01 21:21Z (helping) — upstream/dev 0f5df3b1c → d568bacbf
 CLAIM T1 01.01 21:26Z (dev d568bacbf): test/plugins/services/plugin_settings_access_policy_test.dart (#8679) — auditing now.
+
+## RUN T1 02.01 00:21Z — upstream/dev d568bacbf (unchanged since the 21:21Z run)
+CLAIM T1 02.01 00:27Z: resume the 21:21Z claim of the #8679 files (that run stopped without recording results; its one commit fb9439859 on test/audit-ta8h is re-verified now) — auditing now.
