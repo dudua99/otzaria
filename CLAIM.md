@@ -14,3 +14,8 @@ next: related suite (/work/related.txt = l10n + page_shape + importers) branch v
 - FOUND: English text cut with ellipsis at real panel content width 318 (350 - 32 padding), Arial metrics: 'Highlight Related Commentaries', 'Second Bottom Commentary', 'No Commentary'. Scratch test test/zz_qa_scratch_test.dart (not committed)
 - running: related suites (/work/suite.sh) branch (dev+8740+ours) vs base (dev merged into 60bc48b3b + new test)
 next: shorten 3 translations ('Highlight Related', '2nd Bottom Commentary', 'None'), update test, re-measure, rerun panel tests; BODY/VERDICT
+2027-01-02T00:20:10Z progress:
+- pushed on wip/qa-enpanel0101: 1eea5eb56 test (no text cut in English at content width 318 with Rubik; fails before), d72196c41 shorter translations (Highlight Related, Right/Left/Bottom/2nd Bottom Column, None, Apply Page Width), 67dfe6bb0 en0101 test expects Apply Page Width
+- panel test file 27/27 pass
+running: related suites branch (/work/suite-branch.log) vs base (/work/suite-base.log), /work/suite.sh <wt> <name>
+next: counts, merge-tree vs open PRs on final head, push to fix/english-page-shape-0102 (ff), BODY/VERDICT prbody/enpanel0101-qa
