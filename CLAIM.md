@@ -19,3 +19,4 @@ next: shorten 3 translations ('Highlight Related', '2nd Bottom Commentary', 'Non
 - panel test file 27/27 pass
 running: related suites branch (/work/suite-branch.log) vs base (/work/suite-base.log), /work/suite.sh <wt> <name>
 next: counts, merge-tree vs open PRs on final head, push to fix/english-page-shape-0102 (ff), BODY/VERDICT prbody/enpanel0101-qa
+done: prbody/enpanel0101-qa 18b826bbaf46979fe4010b922815c870bdcc0103 (READY, branch fix/english-page-shape-0102 @ 67dfe6bb0) 2027-01-02T00:27:24Z
