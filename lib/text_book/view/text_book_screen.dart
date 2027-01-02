@@ -163,10 +163,10 @@ bool _offersCommentatorsTab(TextBookLoaded state) =>
     !state.commentatorsLoadSucceeded ||
     state.availableCommentators.isNotEmpty;
 
-/// האם רענון הספרייה [libState] שינה את תוכן ספר אישי [book] או את כותרותיו.
-bool _userBookChangedByLibraryReload(TextBook book, LibraryState libState) {
-  if (!book.isUserBook) return false;
-  if (libState.userContentChanged) return true;
+/// האם רענון הספרייה [libState] שינה את תוכן [book] (גם ספר רשמי בעדכון
+/// הספרייה) או את כותרותיו של ספר אישי.
+bool _bookChangedByLibraryReload(TextBook book, LibraryState libState) {
+  if (book.isUserBook && libState.userContentChanged) return true;
   final key = BookIdentity.keyOf(book);
   return libState.changedBooksToIndex?.any(
         (changed) => BookIdentity.keyOf(changed) == key,
@@ -258,6 +258,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
 
   late final StreamSubscription<TextBookState> _textBookSub;
   StreamSubscription<LibraryState>? _libraryReloadSub;
+  StreamSubscription<LibraryState>? _otherWindowRefreshSub;
   StreamSubscription<BookmarkState>? _bookmarksSub;
   StreamSubscription<WorkspaceScope>? _workspacesSub;
   WorkspaceScope _bookmarkScope = WorkspaceScope.all;
@@ -414,17 +415,16 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
           libState,
         );
         previousLibraryState = libState;
-        if (!completed || !mounted) return;
-        if (_userBookChangedByLibraryReload(widget.tab.book, libState)) {
-          // טאב חדש טוען מחדש תוכן, כותרות וסימני מקטעים, ושומר את המיקום.
-          context.read<TabsBloc>().add(
-            ReplaceTab(oldTab: widget.tab, newTab: widget.tab.clone()),
-          );
-          return;
-        }
+        if (!completed || !mounted || _reloadIfChanged(libState)) return;
         _hasResolvedCompanionPdf = false;
         _resolveCompanionPdf();
       });
+      // בחלון Dart אחר רק העץ נבנה מחדש, בלי מעבר טעינה שנראה כאן.
+      _otherWindowRefreshSub = LibraryBloc.refreshesOutside(libraryBloc).listen(
+        (libState) {
+          if (mounted) _reloadIfChanged(libState);
+        },
+      );
     } on ProviderNotFoundException {
       // בדיקות widget בונות את המסך בלי LibraryBloc.
     }
@@ -761,6 +761,16 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
   /// שתוכן הספר כבר נטען. `getCompanionBook` דורש את כל קטלוג הספרייה
   /// (~300ms CPU), ולכן הוא נדחה לכאן כדי לא לחנוק את שאילתת תוכן הספר
   /// בעלייה. עד שיתבצע, הלחצן פשוט מוסתר.
+  /// ספר שתוכנו השתנה ברענון נפתח בטאב חדש, שטוען מחדש תוכן, כותרות וסימני
+  /// מקטעים ושומר את המיקום.
+  bool _reloadIfChanged(LibraryState libState) {
+    if (!_bookChangedByLibraryReload(widget.tab.book, libState)) return false;
+    context.read<TabsBloc>().add(
+      ReplaceTab(oldTab: widget.tab, newTab: widget.tab.clone()),
+    );
+    return true;
+  }
+
   Future<void> _resolveCompanionPdf() async {
     if (_hasResolvedCompanionPdf) return;
     _hasResolvedCompanionPdf = true;
@@ -893,6 +903,7 @@ class _TextBookViewerBlocState extends State<TextBookViewerBloc>
     _tabsSub.cancel();
     _textBookSub.cancel();
     _libraryReloadSub?.cancel();
+    _otherWindowRefreshSub?.cancel();
     _bookmarksSub?.cancel();
     _workspacesSub?.cancel();
     super.dispose();

@@ -33,6 +33,9 @@ import 'package:otzaria/settings/settings_exports.dart';
 import 'package:otzaria/settings/services/custom_folders/custom_folder.dart';
 import 'package:otzaria/utils/file/zip_extractor_service.dart';
 
+/// בנייה מחדש של העץ בחלון Dart, ו-state הרענון שהוביל אליה (null בבנייה אחרת).
+typedef _CatalogChange = ({LibraryBloc source, LibraryState? refresh});
+
 class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
   final DataRepository _repository;
 
@@ -186,8 +189,8 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
         add(const ExternalBooksChanged());
       }
     });
-    _catalogChangedSub = _catalogChanged.stream.listen((source) {
-      if (!identical(source, this) && !isClosed) {
+    _catalogChangedSub = _catalogChanged.stream.listen((change) {
+      if (!identical(change.source, this) && !isClosed) {
         add(const LibraryChangedInOtherWindow());
       }
     });
@@ -195,13 +198,21 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
 
   /// חלונות Dart חולקים isolate, את הקטלוג ואת ההסתרות, אבל לא את ה-bloc:
   /// מי שבנה את העץ מחדש מודיע כאן, והשאר קוראים את העץ הטרי.
-  static final StreamController<LibraryBloc> _catalogChanged =
-      StreamController<LibraryBloc>.broadcast();
-  late final StreamSubscription<LibraryBloc> _catalogChangedSub;
+  static final StreamController<_CatalogChange> _catalogChanged =
+      StreamController<_CatalogChange>.broadcast();
+  late final StreamSubscription<_CatalogChange> _catalogChangedSub;
   late final StreamSubscription<DataRepository> _hebrewBooksChangedSub;
   late final StreamSubscription<String> _hebrewBooksVisibilitySub;
 
-  void _announceCatalogChanged() => _catalogChanged.add(this);
+  void _announceCatalogChanged({LibraryState? refresh}) =>
+      _catalogChanged.add((source: this, refresh: refresh));
+
+  /// רענונים שהסתיימו בחלונות Dart אחרים מזה של [window]: שם רץ הרענון, וכאן
+  /// רק העץ נבנה מחדש ([LibraryChangedInOtherWindow]).
+  static Stream<LibraryState> refreshesOutside(LibraryBloc window) =>
+      _catalogChanged.stream.expand(
+        (change) => [if (!identical(change.source, window)) ?change.refresh],
+      );
 
   /// הורדה שהסתיימה מרעננת את כל החלונות החולקים את הספרייה.
   void notifyHebrewBooksChanged() => _repository.notifyHebrewBooksChanged();
@@ -488,7 +499,7 @@ class LibraryBloc extends Bloc<LibraryEvent, LibraryState> {
         ),
       );
       _repeatSearch(hadResults);
-      _announceCatalogChanged();
+      _announceCatalogChanged(refresh: state);
     } catch (e, stackTrace) {
       try {
         ErrorLogFile.appendInBackground(
