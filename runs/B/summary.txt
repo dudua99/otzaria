@@ -1,0 +1,5 @@
+ process idle from 498.164s (merge by CPU 121s)
+B: indexing 2.9->377.4 = 375s; merge(after IndexingComplete, spinner shown until) 494.302; merge 116.93600000000004
+ cores indexing {'process': 2.29, 'llvmpipe': 0.79, 'raster': 0.01, 'main': 0.03, 'merge': 0.0}
+ cores merge {'process': 3.74, 'llvmpipe': 2.76, 'raster': 0.04, 'main': 0.05, 'merge': -0.03}
+ cores after {'process': 0.0, 'llvmpipe': 0.0, 'raster': 0.0, 'main': 0.0, 'merge': 0.0}

@@ -1,0 +1,5 @@
+run	build	change	indexing_s	merge_s(by CPU)	llvmpipe_cores_indexing	llvmpipe_cores_merge	process_cores_merge	spinner_in_merge
+A	release, dev d568bacbf + own probe, normal (QAMODE)	none	393	146	0.86	2.70	3.70	yes (WorkStatusOverlay, after IndexingComplete)
+A2	same	none (repeat, long ancestor chain)	398	133	0.88	2.75	3.73	yes
+B	same + RepaintBoundary around both overlay progress indicators	RepaintBoundary	375	121	0.79	2.76	3.74	yes
+C	same + seforim_index item shows progress 1.0 in IndexBuildStage.merging	merge spinner frozen (only seforim_index)	395	102	0.87	0.00	1.00	no
