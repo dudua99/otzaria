@@ -14,3 +14,5 @@ next: write integration_test/smoke0102a_test.dart (template prbody/smoke0101c-fi
 next: collect RESULT lines, TABLE.tsv, BODY, VERDICT
 heartbeat: 2027-01-02T00:02:18Z (loop)
 heartbeat: 2027-01-02T00:17:21Z (loop)
+2027-01-02T00:19:52Z progress: he phase PASS: 8746 8729 8428 8730 8745 8741 8726 8737(lib search, pdf tab switch) 8731(bar) 8397; investigating: text lines of בראשית not found in tree (ReaderParagraphLines) for 8743/8739/8144 (harness or fault?). logs in /tmp/w/out only.
+next: finish 8743/8739/8144, then PHASE=en, PHASE=empty (HOME=/tmp/w/emptyhome PUB_CACHE=/root/.pub-cache)
