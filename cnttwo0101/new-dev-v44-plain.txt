@@ -1,0 +1,11 @@
+(copied from the console of the run: CNT_BUILD=1, v44, dev d568bacbf, no background job, no load)
+query="שלום" round=1 firstCountMs=149 firstResultsMs=144 finalCountMs=218 total=60496
+query="שלום" round=2 firstCountMs=15 firstResultsMs=9 finalCountMs=15 total=60496
+query="משה רבינו" round=1 firstCountMs=31 firstResultsMs=29 finalCountMs=92 total=18439
+query="משה רבינו" round=2 firstCountMs=21 firstResultsMs=12 finalCountMs=21 total=18439
+query="בית המקדש" round=1 firstCountMs=37 firstResultsMs=34 finalCountMs=72 total=16496
+query="בית המקדש" round=2 firstCountMs=15 firstResultsMs=9 finalCountMs=15 total=16496
+query="אברהם אבינו" round=1 firstCountMs=31 firstResultsMs=29 finalCountMs=72 total=10312
+query="אברהם אבינו" round=2 firstCountMs=20 firstResultsMs=9 finalCountMs=20 total=10312
+query="רבי עקיבא" round=1 firstCountMs=24 firstResultsMs=22 finalCountMs=74 total=16740
+query="רבי עקיבא" round=2 firstCountMs=16 firstResultsMs=9 finalCountMs=16 total=16740
