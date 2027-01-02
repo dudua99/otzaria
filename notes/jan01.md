@@ -566,3 +566,21 @@ prbody/enrest0101-fix, last lines. Based on fix/english-texts-0101 (#8740). Only
 
 ## smoke0102a
 Merge like stack0101b, add 8744 8745 8746 8747 and the new head of 8737 8740. Real app: real use of every change, errors.txt empty.
+
+## 00:20Z 02.01
+dev is d568bacbfc. 8737 got speed91 and speed92 and is closed for more: the next speed changes wait for a new round (branch from dev, or from perf/round-0101b when it touches the same lines). Limits as in 18:25Z. Run `dart tool/ui_lint_cli.dart --check` also after moving code to another method: its baseline knows the name of the method.
+
+## updopen0102
+prbody/openupd0101-fix, note 2, has the steps. First in the real app with the patch v44 to v45: what does the user see, and are commentaries next to the wrong line. Then the smallest fix on the way of fc1091b24 (#4609): the place in the book is kept. A book that did not change must not be loaded again. A second window too.
+
+## enpanelshots0102
+States in the BODY of prbody/enpanel0101-fix. Before is #8740. qa-shots/ branch and ready lines.
+
+## speed98 speed99 speed100
+What speed87 speed91 speed92 found in the PDF screen: setState of the whole screen for one reader, a wide listener for one button, didChangeAppLifecycleState. speed97 has the text book screen: do not do it twice. Rules of speed81, older TABLE.tsv first.
+
+## zoomjump0102
+prbody/speed92-fix, "להחלטת המתחזקים". Since when, what does a user see (frames), the smallest fix. No code.
+
+## gesturewin0102
+Seen on a real Windows on dev too: "גלילת trackpad עם scale מרוצד", three values, PathAccessException when the folder otzaria-pdf-input-* is deleted. Who holds the file: the document that was not closed (then it is a fault of the test, or of the app)? windows-latest. No try/catch around the deletion. It goes to the one PR of test fixes, not alone.
