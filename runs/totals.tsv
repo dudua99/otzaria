@@ -1,0 +1,4 @@
+run	index_s	index_llvm_cpu_s	index_ui_cpu_s	index_llvm_cores	merge_s	merge_llvm_cores
+dev-noprobe	583	454	37	0.78	155	2.69
+fix-noprobe	594	475	37	0.80	164	2.67
+fix-probe	691	511	40	0.74	64	2.68

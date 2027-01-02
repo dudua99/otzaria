@@ -1,0 +1,4 @@
+pid=8863 t0=1798845784672
+end=813547
+1.8G	/work/h-dev-probe/.local/share/otzaria/index
+RUN-DONE

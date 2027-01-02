@@ -1,0 +1,139 @@
+diff --git a/lib/indexing/indexing_work_status.dart b/lib/indexing/indexing_work_status.dart
+index 125cb9aa5..bc70b73f1 100644
+--- a/lib/indexing/indexing_work_status.dart
++++ b/lib/indexing/indexing_work_status.dart
+@@ -1,3 +1,4 @@
++import 'package:otzaria/zz/paint_probe.dart';
+ import 'package:otzaria/indexing/models/pdf_indexing_progress.dart';
+ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
+ import 'package:flutter/foundation.dart';
+@@ -33,6 +34,7 @@ WorkStatusItem indexingWorkStatusItem(
+   final processed = state.booksProcessed ?? 0;
+   // שלב האיחוד ארוך וללא התקדמות מדידה; מונה קפוא על הספר האחרון נראה
+   // כתקיעה (issue #1021), ולכן הוא מוחלף בהודעה ובמד בלתי-מוגדר.
++  probePhase = state.isFinalizing ? 'merge' : (state.isScanning ? 'scan' : 'index');
+   if (state.isFinalizing) {
+     return WorkStatusItem(
+       id: kIndexingWorkStatusId,
+diff --git a/lib/indexing/models/indexing_resource_policy.dart b/lib/indexing/models/indexing_resource_policy.dart
+index 150006558..9d7427265 100644
+--- a/lib/indexing/models/indexing_resource_policy.dart
++++ b/lib/indexing/models/indexing_resource_policy.dart
+@@ -17,9 +17,10 @@ enum IndexingResourceMode {
+ 
+   /// הבחירה השמורה. בלי הגדרות מאותחלות (בדיקות) — [automatic].
+   static IndexingResourceMode readStored() => fromStorage(
+-    Settings.isInitialized
+-        ? Settings.getValue<String>(SettingsRepository.keyIndexingResourceMode)
+-        : null,
++    Platform.environment['IDXMODE'] ??
++        (Settings.isInitialized
++            ? Settings.getValue<String>(SettingsRepository.keyIndexingResourceMode)
++            : null),
+   );
+ }
+ 
+diff --git a/lib/main.dart b/lib/main.dart
+index fc1a47545..615cdf8b9 100644
+--- a/lib/main.dart
++++ b/lib/main.dart
+@@ -5,6 +5,7 @@
+ /// It includes features for dark mode, customizable themes, and local storage management.
+ library;
+ 
++import 'package:otzaria/zz/paint_probe.dart';
+ import 'dart:async';
+ import 'dart:io';
+ 
+@@ -395,6 +396,7 @@ void main(List<String> args) async {
+   installPdfiumPreloadGate();
+ 
+   SentryWidgetsFlutterBinding.ensureInitialized();
++  installPaintProbe();
+   // macOS: המודל נקבע לפני כל קריאה ל-MultiViewMode. סבב ערוץ אחד, עם timeout.
+   if (Platform.isMacOS) {
+     final reason = await StartupTimeline.instance.phase(
+diff --git a/lib/zz/paint_probe.dart b/lib/zz/paint_probe.dart
+new file mode 100644
+index 000000000..e84838fa7
+--- /dev/null
++++ b/lib/zz/paint_probe.dart
+@@ -0,0 +1,78 @@
++// LOCAL ONLY (speed95 measurement), never committed.
++import 'dart:io';
++
++import 'package:flutter/rendering.dart';
++import 'package:flutter/scheduler.dart';
++
++String probePhase = '-';
++final _path = Platform.environment['PAINTLOG'];
++final _t0 =
++    int.tryParse(Platform.environment['IDXT0'] ?? '') ??
++    DateTime.now().millisecondsSinceEpoch;
++
++int _frames = 0, _objects = 0, _recorded = 0, _reused = 0;
++double _area = 0, _maxArea = 0;
++final _owners = <String, int>{};
++final _thisFrame = <RenderObject>{};
++
++RenderObject? _layerOwner(RenderObject o) {
++  RenderObject? p = o.parent;
++  while (p != null && !p.isRepaintBoundary) {
++    p = p.parent;
++  }
++  return p;
++}
++
++void installPaintProbe() {
++  final path = _path;
++  if (path == null) return;
++  File(path).writeAsStringSync(
++    't_ms\tphase\tframes\tobjects_painted\tlayers_recorded\tlayers_reused\tarea_recorded_px\tmax_layer_px\towners\n',
++  );
++  debugOnProfilePaint = (child) {
++    _objects++;
++    if (child.isRepaintBoundary) {
++      if (child.debugNeedsPaint) {
++        _thisFrame.add(child);
++      } else {
++        _reused++;
++      }
++    }
++    final owner = _layerOwner(child);
++    if (owner != null) _thisFrame.add(owner);
++  };
++  SchedulerBinding.instance.addPersistentFrameCallback((_) {
++    SchedulerBinding.instance.addPostFrameCallback((_) {
++      _frames++;
++      for (final b in _thisFrame) {
++        _recorded++;
++        final size = b is RenderBox && b.hasSize ? b.size : Size.zero;
++        final a = size.width * size.height;
++        _area += a;
++        if (a > _maxArea) _maxArea = a;
++        final name =
++            '${b.runtimeType}:${size.width.round()}x${size.height.round()}';
++        _owners[name] = (_owners[name] ?? 0) + 1;
++      }
++      _thisFrame.clear();
++    });
++  });
++  var last = DateTime.now().millisecondsSinceEpoch;
++  Stream<void>.periodic(const Duration(seconds: 1)).listen((_) {
++    final now = DateTime.now().millisecondsSinceEpoch;
++    final top = (_owners.entries.toList()
++          ..sort((a, b) => b.value.compareTo(a.value)))
++        .take(4)
++        .map((e) => '${e.key}=${e.value}')
++        .join(',');
++    File(path).writeAsStringSync(
++      '${now - _t0}\t$probePhase\t$_frames\t$_objects\t$_recorded\t$_reused\t${_area.round()}\t${_maxArea.round()}\t$top\n',
++      mode: FileMode.append,
++    );
++    last = now;
++    _frames = _objects = _recorded = _reused = 0;
++    _area = _maxArea = 0;
++    _owners.clear();
++  });
++  last;
++}
