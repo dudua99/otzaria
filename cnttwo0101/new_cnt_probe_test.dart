@@ -2,6 +2,7 @@
 // The request is built from a default SearchState exactly as SearchBloc
 // builds it for a new search; the time until the first results and until the
 // count is final is taken from searchTextsStreamWithCounts.
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +16,7 @@ import 'package:otzaria/search/models/search_configuration.dart';
 import 'package:otzaria/search/search_engine_gateway.dart';
 import 'package:otzaria/search/search_query_builder.dart';
 import 'package:otzaria/search/search_repository.dart';
+import 'package:otzaria/search/seforim/library_index_job.dart';
 import 'package:otzaria/search/seforim/seforim_backend.dart';
 import 'package:otzaria/settings/engine/app_settings_store.dart';
 import 'package:otzaria/settings/engine/settings_repository.dart';
@@ -67,6 +69,36 @@ void main() {
         },
       );
       note('build done ${sw.elapsedMilliseconds}ms');
+    }
+    LibraryIndexJob? bg;
+    final bgMode = env['CNT_BG'] ?? '';
+    if (bgMode.isNotEmpty) {
+      // a second build of the same library, in this process, as a running
+      // index job of the app would be
+      final dir = env['CNT_BG_DIR']!;
+      Directory(dir).createSync(recursive: true);
+      final order = File(env['CNT_BG_ORDER']!)
+          .readAsLinesSync()
+          .where((l) => l.trim().isNotEmpty)
+          .map(int.parse)
+          .toList();
+      final db = '${env['CNT_LIB']!}/seforim.db';
+      await prepareLibraryIndex(db, dir, SeforimBackend.indexOptions, order);
+      var lastDone = 0;
+      bg = LibraryIndexJob.start(
+        dbPath: db,
+        dir: dir,
+        options: SeforimBackend.indexOptions,
+        order: order,
+        build: true,
+        economy: bgMode == 'econ',
+        onProgress: (p) => lastDone = p.done,
+      );
+      unawaited(bg.done.then((_) => note('bg done'), onError: (Object e) => note('bg end $e')));
+      await Future<void>.delayed(
+        Duration(seconds: int.parse(env['CNT_BG_WAIT_S'] ?? '20')),
+      );
+      note('bg=$bgMode running, books so far=$lastDone');
     }
     // test/flutter_test_config.dart puts a recording fake here
     SearchRepository.debugEngine = null;
@@ -159,6 +191,7 @@ void main() {
         }
       }
     }
+    bg?.cancel();
     await out.flush();
     await out.close();
   }, timeout: Timeout.none);

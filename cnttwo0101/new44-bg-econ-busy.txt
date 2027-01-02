@@ -1,0 +1,6 @@
+books=8372
+bg=econ running, books so far=378
+defaults facets=[/] limit=100 distance=0 scope=SearchScope.wordDistance mode=SearchMode.advanced order=ResultsOrder.generation grouping=ResultGroupingMode.none wordMatch=WordMatchMode.all/2
+query="משה רבינו" round=1 restartMs=0 firstCountMs=1778 firstResultsMs=1771 finalCountMs=1968 streamEndMs=1970 total=18439 progressEvents=2 shown=100 timedOut=false
+query="בית המקדש" round=1 restartMs=0 firstCountMs=98 firstResultsMs=87 finalCountMs=194 streamEndMs=196 total=16496 progressEvents=1 shown=100 timedOut=false
+query="שלום" round=1 restartMs=0 firstCountMs=62 firstResultsMs=53 finalCountMs=164 streamEndMs=164 total=60496 progressEvents=1 shown=100 timedOut=false
