@@ -16,3 +16,4 @@ done so far:
 running: chain: dev noprobe then fix noprobe (marker /work/chain.done), ~00:16Z
 next: compare llvmpipe/ui cores in index phase dev vs fix (analyze.py <out> with the time window of the probe run phases); decide READY vs no change; TABLE/BODY/VERDICT
 heartbeat: 2027-01-02T00:00:30Z (loop)
+heartbeat: 2027-01-02T00:15:33Z (loop)
