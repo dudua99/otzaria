@@ -1,0 +1,38 @@
+library	version	query	round	first_results_ms	count_done_ms	total
+v44	dev d568bacbf	שלום	1	144	218	60496
+v44	dev d568bacbf	שלום	2	9	15	60496
+v44	dev d568bacbf	משה רבינו	1	29	92	18439
+v44	dev d568bacbf	משה רבינו	2	12	21	18439
+v44	dev d568bacbf	בית המקדש	1	34	72	16496
+v44	dev d568bacbf	בית המקדש	2	9	15	16496
+v44	dev d568bacbf	אברהם אבינו	1	29	72	10312
+v44	dev d568bacbf	אברהם אבינו	2	9	20	10312
+v44	dev d568bacbf	רבי עקיבא	1	22	74	16740
+v44	dev d568bacbf	רבי עקיבא	2	9	16	16740
+v44	0.9.98.3	שלום	1	74	72	60495
+v44	0.9.98.3	שלום	2	8	7	60495
+v44	0.9.98.3	משה רבינו	1	237	233	18440
+v44	0.9.98.3	משה רבינו	2	4	2	18440
+v44	0.9.98.3	בית המקדש	1	54	50	16494
+v44	0.9.98.3	בית המקדש	2	3	2	16494
+v44	0.9.98.3	אברהם אבינו	1	41	37	10312
+v44	0.9.98.3	אברהם אבינו	2	4	2	10312
+v44	0.9.98.3	רבי עקיבא	1	47	42	16740
+v44	0.9.98.3	רבי עקיבא	2	4	2	16740
+v41	dev d568bacbf	שלום	1	750	824	59452
+v41	dev d568bacbf	משה רבינו	1	33	98	18243
+v41	dev d568bacbf	בית המקדש	1	31	71	16201
+v41	dev d568bacbf	אברהם אבינו	1	34	65	10150
+v41	dev d568bacbf	רבי עקיבא	1	25	78	16531
+v41	0.9.98.3	שלום	1	68	67	59451
+v41	0.9.98.3	משה רבינו	1	224	220	18244
+v41	0.9.98.3	בית המקדש	1	50	48	16199
+v41	0.9.98.3	אברהם אבינו	1	43	40	10150
+v41	0.9.98.3	רבי עקיבא	1	47	42	16531
+v41	dev, cancel after 30 ms and search again	משה רבינו	1	110	206	18243
+v41	dev, cancel after 2 s and search again	משה רבינו	1	18	28	18243
+v44	dev, economy index job running in the same process	משה רבינו	1	1078	1162	18439
+v44	dev, economy index job + 4 busy loops on 4 cores	משה רבינו	1	1771	1968	18439
+v44	dev, economy index job + 4 busy loops on 4 cores	בית המקדש	1	87	194	16496
+v44	dev real app (speed93, for comparison)	משה רבינו	2	2480	59874	18439
+v44	dev real app (speed93, for comparison)	בית המקדש	1	2435	not done in 60 s	5035 so far
