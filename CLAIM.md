@@ -21,3 +21,4 @@ next: compare counts, analyze/ui_lint, merge-tree vs open PRs, TABLE.tsv + BODY 
 heartbeat: 2027-01-01T23:59:47Z (loop)
 heartbeat: 2027-01-02T00:14:49Z (loop)
 heartbeat: 2027-01-02T00:29:52Z (loop)
+done: prbody/speed97-fix 5051f72ab (branch perf/textscreen-0102 @ eb9db56b3) 2027-01-02T00:33:23Z
