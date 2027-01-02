@@ -19,7 +19,7 @@ const _texts = <String, String>{
   'המפרשים והטורים המוסתרים יחולו על כל ספרי "{category}"':
       'The hidden commentaries and columns will apply to every sefer in '
       '"{category}"',
-  'החל את רוחב העמוד': 'Apply the page width',
+  'החל את רוחב העמוד': 'Apply Page Width',
   'הגבלת רוחב העמוד שבהגדרות תחול גם על הדף כולו':
       'The page width limit from the settings will also apply to the whole '
       'page',
