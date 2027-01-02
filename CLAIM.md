@@ -336,3 +336,6 @@ test/core/windowing/mac_menu_bar_test.dart | skipped(open PR #8679) | T1 01.01 (
 
 ## RUN T1 01.01 21:21Z (helping) — upstream/dev 0f5df3b1c → d568bacbf
 CLAIM T1 01.01 21:26Z (dev d568bacbf): test/core/app_runtime_reset_test.dart, test/core/windowing/mac_menu_bar_test.dart (#8679) — auditing now.
+
+## RUN T1 02.01 00:21Z — upstream/dev d568bacbf (unchanged since the 21:21Z run)
+CLAIM T1 02.01 00:27Z: resume the 21:21Z claim of the #8679 files (that run stopped without recording results; its one commit fb9439859 on test/audit-ta8h is re-verified now) — auditing now.
