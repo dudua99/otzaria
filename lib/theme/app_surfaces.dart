@@ -134,6 +134,10 @@ class AppSurfaces {
   /// מסומן גם במשקל הגופן או באייקון, לא רק בצבע.
   static Color selectedRow(ColorScheme cs) => cs.secondaryContainer;
 
+  /// מילוי כפתור החזרה שמעל רשימה: חלש מ-[selectedRow], כדי שלא ייראה נבחר.
+  static Color backButtonFill(ColorScheme cs) =>
+      cs.secondaryContainer.withValues(alpha: 0.4);
+
   /// טקסט ואייקון על [selectedRow].
   static Color onSelectedRow(ColorScheme cs) => cs.onSecondaryContainer;
 
@@ -294,6 +298,10 @@ class AppSurfaces {
   /// שקוף מספיק כדי שלא יתחרה בהתאמה מילולית.
   static Color semanticPassageHighlight(ColorScheme cs) =>
       cs.error.withValues(alpha: 0.12);
+
+  /// רקע החלק שמתאים לחיפוש בשם של הגדרה או של פעולה: 20% primary.
+  static Color settingsSearchMatch(ColorScheme cs) =>
+      cs.primary.withValues(alpha: 0.2);
 
   /// מילוי חיווי ההפלה של חלונית קריאה — המלבן שמסמן היכן תיפול החלונית.
   ///

@@ -11,11 +11,13 @@ import 'package:otzaria/navigation/bloc/navigation_event.dart';
 import 'package:otzaria/navigation/bloc/navigation_state.dart';
 import 'package:otzaria/navigation/side_panels/side_panels_controller.dart';
 import 'package:otzaria/navigation/title_bar_flyout/title_bar_flyout_controller.dart';
+import 'package:otzaria/navigation/utils/leave_settings.dart';
 import 'package:otzaria/settings/engine/settings_bloc.dart';
 import 'package:otzaria/settings/engine/settings_state.dart';
 import 'package:otzaria/settings/l10n/settings_l10n_exports.dart';
 import 'package:otzaria/shortcuts/key_map.dart';
 import 'package:otzaria/shortcuts/shortcut_helper.dart';
+import 'package:otzaria/shortcuts/shortcut_recording.dart';
 import 'package:otzaria/shortcuts/shortcut_validator.dart';
 
 /// תפריט המערכת של מק — ה-menu bar שבראש המסך.
@@ -41,10 +43,16 @@ class MacMenuBar extends StatelessWidget {
       (Map<String, String>, String)
     >(
       selector: (state) => (state.shortcuts, state.settingsLanguageCode),
-      builder: (context, selected) => PlatformMenuBar(
-        menus: _menus(
-          selected.$1,
-          resolveSettingsLanguage(selected.$2),
+      // בזמן הקלטת קיצור התפריט בלי מקשים, כדי שהצירוף יגיע להקלטה.
+      builder: (context, selected) => ValueListenableBuilder<bool>(
+        valueListenable: ShortcutRecording.listenable,
+        builder: (context, recording, child) => PlatformMenuBar(
+          menus: _menus(
+            selected.$1,
+            resolveSettingsLanguage(selected.$2),
+            withAccelerators: !recording,
+          ),
+          child: child,
         ),
         child: child,
       ),
@@ -53,11 +61,15 @@ class MacMenuBar extends StatelessWidget {
 
   List<PlatformMenuItem> _menus(
     Map<String, String> shortcuts,
-    SettingsLanguage language,
-  ) {
+    SettingsLanguage language, {
+    required bool withAccelerators,
+  }) {
     String t(String hebrew) => resolveSettingsText(hebrew, language: language);
-    MenuSerializableShortcut? accel(String key) =>
-        _toActivator(shortcuts[key] ?? ShortcutValidator.defaultShortcuts[key]);
+    MenuSerializableShortcut? accel(String key) => withAccelerators
+        ? _toActivator(
+            shortcuts[key] ?? ShortcutValidator.defaultShortcuts[key],
+          )
+        : null;
 
     return <PlatformMenuItem>[
       // התווית מתעלמים ממנה: macOS מציגה תמיד את שם האפליקציה בתפריט הראשון.
@@ -187,7 +199,13 @@ class MacMenuBar extends StatelessWidget {
   static bool _navigate(Screen screen) {
     final context = navigatorKey.currentContext;
     if (context == null || !_closeOverlayRoutes(context)) return false;
-    context.read<NavigationBloc>().add(NavigateToScreen(screen));
+    final navigation = context.read<NavigationBloc>();
+    if (screen == Screen.reading &&
+        navigation.state.currentScreen == Screen.settings) {
+      leaveSettings(context);
+    } else {
+      navigation.add(NavigateToScreen(screen));
+    }
     return true;
   }
 
