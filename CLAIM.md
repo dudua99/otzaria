@@ -19,3 +19,4 @@ heartbeat: 2027-01-01T23:56:43Z
 - A (393 s + merge 147 s) and A2 (398 s + merge 135 s): llvmpipe 0.86-0.88 cores while indexing, 2.70-2.75 cores during the merge; the spinner during the merge is inside WorkStatusOverlay AFTER IndexingComplete -> the seforim_index item (seforim_index_work_status.dart, IndexBuildStage.merging, progress null, from #8213 e34af2750), not the indexing item of #1021.
 - run C = only seforim_index merging frozen (progress 1.0) running; then B = RepaintBoundary around the overlay indicators
 next: ana2.py C / B, write prbody/idxapp0101-qa
+heartbeat: 2027-01-02T00:03:47Z (loop)
